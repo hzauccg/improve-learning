@@ -1,0 +1,4 @@
+interface:
+  display_name: "给学生讲知识点"
+  short_description: "根据学生已有知识组织概念关系，用熟悉实例、适用边界与理解检查完成讲解"
+  default_prompt: "使用 $teach-knowledge，根据学生已知信息讲解指定知识点，组织概念关系、熟悉实例和理解检查；缺少信息时说明假设或做简短诊断。"

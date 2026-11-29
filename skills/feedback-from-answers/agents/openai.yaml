@@ -1,0 +1,4 @@
+interface:
+  display_name: "通过作答给学生反馈"
+  short_description: "用诊断题与真实作答分析学习卡点，提供具体修正建议，并通过后续作答检验理解"
+  default_prompt: "使用 $feedback-from-answers，根据题目和学生真实作答给出具体反馈与下一步检查；没有作答时先设计一个能诊断关键理解的问题。"

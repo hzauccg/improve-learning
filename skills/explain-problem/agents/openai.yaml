@@ -1,0 +1,4 @@
+interface:
+  display_name: "给学生讲解题目"
+  short_description: "结合学生已有尝试定位卡点，按需提供分层提示或完整解析，并说明可迁移的解题依据"
+  default_prompt: "使用 $explain-problem，结合题目和学生已有尝试讲解卡点，按用户要求给提示或完整解析，说明关键步骤为什么成立。"

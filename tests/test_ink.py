@@ -98,6 +98,24 @@ def test_lesson_accepts_ink_without_text_and_gates_explanation(app):
         assert conn.execute('SELECT COUNT(*) FROM lesson_answers').fetchone()[0]==1
         assert conn.execute('SELECT lesson_answer_id FROM ink_submissions').fetchone()[0]==1
 
+def test_answered_lesson_reopens_and_accepts_a_new_version(app):
+    c=app.test_client();register(c);ws=workspace(c,'/learn/s02')
+    first={'csrf':csrf(c),'action':'submit','answer':'TEST_ONLY first answer','ink_document':json.dumps(DOC),'ink_token':'first0123456789abcdef','ink_version':str(ws['version'])}
+    assert c.post('/learn/s02',data=first).status_code==302
+    original=c.get('/ink/submissions/1/image.svg').data
+    assert c.get('/chapters/pythagorean').status_code==200
+    reopened=workspace(c,'/learn/s02')
+    assert reopened['document']==DOC and reopened['fields']['answer']=='TEST_ONLY first answer'
+    revised=copy.deepcopy(DOC);revised['strokes'][0]['points'][1]=[600,400,.5]
+    second={**first,'answer':'TEST_ONLY new answer','ink_document':json.dumps(revised),'ink_token':'second0123456789abcdef','ink_version':str(reopened['version'])}
+    result=c.post('/learn/s02',data=second)
+    assert result.status_code==302 and 'phase=explanation' in result.location
+    assert 'TEST_ONLY new answer' in c.get(result.location).text
+    assert c.get('/ink/submissions/1/image.svg').data==original
+    with db(app) as conn:
+        assert conn.execute('SELECT COUNT(*) FROM lesson_answers').fetchone()[0]==2
+        assert conn.execute('SELECT COUNT(*) FROM ink_submissions').fetchone()[0]==2
+
 @pytest.mark.parametrize('mutation',[
     lambda d:d.update(width=500),
     lambda d:d['strokes'][0].update(color='url(https://evil.example)'),

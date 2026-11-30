@@ -17,8 +17,32 @@ function submissionMessage(text,state=''){message(text,state);submitStatus.textC
 function fields(){const result={};for(const name of ['reasoning','answer','response','confidence','help','uncertain','note']){const els=[...form.elements].filter(e=>e.name===name);if(!els.length)continue;const choice=els.find(e=>['checkbox','radio'].includes(e.type)&&e.checked);result[name]=els.some(e=>['checkbox','radio'].includes(e.type))?(choice?choice.value:''):els[0].value;}return result;}
 function restoreFields(values){for(const [name,value] of Object.entries(values||{})){for(const e of [...form.elements].filter(e=>e.name===name)){if(['radio','checkbox'].includes(e.type))e.checked=e.value===value;else e.value=value;}}}
 function record(){return {schema:1,context:cfg.context,user:cfg.user_id,document:M.clone(model.doc),fields:fields(),serverVersion:version,dirty,token,updatedAt:Date.now()};}
-const dbPromise=new Promise(resolve=>{try{const r=indexedDB.open('mathsite-handwriting',1);r.onupgradeneeded=()=>r.result.createObjectStore('drafts');r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve(null);r.onblocked=()=>resolve(null);}catch(_){resolve(null);}});
-async function storage(action,value){const db=await dbPromise;if(!db)return null;return new Promise(resolve=>{try{const tx=db.transaction('drafts',action==='get'?'readonly':'readwrite'),store=tx.objectStore('drafts');let request=action==='get'?store.get(key):action==='put'?store.put(value,key):store.delete(key);let result=null;request.onsuccess=()=>{result=request.result;};tx.oncomplete=()=>resolve(action==='get'?result:true);tx.onerror=()=>resolve(null);tx.onabort=()=>resolve(null);}catch(_){resolve(null);}});}
+const CACHE_TIMEOUT=2000;let cacheUnavailable=false;
+// Safari can leave IDB open/read/write requests pending without an error. Every
+// operation is bounded; after failure, leave that cache untouched for recovery.
+const dbPromise=new Promise(resolve=>{
+ let settled=false;
+ const done=db=>{if(settled){if(db)db.close();return;}settled=true;clearTimeout(timeout);if(!db)cacheUnavailable=true;resolve(db);};
+ const timeout=setTimeout(()=>done(null),CACHE_TIMEOUT);
+ try{const r=indexedDB.open('mathsite-handwriting',1);
+  r.onupgradeneeded=()=>{if(settled){r.transaction.abort();return;}r.result.createObjectStore('drafts');};
+  r.onsuccess=()=>{const db=r.result;db.onversionchange=()=>{cacheUnavailable=true;db.close();};done(db);};
+  r.onerror=()=>done(null);r.onblocked=()=>done(null);
+ }catch(_){done(null);}
+});
+async function storage(action,value){
+ const db=await dbPromise;if(!db||cacheUnavailable)return null;
+ return new Promise(resolve=>{
+  let settled=false,tx;
+  const done=result=>{if(settled)return;settled=true;clearTimeout(timeout);resolve(result);};
+  const fail=()=>{if(settled)return;cacheUnavailable=true;done(null);try{tx?.abort();}catch(_){}try{db.close();}catch(_){}};
+  const timeout=setTimeout(fail,CACHE_TIMEOUT);
+  try{tx=db.transaction('drafts',action==='get'?'readonly':'readwrite');const store=tx.objectStore('drafts');
+   const request=action==='get'?store.get(key):action==='put'?store.put(value,key):store.delete(key);let result=null;
+   request.onsuccess=()=>{result=request.result;};tx.oncomplete=()=>done(action==='get'?result:true);tx.onerror=fail;tx.onabort=fail;
+  }catch(_){fail();}
+ });
+}
 function saveLocal(){const r=record(),localRevision=revision;let syncSaved=false;try{localStorage.setItem(emergencyKey,JSON.stringify(r));syncSaved=true;}catch(_){}localSafe=syncSaved;localQueue=localQueue.then(async()=>{const ok=await storage('put',r);if((ok||syncSaved)&&revision===localRevision)localSafe=true;else if(!ok&&!syncSaved&&dirty)message('本机缓存不可用；请保持页面打开，联网保存或下载备份。','error');});return localQueue;}
 function changed(){revision++;dirty=true;saveLocal();message('草稿已更新，正在保存…');clearTimeout(timer);timer=setTimeout(()=>sync(),800);render();}
 function equivalent(a,b){return M.sameDraft(a,b);}
@@ -134,9 +158,9 @@ async function init(){
   if(local.dirty){model=new M.History(local.document);restoreFields(local.fields);token=local.token||token;dirty=true;localSafe=true;if(local.serverVersion!==version&&!equivalent(local,cfg))showConflict(cfg);}
  }
  ready=true;button('grid').checked=model.doc.grid;hidden.value=JSON.stringify(model.doc);tokenField.value=token;render();
- if(!conflict){message(dirty?'已恢复本机未同步草稿。':'已恢复草稿 · 可用笔、鼠标或手指作答',dirty?'':'saved');if(dirty)sync();}
+ if(!conflict){message(dirty?'已恢复本机未同步草稿。':cacheUnavailable?'本机草稿缓存暂不可用，已载入服务器保存内容，可以继续作答。':'已恢复草稿 · 可用笔、鼠标或手指作答',dirty?'':'saved');if(dirty)sync();}
 }
 // The tutor captures current work only when the student opts to attach it.
 window.MathInk={capture:()=>{if(!ready)throw Error('答题纸仍在恢复，请稍候再附上作答。');finish();return {document:M.clone(model.doc),fields:fields()};}};
-init();
+init().catch(()=>{ready=true;render();message('本机草稿未能完整恢复，服务器内容仍可编辑。请先下载备份再继续。','error');});
 })();

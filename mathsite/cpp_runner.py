@@ -77,7 +77,7 @@ def bounded(command,folder,input_text='',wall=3,memory=256):
             except ProcessLookupError:pass
         proc.wait();sel.close()
         for stream in (proc.stdin,proc.stdout,proc.stderr):stream.close()
-    if status=='ok' and proc.returncode:status='runtime_error'
+    if status=='ok' and proc.returncode:status='timeout' if proc.returncode==-signal.SIGXCPU else 'runtime_error'
     return dict(status=status,stdout=bytes(output[0][:MAX_OUTPUT]).decode(errors='replace'),stderr=bytes(output[1][:MAX_OUTPUT]).decode(errors='replace'),exit_code=proc.returncode,ms=round((time.monotonic()-start)*1000))
 
 def evaluate(code,stdin='',cases=None):

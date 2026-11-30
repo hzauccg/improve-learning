@@ -15,7 +15,7 @@ def test_reference_solutions(id):
 def test_diagnostics_wrong_answer_and_limits():
     r=evaluate('int main(){ bad }');assert r['status']=='compile_error' and r['diagnostics'][0]['line']==1
     r=evaluate('#include <iostream>\nint main(){std::cout<<0;}',cases=TASKS['intro-01']['cases']);assert r['status']=='failed'
-    assert evaluate('int main(){while(true){}}')['status'] in ('timeout','runtime_error')
+    assert evaluate('int main(){while(true){}}')['status'] =='timeout'
     assert evaluate('#include <iostream>\nint main(){while(true)std::cout<<"many many characters\\n";}')['status']=='output_limit'
     assert evaluate('int main(){return 7;}')['status']=='runtime_error'
 

@@ -8,7 +8,7 @@ const key=`math-ink-v1:${cfg.user_id}:${cfg.context}`,emergencyKey=key+':emergen
 const button=name=>root.querySelector(`[data-ink="${name}"]`);
 const random=()=>{const b=new Uint8Array(16);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');};
 let model=new M.History(cfg.document),version=cfg.version,dirty=false,revision=0,token=random(),ready=false,localSafe=false;
-let flight=null,timer=null,localQueue=Promise.resolve(),conflict=null,active=null,tool='pen',zoom=1,offset=[0,0],touches=new Map(),gesture=null,lastPen=0,submitting=false,nativeHint=false;
+let flight=null,timer=null,localQueue=Promise.resolve(),conflict=null,active=null,tool='pen',zoom=1,offset=[0,0],gesture=null,submitting=false,nativeHint=false,frame=0;
 const mode=button('mode');mode.value=navigator.maxTouchPoints>1?'pen':'all';
 const initialFields=cfg.fields||{};
 function message(text,state=''){status.textContent=text;status.dataset.state=state;}
@@ -18,11 +18,12 @@ function record(){return {schema:1,context:cfg.context,user:cfg.user_id,document
 const dbPromise=new Promise(resolve=>{try{const r=indexedDB.open('mathsite-handwriting',1);r.onupgradeneeded=()=>r.result.createObjectStore('drafts');r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve(null);r.onblocked=()=>resolve(null);}catch(_){resolve(null);}});
 async function storage(action,value){const db=await dbPromise;if(!db)return null;return new Promise(resolve=>{try{const tx=db.transaction('drafts',action==='get'?'readonly':'readwrite'),store=tx.objectStore('drafts');let request=action==='get'?store.get(key):action==='put'?store.put(value,key):store.delete(key);let result=null;request.onsuccess=()=>{result=request.result;};tx.oncomplete=()=>resolve(action==='get'?result:true);tx.onerror=()=>resolve(null);tx.onabort=()=>resolve(null);}catch(_){resolve(null);}});}
 function saveLocal(){const r=record(),localRevision=revision;let syncSaved=false;try{localStorage.setItem(emergencyKey,JSON.stringify(r));syncSaved=true;}catch(_){}localSafe=syncSaved;localQueue=localQueue.then(async()=>{const ok=await storage('put',r);if((ok||syncSaved)&&revision===localRevision)localSafe=true;else if(!ok&&!syncSaved&&dirty)message('本机缓存不可用；请保持页面打开，联网保存或下载备份。','error');});return localQueue;}
-function changed(){revision++;dirty=true;hidden.value=JSON.stringify(model.doc);saveLocal();message('草稿已更新，正在保存…');clearTimeout(timer);timer=setTimeout(()=>sync(),800);render();}
+function changed(){revision++;dirty=true;saveLocal();message('草稿已更新，正在保存…');clearTimeout(timer);timer=setTimeout(()=>sync(),800);render();}
 function equivalent(a,b){return M.sameDraft(a,b);}
 function showConflict(remote){conflict=remote;document.getElementById('ink-conflict').hidden=false;message('发现另一份更新，当前笔迹已保留；请选择要继续的版本。','error');}
 async function sync(){
  if(!ready||conflict)return false;if(flight)return flight;if(!dirty)return true;
+ if(active){clearTimeout(timer);timer=setTimeout(()=>sync(),800);return false;}
  if(!navigator.onLine){message(localSafe?'离线草稿已保存在本机，联网后同步。':'当前离线；请下载备份，避免丢失笔迹。','error');return false;}
  const saved=record(),sentRevision=revision;message('正在保存到服务器…');
  flight=(async()=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
@@ -40,7 +41,8 @@ async function sync(){
 }
 function transform(){const r=canvas.getBoundingClientRect();return M.transform(r.width,r.height,zoom,offset);}
 function coords(e){const r=canvas.getBoundingClientRect();return M.point(e.clientX-r.left,e.clientY-r.top,transform(),e.pressure);}
-function render(){
+function render(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint();});}
+function paint(){
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
  const dpr=Math.min(window.devicePixelRatio||1,2.5);const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
@@ -57,38 +59,32 @@ function finish(cancel=false){if(!active)return;const saved=active;active=null;i
  if(saved.stroke){const candidate={...model.doc,strokes:[...model.doc.strokes,saved.stroke]};if(!M.valid(candidate)){message('本页笔迹已较多，请下载备份后整理，或撤销几笔再提交。','error');render();return;}model.doc.strokes=candidate.strokes;}
  if(model.doc.strokes!==saved.before){model.commit(saved.before);changed();}else render();}
 function eraseAt(e){model.doc.strokes=M.erase(model.doc.strokes,coords(e),13/zoom);}
-function beginGesture(){const ps=[...touches.values()];if(!ps.length){gesture=null;return;}gesture={center:ps.length>1?[(ps[0][0]+ps[1][0])/2,(ps[0][1]+ps[1][1])/2]:ps[0],distance:ps.length>1?Math.hypot(ps[0][0]-ps[1][0],ps[0][1]-ps[1][1]):0,zoom,offset:[...offset]};}
+function beginGesture(ps){if(!ps.length){gesture=null;return;}gesture={center:ps.length>1?[(ps[0][0]+ps[1][0])/2,(ps[0][1]+ps[1][1])/2]:ps[0],distance:ps.length>1?Math.hypot(ps[0][0]-ps[1][0],ps[0][1]-ps[1][1]):0,zoom,offset:[...offset]};}
 function clampPan(){offset[0]=Math.max(-1000*(zoom-1)-200,Math.min(200,offset[0]));offset[1]=Math.max(-720*(zoom-1)-150,Math.min(150,offset[1]));}
-canvas.addEventListener('pointerdown',e=>{
- if(!ready||submitting||e.button>0)return;
- if(e.pointerType==='pen'){lastPen=Date.now();touches.clear();gesture=null;}
- if(e.pointerType==='touch'){
-  if(active?.pointerType==='pen'||Date.now()-lastPen<700||e.width>45||e.height>45)return;
-  touches.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);
-  if(mode.value==='pen'||touches.size>1){if(active)finish(true);beginGesture();e.preventDefault();return;}
- }
- if(active)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);
- active={pointerId:e.pointerId,pointerType:e.pointerType,before:model.doc.strokes};
+function startStroke(e){
+ active={before:model.doc.strokes};
  if(tool==='eraser')eraseAt(e);else{const p=coords(e);active.stroke={id:random(),tool,color:button('color').value,width:Number(button('width').value),points:tool==='line'?[p,p]:[p]};}render();
-});
-canvas.addEventListener('pointermove',e=>{
- if(e.pointerType==='pen')lastPen=Date.now();
- if(touches.has(e.pointerId))touches.set(e.pointerId,[e.clientX,e.clientY]);
- if(gesture&&touches.has(e.pointerId)){
-  e.preventDefault();const ps=[...touches.values()],center=ps.length>1?[(ps[0][0]+ps[1][0])/2,(ps[0][1]+ps[1][1])/2]:ps[0];
+}
+function panGesture(ps,rebase){
+ if(rebase){beginGesture(ps);return;}
+ if(gesture&&ps.length){
+  const center=ps.length>1?[(ps[0][0]+ps[1][0])/2,(ps[0][1]+ps[1][1])/2]:ps[0];
   const rect=canvas.getBoundingClientRect(),fit=M.transform(rect.width,rect.height).scale;
   const z=gesture.distance&&ps.length>1?Math.min(3,Math.max(1,gesture.zoom*Math.hypot(ps[0][0]-ps[1][0],ps[0][1]-ps[1][1])/gesture.distance)):gesture.zoom;
   const base=M.transform(rect.width,rect.height,gesture.zoom,gesture.offset),anchor=[(gesture.center[0]-rect.left-base.x)/base.scale,(gesture.center[1]-rect.top-base.y)/base.scale];
-  zoom=z;offset=[gesture.offset[0]+(center[0]-gesture.center[0])/fit-anchor[0]*(z-gesture.zoom),gesture.offset[1]+(center[1]-gesture.center[1])/fit-anchor[1]*(z-gesture.zoom)];clampPan();render();return;
+  zoom=z;offset=[gesture.offset[0]+(center[0]-gesture.center[0])/fit-anchor[0]*(z-gesture.zoom),gesture.offset[1]+(center[1]-gesture.center[1])/fit-anchor[1]*(z-gesture.zoom)];clampPan();render();
  }
- if(!active||active.pointerId!==e.pointerId)return;e.preventDefault();
+}
+function moveStroke(e){
+ if(!active)return;
  if(tool==='eraser')eraseAt(e);else if(active.stroke.tool==='line')active.stroke.points[1]=coords(e);else{
-  const events=typeof e.getCoalescedEvents==='function'?e.getCoalescedEvents():[e];
+  let events=[e];try{const batch=e.getCoalescedEvents?.();if(batch?.length)events=batch;}catch(_){}
   for(const item of events.length?events:[e]){const p=coords(item),last=active.stroke.points.at(-1);if(Math.hypot(p[0]-last[0],p[1]-last[1])>.65&&active.stroke.points.length<12000)active.stroke.points.push(p);}
  }render();
-});
-function pointerEnd(e){if(active?.pointerId===e.pointerId)finish();if(e.pointerType==='pen')lastPen=Date.now();if(touches.delete(e.pointerId))beginGesture();}
-canvas.addEventListener('pointerup',pointerEnd);canvas.addEventListener('pointercancel',pointerEnd);canvas.addEventListener('lostpointercapture',pointerEnd);
+}
+const inputSession=window.InkInput.attach({canvas,windowTarget:window,documentTarget:document,
+ enabled:()=>ready&&!submitting,mode:()=>mode.value,start:startStroke,move:moveStroke,finish,gesture:panGesture});
+mode.addEventListener('change',()=>inputSession.reset());
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 root.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{finish();tool=b.dataset.tool;root.querySelectorAll('[data-tool]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
 button('undo').onclick=()=>{finish();if(model.undo())changed();};button('redo').onclick=()=>{finish();if(model.redo())changed();};

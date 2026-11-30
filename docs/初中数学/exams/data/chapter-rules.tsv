@@ -1,0 +1,27 @@
+# 主考点ID|原书章号|章节归属依据（跨章综合题采用一个主章节，不拆分分值）
+g:real-comparison|8|实数大小比较与估值属于实数章
+g:polynomial|16|整式综合运算以幂、整式乘除与乘法公式为主；仅加减的题另逐题覆盖
+g:powers|16|幂运算属于整式的乘法章
+g:products|16|乘法公式属于整式的乘法章
+g:factor|17|因式分解综合归因式分解章
+g:linear-system|10|方程组综合归二元一次方程组章
+g:rational-equation|18|分式方程属于分式章
+g:quadratic-equation|25|一元二次方程解法归一元二次方程章
+g:statistics|24|统计综合以平均数、中位数、众数、方差的分析为主；以图表整理描述为主的题另逐题覆盖
+g:range|24|极差作为描述离散程度的补充，归数据的分析章
+g:without-replacement|34|不放回抽取属于概率初步章
+g:linear-function|23|一次函数综合归一次函数章
+g:inverse-function|27|反比例函数综合归反比例函数章
+g:quadratic-function|26|二次函数综合归二次函数章
+g:quadratic-fit|26|确定二次函数解析式归二次函数章
+g:congruence|14|全等综合与判定归全等三角形章
+g:circle|29|圆的性质综合归圆的有关性质章；以切线为核心的题另逐题覆盖
+g:auxiliary-circle|29|辅助圆作为圆的性质的应用归圆的有关性质章
+g:two-circles|29|圆与圆的位置关系作为圆的有关性质的考试补充归入本章
+g:similarity|31|相似三角形综合归相似章
+g:patterns|3|规律探索中的数量规律与代数表达归代数式章
+g:shortest-path|15|轴对称法求最短路径归轴对称章
+g:triangle-lines|13|三角形重要线段归三角形章
+S1.1|16|零指数幂按幂运算内容归整式的乘法章
+S2.1|18|分式的限制与验根归分式章
+S3.1|12|频率与频数的区别按统计描述内容归数据的收集、整理与描述章

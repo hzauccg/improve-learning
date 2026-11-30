@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "examId": "pythagorean-diagnostic-v1",
+  "version": "1.0",
+  "title": "勾股定理 · 诊断试卷",
+  "chapter": 20,
+  "totalPoints": 100,
+  "suggestedMinutes": 70,
+  "sections": [
+    {
+      "id": "foundation",
+      "title": "一 · 先把条件看清楚",
+      "subtitle": "前置运算、边的角色与适用条件",
+      "questions": [
+        "Q01",
+        "Q02",
+        "Q03"
+      ]
+    },
+    {
+      "id": "application",
+      "title": "二 · 从边长到判断",
+      "subtitle": "直接求解、逆定理、勾股数与实际问题",
+      "questions": [
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07"
+      ]
+    },
+    {
+      "id": "reasoning",
+      "title": "三 · 把关系说清楚",
+      "subtitle": "网格迁移、面积证明、分类讨论与数轴",
+      "questions": [
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11"
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "四 · 在新情境中连起来",
+      "subtitle": "折叠、展开与定理和逆定理的综合",
+      "questions": [
+        "Q12",
+        "Q13",
+        "Q14"
+      ]
+    }
+  ],
+  "skills": {
+    "prerequisite": "平方与开方前置",
+    "condition": "适用条件与斜边识别",
+    "direct": "勾股定理求边",
+    "inverse": "逆定理与直角定位",
+    "triples": "勾股数的整数条件",
+    "modeling": "实际情境建模",
+    "grid": "网格与坐标距离",
+    "proof": "面积验证与推理",
+    "cases": "分类讨论与完整性",
+    "construction": "无理数长度构造",
+    "folding": "折叠对应与方程",
+    "surface": "曲面展开与最短路径",
+    "synthesis": "定理与逆定理的综合"
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "title": "计算热身",
+      "points": 4,
+      "skills": [
+        "prerequisite"
+      ],
+      "pages": [
+        181,
+        186
+      ],
+      "prompt": "分别计算 <span data-tex=\"(-5)^2\">(-5)^2</span>、<span data-tex=\"\\sqrt{81}\">\\sqrt{81}</span> 和 <span data-tex=\"\\sqrt{13^2-5^2}\">\\sqrt{13^2-5^2}</span>。",
+      "fields": [
+        {
+          "id": "a",
+          "label": "① (−5)² ="
+        },
+        {
+          "id": "b",
+          "label": "② √81 ="
+        },
+        {
+          "id": "c",
+          "label": "③ √(13²−5²) ="
+        }
+      ],
+      "diagram": null
+    },
+    {
+      "id": "Q02",
+      "title": "旋转图形，关系不变",
+      "points": 6,
+      "skills": [
+        "condition",
+        "direct"
+      ],
+      "pages": [
+        181
+      ],
+      "prompt": "如图，<span data-tex=\"\\angle B=90^\\circ\">\\angle B=90^\\circ</span>，<span data-tex=\"AC=13\">AC=13</span>，<span data-tex=\"AB=5\">AB=5</span>。指出斜边，写出三边的平方关系，再求 <span data-tex=\"BC\">BC</span>。图形仅作示意，不能靠测量作答。",
+      "fields": [
+        {
+          "id": "hypotenuse",
+          "label": "斜边是"
+        },
+        {
+          "id": "equation",
+          "label": "三边的平方关系"
+        },
+        {
+          "id": "length",
+          "label": "BC 的长"
+        }
+      ],
+      "diagram": "<svg viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"三角形ABC，直角在右上方的B点，AB为5，AC为13\" xmlns=\"http://www.w3.org/2000/svg\"><title>三角形ABC，直角在右上方的B点，AB为5，AC为13</title><polygon points=\"60,60 300,60 300,200\"/><path d=\"M284 60v16h16\" class=\"right\"/><text x=\"40\" y=\"53\">A</text><text x=\"308\" y=\"56\">B</text><text x=\"308\" y=\"218\">C</text><text x=\"170\" y=\"46\">5</text><text x=\"156\" y=\"154\">13</text><text x=\"308\" y=\"138\">?</text></svg>"
+    },
+    {
+      "id": "Q03",
+      "title": "这一步能直接用吗？",
+      "points": 6,
+      "skills": [
+        "condition"
+      ],
+      "pages": [
+        181
+      ],
+      "prompt": "小林说：“一个三角形的两边长分别为 6 和 8，所以第三边一定是 10。”你是否同意？说明关键理由，并给出一种符合已知条件、能检验这句话的三边长度。",
+      "fields": [
+        {
+          "id": "judgment",
+          "label": "同意 / 不同意"
+        },
+        {
+          "id": "example",
+          "label": "你给出的三边长度"
+        }
+      ],
+      "diagram": null
+    },
+    {
+      "id": "Q04",
+      "title": "两种求边情形",
+      "points": 8,
+      "skills": [
+        "direct",
+        "prerequisite"
+      ],
+      "pages": [
+        181,
+        183
+      ],
+      "prompt": "① 直角三角形的两条直角边长分别为 9、12，求斜边长。<br>② 另一个直角三角形的斜边长为 17，一条直角边长为 8，求另一条直角边长。两问都写出列式。",
+      "fields": [
+        {
+          "id": "a",
+          "label": "① 列式与结果"
+        },
+        {
+          "id": "b",
+          "label": "② 列式与结果"
+        }
+      ],
+      "diagram": null
+    },
+    {
+      "id": "Q05",
+      "title": "从三条边判断角",
+      "points": 7,
+      "skills": [
+        "inverse",
+        "condition"
+      ],
+      "pages": [
+        185,
+        186,
+        187
+      ],
+      "prompt": "在 <span data-tex=\"\\triangle ABC\">\\triangle ABC</span> 中，<span data-tex=\"AB=10\">AB=10</span>、<span data-tex=\"BC=26\">BC=26</span>、<span data-tex=\"CA=24\">CA=24</span>。判断它是否为直角三角形；若是，指出直角所在顶点。说明你使用的是勾股定理还是它的逆定理。",
+      "fields": [
+        {
+          "id": "result",
+          "label": "判断与直角顶点"
+        },
+        {
+          "id": "theorem",
+          "label": "所用定理名称"
+        }
+      ],
+      "diagram": null
+    },
+    {
+      "id": "Q06",
+      "title": "直角三角形与勾股数",
+      "points": 6,
+      "skills": [
+        "triples",
+        "inverse"
+      ],
+      "pages": [
+        186
+      ],
+      "prompt": "下面每组数都能作为某个三角形的三边。分别判断：能否构成直角三角形？是否为一组勾股数？写明判别依据。<br>① 6、8、10；② 1、2、<span data-tex=\"\\sqrt5\">\\sqrt5</span>；③ 2、3、4。",
+      "fields": [
+        {
+          "id": "a",
+          "label": "① 直角？勾股数？"
+        },
+        {
+          "id": "b",
+          "label": "② 直角？勾股数？"
+        },
+        {
+          "id": "c",
+          "label": "③ 直角？勾股数？"
+        }
+      ],
+      "diagram": null
+    },
+    {
+      "id": "Q07",
+      "title": "把生活情境变成图形",
+      "points": 7,
+      "skills": [
+        "modeling",
+        "condition"
+      ],
+      "pages": [
+        182,
+        184
+      ],
+      "prompt": "一根电线杆垂直于水平地面，从离地 12 m 的点 P 拉一根长 13 m 的绷直拉线，固定到地面点 A。杆脚为 O。求 AO，并说明直角在哪里。如果地面倾斜，仍能直接使用同一列式吗？解释需要核实的条件。",
+      "fields": [
+        {
+          "id": "length",
+          "label": "AO 的长（含单位）"
+        },
+        {
+          "id": "angle",
+          "label": "直角的位置"
+        },
+        {
+          "id": "slope",
+          "label": "地面倾斜时的判断"
+        }
+      ],
+      "diagram": "<svg viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"杆OP垂直于水平地面OA，拉线PA长13米，OP长12米\" xmlns=\"http://www.w3.org/2000/svg\"><title>杆OP垂直于水平地面OA，拉线PA长13米，OP长12米</title><path d=\"M65 205H315M100 205V42M100 42L285 205\"/><path d=\"M100 188h17v17\" class=\"right\"/><text x=\"78\" y=\"34\">P</text><text x=\"77\" y=\"227\">O</text><text x=\"286\" y=\"227\">A</text><text x=\"37\" y=\"121\">12 m</text><text x=\"202\" y=\"108\">13 m</text></svg>"
+    },
+    {
+      "id": "Q08",
+      "title": "网格里看不出的直角",
+      "points": 8,
+      "skills": [
+        "grid",
+        "inverse"
+      ],
+      "pages": [
+        183,
+        184,
+        187
+      ],
+      "prompt": "在平面直角坐标系中，<span data-tex=\"A(0,0)\">A(0,0)</span>、<span data-tex=\"B(4,2)\">B(4,2)</span>、<span data-tex=\"C(1,3)\">C(1,3)</span>。求 AB²、AC²、BC²，并判断三角形 ABC 是否为直角三角形。必须给出计算依据，不能只依据图形外观。",
+      "fields": [
+        {
+          "id": "squares",
+          "label": "AB²、AC²、BC²"
+        },
+        {
+          "id": "result",
+          "label": "三角形类型与直角顶点"
+        }
+      ],
+      "diagram": "<svg viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"坐标网格中A为原点，B为4,2，C为1,3\" xmlns=\"http://www.w3.org/2000/svg\"><title>坐标网格中A为原点，B为4,2，C为1,3</title><defs><pattern id=\"grid\" x=\"40\" y=\"30\" width=\"40\" height=\"40\" patternUnits=\"userSpaceOnUse\"><path d=\"M40 0H0V40\" class=\"grid\"/></pattern></defs><rect class=\"grid-background\" x=\"40\" y=\"30\" width=\"240\" height=\"160\" fill=\"url(#grid)\" stroke=\"none\"/><path d=\"M40 190H300M40 190V20\"/><polygon points=\"40,190 200,110 80,70\"/><text x=\"20\" y=\"210\">A(0,0)</text><text x=\"207\" y=\"110\">B(4,2)</text><text x=\"90\" y=\"62\">C(1,3)</text><text x=\"300\" y=\"206\">x</text><text x=\"23\" y=\"20\">y</text></svg>"
+    },
+    {
+      "id": "Q09",
+      "title": "定理为什么成立？",
+      "points": 8,
+      "skills": [
+        "proof"
+      ],
+      "pages": [
+        181,
+        182
+      ],
+      "prompt": "把四个全等的直角三角形按图拼成一个大正方形，每个三角形的直角边为 a、b，斜边为 c。中间没有重叠或空隙，围出一个四边形。<br>① 说明中间四边形为什么是正方形。<br>② 用两种方式表示大正方形面积，列出等式并化简，得到勾股定理。",
+      "fields": [
+        {
+          "id": "square",
+          "label": "① 正方形的依据"
+        },
+        {
+          "id": "area",
+          "label": "② 面积等式与化简"
+        }
+      ],
+      "diagram": "<svg viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"四个全等直角三角形围成中间四边形，外正方形边长a+b，内四边形边长c\" xmlns=\"http://www.w3.org/2000/svg\"><title>四个全等直角三角形围成中间四边形，外正方形边长a+b，内四边形边长c</title><rect x=\"75\" y=\"25\" width=\"200\" height=\"200\"/><polygon points=\"145,25 275,95 205,225 75,155\" class=\"middle\"/><text x=\"145\" y=\"244\">a + b</text><text x=\"92\" y=\"18\">a</text><text x=\"196\" y=\"18\">b</text><text x=\"211\" y=\"54\">c</text><text x=\"61\" y=\"105\">b</text></svg>"
+    },
+    {
+      "id": "Q10",
+      "title": "条件不足时，怎样不漏解？",
+      "points": 8,
+      "skills": [
+        "cases",
+        "condition",
+        "direct"
+      ],
+      "pages": [
+        183
+      ],
+      "prompt": "一个直角三角形的两边长分别为 6 和 10，没有说明哪条是斜边。求第三边的所有可能长度，并解释你的分类为何完整。结果保留根式。",
+      "fields": [
+        {
+          "id": "cases",
+          "label": "分类、列式及所有结果"
+        },
+        {
+          "id": "complete",
+          "label": "为何没有其他情形"
+        }
+      ],
+      "diagram": null
+    },
+    {
+      "id": "Q11",
+      "title": "把无理数的长度放到数轴上",
+      "points": 6,
+      "skills": [
+        "construction",
+        "direct"
+      ],
+      "pages": [
+        182
+      ],
+      "prompt": "在数轴上 O 表示 0，A 表示 3。过 A 作垂直数轴的线段 AB，且 AB=1。连接 OB；以 O 为圆心、OB 为半径画弧，与数轴正半轴交于 P。求 P 表示的数，并说明它为什么不是 4。",
+      "fields": [
+        {
+          "id": "number",
+          "label": "P 表示的数"
+        },
+        {
+          "id": "reason",
+          "label": "不是 4 的理由"
+        }
+      ],
+      "diagram": null
+    },
+    {
+      "id": "Q12",
+      "title": "折叠后，哪些长度保留下来？",
+      "points": 10,
+      "skills": [
+        "folding",
+        "modeling",
+        "direct"
+      ],
+      "pages": [
+        185
+      ],
+      "prompt": "矩形 ABCD 如图，AB=6，BC=10。沿 CE 折叠三角形 BCE，使点 B 恰好落在 AD 边上的点 F，E 在 AB 上，C 在折痕上保持不动。求 EF。写出折叠带来的等量关系、关键列式和过程。",
+      "fields": [
+        {
+          "id": "equalities",
+          "label": "折叠带来的等量关系"
+        },
+        {
+          "id": "result",
+          "label": "EF 的长"
+        }
+      ],
+      "diagram": "<svg viewBox=\"0 0 360 250\" role=\"img\" aria-label=\"矩形ABCD，AB左侧竖直长6，BC底边长10，E在AB上，F在AD上，沿CE折叠使B到F\" xmlns=\"http://www.w3.org/2000/svg\"><title>矩形ABCD，AB左侧竖直长6，BC底边长10，E在AB上，F在AD上，沿CE折叠使B到F</title><path d=\"M55 40H305V190H55Z\"/><path d=\"M55 107L305 190L105 40Z\" class=\"fold\"/><path d=\"M55 107L305 190\" class=\"crease\"/><text x=\"35\" y=\"34\">A</text><text x=\"33\" y=\"210\">B</text><text x=\"311\" y=\"210\">C</text><text x=\"311\" y=\"35\">D</text><text x=\"34\" y=\"104\">E</text><text x=\"100\" y=\"31\">F</text><text x=\"17\" y=\"158\">6</text><text x=\"170\" y=\"214\">10</text></svg>"
+    },
+    {
+      "id": "Q13",
+      "title": "沿曲面走，为什么要展开？",
+      "points": 8,
+      "skills": [
+        "surface",
+        "modeling"
+      ],
+      "pages": [
+        185
+      ],
+      "prompt": "一个圆柱的底面周长为 8 m，高为 6 m。A 在侧面下边缘，B 在 A 的正上方、侧面上边缘。一条路线从 A 出发，只沿侧面绕圆柱恰好一周到达 B，不经过上下底面。求这样的路线的最短长度，并说明展开后两端点的水平、竖直间距及最短的理由。",
+      "fields": [
+        {
+          "id": "distances",
+          "label": "展开后的水平、竖直间距"
+        },
+        {
+          "id": "result",
+          "label": "最短长度及理由"
+        }
+      ],
+      "diagram": null
+    },
+    {
+      "id": "Q14",
+      "title": "先构造，再判断，最后求面积",
+      "points": 8,
+      "skills": [
+        "synthesis",
+        "inverse",
+        "direct"
+      ],
+      "pages": [
+        187
+      ],
+      "prompt": "如图，D 在三角形 ABC 内部，AD=6，DC=8，<span data-tex=\"\\angle ADC=90^\\circ\">\\angle ADC=90^\\circ</span>，BC=24，AB=26。求凹四边形 ABCD（阴影部分）的面积。必须说明所用辅助线、所需直角的来源，以及两个面积之间的关系。",
+      "fields": [
+        {
+          "id": "construction",
+          "label": "辅助线与关键关系"
+        },
+        {
+          "id": "area",
+          "label": "阴影面积"
+        }
+      ],
+      "diagram": "<svg viewBox=\"0 0 340 285\" role=\"img\" aria-label=\"凹四边形ABCD，D在三角形ABC内部，AD为6、DC为8且夹角为直角，AB为26、BC为24\" xmlns=\"http://www.w3.org/2000/svg\"><title>凹四边形ABCD，D在三角形ABC内部，AD为6、DC为8且夹角为直角，AB为26、BC为24</title><path d=\"M40 250L120 58L120 250L68.8 211.6Z\" class=\"middle\"/><text x=\"22\" y=\"265\">A</text><text x=\"121\" y=\"46\">B</text><text x=\"125\" y=\"265\">C</text><text x=\"47\" y=\"202\">D</text><text x=\"57\" y=\"143\">26</text><text x=\"133\" y=\"158\">24</text><text x=\"37\" y=\"224\">6</text><text x=\"93\" y=\"225\">8</text><text x=\"184\" y=\"134\">∠ADC = 90°</text><text x=\"184\" y=\"160\">D 在 △ABC 内</text></svg>"
+    }
+  ],
+  "source": {
+    "description": "用户提供的《初中知识清单》第二十章照片，第181–187页；题目为围绕教材知识目标自编或变式设计，并非标准化测验。",
+    "files": [
+      {
+        "page": 181,
+        "file": "sources/图片_20261130134306_277_16.jpg"
+      },
+      {
+        "page": 182,
+        "file": "sources/图片_20261130134307_278_16.jpg"
+      },
+      {
+        "page": 183,
+        "file": "sources/图片_20261130134308_279_16.jpg"
+      },
+      {
+        "page": 184,
+        "file": "sources/图片_20261130134310_280_16.jpg"
+      },
+      {
+        "page": 185,
+        "file": "sources/图片_20261130134311_281_16.jpg"
+      },
+      {
+        "page": 186,
+        "file": "sources/图片_20261130134312_282_16.jpg"
+      },
+      {
+        "page": 187,
+        "file": "sources/图片_20261130134313_283_16.jpg"
+      }
+    ]
+  }
+}

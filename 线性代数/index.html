@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从向量、线性变换与方程组出发，理解线性代数核心知识。包含推导、例题、交互图示与自测，支持离线阅读。">
+  <title>线性代数｜从向量到空间的结构</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="geometry.css">
+  <script src="vendor/katex/katex.min.js" defer></script>
+  <script src="math-render.js" defer></script>
+  <script src="interactive.js" defer></script>
+  <script src="geometry-model.js" defer></script>
+  <script src="geometry.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="layout">
+  <aside class="sidebar" aria-label="章节导航">
+    <div class="brand">LEARNING NOTES / 002</div>
+    <div class="side-title">线性代数<br>从计算走向结构</div>
+    <p class="side-description">先问为什么，再写公式。<br>用几何理解，用推导确认。</p>
+    <nav aria-label="目录">
+      <div class="nav-label">开始之前</div>
+      <a href="#geometry-lab">几何动画演示室</a>
+      <a href="#start">阅读路线与符号</a>
+      <div class="nav-label">把对象与运算连起来</div>
+      <a href="#vectors">01 向量与线性组合</a>
+      <a href="#basis">02 线性无关、基与坐标</a>
+      <a href="#matrices">03 矩阵与线性变换</a>
+      <a href="#systems">04 方程组与消元</a>
+      <a href="#rank">05 子空间、秩与解的结构</a>
+      <div class="nav-label">看清变换的结构</div>
+      <a href="#determinant">06 行列式与逆矩阵</a>
+      <a href="#eigen">07 特征值与对角化</a>
+      <a href="#orthogonality">08 正交、投影与最小二乘</a>
+      <a href="#quadratic">09 对称矩阵与二次型</a>
+      <a href="#svd">10 奇异值分解</a>
+      <div class="nav-label">把知识用起来</div>
+      <a href="#connections">核心关系速查</a>
+      <a href="#review">自测与复习</a>
+    </nav>
+    <div class="side-footer">实数范围 · 核心入门<br>离线可读 · 可打印<br><a href="../docs/why-dont-students-like-school.html">项目读书笔记 ↗</a></div>
+  </aside>
+  <main id="main">
+    <div class="topbar"><span>数学 / 结构 / 几何直觉</span><button class="button" id="print-page" hidden>打印 / 保存为 PDF</button></div>
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">LINEAR ALGEBRA · A CONNECTED GUIDE</div>
+          <h1>从一个向量，<br>看见<span>空间的结构。</span></h1>
+          <p class="lead">方程组在问“能否到达”，秩在数“有多少独立方向”，特征向量在找“哪些方向保持不变”。把它们放回同一幅图，公式就有了来处。</p>
+        </div>
+        <figure class="hero-figure">
+          <svg viewBox="0 0 400 340" role="img" aria-labelledby="hero-title hero-desc">
+            <title id="hero-title">矩阵把单位正方形变成平行四边形</title>
+            <desc id="hero-desc">矩阵 A 的两列为 (2,1) 和 (1,2)。它将两个标准基向量分别变成这两列，将单位正方形变成面积为 3 的平行四边形。</desc>
+            <defs><pattern id="hero-grid" width="55" height="55" patternUnits="userSpaceOnUse"><path d="M55 0H0V55" fill="none" stroke="#dce3d8"/></pattern><marker id="hero-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#176350"/></marker></defs>
+            <rect x="0" y="0" width="400" height="330" rx="12" fill="url(#hero-grid)"/>
+            <path d="M35 275H375M90 320V25" stroke="#a2b29f" fill="none"/>
+            <path d="M90 275H145V220H90Z" fill="#dbe6d6" stroke="#7e947c" stroke-dasharray="4 4"/>
+            <path d="M90 275L200 220L255 110L145 165Z" fill="#bcd7c5" fill-opacity=".55" stroke="#176350" stroke-width="2"/>
+            <path d="M90 275L200 220M90 275L145 165" fill="none" stroke="#176350" stroke-width="2.5" marker-end="url(#hero-arrow)"/>
+            <path d="M90 275L255 110" stroke="#ae512d" stroke-dasharray="5 5"/>
+            <g font-family="sans-serif" font-size="13" fill="#20332f"><text x="73" y="294">O</text><text x="137" y="294">1</text><text x="72" y="224">1</text><text x="204" y="231">Ae₁ = (2, 1)</text><text x="105" y="148">Ae₂ = (1, 2)</text><text x="167" y="185">面积 = 3</text><text x="260" y="105" fill="#ae512d">Ae₁ + Ae₂</text><text x="356" y="295">x₁</text><text x="103" y="35">x₂</text></g>
+          </svg>
+          <figcaption>矩阵的列决定整个变换；行列式记录有向面积的缩放。</figcaption>
+        </figure>
+      </div>
+      <div class="meta"><span class="tag">10 个核心主题</span><span class="tag">7 组几何动画 · 2 个参数实验</span><span class="tag">二维 + 可旋转三维</span><span class="tag">推导 + 例题 + 自测</span></div>
+      <p class="intro-note">阅读假设：你会解简单方程、知道平面坐标与勾股定理。默认讨论实数，向量写成列向量。内容已给出讲解，但是否掌握，还需要你独立解释和解题来检验。</p>
+    </header>
+    <noscript><p>当前浏览器未启用 JavaScript。全部讲解、静态图和折叠答案仍可阅读；几何动画、数学排版与交互实验需要 JavaScript，也可使用浏览器菜单打印。</p></noscript>
+
+    <section class="section" id="geometry-lab" aria-labelledby="geometry-heading">
+      <div class="geometry-intro"><div><div class="chapter-kicker">GEOMETRY IN MOTION / 让公式动起来</div><h2 id="geometry-heading">先看变化，再解释为什么。</h2><p>选择一个概念，先作预测，再播放动画。用「下一步」停在关键转折，观察同一幅图怎样变成一个等式；三维场景可拖动旋转。</p></div></div>
+      <div class="geometry-studio">
+        <div class="geometry-tabs geometry-js" aria-label="选择几何演示" hidden>
+          <button type="button" class="geometry-tab" data-geometry-scene="combination" aria-pressed="true"><span>01</span>向量组合</button>
+          <button type="button" class="geometry-tab" data-geometry-scene="transform" aria-pressed="false"><span>02</span>矩阵变换</button>
+          <button type="button" class="geometry-tab" data-geometry-scene="elimination" aria-pressed="false"><span>03</span>消元演算</button>
+          <button type="button" class="geometry-tab" data-geometry-scene="eigen" aria-pressed="false"><span>04</span>特征方向</button>
+          <button type="button" class="geometry-tab" data-geometry-scene="projection" aria-pressed="false"><span>05</span>三维投影</button>
+          <button type="button" class="geometry-tab" data-geometry-scene="rank" aria-pressed="false"><span>06</span>秩与降维</button>
+          <button type="button" class="geometry-tab" data-geometry-scene="svd" aria-pressed="false"><span>07</span>SVD</button>
+        </div>
+        <div class="geometry-main">
+          <div><div class="geometry-view" id="geometry-view">
+            <div class="geometry-topline"><span class="geometry-badge" id="geometry-dimension">2D / 平面几何</span><span>预测 → 观察 → 解释</span></div>
+            <svg id="geometry-canvas" viewBox="0 0 780 520" role="img" tabindex="0" aria-labelledby="geometry-svg-title geometry-description">
+              <title id="geometry-svg-title">线性代数几何动画</title><desc id="geometry-description">线性组合示例：u=(2,1)，v=(1,2)，u+2v=(4,5)。启用脚本后可选择七种演示。</desc>
+              <defs><clipPath id="geometry-clip"><rect x="15" y="45" width="750" height="430"/></clipPath></defs>
+              <g id="geometry-drawing" clip-path="url(#geometry-clip)"><path d="M100 390H680M260 450V80" stroke="#3d5979" fill="none"/><path d="M260 390L400 320" stroke="#65cfff" stroke-width="4"/><path d="M400 320L540 40" stroke="#8ce7c5" stroke-width="4"/><path d="M260 390L540 40" stroke="#ffcd75" stroke-width="3"/><g fill="#ecf2fa" font-size="18"><text x="340" y="374">u</text><text x="480" y="220">2v</text><text x="265" y="230">u + 2v</text></g></g>
+            </svg>
+            <div class="geometry-camera geometry-js" aria-label="调整图形视角" hidden><button type="button" data-camera="out" aria-label="缩小">−</button><button type="button" data-camera="in" aria-label="放大">+</button><button type="button" id="geometry-front" data-camera="front" aria-label="从正面观察三维空间">正视</button><button type="button" data-camera="reset" aria-label="复位视角">复位</button></div>
+            <div class="geometry-hint" id="geometry-hint">拖动进度条观察中间步骤</div>
+          </div><div class="geometry-legend" id="geometry-legend"><span style="--dot:#65cfff">u</span><span style="--dot:#8ce7c5">2v</span><span style="--dot:#ffcd75">u+2v</span></div></div>
+          <div class="geometry-story">
+            <div class="scene-kicker" id="scene-kicker">线性组合 / 1 OF 4</div>
+            <h3 id="scene-title">选两个方向</h3><p id="scene-text">蓝色 u 与绿色 v 是两种基本移动。将第二个向量的起点放到第一个终点，金色箭头表示总位移。</p>
+            <div class="scene-math" id="scene-math">u + 2v = (2,1) + 2(1,2) = (4,5)</div>
+            <p class="scene-prompt" id="scene-prompt">先预测：把第二个系数改成负数，会发生什么？</p>
+            <p class="scene-footnote" id="scene-footnote">每个分镜都把一个几何动作与相应的运算联系起来。</p>
+            <a class="scene-note-link" id="scene-note-link" href="#vectors">回到本节讲解与推导 ↓</a>
+            <div class="scene-options geometry-js" id="geometry-combination-controls" hidden>
+              <div><label for="geometry-x">系数 x₁ · 蓝色向量</label><div class="range-row"><input type="range" id="geometry-x" min="-2" max="2" step="0.5" value="1"><output id="geometry-x-out" for="geometry-x">1</output></div></div>
+              <div><label for="geometry-y">系数 x₂ · 绿色向量</label><div class="range-row"><input type="range" id="geometry-y" min="-2" max="2" step="0.5" value="2"><output id="geometry-y-out" for="geometry-y">2</output></div></div>
+            </div>
+            <div class="scene-options" id="geometry-rank-controls" hidden><div><label for="geometry-rank">动画终点：保留几个独立方向？</label><select id="geometry-rank"><option value="2">秩 2 · 压成平面</option><option value="1">秩 1 · 压成直线</option><option value="0">秩 0 · 压到原点</option></select></div></div>
+          </div>
+        </div>
+        <div class="geometry-transport geometry-js" hidden>
+          <div class="geometry-transport-top"><button type="button" class="play-button" id="geometry-play" aria-pressed="false">播放演示</button><button type="button" id="geometry-prev" disabled>上一步</button><button type="button" id="geometry-next">下一步</button><button type="button" id="geometry-reset">从头开始</button><label class="geometry-speed" for="geometry-speed">速度<select id="geometry-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label></div>
+          <div class="geometry-timeline"><label for="geometry-progress">演示进度</label><input type="range" id="geometry-progress" min="0" max="1000" step="1" value="0"><output for="geometry-progress" id="geometry-percent">0%</output></div>
+          <div class="geometry-steps" aria-label="直接跳到分镜"><button type="button" data-geometry-step="0" aria-current="step"><small>STEP 01</small><span>选两个方向</span></button><button type="button" data-geometry-step="1"><small>STEP 02</small><span>缩放第一个向量</span></button><button type="button" data-geometry-step="2"><small>STEP 03</small><span>第二个首尾相接</span></button><button type="button" data-geometry-step="3"><small>STEP 04</small><span>读出总位移</span></button></div>
+        </div>
+        <div class="geometry-fallback" id="geometry-fallback"><p>上图示意 <strong>u+2v=(4,5)</strong>。启用 JavaScript 后，可逐步播放二维与三维演示；完整公式和推导仍在下方正文中。</p></div>
+      </div>
+      <p class="caption">动画用于观察关系，不能替代证明；每个主题都附有对应的正文推导。动画默认不自动播放，系统启用“减少动态效果”时，播放按钮改为逐步前进。</p>
+      <div class="visually-hidden" id="geometry-live" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="chapter-kicker">START HERE / 一条贯穿全篇的问题</div>
+      <h2 id="start-title">给定规则 A，怎样找到能产生 b 的输入 x？</h2>
+      <p>你熟悉的 <span class="math" data-tex="2x = 6">2x = 6</span> 只有一个输入与一个输出。现在有多个输入，相互配合产生多个输出。例如，两种原料的用量同时影响两种成分的总量，就会出现：</p>
+      <div class="formula"><div class="math-display" data-tex="\begin{cases}2x_1+x_2=4\\x_1+2x_2=5\end{cases}\quad\Longleftrightarrow\quad Ax=b">2x₁ + x₂ = 4，　x₁ + 2x₂ = 5　 ⇔　 Ax = b</div></div>
+      <p>这一页会反复使用 <span class="math" data-tex="A = \begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}">A = <span class="matrix" role="math" aria-label="矩阵 A，第一行 2、1，第二行 1、2"><span>2</span><span>1</span><span>1</span><span>2</span></span></span>。先把它看成配比表，再看成变换，最后找到它最简单的作用方向。不同章节是在回答同一个对象的不同问题。</p>
+      <div class="roadmap" aria-label="学习路线">
+        <a href="#vectors"><small>01—02 / 表达</small>哪些方向能组合出目标？</a>
+        <a href="#matrices"><small>03—04 / 运算</small>变换如何作用，方程如何求解？</a>
+        <a href="#rank"><small>05—06 / 可逆性</small>信息是否丢失，能否还原？</a>
+        <a href="#eigen"><small>07—09 / 结构</small>换一组坐标，问题能否简化？</a>
+        <a href="#svd"><small>10 / 推广</small>任意矩阵怎样拆解与近似？</a>
+      </div>
+      <details><summary>先确认几个符号：ℝⁿ、转置、单位矩阵与范数</summary><div class="answer notation">
+        <ul><li><span class="math" data-tex="\mathbb{R}^{n}">ℝⁿ</span>：由 n 个实数组成的向量集合。ℝ² 可画成平面，ℝ³ 可画成空间，更高维仍可按坐标运算。</li><li><span class="math" data-tex="A \in  \mathbb{R}^{m\times n}">A ∈ ℝ<sup>m×n</sup></span>：A 有 m 行、n 列；它把 n 维输入变成 m 维输出。</li><li><span class="math" data-tex="A^{\mathsf T}">Aᵀ</span>：转置，把 A 的行与列交换。行向量 <span class="math" data-tex="(1,2)">(1,2)</span> 的转置 <span class="math" data-tex="(1,2)^{\mathsf T}">(1,2)ᵀ</span> 是列向量。</li><li><span class="math" data-tex="I">I</span>：单位矩阵，对角线上是 1，其余是 0，满足 <span class="math" data-tex="Ix=x">Ix=x</span>。</li><li><span class="math" data-tex="\lVert x\rVert=\sqrt{x_1^2+\cdots+x_n^2}">‖x‖ = √(x₁²+⋯+xₙ²)</span>：欧氏长度，由二维勾股定理推广而来。零向量记作 0。</li></ul>
+      </div></details>
+      <div class="think"><span class="box-label">起点检查</span>不使用矩阵公式，能否验证 <span class="math" data-tex="x_{1}=1,\quad x_{2}=2">x₁=1，x₂=2</span> 同时满足上面两个方程？<details><summary>核对与连接</summary><div class="answer">分别得到 2×1+2=4、1+2×2=5。矩阵写法只是把这些逐行计算组织起来；你已经会做其中的基本运算。</div></details></div>
+    </section>
+
+    <section class="section chapter-end" id="vectors" aria-labelledby="vectors-title">
+      <div class="section-header"><span class="section-number">01</span><div><div class="chapter-kicker">VECTORS & SPAN</div><h2 id="vectors-title">向量：把多个数量当成一个对象</h2></div></div>
+      <a class="geometry-link" href="#geometry-lab" data-open-geometry="combination">播放：向量怎样首尾相接</a>
+      <div class="question">如果只有两种移动方式，它们能把你带到哪里？</div>
+      <p>在平面上，从原点走到 <span class="math" data-tex="(2,1)">(2,1)</span>，可以理解成向右 2、向上 1。向量既可表示位移，也可表示一组用量、特征或测量值；几何图像帮助理解，但向量并不限于箭头。</p>
+      <div class="two-col"><div><h3>相加，就是把作用叠加</h3><p>先走 <span class="math" data-tex="u=(2,1)^{\mathsf T}">u=(2,1)ᵀ</span>，再走 <span class="math" data-tex="v=(1,2)^{\mathsf T}">v=(1,2)ᵀ</span>，总位移为 <span class="math" data-tex="u+v=(3,3)^{\mathsf T}">u+v=(3,3)ᵀ</span>。每个坐标记录对应方向的净变化，所以逐项相加。</p></div><div><h3>数乘，就是按比例改变</h3><p><span class="math" data-tex="2u=(4,2)^{\mathsf T}">2u=(4,2)ᵀ</span> 表示同样的移动重复两次；<span class="math" data-tex="-u">−u</span> 方向相反。若用向量表示实际用量，负系数未必允许；本页的线性空间允许任意实数系数。</p></div></div>
+      <div class="definition"><span class="box-label">定义 / 线性组合与张成</span><span class="math" data-tex="c_{1}v_{1}+\cdots +c_{k}v_{k}">c₁v₁+⋯+cₖvₖ</span> 称为这些向量的<strong>线性组合</strong>。让实数系数自由变化，所有可得到的向量构成它们的<strong>张成空间</strong>，记作 <span class="math" data-tex="\operatorname{span}\{v_1,\ldots,v_k\}">span{v₁,…,vₖ}</span>。</div>
+      <div class="worked"><span class="box-label">贯穿例题 / 把目标拆成两列</span><p>目标 <span class="math" data-tex="b=(4,5)^{\mathsf T}">b=(4,5)ᵀ</span> 能否由 <span class="math" data-tex="u=(2,1)^{\mathsf T},\quad v=(1,2)^{\mathsf T}">u=(2,1)ᵀ、v=(1,2)ᵀ</span> 组合出来？</p><div class="formula"><div class="math-display" data-tex="u+2v=\begin{bmatrix}2\\1\end{bmatrix}+\begin{bmatrix}2\\4\end{bmatrix}=\begin{bmatrix}4\\5\end{bmatrix}">1u + 2v = (2,1)ᵀ + (2,4)ᵀ = (4,5)ᵀ</div></div><p>两个系数就是方程组的解。于是 <span class="math" data-tex="Ax=b">Ax=b</span> 有了第二种读法：<strong>用 A 的列向量，以 x 的坐标为系数，组合出 b。</strong></p></div>
+      <h3>为什么两根箭头不一定能铺满平面？</h3><p>若 <span class="math" data-tex="v=2u">v=2u</span>，则 <span class="math" data-tex="c_{1}u+c_{2}v=(c_{1}+2c_{2})u">c₁u+c₂v=(c₁+2c₂)u</span>。无论怎样选系数，结果都沿同一条直线。只有方向真正不同的两个非零平面向量，才可能张成整个平面；下一节会用“线性无关”准确表达这个条件。</p>
+      <div class="think"><span class="box-label">先判断，再计算</span><span class="math" data-tex="(1,2)^{\mathsf T}">(1,2)ᵀ</span> 与 <span class="math" data-tex="(2,4)^{\mathsf T}">(2,4)ᵀ</span> 能组合出 <span class="math" data-tex="(3,7)^{\mathsf T}">(3,7)ᵀ</span> 吗？<details><summary>查看理由</summary><div class="answer">不能。任意组合的第二个坐标都是第一个的 2 倍，而 7≠2×3。关键是可达范围，不是多试几个系数。</div></details></div>
+    </section>
+
+    <section class="section chapter-end" id="basis" aria-labelledby="basis-title">
+      <div class="section-header"><span class="section-number">02</span><div><div class="chapter-kicker">INDEPENDENCE · BASIS · COORDINATES</div><h2 id="basis-title">基：没有冗余的一套坐标工具</h2></div></div>
+      <div class="question">怎样既能表示所有目标，又保证表示方式唯一？</div>
+      <p>平面坐标采用 <span class="math" data-tex="e_{1}=(1,0)^{\mathsf T},\quad e_{2}=(0,1)^{\mathsf T}">e₁=(1,0)ᵀ、e₂=(0,1)ᵀ</span>，因为每个 <span class="math" data-tex="(a,b)^{\mathsf T}">(a,b)ᵀ</span> 都能且只能写成 <span class="math" data-tex="ae_{1}+be_{2}">ae₁+be₂</span>。这件熟悉的小事，包含了“基”的两个要求：够用、无冗余。</p>
+      <div class="definition"><span class="box-label">定义 / 线性无关</span>若 <span class="math" data-tex="c_{1}v_{1}+\cdots +c_{k}v_{k}=0">c₁v₁+⋯+cₖvₖ=0</span> 只能在所有系数都为 0 时成立，这组向量<strong>线性无关</strong>。若存在不全为 0 的系数组合成 0，就称<strong>线性相关</strong>。</div>
+      <h3>为什么“组合成零”能判断有没有冗余？</h3>
+      <div class="derivation"><p>假设某个系数 <span class="math" data-tex="c_{j}\ne 0">cⱼ≠0</span>，把这一项移到另一边并除以 <span class="math" data-tex="c_{j}">cⱼ</span>，就能把 <span class="math" data-tex="v_{j}">vⱼ</span> 写成其余向量的组合。它没有提供新方向。</p><p>反过来，若一个向量能由其余向量表示，移项后就得到一个非零系数组合成零的式子。两个说法因此等价。</p></div>
+      <h3>为什么无关就能保证表示唯一？</h3><p>如果一个目标有两套系数，两个表示相减，便有 <span class="math" data-tex="\sum_i(c_i-d_i)v_i=0">Σ(cᵢ−dᵢ)vᵢ=0</span>。线性无关迫使每个 <span class="math" data-tex="c_{i}-d_{i}=0">cᵢ−dᵢ=0</span>，所以两套系数相同。</p>
+      <div class="definition"><span class="box-label">定义 / 基与维数</span>一个空间的一组<strong>基</strong>，既张成这个空间，又线性无关。基中向量的个数叫作<strong>维数</strong>。有限维空间的所有基包含相同数量的向量；这一点可由基的替换定理证明，这里先使用该结论。</div>
+      <div class="worked"><span class="box-label">同一向量，两套坐标</span><p>取 <span class="math" data-tex="u=(1,1)^{\mathsf T},\quad v=(1,-1)^{\mathsf T}">u=(1,1)ᵀ、v=(1,−1)ᵀ</span>。若 <span class="math" data-tex="\alpha u+\beta v=0">αu+βv=0</span>，则 <span class="math" data-tex="\alpha +\beta =0,\quad \alpha -\beta =0">α+β=0、α−β=0</span>，所以 <span class="math" data-tex="\alpha =\beta =0">α=β=0</span>。而任意 <span class="math" data-tex="(s,t)^{\mathsf T}">(s,t)ᵀ</span> 都可取 <span class="math" data-tex="\alpha=\frac{s+t}{2},\quad\beta=\frac{s-t}{2}">α=(s+t)/2、β=(s−t)/2</span> 来表示，因此它们是 ℝ² 的基。</p><div class="formula"><div class="math-display" data-tex="\begin{bmatrix}3\\1\end{bmatrix}=2u+v\quad\Longrightarrow\quad [x]_{(u,v)}=\begin{bmatrix}2\\1\end{bmatrix}">(3,1)ᵀ = 2u + 1v　⇒　在基 (u,v) 下的坐标是 (2,1)ᵀ。</div></div><p>向量没有变，描述它的坐标变了。若 <span class="math" data-tex="P=\begin{bmatrix}u&amp;v\end{bmatrix}">P=[u v]</span>，新坐标记作 z，标准坐标记作 x，那么 <span class="math" data-tex="x=Pz">x=Pz</span>；这会成为对角化的入口。</p></div>
+      <div class="boundary"><span class="box-label">条件提醒</span>基不必互相垂直，也不必长度为 1。三个向量在 ℝ³ 中“两两不平行”仍可能相关，例如 <span class="math" data-tex="e_{1},\quad e_{2},\quad e_{1}+e_{2}">e₁、e₂、e₁+e₂</span>；必须检查整组向量。</div>
+    </section>
+
+    <section class="section chapter-end" id="matrices" aria-labelledby="matrices-title">
+      <div class="section-header"><span class="section-number">03</span><div><div class="chapter-kicker">MATRICES AS LINEAR MAPS</div><h2 id="matrices-title">矩阵：记录每个基向量去了哪里</h2></div></div>
+      <a class="geometry-link" href="#geometry-lab" data-open-geometry="transform">播放：矩阵怎样改变整张网格</a>
+      <div class="question">为什么知道几个基向量的变化，就能确定整个变换？</div>
+      <div class="definition"><span class="box-label">定义 / 线性变换</span>变换 T 满足 <span class="math" data-tex="T(u+v)=T(u)+T(v)">T(u+v)=T(u)+T(v)</span> 和 <span class="math" data-tex="T(cu)=cT(u)">T(cu)=cT(u)</span>，就叫线性变换。它保留加法与数乘的关系，因此一定有 <span class="math" data-tex="T(0)=0">T(0)=0</span>。</div>
+      <div class="derivation"><p>把输入拆成标准基的组合：<span class="math" data-tex="x=x_{1}e_{1}+\cdots +x_{n}e_{n}">x=x₁e₁+⋯+xₙeₙ</span>。</p><p>利用线性，把变换移到每个基向量上：<span class="math" data-tex="T(x)=x_{1}T(e_{1})+\cdots +x_{n}T(e_{n})">T(x)=x₁T(e₁)+⋯+xₙT(eₙ)</span>。</p><p>把这些输出排成列：<span class="math" data-tex="A=\begin{bmatrix}T(e_1)&amp;\cdots&amp;T(e_n)\end{bmatrix}">A=[T(e₁) ⋯ T(eₙ)]</span>，于是得到矩阵乘法 <span class="math" data-tex="T(x)=Ax">T(x)=Ax</span>。矩阵乘向量的规则来自“线性组合保持不变”。</p></div>
+      <div class="formula"><div class="math-display" data-tex="Ax=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}2x_1+x_2\\x_1+2x_2\end{bmatrix}">Ax = <span class="matrix" aria-label="A 的第一行为 2、1，第二行为 1、2"><span>2</span><span>1</span><span>1</span><span>2</span></span><span class="matrix column" aria-label="列向量 x1、x2"><span>x₁</span><span>x₂</span></span> = <span class="matrix column" aria-label="输出为 2x1 加 x2，x1 加 2x2"><span>2x₁+x₂</span><span>x₁+2x₂</span></span></div></div>
+      <div class="lab" id="matrix-lab">
+        <div class="lab-header"><h3>实验 01 / 改变矩阵，看空间怎样变化</h3><p>先预测：让第二列变成第一列的 2 倍，平行四边形会变成什么？</p></div>
+        <div class="lab-body">
+          <div class="lab-controls" hidden>
+            <label for="matrix-preset">选择一个变换</label><select id="matrix-preset"><option value="main">贯穿例子：A = [2 1; 1 2]</option><option value="identity">保持不变：单位矩阵</option><option value="rotation">逆时针旋转 90°</option><option value="shear">剪切：x₁ 增加 x₂</option><option value="collapse">压到直线：两列相关</option><option value="reflection">关于横轴反射</option><option value="custom">自定义矩阵</option></select>
+            <div class="matrix-controls">
+              <div><label for="a11">a₁₁ · 左上</label><div class="range-row"><input id="a11" type="range" min="-3" max="3" step="0.5" value="2"><output for="a11" id="a11-out">2</output></div></div>
+              <div><label for="a12">a₁₂ · 右上</label><div class="range-row"><input id="a12" type="range" min="-3" max="3" step="0.5" value="1"><output for="a12" id="a12-out">1</output></div></div>
+              <div><label for="a21">a₂₁ · 左下</label><div class="range-row"><input id="a21" type="range" min="-3" max="3" step="0.5" value="1"><output for="a21" id="a21-out">1</output></div></div>
+              <div><label for="a22">a₂₂ · 右下</label><div class="range-row"><input id="a22" type="range" min="-3" max="3" step="0.5" value="2"><output for="a22" id="a22-out">2</output></div></div>
+            </div>
+            <label for="vector-x">输入 x₁</label><div class="range-row"><input id="vector-x" type="range" min="-2" max="2" step="0.5" value="1"><output id="vector-x-out" for="vector-x">1</output></div>
+            <label for="vector-y">输入 x₂</label><div class="range-row"><input id="vector-y" type="range" min="-2" max="2" step="0.5" value="2"><output id="vector-y-out" for="vector-y">2</output></div>
+            <button class="button" id="matrix-reset" type="button">还原例子</button>
+          </div>
+          <figure class="lab-figure">
+            <svg id="matrix-svg" viewBox="0 0 480 380" role="img" aria-labelledby="matrix-title matrix-desc"><title id="matrix-title">线性变换交互图</title><desc id="matrix-desc">默认输入 (1,2)，输出 (4,5)，矩阵两列为 (2,1) 和 (1,2)，行列式为 3。</desc><g id="matrix-drawing"><path d="M25 190H455M240 20V360" stroke="#a2b29f"/><path d="M240 190L300 160L330 100L270 130Z" fill="#cce0ce" stroke="#176350"/><path d="M240 190L270 130" stroke="#375d92" stroke-width="3"/><path d="M240 190L360 40" stroke="#ae512d" stroke-width="3"/><text x="365" y="40" fill="#ae512d">Ax=(4,5)</text><text x="278" y="145" fill="#375d92">x=(1,2)</text></g></svg>
+            <div class="legend"><span style="--mark:#176350">两列与变换后的单位正方形</span><span style="--mark:#375d92">输入 x</span><span style="--mark:#ae512d">输出 Ax</span></div>
+            <figcaption>虚线单位正方形提供参照。图使用同一组坐标轴；按需要自动缩放，横纵轴始终等比例。面积缩放看 |det A|，方向翻转看其符号。</figcaption>
+          </figure>
+        </div>
+        <div class="lab-result" id="matrix-result" role="status" aria-live="polite">A = [2 1; 1 2]；x = (1, 2)；Ax = (4, 5)；det A = 3。秩为 2，变换可逆。</div>
+      </div>
+      <h3>矩阵相乘，来自变换的复合</h3><p>先做 B，再做 A，结果是 <span class="math" data-tex="A(Bx)=(AB)x">A(Bx)=(AB)x</span>。为知道复合变换把第 j 个基向量送到哪里，只需计算 <span class="math" data-tex="A(Be_{j})">A(Beⱼ)</span>；因此 AB 的第 j 列，就是 A 乘 B 的第 j 列。</p>
+      <div class="formula"><div class="math-display" data-tex="\begin{gathered}A\in\mathbb{R}^{m\times n},\quad B\in\mathbb{R}^{n\times p}\quad\Longrightarrow\quad AB\in\mathbb{R}^{m\times p}\\[.5em](AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}\end{gathered}">A 为 m×n，B 为 n×p　⇒　AB 为 m×p<br><span class="math">(AB)ᵢⱼ = Σ<sub>k=1</sub><sup>n</sup> aᵢₖbₖⱼ</span></div><small>中间维度相同，才能把 B 的输出交给 A；通常 AB≠BA。</small></div>
+      <div class="worked"><span class="box-label">顺序为什么重要？</span><p>令 S 把横坐标放大 2 倍，R 逆时针旋转 90°。从 <span class="math" data-tex="e_{1}">e₁</span> 出发，<span class="math" data-tex="RSe_{1}=(0,2)^{\mathsf T}">RSe₁=(0,2)ᵀ</span>，而 <span class="math" data-tex="SRe_{1}=(0,1)^{\mathsf T}">SRe₁=(0,1)ᵀ</span>，所以 RS≠SR。</p></div>
+      <div class="boundary"><span class="box-label">不要把“直线”与“线性”混为一谈</span><span class="math" data-tex="T(x)=Ax+b">T(x)=Ax+b</span> 在 <span class="math" data-tex="b\ne 0">b≠0</span> 时不是线性变换，因为它不把 0 送到 0；这叫仿射变换。初等函数 <span class="math" data-tex="y=kx+b">y=kx+b</span> 的图像是直线，并不保证它在这里的意义下是线性的。</div>
+    </section>
+
+    <section class="section chapter-end" id="systems" aria-labelledby="systems-title">
+      <div class="section-header"><span class="section-number">04</span><div><div class="chapter-kicker">SYSTEMS & ELIMINATION</div><h2 id="systems-title">消元：改变方程的写法，保留全部解</h2></div></div>
+      <a class="geometry-link" href="#geometry-lab" data-open-geometry="elimination">逐步演算：消元时交点为什么不动</a>
+      <div class="question">从二元方程的加减消元，怎样走到一般的 Ax=b？</div>
+      <p>你已经知道：把第二个等式减去第一个等式的若干倍，可以消去一个未知数。矩阵只是把系数与右端集中记录，省去重复抄写变量。</p>
+      <div class="definition"><span class="box-label">三个可逆的行操作</span>交换两行；把一行乘以<strong>非零</strong>常数；把一行的倍数加到另一行。它们都能逆向恢复，所以对<strong>增广矩阵 [A | b]</strong> 进行这些操作，不会增加或丢失解。</div>
+      <div class="worked"><span class="box-label">逐步求解 / 不是记忆一个算法黑箱</span><div class="formula"><div class="math-display" data-tex="\left[\begin{array}{cc|c}2&amp;1&amp;4\\1&amp;2&amp;5\end{array}\right]\xrightarrow{\substack{R_2\gets2R_2\\R_2\gets R_2-R_1}}\left[\begin{array}{cc|c}2&amp;1&amp;4\\0&amp;3&amp;6\end{array}\right]">[2 1 | 4; 1 2 | 5] → [2 1 | 4; 0 3 | 6]</div></div><p>第二行意味着 <span class="math" data-tex="3x_{2}=6">3x₂=6</span>，所以 <span class="math" data-tex="x_{2}=2">x₂=2</span>。代回第一行得到 <span class="math" data-tex="2x_{1}+2=4">2x₁+2=4</span>，即 <span class="math" data-tex="x_{1}=1">x₁=1</span>。这叫<strong>回代</strong>。</p><p>阶梯形矩阵中，每个非零行最左侧的非零数是<strong>主元</strong>。主元逐行向右移动，使未知数可以依次确定。</p></div>
+      <h3>无解、唯一解、无穷多解，在哪里显现？</h3>
+      <div class="table-wrap"><table><thead><tr><th scope="col">消元后的现象</th><th scope="col">含义</th><th scope="col">结论</th></tr></thead><tbody><tr><td>出现 [0 ⋯ 0 | c]，c≠0</td><td>要求 0=c，自相矛盾</td><td>无解</td></tr><tr><td>无矛盾，每个变量列都有主元</td><td>每个变量都能确定</td><td>唯一解</td></tr><tr><td>无矛盾，有非主元变量列</td><td>有自由变量，可任取实数</td><td>无穷多解</td></tr></tbody></table></div>
+      <div class="worked"><span class="box-label">同一个系数矩阵，右端决定是否可达</span><p><span class="math" data-tex="x_{1}+2x_{2}=3,\quad 2x_{1}+4x_{2}=6">x₁+2x₂=3，2x₁+4x₂=6</span> 中，第二式只是第一式的 2 倍，消元得到 <span class="math" data-tex="0=0">0=0</span>。取 <span class="math" data-tex="x_{2}=t">x₂=t</span>，就有 <span class="math" data-tex="x=(3-2t,t)^{\mathsf T}">x=(3−2t,t)ᵀ</span>。</p><p>若只把第二式右端改为 7，就得到 <span class="math" data-tex="0=1">0=1</span>，变成无解。因此“矩阵不可逆”不等于“这个方程一定无解”。</p></div>
+      <div class="think"><span class="box-label">检查操作的依据</span>为什么不能把一行乘以 0？消元时为什么右端 b 必须跟着变？<details><summary>查看解释</summary><div class="answer">乘以 0 会把原约束变成 0=0，无法恢复，可能引入多余解。行操作作用于整个等式；只改系数、不改右端，一般会改变方程的解。</div></details></div>
+    </section>
+
+    <section class="section chapter-end" id="rank" aria-labelledby="rank-title">
+      <div class="section-header"><span class="section-number">05</span><div><div class="chapter-kicker">SUBSPACES · RANK · NULL SPACE</div><h2 id="rank-title">秩：真正保留下来的独立方向数</h2></div></div>
+      <a class="geometry-link" href="#geometry-lab" data-open-geometry="rank">旋转观察：立方体怎样降到平面、直线和点</a>
+      <div class="question">一个矩阵有很多列，就一定提供了很多独立信息吗？</div>
+      <p>矩阵的列可能重复，也可能互相组合得到。我们需要数“有效方向”，同时找出哪些输入被变换抹去了。</p>
+      <div class="definition"><span class="box-label">定义 / 子空间</span>ℝⁿ 的一个子集若包含 0，并对向量相加、实数倍运算封闭，就是子空间。例如，过原点的直线与平面是子空间；不过原点的直线不是，因为它不包含 0。</div>
+      <div class="two-col"><div><h3>列空间：所有可能的输出</h3><p><span class="math" data-tex="\operatorname{Col}(A)=\{Ax:x\in\mathbb{R}^n\}">Col(A)={Ax:x∈ℝⁿ}</span>，也就是 A 各列的张成空间。因为 <span class="math" data-tex="Au+Av=A(u+v)">Au+Av=A(u+v)</span>、<span class="math" data-tex="cAu=A(cu)">cAu=A(cu)</span>，它对加法、数乘封闭。</p><p><strong>秩</strong>定义为列空间的维数：<span class="math" data-tex="\operatorname{rank}(A)=\dim  \operatorname{Col}(A)">rank(A)=dim Col(A)</span>。因此 <span class="math" data-tex="Ax=b">Ax=b</span> 有解，当且仅当 <span class="math" data-tex="b\in \operatorname{Col}(A)">b∈Col(A)</span>。</p></div><div><h3>零空间：被送到零的输入</h3><p><span class="math" data-tex="\operatorname{Null}(A)=\{x:Ax=0\}">Null(A)={x:Ax=0}</span>。如果 <span class="math" data-tex="Az=0">Az=0</span>，那么 <span class="math" data-tex="A(x+z)=Ax">A(x+z)=Ax</span>；两个不同输入可能得到同一输出。</p><p>所以零空间告诉我们<strong>丢失了哪些输入方向</strong>。它只有零向量时，变换是一对一的。</p></div></div>
+      <h3>为什么“秩 + 自由度 = 输入维数”？</h3>
+      <div class="derivation"><p>行消元是给 A 左乘可逆矩阵 E。它保持列之间的依赖关系：<span class="math" data-tex="Ac=0 \iff  EAc=0">Ac=0 ⇔ EAc=0</span>。在阶梯形中，r 个主元列恰好给出 r 个独立方向，因此秩等于主元数 r。</p><p>对齐次方程 <span class="math" data-tex="Ax=0">Ax=0</span>，n 个未知数中有 r 个主元变量，剩下 <span class="math" data-tex="n-r">n−r</span> 个自由变量。每个自由变量都可独立选择，主元变量由它们确定；分别让一个自由变量为 1、其余为 0，可构造零空间的一组基。</p></div>
+      <div class="formula"><div class="math-display" data-tex="\operatorname{rank}(A)+\dim\operatorname{Null}(A)=n">rank(A) + dim Null(A) = n</div><small>秩—零度定理。n 是列数，也就是输入空间维数；不是行数。</small></div>
+      <div class="worked"><span class="box-label">解的完整结构</span><p>若 <span class="math" data-tex="x_{p}">xₚ</span> 是 <span class="math" data-tex="Ax=b">Ax=b</span> 的一个特解，其他任意解 x 都满足 <span class="math" data-tex="A(x-x_{p})=0">A(x−xₚ)=0</span>。反过来，给特解加上任何零空间向量，仍得到解。</p><div class="formula"><div class="math-display" data-tex="\{x:Ax=b\}=x_p+\operatorname{Null}(A)">全部解 = xₚ + Null(A)</div></div><p>例如 <span class="math" data-tex="B=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}">B=<span class="matrix"><span>1</span><span>2</span><span>2</span><span>4</span></span></span> 的秩为 1，零空间为 <span class="math" data-tex="\operatorname{span}\{(-2,1)^{\mathsf T}\}">span{(−2,1)ᵀ}</span>。对 <span class="math" data-tex="b=(3,6)^{\mathsf T}">b=(3,6)ᵀ</span>，全部解为 <span class="math" data-tex="(3,0)^{\mathsf T}+t(-2,1)^{\mathsf T}">(3,0)ᵀ+t(−2,1)ᵀ</span>，是一条平移后的直线。</p></div>
+      <details><summary>进一层：四个基本子空间各在哪里？</summary><div class="answer"><p>对 <span class="math" data-tex="A\in \mathbb{R}^{m\times n}">A∈ℝ<sup>m×n</sup></span>、秩 r：</p><div class="table-wrap"><table><thead><tr><th scope="col">空间</th><th scope="col">所在空间</th><th scope="col">维数</th></tr></thead><tbody><tr><td>列空间 Col(A)</td><td>ℝᵐ</td><td>r</td></tr><tr><td>零空间 Null(A)</td><td>ℝⁿ</td><td>n−r</td></tr><tr><td>行空间 Col(Aᵀ)</td><td>ℝⁿ</td><td>r</td></tr><tr><td>左零空间 Null(Aᵀ)</td><td>ℝᵐ</td><td>m−r</td></tr></tbody></table></div><p>行秩等于列秩，可由消元得到。<span class="math" data-tex="Ax=0">Ax=0</span> 表示 x 与每一行的点积为零，因此零空间是行空间的正交补；类似地，左零空间是列空间的正交补。第 08 节会解释正交。</p></div></details>
+      <div class="boundary"><span class="box-label">一个常见陷阱</span>行操作保留秩，但通常改变列空间本身。找<strong>原矩阵列空间的基</strong>时，先用阶梯形定位主元列，再取<strong>原矩阵中相同位置的列</strong>。另外，<span class="math" data-tex="b\ne 0">b≠0</span> 时，非齐次解集不含 0，不是子空间。</div>
+    </section>
+
+    <section class="section chapter-end" id="determinant" aria-labelledby="determinant-title">
+      <div class="section-header"><span class="section-number">06</span><div><div class="chapter-kicker">DETERMINANTS & INVERSES</div><h2 id="determinant-title">行列式：体积是否被压没了？</h2></div></div>
+      <div class="question">能否用一个数，看出方阵有没有丢失方向？</div>
+      <p>单位正方形经二维线性变换后，成为由两列向量撑起的平行四边形。这个图形的<strong>有向面积</strong>就是二维行列式。绝对值是面积，符号记录方向是否翻转。</p>
+      <h3>为什么二维公式是 ad−bc？</h3><p>设列向量 <span class="math" data-tex="u=ae_{1}+ce_{2},\quad v=be_{1}+de_{2}">u=ae₁+ce₂、v=be₁+de₂</span>。用 D 表示有向面积：它对每一条边分别线性；交换两边会反号；两边相同面积为 0；<span class="math" data-tex="D(e_{1},e_{2})=1">D(e₁,e₂)=1</span>。这些面积性质给出：</p>
+      <div class="derivation"><div class="formula"><div class="math-display" data-tex="\begin{aligned}D(u,v)&amp;=abD(e_1,e_1)+adD(e_1,e_2)\\&amp;\quad+cbD(e_2,e_1)+cdD(e_2,e_2)\\&amp;=0+ad-cb+0\\&amp;=ad-bc\end{aligned}">D(u,v) = abD(e₁,e₁) + adD(e₁,e₂)<br>　　　 + cbD(e₂,e₁) + cdD(e₂,e₂)<br>　　　= 0 + ad − cb + 0 = ad−bc</div></div><p>这不是只验证一个正方形，而是对任意两列展开。高维行列式保留“对各列线性、交换列反号、单位矩阵值为 1”的规则，用来记录有向体积缩放。</p></div>
+      <div class="worked"><span class="box-label">回到贯穿矩阵</span><p><span class="math" data-tex="\det  A=2\times 2-1\times 1=3">det A=2×2−1×1=3</span>，所以单位正方形变成面积为 3 的平行四边形。两列仍然独立，整个平面没有被压到直线上。</p><p>对 <span class="math" data-tex="B=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}">B=[1 2; 2 4]</span>，行列式为 0，两列沿同一直线，二维面积被压成 0。这里的“体积为零”并不等于矩阵是零矩阵。</p></div>
+      <div class="definition"><span class="box-label">定义 / 逆矩阵</span>方阵 A 若存在矩阵 <span class="math" data-tex="A^{-1}">A⁻¹</span>，满足 <span class="math" data-tex="A^{-1}A=AA^{-1}=I">A⁻¹A=AA⁻¹=I</span>，就称可逆。它把输出恢复成原输入，所以 <span class="math" data-tex="Ax=b \Longrightarrow  x=A^{-1}b">Ax=b ⇒ x=A⁻¹b</span>。</div>
+      <div class="formula"><div class="math-display" data-tex="\begin{gathered}A=\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix},\qquad ad-bc\ne0\\[.5em]A^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}\end{gathered}">A = <span class="matrix"><span>a</span><span>b</span><span>c</span><span>d</span></span>，ad−bc≠0 时，　A⁻¹ = <span class="math">1/(ad−bc)</span> <span class="matrix"><span>d</span><span>−b</span><span>−c</span><span>a</span></span></div></div>
+      <p>公式可直接验证：A 乘右侧的整数块，会得到 <span class="math" data-tex="(ad-bc)I">(ad−bc)I</span>，再除以非零的 <span class="math" data-tex="ad-bc">ad−bc</span> 即得 I。贯穿矩阵的逆是 <span class="math" data-tex="\frac13\begin{bmatrix}2&amp;-1\\-1&amp;2\end{bmatrix}">⅓[2 −1; −1 2]</span>，乘 <span class="math" data-tex="b=(4,5)^{\mathsf T}">b=(4,5)ᵀ</span> 得到 <span class="math" data-tex="x=(1,2)^{\mathsf T}">x=(1,2)ᵀ</span>。</p>
+      <h3>一组等价判断：只针对 n×n 方阵</h3><div class="formula"><div class="math-display" data-tex="\begin{aligned}\det A\ne0&amp;\iff\operatorname{rank}(A)=n\\&amp;\iff\operatorname{Null}(A)=\{0\}\\&amp;\iff A\text{ 可逆}\\&amp;\iff\forall b,\;Ax=b\text{ 有唯一解}\end{aligned}">det A≠0　⇔　rank(A)=n　⇔　Null(A)={0}<br>⇔　A 可逆　⇔　对每一个 b，Ax=b 都有唯一解</div></div><p>这些条件都在说：n 个独立输入方向没有丢失，输出也覆盖整个 ℝⁿ。消元可把满秩方阵化成 I；把同样的行操作作用于 I，就得到 <span class="math" data-tex="A^{-1}">A⁻¹</span>，即 <span class="math" data-tex="\left[A\mid I\right]\longrightarrow\left[I\mid A^{-1}\right]">[A|I] → [I|A⁻¹]</span>。</p>
+      <details><summary>实用性质与计算提醒</summary><div class="answer"><ul><li>交换两行，行列式反号；某行乘 k，行列式乘 k；某行加上另一行的倍数，行列式不变。</li><li>三角矩阵的行列式等于对角线元素的乘积，可配合消元计算。</li><li><span class="math" data-tex="\det (AB)=\det (A)\det (B)">det(AB)=det(A)det(B)</span>：复合变换的体积缩放相乘。</li><li><span class="math" data-tex="\det (A+B)">det(A+B)</span> 一般不等于 <span class="math" data-tex="\det  A+\det  B">det A+det B</span>。</li><li>解大型方程组通常直接用消元或分解，不必先把逆矩阵全部算出。</li></ul></div></details>
+      <div class="boundary"><span class="box-label">适用范围</span>普通行列式只对方阵定义。非方阵也有秩、零空间和一对一性质，但不能直接使用 det A 或双侧逆。行列式绝对值也不是判断数值稳定性的通用尺度；奇异值能提供更细的信息。</div>
+    </section>
+
+    <section class="section chapter-end" id="eigen" aria-labelledby="eigen-title">
+      <div class="section-header"><span class="section-number">07</span><div><div class="chapter-kicker">EIGENVALUES & DIAGONALIZATION</div><h2 id="eigen-title">特征向量：找到只伸缩、不转向的轴</h2></div></div>
+      <a class="geometry-link" href="#geometry-lab" data-open-geometry="eigen">播放：寻找不偏离原直线的方向</a>
+      <div class="question">同一个变换反复作用，怎样避免一遍遍做矩阵乘法？</div>
+      <p>在一般方向上，A 会同时改变向量的长度和方向。但有些直线会被保留下来：沿它们的非零向量，变换后只是原来的倍数。若倍数为负，会翻向；若为零，则被压到零。</p>
+      <div class="definition"><span class="box-label">定义 / 特征值与特征向量</span>对方阵 A，若 <span class="math" data-tex="Av=\lambda v">Av=λv</span> 且 <strong><span class="math" data-tex="v\ne 0">v≠0</span></strong>，λ 是特征值，v 是相应的特征向量。排除零向量，是因为 <span class="math" data-tex="A0=\lambda 0">A0=λ0</span> 对任何 λ 都成立，不能揭示结构。</div>
+      <h3>从定义推到求法</h3><div class="derivation"><p><span class="math" data-tex="Av=\lambda v">Av=λv</span> 等价于 <span class="math" data-tex="(A-\lambda I)v=0">(A−λI)v=0</span>。我们要的是非零解，所以 <span class="math" data-tex="A-\lambda I">A−λI</span> 必须不可逆。</p><div class="formula"><div class="math-display" data-tex="\det(A-\lambda I)=0">det(A−λI)=0</div></div><p>先解这个特征方程，再对每个 λ 求 <span class="math" data-tex="\operatorname{Null}(A-\lambda I)">Null(A−λI)</span>。特征向量有任意非零倍数，通常不会只有一个。</p></div>
+      <div class="worked"><span class="box-label">贯穿矩阵 / 找到它的自然坐标</span><div class="formula"><div class="math-display" data-tex="\begin{aligned}\det\begin{bmatrix}2-\lambda&amp;1\\1&amp;2-\lambda\end{bmatrix}&amp;=(2-\lambda)^2-1\\&amp;=(\lambda-3)(\lambda-1)\end{aligned}">det <span class="matrix"><span>2−λ</span><span>1</span><span>1</span><span>2−λ</span></span> = (2−λ)²−1 = (λ−3)(λ−1)</div></div><p>λ=3 时，方程要求 <span class="math" data-tex="v_{1}=v_{2}">v₁=v₂</span>，取 <span class="math" data-tex="p_{1}=(1,1)^{\mathsf T}">p₁=(1,1)ᵀ</span>；λ=1 时，要求 <span class="math" data-tex="v_{1}=-v_{2}">v₁=−v₂</span>，取 <span class="math" data-tex="p_{2}=(1,-1)^{\mathsf T}">p₂=(1,−1)ᵀ</span>。</p><p>即 A 在对角线方向放大 3 倍，在反对角线方向保持长度。一般向量的变化，是这两部分变化的叠加。</p></div>
+      <h3>对角化，为什么是 P⁻¹AP？</h3><p>若能找到 n 个线性无关的特征向量作为 P 的列，令 D 的对角线为对应特征值，那么逐列看就有 <span class="math" data-tex="AP=PD">AP=PD</span>。P 可逆，因而：</p>
+      <div class="formula"><div class="math-display" data-tex="\begin{gathered}P^{-1}AP=D,\qquad A=PDP^{-1}\\[.4em]A^k=PD^kP^{-1},\qquad k\in\mathbb{Z}_{&gt;0}\end{gathered}">P⁻¹AP=D，　A=PDP⁻¹，　Aᵏ=PDᵏP⁻¹（k 为正整数）</div></div><p>对新坐标 z，<span class="math" data-tex="x=Pz">x=Pz</span> 先回到标准坐标，A 再作用，最后 <span class="math" data-tex="P^{-1}">P⁻¹</span> 把输出换回新坐标。因此 P⁻¹AP 是<strong>同一个变换在新基下的矩阵</strong>，不是换了一个问题。</p>
+      <div class="worked"><span class="box-label">反复变换的一步计算</span><p><span class="math" data-tex="x=(1,2)^{\mathsf T}=1.5p_{1}-0.5p_{2}">x=(1,2)ᵀ=1.5p₁−0.5p₂</span>，所以：</p><div class="formula"><div class="math-display" data-tex="A^kx=\frac{3}{2}\,3^kp_1-\frac{1}{2}\,1^kp_2">Aᵏx = 1.5·3ᵏp₁ − 0.5·1ᵏp₂</div></div><p>取 k=1 得 <span class="math" data-tex="(4,5)^{\mathsf T}">(4,5)ᵀ</span>；取更大的 k，不必反复相乘，就能看出 p₁ 方向越来越占主导。</p></div>
+      <div class="boundary"><span class="box-label">对角化有条件</span>存在 n 个线性无关的特征向量才可对角化。n 个互不相同的实特征值足以保证在实数范围内可对角化，但不是必要条件：I 的特征值全是 1，仍可对角化。反例 <span class="math" data-tex="\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}">[1 1; 0 1]</span> 只有一条独立特征方向，不能对角化。二维 90° 旋转在实数范围没有特征向量；允许复数后才有复特征值。</div>
+      <details><summary>为什么不同特征值对应的特征向量线性无关？先看两个向量</summary><div class="answer"><p>假设 <span class="math" data-tex="\alpha v_{1}+\beta v_{2}=0">αv₁+βv₂=0</span>。作用 A 后得到 <span class="math" data-tex="\alpha \lambda _{1}v_{1}+\beta \lambda _{2}v_{2}=0">αλ₁v₁+βλ₂v₂=0</span>，再减去原式的 λ₁ 倍，得 <span class="math" data-tex="\beta (\lambda _{2}-\lambda _{1})v_{2}=0">β(λ₂−λ₁)v₂=0</span>。由于特征值不同且 <span class="math" data-tex="v_{2}\ne 0">v₂≠0</span>，β=0，随后 α=0。多个向量的证明可用同样消去一项的思路递推。</p></div></details>
+    </section>
+
+    <section class="section chapter-end" id="orthogonality" aria-labelledby="orthogonality-title">
+      <div class="section-header"><span class="section-number">08</span><div><div class="chapter-kicker">ORTHOGONALITY · PROJECTION · LEAST SQUARES</div><h2 id="orthogonality-title">正交投影：到不了目标，就找最近的点</h2></div></div>
+      <a class="geometry-link" href="#geometry-lab" data-open-geometry="projection">旋转观察：三维空间中的正交投影</a>
+      <div class="question">如果 Ax=b 无解，怎样让误差尽量小？</div>
+      <p>测量常带有噪声，数据通常不会刚好落在一个可解释的低维空间里。第 05 节告诉我们：A 只能产生列空间中的输出。我们现在要从这些输出中，选出离 b 最近的一个。</p>
+      <div class="definition"><span class="box-label">定义 / 点积与正交</span><span class="math" data-tex="u^{\mathsf T}v=u_{1}v_{1}+\cdots +u_{n}v_{n}">uᵀv=u₁v₁+⋯+uₙvₙ</span> 是欧氏点积，且 <span class="math" data-tex="u^{\mathsf T}u=\lVert u\rVert ^{2}">uᵀu=‖u‖²</span>。两个向量的点积为 0，就称正交。对非零向量，<span class="math" data-tex="u^{\mathsf T}v=\lVert u\rVert \lVert v\rVert \cos \theta">uᵀv=‖u‖‖v‖cosθ</span>；这一几何关系可通过展开 <span class="math" data-tex="\lVert u-v\rVert ^{2}">‖u−v‖²</span> 并与余弦定理比较得到。</div>
+      <h3>先推导：到一条直线的最近点</h3><p>设直线由非零向量 u 张成，线上一点写成 <span class="math" data-tex="p=tu">p=tu</span>。最近点处，残差 <span class="math" data-tex="r=b-p">r=b−p</span> 应与直线垂直；否则沿直线移动，还能缩短距离。用点积表达：</p>
+      <div class="formula"><div class="math-display" data-tex="\begin{gathered}u^{\mathsf T}(b-tu)=0\quad\Longrightarrow\quad t=\frac{u^{\mathsf T}b}{u^{\mathsf T}u}\\[.7em]\operatorname{proj}_u(b)=\frac{u^{\mathsf T}b}{u^{\mathsf T}u}\,u,\qquad u\ne0\end{gathered}">uᵀ(b−tu)=0　⇒　t=(uᵀb)/(uᵀu)<br>proj<sub>u</sub>(b) = [(uᵀb)/(uᵀu)]u，　u≠0</div></div>
+      <p>这也能严格说明“最近”：若 <span class="math" data-tex="r\perp u">r⊥u</span>，对任意线上点 q，<span class="math" data-tex="b-q=r+(p-q)">b−q=r+(p−q)</span> 的两部分正交。展开平方时交叉项为 0，因此 <span class="math" data-tex="\lVert b-q\rVert ^{2}=\lVert r\rVert ^{2}+\lVert p-q\rVert ^{2}\ge \lVert r\rVert ^{2}">‖b−q‖²=‖r‖²+‖p−q‖²≥‖r‖²</span>。</p>
+      <div class="lab" id="projection-lab">
+        <div class="lab-header"><h3>实验 02 / 移动目标，观察最短误差</h3><p>固定 u=(2,1)。投影落在直线上，残差始终与直线垂直。</p></div>
+        <div class="lab-body"><div class="lab-controls" hidden>
+          <label for="target-x">目标 b₁</label><div class="range-row"><input id="target-x" type="range" min="-3" max="3" step="0.5" value="1"><output id="target-x-out" for="target-x">1</output></div>
+          <label for="target-y">目标 b₂</label><div class="range-row"><input id="target-y" type="range" min="-3" max="3" step="0.5" value="2"><output id="target-y-out" for="target-y">2</output></div>
+          <p>把 b 调到 (2,1)，先预测误差。再试试 (−1,2)，判断投影为什么变成零。</p><button class="button" id="projection-reset" type="button">还原目标</button>
+        </div><figure class="lab-figure"><svg id="projection-svg" viewBox="0 0 480 380" role="img" aria-labelledby="projection-title projection-desc"><title id="projection-title">目标向量到直线的正交投影</title><desc id="projection-desc">目标 (1,2)，沿 (2,1) 的投影为 (1.6,0.8)，残差为 (-0.6,1.2)。</desc><g id="projection-drawing"><path d="M25 190H455M240 25V355" stroke="#a2b29f"/><path d="M40 290L440 90" stroke="#176350"/><path d="M240 190L290 90" stroke="#375d92" stroke-width="3"/><path d="M240 190L320 150" stroke="#176350" stroke-width="3"/><path d="M320 150L290 90" stroke="#ae512d" stroke-width="2" stroke-dasharray="5 5"/><text x="294" y="80">b=(1,2)</text><text x="328" y="159">p=(1.6,0.8)</text></g></svg><div class="legend"><span style="--mark:#375d92">目标 b</span><span style="--mark:#176350">投影 p</span><span style="--mark:#ae512d">残差 r=b−p</span></div><figcaption>相同坐标比例下，垂线段给出最短距离。目标恰在直线上时，残差为零。</figcaption></figure></div>
+        <div class="lab-result" id="projection-result" role="status" aria-live="polite">t=0.8；p=(1.6, 0.8)；r=(−0.6, 1.2)；uᵀr=0。</div>
+      </div>
+      <h3>从直线推广到列空间：正规方程</h3><p>令最近的输出为 <span class="math" data-tex="p=A \hat{x}">p=A x̂</span>。要让残差与整个列空间正交，只需让它与每一列都正交。把这些点积排在一起：</p>
+      <div class="formula"><div class="math-display" data-tex="A^{\mathsf T}(b-A\hat{x})=0\quad\Longrightarrow\quad A^{\mathsf T}A\hat{x}=A^{\mathsf T}b">Aᵀ(b−A x̂)=0　⇒　AᵀA x̂=Aᵀb</div></div>
+      <p>这就是最小二乘的<strong>正规方程</strong>，最小化的是 <span class="math" data-tex="\lVert Ax-b\rVert ^{2}">‖Ax−b‖²</span>。上面的勾股分解同样证明它给出全局最小值，整个推导不需要微积分。</p>
+      <div class="worked"><span class="box-label">应用 / 给三个点拟合直线</span><p>数据点是 <span class="math" data-tex="(0,1),\quad (1,2),\quad (2,2)">(0,1)、(1,2)、(2,2)</span>。用直线 <span class="math" data-tex="y\approx \alpha +\beta t">y≈α+βt</span> 拟合，设计矩阵每行记录一个点：</p><div class="formula"><div class="math-display" data-tex="\begin{gathered}X=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix},\qquad y=\begin{bmatrix}1\\2\\2\end{bmatrix}\\[.7em]X^{\mathsf T}X=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix},\qquad X^{\mathsf T}y=\begin{bmatrix}5\\6\end{bmatrix}\end{gathered}">X=<span class="matrix"><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>2</span></span>，y=<span class="matrix column"><span>1</span><span>2</span><span>2</span></span>，XᵀX=<span class="matrix"><span>3</span><span>3</span><span>3</span><span>5</span></span>，Xᵀy=<span class="matrix column"><span>5</span><span>6</span></span></div></div><p>解得 <span class="math" data-tex="\alpha=\frac76,\quad\beta=\frac12">α=7/6、β=1/2</span>。残差是 <span class="math" data-tex="r=\left(-\frac16,\frac13,-\frac16\right)^{\mathsf T}">r=(−1/6,1/3,−1/6)ᵀ</span>。检验：三个残差的和为 0，按 t 加权的和也为 0，正好就是 <span class="math" data-tex="X^{\mathsf T}r=0">Xᵀr=0</span>。</p></div>
+      <h3>正交基让投影更简单</h3><p>若 Q 的各列两两正交且长度为 1，那么 <span class="math" data-tex="Q^{\mathsf T}Q=I">QᵀQ=I</span>，投影就是 <span class="math" data-tex="p=QQ^{\mathsf T}b">p=QQᵀb</span>。每个系数只需一个点积，因为其他方向不会相互干扰。</p>
+      <details><summary>如何把一般基变成正交基？Gram–Schmidt 与 QR</summary><div class="answer"><p>从线性无关的列 <span class="math" data-tex="a_{1},\ldots ,a_{n}">a₁,…,aₙ</span> 出发，先令 <span class="math" data-tex="q_1=\frac{a_1}{\lVert a_1\rVert}">q₁=a₁/‖a₁‖</span>。处理第 k 列时，减去它在已有方向上的投影：</p><div class="formula"><div class="math-display" data-tex="\begin{aligned}w_k&amp;=a_k-\sum_{j&lt;k}(q_j^{\mathsf T}a_k)q_j\\[.5em]q_k&amp;=\frac{w_k}{\lVert w_k\rVert}\end{aligned}">wₖ = aₖ − Σ<sub>j&lt;k</sub>(qⱼᵀaₖ)qⱼ，　qₖ=wₖ/‖wₖ‖</div></div><p>因为此前的 q 两两正交，<span class="math" data-tex="q_{i}^{\mathsf T}w_{k}=q_{i}^{\mathsf T}a_{k}-q_{i}^{\mathsf T}a_{k}=0">qᵢᵀwₖ=qᵢᵀaₖ−qᵢᵀaₖ=0</span>。线性无关保证 <span class="math" data-tex="w_{k}\ne 0">wₖ≠0</span>，否则 aₖ 已在前面列的张成空间内。把系数记录成上三角矩阵 R，就得到 <span class="math" data-tex="A=QR">A=QR</span>。最小二乘可转为解 <span class="math" data-tex="R \hat{x}=Q^{\mathsf T}b">R x̂=Qᵀb</span>；实际数值计算常用更稳定的 Householder QR 实现。</p></div></details>
+      <div class="boundary"><span class="box-label">逆矩阵公式的条件</span>只有 A 的列线性无关时，<span class="math" data-tex="A^{\mathsf T}A">AᵀA</span> 才可逆，才能写 <span class="math" data-tex="\hat{x}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}b">x̂=(AᵀA)⁻¹Aᵀb</span>。理由是 <span class="math" data-tex="z^{\mathsf T}A^{\mathsf T}Az=\lVert Az\rVert ^{2}">zᵀAᵀAz=‖Az‖²</span>；列无关使它对非零 z 严格为正。列相关时，最近的输出 p 仍唯一，但达到它的系数 x̂ 不唯一。数值求解通常优先用 QR 或 SVD，而不显式求逆。</div>
+    </section>
+
+    <section class="section chapter-end" id="quadratic" aria-labelledby="quadratic-title">
+      <div class="section-header"><span class="section-number">09</span><div><div class="chapter-kicker">SYMMETRIC MATRICES & QUADRATIC FORMS</div><h2 id="quadratic-title">二次型：转动坐标轴，让耦合消失</h2></div></div>
+      <div class="question">含有 xy 交叉项的平方表达式，能否变成独立的平方项？</div>
+      <p>你熟悉 <span class="math" data-tex="x^{2}+y^{2}">x²+y²</span> 表示到原点距离的平方。更一般的 <span class="math" data-tex="2x^{2}+2xy+2y^{2}">2x²+2xy+2y²</span> 也可用来描述能量或误差，只是两个变量相互耦合。矩阵把这种二次表达组织成 <span class="math" data-tex="q(x)=x^{\mathsf T}Ax">q(x)=xᵀAx</span>。</p>
+      <div class="formula"><div class="math-display" data-tex="\begin{aligned}\begin{bmatrix}x_1&amp;x_2\end{bmatrix}\begin{bmatrix}a&amp;b\\b&amp;d\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}\\=ax_1^2+2bx_1x_2+dx_2^2\end{aligned}"><span class="math">[x₁ x₂]</span><span class="matrix"><span>a</span><span>b</span><span>b</span><span>d</span></span><span class="matrix column"><span>x₁</span><span>x₂</span></span> = ax₁²+2bx₁x₂+dx₂²</div></div>
+      <p>对称矩阵的两个非对角位置各贡献一个交叉项，所以这里是 <strong>2b</strong>。任意实矩阵的二次型也只取决于其对称部分：<span class="math" data-tex="x^{\mathsf T}Ax=x^{\mathsf T}\left(\frac{A+A^{\mathsf T}}2\right)x">xᵀAx=xᵀ[(A+Aᵀ)/2]x</span>，因为标量 <span class="math" data-tex="x^{\mathsf T}Ax">xᵀAx</span> 等于它自身的转置。</p>
+      <h3>对称矩阵为什么特别？</h3><div class="definition"><span class="box-label">谱定理 / 本节使用的核心定理</span>每个实对称矩阵 <span class="math" data-tex="A=A^{\mathsf T}">A=Aᵀ</span> 都有一组由实特征向量构成的标准正交基。因此可以写成 <span class="math" data-tex="A=Q\Lambda Q^{\mathsf T}">A=QΛQᵀ</span>，其中 <span class="math" data-tex="Q^{\mathsf T}Q=I">QᵀQ=I</span>，Λ 是实对角矩阵。</div>
+      <p>先理解一个关键依据：若 <span class="math" data-tex="Au=\lambda u,\quad Av=\mu v">Au=λu、Av=μv</span>，则对称性让 <span class="math" data-tex="(Au)^{\mathsf T}v=u^{\mathsf T}Av">(Au)ᵀv=uᵀAv</span>，所以 <span class="math" data-tex="(\lambda -\mu )u^{\mathsf T}v=0">(λ−μ)uᵀv=0</span>。不同特征值对应的特征向量必正交。<strong>这一步只解释了不同特征值的情形</strong>；实特征值的存在及完整正交基的存在仍由谱定理保证，不把这段计算当成完整证明。</p>
+      <div class="derivation"><p>用新坐标 <span class="math" data-tex="x=Qz">x=Qz</span>，代回二次型：</p><div class="formula"><div class="math-display" data-tex="\begin{aligned}x^{\mathsf T}Ax&amp;=z^{\mathsf T}Q^{\mathsf T}AQz\\&amp;=z^{\mathsf T}\Lambda z\\&amp;=\lambda_1z_1^2+\cdots+\lambda_nz_n^2\end{aligned}">xᵀAx = zᵀQᵀAQz = zᵀΛz = λ₁z₁²+⋯+λₙzₙ²</div></div><p>因为 Q 是正交矩阵，<span class="math" data-tex="\lVert Qz\rVert ^{2}=z^{\mathsf T}Q^{\mathsf T}Qz=\lVert z\rVert ^{2}">‖Qz‖²=zᵀQᵀQz=‖z‖²</span>。它只旋转或反射坐标，不改变长度，交叉项却消失了。</p></div>
+      <div class="worked"><span class="box-label">贯穿矩阵 / 从公式看出椭圆</span><p>A 的单位特征向量为 <span class="math" data-tex="q_1=\frac{(1,1)^{\mathsf T}}{\sqrt2},\quad q_2=\frac{(1,-1)^{\mathsf T}}{\sqrt2}">q₁=(1,1)ᵀ/√2、q₂=(1,−1)ᵀ/√2</span>，对应特征值 3、1。因此：</p><div class="formula"><div class="math-display" data-tex="\begin{gathered}2x_1^2+2x_1x_2+2x_2^2=3z_1^2+z_2^2\\[.6em]z_1=\frac{x_1+x_2}{\sqrt2},\qquad z_2=\frac{x_1-x_2}{\sqrt2}\end{gathered}">2x₁²+2x₁x₂+2x₂² = 3z₁²+z₂²<br>z₁=(x₁+x₂)/√2，　z₂=(x₁−x₂)/√2</div></div><p>等值线 <span class="math" data-tex="q(x)=1">q(x)=1</span> 是椭圆，主轴沿两个特征方向，半轴长度分别为 <span class="math" data-tex="\frac1{\sqrt3}">1/√3</span> 和 1。你也可直接展开右侧，核对两边完全相同。</p></div>
+      <h3>正定性，为什么由特征值的符号决定？</h3><p>对称 A 若对所有非零 x 都有 <span class="math" data-tex="x^{\mathsf T}Ax&gt;0">xᵀAx&gt;0</span>，就叫<strong>正定</strong>。所有 λ 为正时，平方项之和严格为正；反过来，令 x 沿任一单位特征向量，就得到 <span class="math" data-tex="x^{\mathsf T}Ax=\lambda">xᵀAx=λ</span>，所以每个特征值必须为正。</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">实对称矩阵</th><th scope="col">特征值条件</th><th scope="col">二次型的表现</th></tr></thead><tbody><tr><td>正定</td><td>全部 &gt;0</td><td>非零方向上均为正，原点是唯一最小点</td></tr><tr><td>半正定</td><td>全部 ≥0</td><td>不为负，可能有零代价方向</td></tr><tr><td>负定</td><td>全部 &lt;0</td><td>非零方向上均为负</td></tr><tr><td>不定</td><td>既有正值也有负值</td><td>沿不同方向取正、负值</td></tr></tbody></table></div>
+      <div class="think"><span class="box-label">不要只看对角线</span>矩阵 <span class="math" data-tex="\begin{bmatrix}1&amp;2\\2&amp;1\end{bmatrix}">[1 2; 2 1]</span> 对角线都是正数，它正定吗？<details><summary>查看反例</summary><div class="answer">不是。取 <span class="math" data-tex="x=(1,-1)^{\mathsf T}">x=(1,−1)ᵀ</span>，得到 <span class="math" data-tex="x^{\mathsf T}Ax=-2">xᵀAx=−2</span>。其特征值为 3 和 −1，属于不定矩阵。</div></details></div>
+    </section>
+
+    <section class="section chapter-end" id="svd" aria-labelledby="svd-title">
+      <div class="section-header"><span class="section-number">10</span><div><div class="chapter-kicker">SINGULAR VALUE DECOMPOSITION</div><h2 id="svd-title">SVD：任意矩阵都能找到合适的输入轴与输出轴</h2></div></div>
+      <a class="geometry-link" href="#geometry-lab" data-open-geometry="svd">分三步播放：转动、伸缩、再转动</a>
+      <div class="question">矩阵不是方阵，或者不能对角化，还能把它拆成简单作用吗？</div>
+      <p>特征分解要求输入、输出在同一个空间，还想用同一套基描述两端。奇异值分解允许分别为输入与输出选择坐标，因此适用范围更广。</p>
+      <div class="definition"><span class="box-label">定理 / 任意实矩阵的奇异值分解</span>对 <span class="math" data-tex="A\in \mathbb{R}^{m\times n}">A∈ℝ<sup>m×n</sup></span>，存在 <span class="math" data-tex="A=U\Sigma V^{\mathsf T}">A=UΣVᵀ</span>：U 是 m×m 正交矩阵，V 是 n×n 正交矩阵；Σ 为 m×n 矩阵，非对角位置为 0，对角位置是非负的<strong>奇异值</strong> <span class="math" data-tex="\sigma _{1}\ge \sigma _{2}\ge \cdots \ge 0">σ₁≥σ₂≥⋯≥0</span>。</div>
+      <div class="roadmap"><a href="#svd"><small>第一步 / Vᵀ</small>把输入换到正交坐标</a><a href="#svd"><small>第二步 / Σ</small>沿各轴伸缩，零值方向被压掉</a><a href="#svd"><small>第三步 / U</small>把结果转到输出方向</a><a href="#rank"><small>非零 σ 的个数</small>正是矩阵的秩</a><a href="#orthogonality"><small>应用</small>近似、压缩、最小二乘</a></div>
+      <h3>这些方向和伸缩倍数从哪里来？</h3><div class="derivation"><p><span class="math" data-tex="A^{\mathsf T}A">AᵀA</span> 总是对称半正定，因为 <span class="math" data-tex="z^{\mathsf T}A^{\mathsf T}Az=\lVert Az\rVert ^{2}\ge 0">zᵀAᵀAz=‖Az‖²≥0</span>。由谱定理，可以选一组标准正交特征向量 vᵢ，特征值为非负数 λᵢ。</p><p>定义 <span class="math" data-tex="\sigma_i=\sqrt{\lambda_i}">σᵢ=√λᵢ</span>。对 <span class="math" data-tex="\sigma _{i}&gt;0">σᵢ&gt;0</span>，令 <span class="math" data-tex="u_i=\frac{Av_i}{\sigma_i}">uᵢ=Avᵢ/σᵢ</span>。这样直接得到 <span class="math" data-tex="Av_{i}=\sigma _{i}u_{i}">Avᵢ=σᵢuᵢ</span>，而且 <span class="math" data-tex="\lVert u_{i}\rVert =1">‖uᵢ‖=1</span>。</p><p>不同方向也正交：<span class="math" data-tex="u_i^{\mathsf T}u_j=\frac{v_i^{\mathsf T}A^{\mathsf T}Av_j}{\sigma_i\sigma_j}=0">uᵢᵀuⱼ=(vᵢᵀAᵀAvⱼ)/(σᵢσⱼ)=0</span>。若 λᵢ=0，则 <span class="math" data-tex="\lVert Av_{i}\rVert ^{2}=0">‖Avᵢ‖²=0</span>，因此该输入方向被送到零。把已有输出方向补成 ℝᵐ 的标准正交基，即得到完整 U。</p></div>
+      <p>于是，若矩阵秩为 r，可以把变换拆成 r 个“取一个方向上的分量，再沿另一个方向输出”的部分：</p>
+      <div class="formula"><div class="math-display" data-tex="A=\sum_{i=1}^{r}\sigma_i u_i v_i^{\mathsf T}">A = Σ<sub>i=1</sub><sup>r</sup> σᵢuᵢvᵢᵀ</div><small>vᵢᵀx 是输入沿 vᵢ 的分量；乘 σᵢ 后沿 uᵢ 输出。每一项是秩为 1 的矩阵。</small></div>
+      <div class="worked"><span class="box-label">贯穿矩阵 / 从两个方向保留一个</span><p>本页 A 是对称正定矩阵，它的左右奇异向量都可取第 09 节的 q₁、q₂，奇异值为 3、1。所以：</p><div class="formula"><div class="math-display" data-tex="\begin{aligned}A&amp;=3q_1q_1^{\mathsf T}+q_2q_2^{\mathsf T}\\[.5em]A_1&amp;=3q_1q_1^{\mathsf T}=\begin{bmatrix}1.5&amp;1.5\\1.5&amp;1.5\end{bmatrix}\end{aligned}">A = 3q₁q₁ᵀ + 1q₂q₂ᵀ<br>A₁ = 3q₁q₁ᵀ = <span class="matrix"><span>1.5</span><span>1.5</span><span>1.5</span><span>1.5</span></span></div></div><p>只保留 A₁，会完整保留主方向 q₁ 的作用，却忽略 q₂ 方向。若输入 <span class="math" data-tex="x=\alpha q_{1}+\beta q_{2}">x=αq₁+βq₂</span>，输出误差为 <span class="math" data-tex="(A-A_{1})x=\beta q_{2}">(A−A₁)x=βq₂</span>。近似是否足够，要看被忽略的方向是否对任务重要。</p></div>
+      <h3>为什么截断能做低秩近似？</h3><p>保留前 k 项得到 Aₖ。不同的 <span class="math" data-tex="u_{i}v_{i}^{\mathsf T}">uᵢvᵢᵀ</span> 在按元素计算的内积下互相正交，因此剩余误差的平方可以相加：</p><div class="formula"><div class="math-display" data-tex="\lVert A-A_k\rVert_F^2=\sum_{i&gt;k}\sigma_i^2">‖A−Aₖ‖<sub>F</sub>² = Σ<sub>i&gt;k</sub> σᵢ²</div><small>Frobenius 范数：矩阵每个元素的平方相加，再开平方。</small></div><p>Eckart–Young 定理进一步保证，截断 SVD 是这一范数下的最佳秩不超过 k 的近似；这里给出了误差公式的依据，最优性定理的完整证明不在本页展开。</p>
+      <details><summary>延伸：伪逆怎样把 SVD 接回最小二乘？</summary><div class="answer"><p>将 Σ 中非零的 σᵢ 替换成 1/σᵢ，零仍置零，并将矩阵形状转为 n×m，得到 Σ⁺。定义 <span class="math" data-tex="A^{+}=V\Sigma ^{+}U^{\mathsf T}">A⁺=VΣ⁺Uᵀ</span>，则 <span class="math" data-tex="\hat{x}=A^{+}b">x̂=A⁺b</span> 是最小二乘解中欧氏长度最小的一个。</p><p>原因是：先把 b 分解到 uᵢ 方向，可达的分量除以 σᵢ 即可还原；不可达的分量只能留在残差里；输入零空间里的分量不改变输出，却增大解的长度，所以取 0。</p><p>这也解释了小奇异值的风险：输出的一个微小扰动，除以很小的 σᵢ 后可能成为很大的输入变化。对满列秩矩阵，2-范数条件数为 <span class="math" data-tex="\frac{\sigma_{\max}}{\sigma_{\min}}">σ最大/σ最小</span>，其中 σ最小指全部 n 个奇异值中的最小值。</p></div></details>
+      <div class="boundary"><span class="box-label">与特征值区分</span>奇异值永远非负，也适用于非方阵；特征值可能为负或为复数。一般不能把两者混用。实对称矩阵的奇异值是其特征值的绝对值；只有正半定等特定情形，才可直接对应为同一组数。</div>
+    </section>
+
+    <section class="section" id="connections" aria-labelledby="connections-title">
+      <div class="chapter-kicker">CONNECT THE IDEAS / 回到同一个问题</div><h2 id="connections-title">面对一个矩阵，先选对要问的问题</h2>
+      <div class="table-wrap"><table><thead><tr><th scope="col">你想知道什么？</th><th scope="col">看什么？</th><th scope="col">背后的理由</th></tr></thead><tbody>
+        <tr><td>Ax=b 能否解？</td><td>b 是否在 Col(A)；消元是否出现矛盾行</td><td>输出只能是列的线性组合</td></tr>
+        <tr><td>有解时是否唯一？</td><td>Null(A) 是否只有 0</td><td>所有解都相差一个零空间向量</td></tr>
+        <tr><td>究竟有几个有效方向？</td><td>秩、主元数、非零奇异值个数</td><td>三者都数独立输出方向</td></tr>
+        <tr><td>方阵能否还原所有输入？</td><td>满秩 / det A≠0 / 可逆</td><td>同维度下，没有丢失也没有缺失的方向</td></tr>
+        <tr><td>反复作用会怎样？</td><td>特征值；是否能对角化</td><td>沿特征方向，反复变换化为数的乘方</td></tr>
+        <tr><td>无解时怎样尽量接近？</td><td>正交投影、最小二乘、QR / SVD</td><td>最短残差垂直于可达空间</td></tr>
+        <tr><td>二次表达式何时总为正？</td><td>对称部分的特征值</td><td>正交换基后成为独立平方项之和</td></tr>
+        <tr><td>哪些方向可忽略，哪些很敏感？</td><td>奇异值及其相对大小</td><td>它们记录不同正交方向上的伸缩强弱</td></tr>
+      </tbody></table></div>
+      <div class="definition"><span class="box-label">贯穿例子的一页回看</span><p><span class="math" data-tex="A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}">A=[2 1; 1 2]</span>：两列独立，秩为 2，零空间只有 0；行列式为 3，可逆；<span class="math" data-tex="Ax=(4,5)^{\mathsf T}">Ax=(4,5)ᵀ</span> 的唯一解是 <span class="math" data-tex="(1,2)^{\mathsf T}">(1,2)ᵀ</span>；沿 <span class="math" data-tex="(1,1)^{\mathsf T}">(1,1)ᵀ</span> 放大 3 倍，沿 <span class="math" data-tex="(1,-1)^{\mathsf T}">(1,−1)ᵀ</span> 放大 1 倍；二次型正定；奇异值是 3、1。</p><p>这些不是八条互不相关的结论，而是同一个变换的八种描述。</p></div>
+    </section>
+
+    <section class="section" id="review" aria-labelledby="review-title">
+      <div class="chapter-kicker">RETRIEVE & TRANSFER / 合上解释再试一遍</div><h2 id="review-title">用理由检验理解</h2><p>先在纸上写下判断和依据，再展开答案。答对数值还不够：尝试指出你用了哪个条件，以及改变条件后结论是否还成立。</p>
+      <div class="review-item"><h3>01 / 多一个向量，就多一个维度？</h3><p>ℝ³ 中，<span class="math" data-tex="v_{1}=(1,0,1)^{\mathsf T},\quad v_{2}=(0,1,1)^{\mathsf T},\quad v_{3}=(1,1,2)^{\mathsf T}">v₁=(1,0,1)ᵀ、v₂=(0,1,1)ᵀ、v₃=(1,1,2)ᵀ</span>。它们张成空间的维数是多少？</p><details><summary>参考答案与依据</summary><div class="answer">维数为 2。因为 <span class="math" data-tex="v_{3}=v_{1}+v_{2}">v₃=v₁+v₂</span>，第三个向量不增加方向；而 <span class="math" data-tex="\alpha v_{1}+\beta v_{2}=0">αv₁+βv₂=0</span> 的前两个坐标迫使 α=β=0，说明前两个线性无关。只说“三个向量在三维空间”不能确定维数。</div></details></div>
+      <div class="review-item"><h3>02 / 方程的自由度</h3><p>求 <span class="math" data-tex="x_{1}+2x_{2}=3">x₁+2x₂=3</span> 的所有解，并解释为什么解集不是子空间。</p><details><summary>参考答案与依据</summary><div class="answer"><span class="math" data-tex="x=(3,0)^{\mathsf T}+t(-2,1)^{\mathsf T}">x=(3,0)ᵀ+t(−2,1)ᵀ</span>，t 为任意实数。一个主元、一个自由变量。解集不含零向量，是零空间平移后的直线；齐次方程 <span class="math" data-tex="x_{1}+2x_{2}=0">x₁+2x₂=0</span> 的解集才是子空间。</div></details></div>
+      <div class="review-item"><h3>03 / 行列式与可逆性</h3><p><span class="math" data-tex="C=\begin{bmatrix}1&amp;2\\3&amp;6\end{bmatrix}">C=[1 2; 3 6]</span> 的行列式是多少？请写出一个非零 z，使 <span class="math" data-tex="Cz=0">Cz=0</span>。它的每个方程 <span class="math" data-tex="Cx=b">Cx=b</span> 都无解吗？</p><details><summary>参考答案与依据</summary><div class="answer">det C=0；取 <span class="math" data-tex="z=(-2,1)^{\mathsf T}">z=(−2,1)ᵀ</span>。并非都无解：当 <span class="math" data-tex="b=t(1,3)^{\mathsf T}">b=t(1,3)ᵀ</span> 时有无穷多解；当 b 不在这条直线上时无解。可达性与唯一性要分开判断。</div></details></div>
+      <div class="review-item"><h3>04 / 从输入输出方向判断特征值</h3><p>矩阵 <span class="math" data-tex="D=\begin{bmatrix}4&amp;0\\0&amp;-2\end{bmatrix}">D=[4 0; 0 −2]</span> 连续作用 3 次后，把 <span class="math" data-tex="(1,1)^{\mathsf T}">(1,1)ᵀ</span> 变成什么？</p><details><summary>参考答案与依据</summary><div class="answer"><span class="math" data-tex="D^{3}(1,1)^{\mathsf T}=(64,-8)^{\mathsf T}">D³(1,1)ᵀ=(64,−8)ᵀ</span>。标准基就是特征向量，两个方向分别乘 <span class="math" data-tex="4^{3}">4³</span> 和 <span class="math" data-tex="(-2)^{3}">(−2)³</span>。负特征值会带来方向翻转，而奇异值只记录伸缩大小，为 4、2。</div></details></div>
+      <div class="review-item"><h3>05 / 重新推导投影，不背公式</h3><p>将 <span class="math" data-tex="b=(3,1)^{\mathsf T}">b=(3,1)ᵀ</span> 投影到 <span class="math" data-tex="u=(1,1)^{\mathsf T}">u=(1,1)ᵀ</span> 张成的直线。先写 <span class="math" data-tex="p=tu">p=tu</span>，再由垂直条件求 t。</p><details><summary>参考答案与依据</summary><div class="answer"><span class="math" data-tex="u^{\mathsf T}(b-tu)=4-2t=0">uᵀ(b−tu)=4−2t=0</span>，所以 t=2，<span class="math" data-tex="p=(2,2)^{\mathsf T}">p=(2,2)ᵀ</span>，<span class="math" data-tex="r=(1,-1)^{\mathsf T}">r=(1,−1)ᵀ</span>。残差与 u 的点积为 0。勾股分解证明任何其他线上点都不会更近。</div></details></div>
+      <div class="review-item"><h3>06 / 相近概念能否区分？</h3><p>判断并解释：①任意方阵都可对角化；②任意实矩阵都存在 SVD；③实对称矩阵一定正定；④满列秩矩阵的最小二乘系数解唯一。</p><details><summary>参考答案与依据</summary><div class="answer">①错，<span class="math" data-tex="\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}">[1 1; 0 1]</span> 缺少足够独立的特征向量。②对，SVD 允许分别选择输入与输出基。③错，<span class="math" data-tex="\operatorname{diag}(1,-1)">diag(1,−1)</span> 对称但不定。④对，满列秩使 <span class="math" data-tex="A^{\mathsf T}A">AᵀA</span> 可逆，正规方程有唯一解。</div></details></div>
+      <h3>之后怎样复习？</h3><p>下一次学习时，先不看正文，重建“列组合 → 可达空间 → 零空间 → 解的结构”这条线；再独立推导投影公式。隔一段时间换一组数字重复，并把错误定位到缺失的概念或条件。复习间隔按遗忘与作答情况调整。</p>
+      <div class="review-list"><label><input type="checkbox">我能从列向量解释 Ax，而不只做逐行乘法。</label><label><input type="checkbox">我能说明解为何不存在、不唯一或唯一。</label><label><input type="checkbox">我能解释换基、对角化与 SVD 的区别。</label><label><input type="checkbox">我能从正交条件推导投影和正规方程。</label><label><input type="checkbox">我能用特征值判断对称二次型，并说明条件。</label></div>
+      <p class="caption">勾选用于本次自我检查，不自动判定掌握，也不保存学习记录。本页是核心入门路线；完整课程还会展开抽象向量空间、行列式的一般证明、复数内积空间、Jordan 形及数值算法。</p>
+    </section>
+    <footer class="footer"><p>线性代数 · 从向量到空间的结构<br>讲解与例题为本项目编写；定理、推导与直观说明分别标注。</p><p><a href="#main">回到顶部 ↑</a><br>浏览器菜单也可打印 / 保存为 PDF</p></footer>
+  </main>
+</div>
+</body>
+</html>
+

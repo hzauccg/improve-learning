@@ -1,6 +1,6 @@
 {
-  "courseId": "pythagorean-video-v1",
-  "fingerprint": "4385e894a26d62db51479cf9bb66ec73d9d91c7cc6042bca2a2f15aa0230105d",
+  "courseId": "pythagorean-video-v2",
+  "fingerprint": "7e2cb2d42edc1546d978f508bdb5b3e22e8adb3f0e429a2c8f5a462c88ca4468",
   "narration": {
     "provider": "OpenAI",
     "aiGenerated": true,
@@ -12,171 +12,587 @@
   "clips": {
     "s01-intro": {
       "file": "media/videos/s01-intro.mp4",
-      "duration": 49.75,
-      "bytes": 1594240,
-      "sha256": "6726fdcf8b82ef48ab167140e9988b6c80a0fd4a7a8e384a5726a22ec4fd8c23",
-      "speechSignature": "e14308f26f6b10a6aaba25aa0fa33fc24737bb3fe26fc83cea07d40c202830b8"
+      "duration": 23.1,
+      "bytes": 583163,
+      "sha256": "a184bc37c7ee150fcb603d6756545ba90259e3e2003adec3ca94a480623049a3",
+      "speechSignature": "037192e74cc3ea87795ef0fe2e3eb18f29369f7e7e868505c444b492c0c0d854",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 11.05
+        },
+        {
+          "start": 11.65,
+          "end": 21.9
+        }
+      ]
     },
     "s01-explanation": {
       "file": "media/videos/s01-explanation.mp4",
-      "duration": 71.198,
-      "bytes": 2271272,
-      "sha256": "b122a08a766a297ffe5e7edb024ac47e535a8ba358b190f1f8eab9bd36de9086",
-      "speechSignature": "64c94a91cf0fc8ae221c72896127c5ef1571c0526bdd6f6808f806fb8fb68151"
+      "duration": 82.398,
+      "bytes": 2539150,
+      "sha256": "5bdda0a2111c4c8ab091c962e796ff8ed5ea5794bb55f6a27d1f609e9b452f76",
+      "speechSignature": "4c6ced6f35d4f01d79cb5e4ba9c2615a2a9792ddbb274ff3365850fddf1583b9",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 13.9
+        },
+        {
+          "start": 14.5,
+          "end": 27.3
+        },
+        {
+          "start": 27.9,
+          "end": 39.35
+        },
+        {
+          "start": 39.95,
+          "end": 55.05
+        },
+        {
+          "start": 55.65,
+          "end": 66.25
+        },
+        {
+          "start": 66.85,
+          "end": 81.2
+        }
+      ]
     },
     "s02-intro": {
       "file": "media/videos/s02-intro.mp4",
-      "duration": 23.75,
-      "bytes": 898692,
-      "sha256": "75917ace241321ac9a26b8c0c9bf75f6b890410df623e6d3a8a047ad78c3681a",
-      "speechSignature": "995e1038ee200dc066181f17954c4175e6f4250fccf82774f399a9426f5f4fee"
+      "duration": 27.6,
+      "bytes": 944690,
+      "sha256": "1b0b43514c64da5654b7bf9cbf8731adc41d39ab2c72406ac8db026b7e973a84",
+      "speechSignature": "bf7a1141fde1820a1bd6aa58dbca4f9c191ac5c7698fb5a8e094b3d357c041bf",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 13.05
+        },
+        {
+          "start": 13.65,
+          "end": 26.4
+        }
+      ]
     },
     "s02-explanation": {
       "file": "media/videos/s02-explanation.mp4",
-      "duration": 40.7,
-      "bytes": 1434644,
-      "sha256": "88ab052624d492f0b2a44cdd24569b49cc29d4689816ab40176591ba8157447d",
-      "speechSignature": "e3efa7b8d35eab85535d20829ce9f953c7311669e5292a097c69cedaca755af3"
+      "duration": 118.1,
+      "bytes": 3281499,
+      "sha256": "694cb93052d768313c402f6289ad8cffd8f07a328b99a9ae4e440b05af2246f0",
+      "speechSignature": "ca5130a4813202c4769d93612a2d0997d895cd5782e5687e3b20a6bc3bea3276",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 14.45
+        },
+        {
+          "start": 15.05,
+          "end": 28.9
+        },
+        {
+          "start": 29.5,
+          "end": 44.2
+        },
+        {
+          "start": 44.8,
+          "end": 57.85
+        },
+        {
+          "start": 58.45,
+          "end": 71.2
+        },
+        {
+          "start": 71.8,
+          "end": 85.7
+        },
+        {
+          "start": 86.3,
+          "end": 100.75
+        },
+        {
+          "start": 101.35,
+          "end": 116.9
+        }
+      ]
     },
     "s03-intro": {
       "file": "media/videos/s03-intro.mp4",
-      "duration": 22.7,
-      "bytes": 773507,
-      "sha256": "239839dd9a59adbd9530f1b848ae7300b3c28979a5905249cf60d10aa631d130",
-      "speechSignature": "f9b402210d6fb1709cf6dfca66f88b65e12e57f7a296e89429fbc9ef6f267342"
+      "duration": 26.65,
+      "bytes": 701216,
+      "sha256": "d598781f8eeced0512fdfa8cdff54fc4c9d8463cefa06e2d5d68412a35037911",
+      "speechSignature": "1c20809c56bad17562030ddb50a456f8e34feb81609550fa3cb51660f0dfe922",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 10.5
+        },
+        {
+          "start": 11.1,
+          "end": 25.45
+        }
+      ]
     },
     "s03-explanation": {
       "file": "media/videos/s03-explanation.mp4",
-      "duration": 30.2,
-      "bytes": 636201,
-      "sha256": "f84d9fb0952a78b4f4a4fce0995a296b1adf3082befa655113e36a464123590c",
-      "speechSignature": "96dd53d9d8c9c753590b4581ffbafcb01c5f584e0bad9cdf7a7459b437a18b3a"
+      "duration": 69.35,
+      "bytes": 1757220,
+      "sha256": "619266f9f11338bb540d5ba0c187b23ca6ac89c1b5a07efd0a436dc44dc49992",
+      "speechSignature": "0f738ba762b0aa11d91cef79f477822196f9870a2e36b22422ba10adbac91f75",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 9.55
+        },
+        {
+          "start": 10.15,
+          "end": 22.95
+        },
+        {
+          "start": 23.55,
+          "end": 37.3
+        },
+        {
+          "start": 37.9,
+          "end": 49.7
+        },
+        {
+          "start": 50.3,
+          "end": 68.15
+        }
+      ]
     },
     "s04-intro": {
       "file": "media/videos/s04-intro.mp4",
-      "duration": 21.65,
-      "bytes": 589945,
-      "sha256": "2f3a7a2d22863ba14c88a467a2e9a187a38978d222e37ddc756d52568e0aa379",
-      "speechSignature": "e57aa85a5b3f4373243be74732dce2ad74931d94803eec4bf1e2efa146a96f6a"
+      "duration": 23.2,
+      "bytes": 599079,
+      "sha256": "8b75a0ae7b19b13b8dfd6b77b8719fd4231e77652ea6723a7c0a320580f3784c",
+      "speechSignature": "36ae94e7b272ed4434a33fb1c69ef194bea448b69addddff9411d80fef41e861",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 11.65
+        },
+        {
+          "start": 12.25,
+          "end": 22.0
+        }
+      ]
     },
     "s04-explanation": {
       "file": "media/videos/s04-explanation.mp4",
-      "duration": 33.4,
-      "bytes": 1145339,
-      "sha256": "aea924beb4013c4fc4224b113968e66ada18fa91847d4fe862bc72e0f16e7a14",
-      "speechSignature": "744c6ffa389c679820ac391b21734f83b41434a6ee9b7636c927ae36744aea9e"
+      "duration": 77.85,
+      "bytes": 2468509,
+      "sha256": "a5f8dc9bd6f2e86a89ff221df440186b21c90d14b2202ad539d311f803d89320",
+      "speechSignature": "56a71d4d39e274e596713516ffa4c6630b78c4a36d5fd1d43980f1082b419102",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 14.9
+        },
+        {
+          "start": 15.5,
+          "end": 25.2
+        },
+        {
+          "start": 25.8,
+          "end": 42.25
+        },
+        {
+          "start": 42.85,
+          "end": 61.65
+        },
+        {
+          "start": 62.25,
+          "end": 76.65
+        }
+      ]
     },
     "s05-intro": {
       "file": "media/videos/s05-intro.mp4",
-      "duration": 20.15,
-      "bytes": 503329,
-      "sha256": "91ecee659e6a8cfc9bfa7bb0bf385dda47d2dcdbed0a4ac223d76e62b319f5e3",
-      "speechSignature": "4b6c69c2a0272760993254c2d8012519c5089f7280f053164158ec221938531d"
+      "duration": 22.75,
+      "bytes": 523288,
+      "sha256": "298288182ecc78c52e7cb6741703911812233e184c7ae62490a7b362ce5d8c9e",
+      "speechSignature": "c5e5bfaa077edf36fbbb8d9efe274417cec4b6e0b26a4487b61e197c6885c69c",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 10.9
+        },
+        {
+          "start": 11.5,
+          "end": 21.55
+        }
+      ]
     },
     "s05-explanation": {
       "file": "media/videos/s05-explanation.mp4",
-      "duration": 43.35,
-      "bytes": 1037668,
-      "sha256": "a0ce501c8176e7e86d2e27c9f5b83eccd5a92933f7d34498df60c1b45aa7ed4e",
-      "speechSignature": "d9fe7f65a2317058a1d25b56ea9731c0dd39326654ddbd7e0adff99ff09f9278"
+      "duration": 94.6,
+      "bytes": 2719434,
+      "sha256": "de568a00db893fba2fbd63728332ed0fe79ce1a6ce3d363f8b717692a351a43f",
+      "speechSignature": "6cc89944b69a806698db6933220df1a112ccc06780153559bd5c109bd3caafa6",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 14.5
+        },
+        {
+          "start": 15.1,
+          "end": 31.3
+        },
+        {
+          "start": 31.9,
+          "end": 49.4
+        },
+        {
+          "start": 50.0,
+          "end": 61.95
+        },
+        {
+          "start": 62.55,
+          "end": 74.8
+        },
+        {
+          "start": 75.4,
+          "end": 93.4
+        }
+      ]
     },
     "s06-intro": {
       "file": "media/videos/s06-intro.mp4",
-      "duration": 22.8,
-      "bytes": 582350,
-      "sha256": "00188e5c26a318ef0b85b4084f6b06086c630e7ec636081eb82c5c96dfc09711",
-      "speechSignature": "dbecfcbc770638b22663d52683fe3c8960d5bb5e0bf8cd0016b3554b7f610696"
+      "duration": 19.25,
+      "bytes": 362687,
+      "sha256": "db6c1d86578fd0b882db509be5bb4f1c96081686d8dbbefb68cbb46ba039bad1",
+      "speechSignature": "30e0006732520c2afbc8feb5966823843cc23c14938bdc2b199532e795ac9dee",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 10.5
+        },
+        {
+          "start": 11.1,
+          "end": 18.05
+        }
+      ]
     },
     "s06-explanation": {
       "file": "media/videos/s06-explanation.mp4",
-      "duration": 37.5,
-      "bytes": 1099970,
-      "sha256": "371bb7549aeb1e8a4ea5116f452bf2b92316ff6020fd4ea46cdb2b1aea7164e5",
-      "speechSignature": "5cb09bcb9e9baf4375d66d520ed062e58b7f5526cd2002e3b074de1c8b592230"
+      "duration": 71.5,
+      "bytes": 1929315,
+      "sha256": "67672630a0403b21e3016f50f1f1ff9154cceee22a2c21397c012d10533c4dcb",
+      "speechSignature": "d1b6d844112d0b356963d2facfd26970fbdee9ac4816f24724f0274476fa22d1",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 14.0
+        },
+        {
+          "start": 14.6,
+          "end": 26.3
+        },
+        {
+          "start": 26.9,
+          "end": 40.05
+        },
+        {
+          "start": 40.65,
+          "end": 53.45
+        },
+        {
+          "start": 54.05,
+          "end": 70.3
+        }
+      ]
     },
     "s07-intro": {
       "file": "media/videos/s07-intro.mp4",
-      "duration": 21.75,
-      "bytes": 719040,
-      "sha256": "5c7faceabe2df6a8df5c11e403ff174db9b9f0ebfa26e34550ca7d173c5b8204",
-      "speechSignature": "9bb7b44d90c2fd9f59163ad43f79f2e49743aa81c6bf99db79eaff7021355499"
+      "duration": 21.2,
+      "bytes": 449004,
+      "sha256": "32a43ae2c52d02ae717d9f5d35bf24ec3e0ddb1eecfb8aaabecc0e10052136bc",
+      "speechSignature": "56856255dba5ecc0b90cccff8798f57e16eefd632b2daa684b0313db2e18fd63",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 11.45
+        },
+        {
+          "start": 12.05,
+          "end": 20.0
+        }
+      ]
     },
     "s07-explanation": {
       "file": "media/videos/s07-explanation.mp4",
-      "duration": 40.45,
-      "bytes": 1025373,
-      "sha256": "2dd8f43444ddb5e07fed9c739e152981902ea9d6cd335d20c369e6fc065f227c",
-      "speechSignature": "24b90d21b7e434bbbc9ecd1bf3203e21108a390b7cde00472ec44cc1d995c9bb"
+      "duration": 80.698,
+      "bytes": 2327298,
+      "sha256": "a9887a6b5bc4a53895c4d47a1bfb3676129adfe1553284413771ce932a7a9893",
+      "speechSignature": "0ac55c35dbb814971ca226115c197bbd1b71a83bb61da8458f3012a3a67211d8",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 14.15
+        },
+        {
+          "start": 14.75,
+          "end": 26.7
+        },
+        {
+          "start": 27.3,
+          "end": 43.8
+        },
+        {
+          "start": 44.4,
+          "end": 60.65
+        },
+        {
+          "start": 61.25,
+          "end": 79.5
+        }
+      ]
     },
     "s08-intro": {
       "file": "media/videos/s08-intro.mp4",
-      "duration": 24.05,
-      "bytes": 627032,
-      "sha256": "9bbf6df96dec90c3c1c8acfe6ba2d9208081f54ad36f9e8c23f144ecff541578",
-      "speechSignature": "203d211b69b46adb03e20187ce383cf8b6e3dfd2c5d141226c88729982620592"
+      "duration": 23.55,
+      "bytes": 633794,
+      "sha256": "8c9d101926b8717ab370fa05bb2aab995305cc10455ad8685f71c7e2d8052e43",
+      "speechSignature": "ab7b7855c5b9f70979aacccfc668323b09e47eba3a1873235fb88fca399a9a84",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 11.75
+        },
+        {
+          "start": 12.35,
+          "end": 22.35
+        }
+      ]
     },
     "s08-explanation": {
       "file": "media/videos/s08-explanation.mp4",
-      "duration": 33.25,
-      "bytes": 1044852,
-      "sha256": "7cbd5a0207c3612b24819cc106a38d75421bbc4ba39b91e20b196913ec1ba7cb",
-      "speechSignature": "8707f4dadc11ac49722339269bdce80825702fc46dd23668379193cef2d7cd34"
+      "duration": 72.05,
+      "bytes": 2094652,
+      "sha256": "f2658cd90c408784421247a3cd047742ede1af7d53af3fc67e7e8bb6c20ada3e",
+      "speechSignature": "7519541f8505815abd35c983b31f940d9341daae6397aaba12908c6c37067090",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 12.4
+        },
+        {
+          "start": 13.0,
+          "end": 27.0
+        },
+        {
+          "start": 27.6,
+          "end": 42.85
+        },
+        {
+          "start": 43.45,
+          "end": 57.1
+        },
+        {
+          "start": 57.7,
+          "end": 70.85
+        }
+      ]
     },
     "s09-intro": {
       "file": "media/videos/s09-intro.mp4",
-      "duration": 24.35,
-      "bytes": 833196,
-      "sha256": "b4d2afe14c8dd5f9f8abd52432748b6f0f26e38e497988fc9971ff4be2d86fbb",
-      "speechSignature": "f9a9503200ff600bf6be312b32b4f4541eb6356a0f0a06fcff1d9048183934ba"
+      "duration": 24.45,
+      "bytes": 652128,
+      "sha256": "82b73207cc89dbbf408a773bfa8e7ced5f512b0edebd892bd18f12e00e104a12",
+      "speechSignature": "a296f32bdf2f632a3d640e228286e329b3f33e25499f0d938d0b97b0e1a7d87a",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 13.0
+        },
+        {
+          "start": 13.6,
+          "end": 23.25
+        }
+      ]
     },
     "s09-explanation": {
       "file": "media/videos/s09-explanation.mp4",
-      "duration": 42.4,
-      "bytes": 1203252,
-      "sha256": "86fda2b2cb64311c6d7718252d40671c26c298ebfb2601fe5c96ca83504fb098",
-      "speechSignature": "b38f272c82f0cac546d2e1dd7acc19d792575ac9d75258f19ec9edb3e8ceea75"
+      "duration": 91.3,
+      "bytes": 2499746,
+      "sha256": "6ce0fcecabc67f8d475146955ac516449e681ffaea968e349181dc9faaf6b561",
+      "speechSignature": "79696017cb4c57a9f91cf7fe7fc12dc6d9bda2909473cc355fc5173bf0547dfc",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 12.5
+        },
+        {
+          "start": 13.1,
+          "end": 27.15
+        },
+        {
+          "start": 27.75,
+          "end": 42.3
+        },
+        {
+          "start": 42.9,
+          "end": 60.15
+        },
+        {
+          "start": 60.75,
+          "end": 75.5
+        },
+        {
+          "start": 76.1,
+          "end": 90.1
+        }
+      ]
     },
     "s10-intro": {
       "file": "media/videos/s10-intro.mp4",
-      "duration": 23.0,
-      "bytes": 1276069,
-      "sha256": "d7a1e656317cbfb329d9b793093ce34fec4e55c12b8fe1898d7a73b3f29a2bb7",
-      "speechSignature": "d61aa378e4d93a73312f111058986774fad79afbdca6c98bda7890884eb879e6"
+      "duration": 24.0,
+      "bytes": 595084,
+      "sha256": "7cac31317d5bfe6b47034785de8f80afddba2729b038e76d1a0fded4e2c32b2c",
+      "speechSignature": "0ef68bfcbe693dae9e1501dda7958153ed4f68d780bc9f7976a41f87a5c914fe",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 12.5
+        },
+        {
+          "start": 13.1,
+          "end": 22.8
+        }
+      ]
     },
     "s10-explanation": {
       "file": "media/videos/s10-explanation.mp4",
-      "duration": 40.35,
-      "bytes": 2251440,
-      "sha256": "aa62be34f1cd80b378fee25c88678b158f31e1b08df2813bfe89858b3d9edfeb",
-      "speechSignature": "51c1b0f5ef4d668f484fd59e5195bc3f6e253773925af65e0406bf239c367630"
+      "duration": 73.05,
+      "bytes": 2739395,
+      "sha256": "e177867f5b0b1b9e5dff3b909023b9764917c5a03b418a5d6f41f14e803f9e1c",
+      "speechSignature": "0ff14596f5bdf7c8551fbb4dea179189866cada0050245b22ceb410c6172ca2c",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 15.65
+        },
+        {
+          "start": 16.25,
+          "end": 30.2
+        },
+        {
+          "start": 30.8,
+          "end": 46.5
+        },
+        {
+          "start": 47.1,
+          "end": 56.05
+        },
+        {
+          "start": 56.65,
+          "end": 71.85
+        }
+      ]
     },
     "s11-intro": {
       "file": "media/videos/s11-intro.mp4",
-      "duration": 24.0,
-      "bytes": 658752,
-      "sha256": "6ad9ee87313fec6972092ba1e9babf537f42eee8e1dd2df27639d031ca75af4c",
-      "speechSignature": "f89e188631aca1777abba5ec7cf8399b240ade96bb18cede3dca6e9138111996"
+      "duration": 21.65,
+      "bytes": 528298,
+      "sha256": "7fe91ee267baa5016cd9461df307e6a79c0a2aafdbd48612e9fc2a65157b98f8",
+      "speechSignature": "f13387311c5c96922f0d2e8d2f2a5b5c0205e78aba1db752b9411fb045afff9d",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 13.8
+        },
+        {
+          "start": 14.4,
+          "end": 20.45
+        }
+      ]
     },
     "s11-explanation": {
       "file": "media/videos/s11-explanation.mp4",
-      "duration": 33.8,
-      "bytes": 865278,
-      "sha256": "b89a9936080de4e944599f407aa729b8fb2c5290fa64b91bccdbea75f56ff9c8",
-      "speechSignature": "9d65e09657aa11fae19cb79e79f7d11c0b9ba1ec1a8f586b1ae17290d1e6cfad"
+      "duration": 104.898,
+      "bytes": 2864946,
+      "sha256": "ce4e623f6ed74e35d0fb1937bff21cc3912e937e3585183c176de361162b24df",
+      "speechSignature": "e7e379f52c57a5ee162b368090a4fa7be08a8b8185b5daebac68bfa84be2a1ba",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 12.55
+        },
+        {
+          "start": 13.15,
+          "end": 24.95
+        },
+        {
+          "start": 25.55,
+          "end": 39.7
+        },
+        {
+          "start": 40.3,
+          "end": 55.8
+        },
+        {
+          "start": 56.4,
+          "end": 74.95
+        },
+        {
+          "start": 75.55,
+          "end": 90.75
+        },
+        {
+          "start": 91.35,
+          "end": 103.7
+        }
+      ]
     },
     "s12-intro": {
       "file": "media/videos/s12-intro.mp4",
-      "duration": 22.5,
-      "bytes": 646963,
-      "sha256": "b47f9be8757c375cad67d8b9eda46cb6d021fe3d48939234db2d1cef6cea64b7",
-      "speechSignature": "e3e45b3d83cfc334c7a4458dc9517ac974b791c9c98f9640248df91b15eb6f7f"
+      "duration": 23.7,
+      "bytes": 750064,
+      "sha256": "fee4ae0c27f72b28fae36febd49b67ad7e28e59b2cc8e3dc55a4201285af0f9e",
+      "speechSignature": "3080ed023ed47d0a1a79f52640c213c5e8eed80ecab5df5934a6014fbf3fc73c",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 11.45
+        },
+        {
+          "start": 12.05,
+          "end": 22.5
+        }
+      ]
     },
     "s12-explanation": {
       "file": "media/videos/s12-explanation.mp4",
-      "duration": 41.7,
-      "bytes": 1223559,
-      "sha256": "c653912f85f311b8e8da5076a68361261afadc04d5fb28f8775523e245399858",
-      "speechSignature": "ee3f5fc2f0259e7c4ae368469f7f8f763aa6c91919519b0decd32b828696776e"
+      "duration": 80.75,
+      "bytes": 2899803,
+      "sha256": "eebe78f414549a1bd049b7dd12dd4e193c8e7d113fa24138390773afd3fe8a28",
+      "speechSignature": "3e6bb0997be9603d16d948da0995b7d31681fb4c8267e6524557b22eb8ec7cf3",
+      "timings": [
+        {
+          "start": 0.0,
+          "end": 15.85
+        },
+        {
+          "start": 16.45,
+          "end": 29.25
+        },
+        {
+          "start": 29.85,
+          "end": 44.4
+        },
+        {
+          "start": 45.0,
+          "end": 61.6
+        },
+        {
+          "start": 62.2,
+          "end": 79.55
+        }
+      ]
     }
   }
 }

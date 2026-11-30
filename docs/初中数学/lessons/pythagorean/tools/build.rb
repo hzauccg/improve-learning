@@ -25,6 +25,10 @@ course=JSON.parse(File.read(File.join(ROOT,'data/video-course.json')))
 manifest=JSON.parse(File.read(File.join(ROOT,'data/video-manifest.json')))
 raise 'Regenerate videos after changing course content' unless Digest::SHA256.hexdigest(JSON.generate(course))==manifest.fetch('fingerprint')
 course['fingerprint']=manifest['fingerprint']
+if course.fetch('version',1)>=2
+  body.sub!(/<section class="video-course".*?(?=<nav class="chapter-nav")/m, '<section class="video-course" id="video-course"><div class="scene-heading"><span>观察 · 选择 · 反馈 · 推导</span><h2>跟着动画，先自己推导一步。</h2></div><p>完整课程包含 12 节、26 个选择题思考点。每次提交后先查看针对性反馈，再继续动画；选择、反馈和学习进度保存在学习网站的数据库。</p><a class="primary" href="http://train.local:8088/learn/s01">进入完整互动讲解 →</a><p class="fine">下方图文几何演示仍可离线探索；互动视频与学习记录请在网站中使用。</p></section>')
+end
+
 seconds=manifest.fetch('clips').values.sum { |clip| clip.fetch('duration') }.round
 body.gsub!('<!-- VIDEO DURATION -->', "#{seconds / 60} 分 #{seconds % 60} 秒")
 narration=manifest['narration']
@@ -37,6 +41,7 @@ media=manifest.fetch('clips').to_h do |id,clip|
   [id,{duration:clip.fetch('duration')}.merge(payload)]
 end
 video_scripts="<script id=\"video-course-data\" type=\"application/json\">#{JSON.generate(course).gsub('<','\\u003c')}</script><script id=\"video-media-data\" type=\"application/json\">#{JSON.generate(media)}</script><script>#{File.read(File.join(ROOT,'video-model.js'))}</script><script>#{File.read(File.join(ROOT,'video-player.js'))}</script>"
+video_scripts=video_scripts.split('<script>').first if course.fetch('version',1)>=2
 body.sub!('<!-- VIDEO SCRIPT -->',video_scripts)
 body.sub!('<head>', "<!-- KaTeX MIT license\n#{File.read(File.join(VENDOR,'LICENSE'))}\n-->\n<head>")
 output = EMBED_VIDEO ? 'offline.html' : 'index.html'

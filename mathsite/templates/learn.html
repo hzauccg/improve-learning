@@ -1,21 +1,21 @@
 {% extends 'base.html' %}{% block content %}
 <a class="back-link" href="{{ url_for('chapter') }}">← 返回章节目录</a>
-<div class="page-heading"><div><p class="eyebrow">{{ '%02d'|format(index+1) }} / 12 · {{ '推导讲解' if phase=='explanation' else '观察与提问' }}</p><h1>{{ unit.title }}</h1></div><a href="{{ url_for('geometry') }}#{{ unit.id }}">配套几何演示 ↗</a></div>
-<div class="learn-grid {% if hint_used or request.method=='POST' %}writing-active{% endif %}">
-<section><div class="video-shell">{% if media_exists %}<video id="lesson-video" controls playsinline {% if phase=='explanation' %}autoplay{% endif %} preload="metadata" src="{{ url_for('media',name=clip_name,v=clip_version) }}" aria-label="{{ unit.title }}视频"></video>{% else %}<p class="notice">视频尚未就绪，可以先阅读下面的讲稿完成思考。</p>{% endif %}</div>
-<p class="fine">OpenAI AI 生成旁白 · {{ '将你的思路与推导对照；若浏览器未自动播放，请点击播放。' if phase=='explanation' else '片段结束时停下，提交文字或手写想法后再看推导。' }}</p>
-<details class="card transcript"><summary>阅读本段讲稿</summary>{% for line in unit[phase] %}<p>{{ line }}</p>{% endfor %}</details>
-{% if phase=='intro' %}<button type="button" class="text-button" id="show-question">我已看完 / 已阅读讲稿，开始思考 →</button>{% else %}<div id="after-explanation" class="notice">{% if next_unit %}<a class="button" href="{{ url_for('learn',unit_id=next_unit) }}">完成本幕，进入下一幕 →</a>{% else %}<a class="button" href="{{ url_for('practice') }}">完成学习，开始独立练习 →</a>{% endif %}</div>{% endif %}
+<div class="page-heading"><div><p class="eyebrow">{{ '%02d'|format(index+1) }} / 12 · 先推导，再讲解</p><h1>{{ unit.title }}</h1></div><a href="{{ url_for('geometry') }}#{{ unit.id }}">自由探索几何演示 ↗</a></div>
+<p class="muted">观察条件 → 选择下一步推理 → 查看反馈 → 继续动画。每一次选择都会保留，答错后也能继续学习。</p>
+<div class="guided-layout">
+<section><p id="guided-phase" class="tag blue"></p><div class="video-shell"><video id="guided-video" controls playsinline preload="metadata" aria-label="{{ unit.title }}逐步讲解"></video></div>
+<p class="fine">OpenAI AI 生成旁白 · 图形、公式按实际旁白片段同步推进。</p><p id="guided-caption" class="card" aria-label="当前旁白字幕"></p><p id="guided-message" role="status" aria-live="polite"></p>
+<details class="card transcript"><summary>阅读当前段讲稿（停在同一个思考点）</summary><div id="guided-transcript"></div><button type="button" id="guided-read" class="button secondary">已读本段，进入思考题</button></details>
+<button type="button" id="guided-replay" class="text-button">从头回看本节</button>
 </section>
-<aside class="card checkpoint" id="checkpoint" {% if phase=='intro' and not hint_used and not request.method=='POST' %}hidden{% endif %}>
-{% if phase=='intro' %}<span class="tag blue">暂停一下，先说你的想法</span><h2>轮到你思考</h2><p>{{ unit.question }}</p>
-<form method="post" id="lesson-answer-form"><input type="hidden" name="csrf" value="{{ csrf }}"><label>你的思路<textarea name="answer" rows="3" maxlength="10000" placeholder="可以写文字，也可以直接在下方答题纸上写公式或画图。">{{ request.form.get('answer','') }}</textarea></label><label class="checkbox"><input type="checkbox" name="uncertain" value="yes">我暂时还不会</label><button class="button full" name="action" value="submit">保存文字与笔迹，继续讲解 →</button><button class="text-button" name="action" value="hint" formnovalidate>给我一点提示</button></form>
-{% if hint_used %}<div class="hint">{{ unit.hint }}</div>{% endif %}
-{% set ink_form_id='lesson-answer-form' %}{% include 'ink_editor.html' %}
-<p class="fine">提交成功后才进入推导。提示使用、文字和手写原稿会一同保存。</p>
-{% else %}<span class="tag good">回答已保存到学习记录</span><h2>对照你的思路</h2><blockquote>{{ previous.answer or ('我暂时还不会' if previous.uncertain else '已提交手写思路，原稿见下方。') }}</blockquote><p class="fine">{{ '使用过提示' if previous.hint_used else '未使用本页提示' }} · 自由回答尚未评阅</p>
-{% include 'ink_versions.html' %}
-<p>找一处与你原先想法不同的地方，完成讲解后再做一道独立练习。</p><a href="{{ url_for('learn',unit_id=unit.id) }}">重新思考并提交新版本 →</a>{% endif %}
-</aside>
-{% if phase=='intro' %}<aside class="card waiting" id="question-waiting" {% if hint_used or request.method=='POST' %}hidden{% endif %}><span class="chapter-number">?</span><h2>看见之后，再解释。</h2><p>视频结束后会展示思考题和手写答题纸。先观察图形与条件，给自己一点思考时间。</p></aside>{% endif %}
-</div>{% endblock %}
+<aside class="card guided-panel"><p id="guided-progress" class="fine"></p>
+<section id="guided-question" hidden><span class="tag blue">先尝试推导这一步</span><form id="guided-form"><fieldset><legend id="guided-prompt"></legend><div id="guided-options" class="guided-options"></div></fieldset><button type="submit" id="guided-submit" class="button full">提交选择，查看反馈</button></form></section>
+<section id="guided-feedback" hidden><h2 id="guided-feedback-title"></h2><p id="guided-selected" class="fine"></p><p id="guided-feedback-text"></p><button type="button" id="guided-continue" class="button full">看过反馈，继续推导 →</button></section>
+<section id="guided-finished" hidden><h2>本节讲解已完成</h2><p>选择记录与反馈已保存。接下来用独立练习验证理解。</p><a id="guided-next" class="button" href="{{ guided_config.nextUrl }}">{{ '进入下一节' if next_unit else '开始独立练习' }} →</a></section>
+<p class="fine">视频到达关键处会停下。可以先画图或做草稿；选择题用于帮助推导，不计入独立练习得分率。</p>
+</aside></div>
+<details class="card guided-notes"><summary>推导草稿 · 保留文字与 Apple Pencil 笔迹</summary><form method="post" id="lesson-answer-form"><input type="hidden" name="csrf" value="{{ csrf }}"><label>自己的推导或卡住的位置<textarea name="answer" rows="3" maxlength="10000" placeholder="可选：补充为什么选择这一项，或画出你的辅助线。"></textarea></label><label class="checkbox"><input type="checkbox" name="uncertain" value="yes">这一步我还说不清楚</label><button class="button secondary" name="action" value="submit">保存推导笔记</button></form>{% set ink_form_id='lesson-answer-form' %}{% include 'ink_editor.html' %}{% if previous %}<p class="fine">最近一次正式提交的笔记：</p><blockquote>{{ previous.answer or '已提交手写思路，原稿见下方。' }}</blockquote>{% include 'ink_versions.html' %}<p class="fine">自由回答尚未评阅；笔记不替代选择题思考点。</p>{% endif %}</details>
+<script id="guided-config" type="application/json">{{ dict(guided_config,csrf=csrf)|tojson }}</script>
+<script defer src="{{ url_for('static',filename='guided-model.js',v='1') }}"></script><script defer src="{{ url_for('static',filename='guided-player.js',v='1') }}"></script>
+<style>.guided-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:24px;align-items:start}.guided-panel{position:sticky;top:20px}.guided-options{display:grid;gap:12px;margin:20px 0}.guided-options label{display:flex;gap:12px;padding:14px;border:1px solid #b8cbd9;border-radius:8px;cursor:pointer;line-height:1.7}.guided-options label:has(input:checked){background:#eaf4ff;border-color:#2563b8}.guided-options input{width:auto;flex:0 0 auto;align-self:flex-start;margin-top:6px}.guided-panel fieldset{border:0;padding:0;margin:0}.guided-panel legend{font-size:18px;line-height:1.7;margin-top:14px}.guided-notes{margin-top:28px}#guided-message{min-height:28px;color:#345b7a}@media(max-width:850px){.guided-layout{grid-template-columns:1fr}.guided-panel{position:static}.guided-options label{padding:16px}}</style>
+{% endblock %}

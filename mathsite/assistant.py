@@ -117,6 +117,14 @@ def resolve_context(token):
         if not skills: skills={'s01':['prerequisite','direct'],'s08':['modeling','surface'],'s12':list(SKILLS)}[unit['id']]
         context=dict(descriptor=desc,title=unit['title'],mode='teaching',lesson=unit,
                      course_fingerprint=fingerprint,background=ink.board({'s02':'proof','s11':'auxiliary'}.get(unit['id'],'blank')))
+        checkpoint=desc.get('checkpoint_id')
+        if checkpoint:
+            gate=next((q for q in unit.get('checkpoints',[]) if q['id']==checkpoint),None)
+            if not gate:abort(404)
+            context['question']=gate
+            context['title']=unit['title']+' · '+gate['question']
+            context['learning_step']=unit['beats'][gate['phase']][:gate['after']+1]
+            return kind+':'+fingerprint+':'+unit['id']+':'+checkpoint,context,[gate['skill']],unit['id'],None,checkpoint
         return kind+':'+fingerprint+':'+unit['id'],context,skills,unit['id'],None,None
     if kind=='chapter':
         context=dict(descriptor=desc,title=course['title'],mode='teaching',lessons=course['units'],
@@ -397,8 +405,8 @@ def report_data(db,user_id):
 
 def lesson_help(db,user_id,unit_id,fingerprint):
     return db.execute('''SELECT 1 FROM ai_messages m JOIN ai_conversations c ON c.id=m.conversation_id
-        WHERE c.user_id=? AND c.unit_id=? AND c.context_key IN (?,?) AND m.role='assistant' LIMIT 1''',
-        (user_id,unit_id,'lesson:'+fingerprint+':'+unit_id,'geometry:'+fingerprint+':'+unit_id)).fetchone() is not None
+        WHERE c.user_id=? AND c.unit_id=? AND (c.context_key IN (?,?) OR c.context_key LIKE ?) AND m.role='assistant' LIMIT 1''',
+        (user_id,unit_id,'lesson:'+fingerprint+':'+unit_id,'geometry:'+fingerprint+':'+unit_id,'lesson:'+fingerprint+':'+unit_id+':%')).fetchone() is not None
 
 
 def practice_help(db,user_id,session_id,question_id):

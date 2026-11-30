@@ -15,6 +15,7 @@ from .content import QUESTIONS, BY_ID, SKILLS, LEVELS
 from .analysis import summarize
 from . import ink
 from . import assistant
+from . import guided
 
 ROOT = Path(__file__).resolve().parents[1]
 LESSON = ROOT / 'docs/初中数学/lessons/pythagorean'
@@ -45,6 +46,7 @@ def create_app(config=None):
     manifest = json.loads((LESSON/'data/video-manifest.json').read_text())
     fingerprint = manifest['fingerprint']
     assistant.init_app(app,course,fingerprint)
+    guided.init_app(app,course,manifest)
 
     @app.before_request
     def prepare():
@@ -161,14 +163,14 @@ def create_app(config=None):
     @login_required
     def home():
         report=summarize(all_answers())
-        completed=get_db().execute('SELECT COUNT(DISTINCT unit_id) FROM lesson_answers WHERE user_id=? AND course_fingerprint=?',(g.user['id'],fingerprint)).fetchone()[0]
+        completed=get_db().execute('SELECT COUNT(DISTINCT unit_id) FROM lesson_completions WHERE user_id=? AND course_fingerprint=?',(g.user['id'],fingerprint)).fetchone()[0]
         recent=get_db().execute('SELECT * FROM practice_sessions WHERE user_id=? ORDER BY created_at DESC, rowid DESC LIMIT 5',(g.user['id'],)).fetchall()
         return render_template('home.html',report=report,completed=completed,recent=recent)
 
     @app.get('/chapters/pythagorean')
     @login_required
     def chapter():
-        answered={r['unit_id'] for r in get_db().execute('SELECT DISTINCT unit_id FROM lesson_answers WHERE user_id=? AND course_fingerprint=?',(g.user['id'],fingerprint))}
+        answered={r['unit_id'] for r in get_db().execute('SELECT DISTINCT unit_id FROM lesson_completions WHERE user_id=? AND course_fingerprint=?',(g.user['id'],fingerprint))}
         return render_template('chapter.html',course=course,answered=answered,
             assistant_config=assistant.widget({'kind':'chapter'},'勾股定理 · 知识讲解'))
 
@@ -204,8 +206,10 @@ def create_app(config=None):
                     return redirect(url_for('learn',unit_id=unit_id,phase='explanation'))
         phase='explanation' if request.args.get('phase')=='explanation' and previous else 'intro'
         clip=manifest['clips'][unit_id+'-'+phase]
+        ai_scenes={gate['id']:assistant.widget({'kind':'lesson','unit_id':unit_id,'checkpoint_id':gate['id']},gate['question']) for gate in unit['checkpoints']}
         return render_template('learn.html',unit=unit,course=course,index=index,previous=previous,phase=phase,
-            assistant_config=assistant.widget({'kind':'lesson','unit_id':unit_id},unit['title']),
+            guided_config=guided.config(unit,manifest,g.user['id'],url_for('learn',unit_id=course['units'][index+1]['id']) if index+1<len(course['units']) else url_for('practice')),
+            assistant_config=dict(ai_scenes[unit['checkpoints'][0]['id']],scenes=ai_scenes),
             ink_config=ink_config(ws),ink_versions=ink_versions(lesson_id=previous['id']) if previous else [],
             hint_used=session.get(hint_key,False),next_unit=course['units'][index+1]['id'] if index+1<len(course['units']) else None,
             clip_name=Path(clip['file']).name,clip_version=clip['sha256'][:12],
@@ -327,7 +331,7 @@ def create_app(config=None):
         drawings=get_db().execute('SELECT id,parent_id,created_at,question_snapshot,snapshot_svg,document,fields FROM ink_submissions WHERE user_id=? ORDER BY id DESC',(g.user['id'],)).fetchall()
         drawings=[dict(d,title=json.loads(d['question_snapshot']).get('title','手写作答'),note=json.loads(d['fields']).get('note',''),image='data:image/svg+xml;base64,'+base64.b64encode(d['snapshot_svg'].encode()).decode()) for d in drawings if json.loads(d['document'])['strokes'] or d['parent_id']][:50]
         html=render_template('report.html',report=summarize(rows),lessons=lessons,drawings=drawings,
-            ai_report=assistant.report_data(get_db(),g.user['id']),download=request.args.get('download')=='1')
+            guided_report=guided.report_data(g.user['id']),ai_report=assistant.report_data(get_db(),g.user['id']),download=request.args.get('download')=='1')
         if request.args.get('download')=='1':
             # Inline local styles/scripts so the downloaded report can render formulas offline.
             css=(ROOT/'mathsite/static/site.css').read_text()+'\n'+(ROOT/'mathsite/static/ink.css').read_text()
@@ -347,6 +351,8 @@ def create_app(config=None):
             for k in ('document','fields','background','question_snapshot'): item[k]=json.loads(item[k])
             drawings.append(item)
         response=jsonify(schema=3,kind='mathsite-learning-record',student=g.user['username'],answers=answers,lesson_answers=lessons,handwriting=drawings,
+            guided_answers=[dict(r,question_snapshot=json.loads(r['question_snapshot'])) for r in get_db().execute('SELECT * FROM lesson_checkpoint_answers WHERE user_id=? ORDER BY id',(g.user['id'],))],
+            guided_completions=[dict(r) for r in get_db().execute('SELECT * FROM lesson_completions WHERE user_id=?',(g.user['id'],))],
             ai_conversations=assistant.export_data(get_db(),g.user['id']),
             notice='客观结果自动核对；解题过程未自动评阅。帮助情况为学生自报，提示使用由服务器记录。')
         response.headers['Content-Disposition']='attachment; filename="learning-record.json"'

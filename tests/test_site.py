@@ -92,7 +92,7 @@ def test_lesson_gate_save_and_no_keyword_grading(app):
     response=c.post('/learn/s01',data={'csrf':csrf(c),'answer':'<script>alert(1)</script>','action':'submit'})
     assert response.location.endswith('phase=explanation')
     html=c.get(response.location).text
-    assert 's01-explanation.mp4' in html and '&lt;script&gt;' in html
+    assert 's01-explanation.mp4' not in html and '&lt;script&gt;' in html  # Notes do not bypass the guided choice gate.
     with db(app) as con:
         row=con.execute('SELECT * FROM lesson_answers').fetchone()
         assert row['hint_used']==1 and row['answer']=='<script>alert(1)</script>'

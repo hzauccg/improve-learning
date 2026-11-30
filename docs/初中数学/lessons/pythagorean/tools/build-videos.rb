@@ -3,6 +3,7 @@ require 'digest'
 require 'open3'
 require 'fileutils'
 require_relative 'openai-speech'
+require_relative 'timed-speech'
 
 $stdout.sync = true
 root = File.expand_path('..', __dir__)
@@ -28,7 +29,7 @@ begin
     %w[intro explanation].each do |phase|
       id = "#{unit['id']}-#{phase}"
       puts "Synthesizing #{id} (OpenAI #{OpenAISpeech::SETTINGS[:voice]})"
-      audio = speech.synthesize(unit.fetch(phase).join("\n"))
+      audio = TimedSpeech.join(speech,unit.fetch(phase),stage)
       output = File.join(stage, id + '.mp4')
       cache = File.join(stage, id + '.cache.json')
       signature = Digest::SHA256.hexdigest(JSON.generate(unit) + phase + File.read(source) + audio[:signature])
@@ -42,14 +43,14 @@ begin
       end
       job = File.join(stage, id + '.json')
       payload = {scene: i + 1, phase: phase, title: unit['title'], sentences: unit.fetch(phase),
-                 formulas: unit['formulas'], audio: audio[:path], output: output, silent: File.join(stage, id + '-silent.mp4')}
+                 formulas: unit['beats'][phase].map { |beat| beat['formula'] }, cues: unit['beats'][phase].map { |beat| beat['cue'] }, timings: audio[:timings], audio: audio[:path], output: output, silent: File.join(stage, id + '-silent.mp4')}
       File.write(job, JSON.generate(payload))
       duration, status = Open3.capture2e(binary, job)
       abort "Render failed #{id}: #{duration}" unless status.success?
       seconds = Float(duration.strip)
       raise "Invalid duration: #{id}" unless seconds.finite? && seconds > 0.5
       metadata = {file: "media/videos/#{id}.mp4", duration: seconds, bytes: File.size(output),
-                  sha256: Digest::SHA256.file(output).hexdigest, speechSignature: audio[:signature]}
+                  sha256: Digest::SHA256.file(output).hexdigest, speechSignature: audio[:signature], timings: audio[:timings]}
       manifest[:clips][id] = metadata
       File.write(cache, JSON.generate({signature: signature, metadata: metadata}))
       puts "Rendered #{id}: #{seconds.round(2)}s (audio #{audio[:cached] ? 'cached' : 'generated'})"

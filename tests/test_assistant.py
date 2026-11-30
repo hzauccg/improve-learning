@@ -65,6 +65,21 @@ def test_context_signed_owned_and_answer_keys_not_sent(app,provider):
     assert c.post(chat['messages_url'],json={'message':'x','token':'test_request_0000000'}).status_code==400
 
 
+def test_guided_assistant_binds_current_checkpoint(app,provider):
+    c=app.test_client();register(c)
+    cfg=config(c,'/learn/s01')
+    scene=cfg['scenes']['k2']
+    chat=c.post('/ai/conversations',json={'context':scene['token']},headers={'X-CSRF-Token':csrf(c)}).json
+    assert send(c,chat,message='正方形的面积怎样表示？').status_code==202
+    context=json.loads(provider[0]['messages'][0]['content'].split('：',1)[1])
+    assert context['question']['id']=='k2' and context['learning_step']
+    with db(app) as con:
+        row=con.execute('SELECT * FROM ai_conversations').fetchone()
+        assert row['question_id']=='k2' and row['context_key'].endswith(':s01:k2')
+        fingerprint=row['context_key'].split(':')[1]
+        assert assistant.lesson_help(con,row['user_id'],'s01',fingerprint)
+
+
 def test_chat_durable_idempotent_export_report_and_assistance(app,provider):
     c=app.test_client();register(c);sid=start(c);chat=open_chat(c,'/practice/'+sid)
     first=send(c,chat);assert first.json['messages'][-1]['role']=='assistant'

@@ -4,6 +4,24 @@ course=JSON.parse(File.read(File.join(root,'data/video-course.json')))
 manifest=JSON.parse(File.read(File.join(root,'data/video-manifest.json')))
 raise 'Course changed without regenerated videos' unless manifest['fingerprint']==Digest::SHA256.hexdigest(JSON.generate(course))
 raise 'Expected 24 clips' unless manifest['clips'].size==24
+raise 'Expected 26 guided checkpoints' unless course['units'].sum { |u| u.fetch('checkpoints').size }==26
+course['units'].each do |unit|
+  %w[intro explanation].each do |phase|
+    clip=manifest['clips'].fetch("#{unit['id']}-#{phase}")
+    beats=unit.fetch('beats').fetch(phase);timings=clip.fetch('timings')
+    raise "Missing beat timings #{unit['id']} #{phase}" unless timings.size==beats.size
+    timings.each_with_index do |t,i|
+      raise 'Invalid speech boundary' unless t['start']>=0 && t['end']>t['start'] && t['end']<clip['duration']
+      raise 'Overlapping speech beats' if i>0 && t['start']-timings[i-1]['end']<0.59
+    end
+    unit['checkpoints'].select { |g| g['phase']==phase }.each do |gate|
+      boundary=timings.fetch(gate.fetch('after'))['end']+0.25
+      following=timings[gate['after']+1]&.fetch('start') || clip['duration']
+      raise 'Checkpoint must stop before the next narrated deduction' unless boundary<following
+      raise 'Missing option feedback' unless gate['options'].all? { |o| !o['feedback'].to_s.empty? }
+    end
+  end
+end
 if manifest['narration']
   raise 'Missing AI voice disclosure metadata' unless manifest['narration']['provider']=='OpenAI' && manifest['narration']['aiGenerated']==true
   raise 'Voice metadata mismatch' unless course['voice']==manifest['narration']['voice']

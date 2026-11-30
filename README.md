@@ -5,7 +5,7 @@ Python / Flask + SQLite，当前开放 **勾股定理** 一章。复用仓库中
 ## 学生使用
 
 1. 创建自己的学生代号和密码，登录学习空间。
-2. 进入知识讲解。视频结束后写下思路，或明确选择“暂时不会”，提交成功后继续推导；提示与回答保存到服务器。
+2. 进入知识讲解。12 节视频包含 26 个推导选择题：先观察条件，在关键结论前暂停，提交选择并查看针对性反馈，再主动继续动画。每次选择、题目上下文和反馈保存到 SQLite；推导笔记仍支持文字与 Apple Pencil。
 3. 选择基础、应用、迁移，或针对一个知识点练习。每轮最多 6 题，优先未做题目。记录自己的关键步骤、信心和帮助情况。
 4. 提交后查看客观结果与解题依据；打开学习报告，查看需要核对的地方、尚未测到的知识点和下一步练习。
 5. 可下载报告 HTML 或导出全部作答 JSON。服务器数据库长期保留历史提交，不依赖浏览器 localStorage。
@@ -115,7 +115,9 @@ rsync -av docs/初中数学/lessons/pythagorean/media/videos/ alpha@train.local:
 ruby docs/初中数学/lessons/pythagorean/tools/build.rb
 ```
 
-需要单文件离线视频讲义时，使用 `--embed-video` 生成被忽略的 `offline.html`，自行分发；不要提交该文件。
+新版课程使用 `data/lesson-script.json` 维护 12 节的 92 段旁白、动画提示和 26 个思考点。修改后依次执行 `tools/course-data.rb`、`tools/build-videos.rb`、`tools/build.rb` 和 `tools/check-video.rb`。OpenAI 逐段生成语音，`tools/timed-speech.rb` 按 WAV 实际采样长度生成时间轴，动画与暂停点共用这一时间轴；每段后保留 0.6 秒的停顿窗口。视频共约 21 分 38 秒，学生思考与反馈时间另计。
+
+静态 `index.html` 保留自由探索几何演示，并链接到网站的互动视频课程。需要登录保存的选择、反馈、恢复与报告统一在 Python 网站完成，离线文件不提供这些功能。
 
 ### 备份与恢复
 
@@ -133,9 +135,11 @@ ruby docs/初中数学/lessons/pythagorean/tools/build.rb
 - `mathsite/ink.py`：笔迹校验、锁定底图、SVG 快照与不可覆盖的提交版本；数据库版本 2 增量迁移保留已有作答。
 - `mathsite/static/ink-model.js`、`ink.js`：坐标与撤销模型、画布交互、本机缓存和版本同步。
 - `mathsite/analysis.py`：可解释的证据汇总与下一步规则。
+- `mathsite/guided.py`、`static/guided-model.js`、`static/guided-player.js`：有顺序的推导选择、反馈确认、播放暂停与刷新恢复。数据库版本 4 只新增选择记录和完成记录；旧笔记、笔迹与练习保留。讲解中的选择单独出现在报告中，不并入独立练习得分率。
 - `mathsite/assistant.py`、`openai_client.py`：上下文绑定、持久聊天、辅导规则、答案检查、证据线索与服务器 API 调用。
 - `mathsite/templates/`、`static/`：响应式页面，KaTeX 使用仓库本地资源。
 - `tests/test_site.py`：身份隔离、CSRF、持久化、重复提交、提示、加权统计、视频暂停解锁与媒体 Range 请求。
+- `tests/test_guided.py`、`tests/guided-model-check.js`：26 个思考点的顺序、重复请求、反馈恢复、账号隔离、完成与导出；`tools/check-video.rb` 核对每段语音边界与暂停窗口。
 - `tests/test_ink.py`：迁移保留旧记录、草稿版本冲突、原稿与订正隔离、待评阅统计、数据校验与导出；`tests/ink-model-check.js` 可用 macOS JavaScriptCore 的 `jsc` 运行，检查缩放坐标、撤销和橡皮模型。
 - `tests/test_assistant.py`：上下文签名、账号隔离、答案防泄漏、提示记录、聊天恢复/重试、手写附件、证据引用、完整导出与密钥加载；默认使用模拟 API，不产生外部调用。
 - `deploy/`：macOS 后台运行、校验、备份与 pull 发布。

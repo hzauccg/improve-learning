@@ -83,5 +83,7 @@ function switchScene(id){
  sceneSelect.value=id;el('ai-context-title').textContent=config.title;el('ai-history-link').hidden=true;log.replaceChildren();if(!panel.hidden)open();
 }
 if(sceneSelect){sceneSelect.onchange=()=>switchScene(sceneSelect.value);window.addEventListener('hashchange',()=>switchScene(location.hash.slice(1)));switchScene(location.hash.slice(1)||'s01');}
+window.addEventListener('guided-checkpoint',event=>switchScene(event.detail));
+if(initial.scenes&&document.getElementById('guided-form')?.dataset.gate)switchScene(document.getElementById('guided-form').dataset.gate);
 restore();
 })();

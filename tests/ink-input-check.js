@@ -1,8 +1,8 @@
 load('mathsite/static/ink-input.js');
 function assert(condition,message){if(!condition)throw Error(message);}
 class Target{
- constructor(){this.listeners={};this.captured=new Set();this.failCapture=false;}
- addEventListener(type,fn){(this.listeners[type]||=[]).push(fn);}
+ constructor(){this.listeners={};this.listenerOptions={};this.captured=new Set();this.failCapture=false;}
+ addEventListener(type,fn,options){(this.listeners[type]||=[]).push(fn);this.listenerOptions[type]=options;}
  removeEventListener(type,fn){this.listeners[type]=(this.listeners[type]||[]).filter(f=>f!==fn);}
  dispatch(type,data={}){const event={type,pointerId:1,pointerType:'pen',button:0,buttons:1,clientX:10,clientY:20,width:1,height:1,cancelable:true,preventDefault(){this.prevented=true;},...data};for(const fn of this.listeners[type]||[])fn(event);return event;}
  setPointerCapture(id){if(this.failCapture)throw Error('NotFoundError');this.captured.add(id);}
@@ -71,6 +71,27 @@ for(const interruption of ['pointercancel','blur','pagehide','visibilitychange']
  assert(s.strokes.length===1&&s.strokes[0].length===2,'interruption preserves partial stroke without fake final coordinates');
  s.canvas.dispatch('pointerdown');s.win.dispatch('pointerup',{buttons:0});
  assert(s.strokes.length===2,'writing resumes after '+interruption);
+}
+// Safari's parallel touch stream must be cancelled locally to keep Scribble from
+// intercepting re-contact, but must never create a second copy of the pen stroke.
+{
+ const s=setup();
+ assert(s.canvas.listenerOptions.touchmove.passive===false&&s.canvas.listenerOptions.touchmove.capture===true,'canvas touch guard can cancel native gestures');
+ assert(!s.canvas.listeners.touchstart&&!s.win.listeners.touchmove&&!s.doc.listeners.touchmove,'do not cancel touchstart or page-wide touch scrolling');
+ for(let stroke=0;stroke<30;stroke++){
+  s.canvas.dispatch('pointerdown');
+  assert(!s.canvas.dispatch('touchstart').prevented,'leave native touchstart alone');
+  for(let step=0;step<3;step++){
+   assert(s.canvas.dispatch('touchmove').prevented,'canvas touchmove blocks Scribble interception');
+   s.win.dispatch('pointermove',{clientX:20+step*10});
+  }
+  s.win.dispatch('pointerup',{buttons:0,clientX:60});
+  s.canvas.dispatch('touchend');s.canvas.dispatch('lostpointercapture');
+  assert(!s.active&&s.strokes.length===stroke+1,'each lift and re-contact yields exactly one stroke');
+ }
+ assert(s.strokes.every(stroke=>stroke.length===5),'repeated strokes keep every sample');
+ assert(!s.canvas.dispatch('touchmove',{cancelable:false}).prevented,'noncancelable events do not throw');
+ s.session.dispose();assert(!s.canvas.dispatch('touchmove').prevented,'dispose removes touch guard');
 }
 for(const pointerType of ['pen','mouse']){
  const s=setup();s.canvas.dispatch('pointerdown',{pointerType});

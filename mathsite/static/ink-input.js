@@ -50,6 +50,12 @@ function attach(options){
   }
  }
  listen(canvas,'pointerdown',down);
+ // On iPad, touch-action and pointer preventDefault alone may not stop Scribble
+ // from swallowing the next Pencil contact. Cancel the native touchmove on this
+ // canvas only; leave touchstart alone (cancelling it can block input in WebKit).
+ // Pointer Events remain the sole source of strokes, so there is no double ink.
+ // https://github.com/flutter/flutter/issues/172865
+ listen(canvas,'touchmove',e=>{if(options.enabled())prevent(e);},{capture:true});
  // Capture loss is not a pen lift. Window listeners keep receiving moves/up.
  // Do not recapture on loss: another element may have intentionally taken capture.
  listen(windowTarget,'pointermove',move,{capture:true});

@@ -117,10 +117,11 @@ def test_media_range_and_path_allowlist(app):
     assert c.get('/vendor/katex/../../mathsite/content.py').status_code==404
 
 def test_question_bank_and_report_download(app):
-    assert len(QUESTIONS)==26 and len(BY_ID)==26
-    for key in SKILLS: assert len([q for q in QUESTIONS if q['skill']==key])==2
+    assert len(QUESTIONS)==29 and len(BY_ID)==29
+    for key in SKILLS: assert len([q for q in QUESTIONS if q['skill']==key and q.get('type')!='handwriting'])==2
     for q in QUESTIONS:
-        assert q['correct'] in [o['id'] for o in q['options']] and q['points']>0
+        assert q['points']>0
+        if q.get('type')!='handwriting': assert q['correct'] in [o['id'] for o in q['options']]
     c=app.test_client();register(c)
     for page in ['/','/chapters/pythagorean','/practice','/report','/learn/s01','/geometry']:
         assert c.get(page).status_code==200

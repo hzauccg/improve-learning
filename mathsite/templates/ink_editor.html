@@ -1,0 +1,25 @@
+<section class="ink-editor" id="ink-editor" aria-label="手写答题纸">
+  <div class="ink-heading"><div><strong>手写答题纸</strong><small>题图已锁定 · 笔迹与文字一起保存</small></div><button type="button" data-ink="expand" aria-pressed="false">展开答题纸 ↗</button></div>
+  <p class="ink-context">{{ q.prompt if q is defined else unit.question }}</p>
+  <div class="ink-toolbar" role="toolbar" aria-label="画笔工具">
+    <button type="button" data-tool="pen" aria-pressed="true">笔</button><button type="button" data-tool="line" aria-pressed="false">直线</button><button type="button" data-tool="eraser" aria-pressed="false">橡皮</button>
+    <button type="button" data-ink="undo" aria-label="撤销上一笔">撤销</button><button type="button" data-ink="redo" aria-label="重做上一笔">重做</button>
+    <label>颜色<select data-ink="color"><option value="#18344d">墨蓝</option><option value="#2563b8">蓝色</option><option value="#b34058">红色</option></select></label>
+    <label>粗细<select data-ink="width"><option value="2">细</option><option value="3.5" selected>中</option><option value="6">粗</option></select></label>
+    <label>输入<select data-ink="mode"><option value="pen">笔写，手指移动</option><option value="all">手指也可书写</option></select></label>
+    <label class="ink-check"><input type="checkbox" data-ink="grid" checked>方格</label>
+    <button type="button" data-ink="zoom-in" aria-label="放大答题纸">＋</button><button type="button" data-ink="zoom-out" aria-label="缩小答题纸">－</button><button type="button" data-ink="reset">复位</button>
+    <button type="button" data-ink="clear">清空笔迹</button>
+  </div>
+  <div class="ink-paper"><canvas id="ink-canvas" width="1000" height="720" aria-label="可用 Apple Pencil、鼠标或手指书写的答题纸。不能手写时可在文字框作答。"></canvas></div>
+  <div class="ink-footer"><span id="ink-status" role="status" aria-live="polite">正在恢复草稿…</span><button type="button" data-ink="sync">立即保存</button><button type="button" data-ink="backup">下载本机备份</button><label class="ink-import">导入备份<input type="file" data-ink="import" accept="application/json,.json"></label></div>
+  <div id="ink-conflict" class="notice" hidden><p id="ink-conflict-message">另一窗口或设备有更新，本机笔迹已保留。请先下载备份，再选择继续使用哪个版本。</p><button type="button" data-ink="use-local">保留本机版本并同步</button> <button type="button" data-ink="use-server">载入服务器版本</button></div>
+  <p class="fine ink-help">笔写模式下，手指移动画布；双指缩放。画布外可正常滚动页面。支持撤销清空。断网后先留本机草稿，联网后同步；正式提交需联网。</p>
+  <noscript><p class="notice">手写需要启用 JavaScript；仍可用文字框作答。</p></noscript>
+</section>
+<input type="hidden" name="ink_document" id="ink-document" value="{{ ink_config.document|tojson|forceescape }}" form="{{ ink_form_id }}">
+<input type="hidden" name="ink_token" id="ink-token" form="{{ ink_form_id }}">
+<input type="hidden" name="ink_version" id="ink-version" value="{{ ink_config.version }}" form="{{ ink_form_id }}">
+<script id="ink-config" type="application/json">{{ ink_config|tojson }}</script>
+<script defer src="{{ url_for('static',filename='ink-model.js') }}"></script>
+<script defer src="{{ url_for('static',filename='ink.js') }}"></script>

@@ -1,1 +1,31 @@
-{% extends 'base.html' %}{% block content %}<div class="question-layout"><div class="page-heading"><a class="back-link" href="{{ url_for('practice') }}">← 返回练习</a><span class="badge">第 {{ index+1 }} / {{ count }} 题</span></div><div class="progress-track"><span style="width:{{ (100*index/count)|round }}%"></span></div><section class="card question-card"><div class="pills"><span class="tag blue">{{ levels[q.level] }}</span><span class="tag neutral">{{ skill_names[q.skill][0] }} · {{ q.points }} 分</span></div><h1>{{ q.title }}</h1><div class="prompt">{{ q.prompt }}</div><form method="post" id="answer-form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="question_id" value="{{ q.id }}"><fieldset><legend>选择你的判断</legend>{% for o in q.options %}<label class="option"><input type="radio" name="response" value="{{ o.id }}" required><span class="option-letter">{{ 'ABCD'[loop.index0] }}</span><span>{{ o.text }}</span></label>{% endfor %}<label class="option unsure"><input type="radio" name="response" value="unsure" required><span>我暂时还不会</span></label></fieldset><label>写一步关键理由 <span class="optional">（可选，帮助定位卡点）</span><textarea name="reasoning" maxlength="10000" rows="3" placeholder="为什么能使用定理？哪条边是斜边？也可以写你卡住的位置。"></textarea></label><div class="grid two"><label>这次有多确定<select name="confidence"><option value="unknown">未记录</option><option value="high">比较确定</option><option value="medium">有一点犹豫</option><option value="low">主要在猜测</option></select></label><label>完成时的帮助情况<select name="help"><option value="unknown">未记录</option><option value="independent">独立完成，未查提示或答案</option><option value="assisted">查过讲义 / 得到帮助</option></select></label></div><button class="button full">提交并查看反馈 →</button></form><form method="post" class="hint-form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="question_id" value="{{ q.id }}"><button class="text-button" name="action" value="hint">{{ '提示已记录' if hint else '需要一点提示' }}</button></form>{% if hint %}<div class="hint">{{ q.hint }}</div>{% endif %}<p class="fine">本题核对客观结果；解题过程保留供后续评阅，不以关键词判断思路。</p></section></div>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="question-layout ink-layout">
+  <div class="page-heading"><a class="back-link" href="{{ url_for('practice') }}">← 返回练习</a><span class="badge">第 {{ index+1 }} / {{ count }} 题</span></div>
+  <div class="progress-track"><span style="width:{{ (100*index/count)|round }}%"></span></div>
+  <div class="writing-grid">
+    <section class="card question-card">
+      <div class="pills"><span class="tag blue">{{ levels[q.level] }}</span><span class="tag neutral">{{ skill_names[q.skill][0] }} · {{ '手写待评阅' if q.type=='handwriting' else (q.points|string)+' 分' }}</span></div>
+      <h1>{{ q.title }}</h1><div class="prompt">{{ q.prompt }}</div>
+      <form method="post" id="answer-form">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="question_id" value="{{ q.id }}">
+        <fieldset><legend>{{ '留下你的思考过程' if q.type=='handwriting' else '选择你的判断' }}</legend>
+        {% if q.type=='handwriting' %}
+          <label class="option"><input type="radio" name="response" value="written" checked><span>用手写或文字说明作答</span></label>
+        {% else %}
+          {% for o in q.options %}<label class="option"><input type="radio" name="response" value="{{ o.id }}" required><span class="option-letter">{{ 'ABCD'[loop.index0] }}</span><span>{{ o.text }}</span></label>{% endfor %}
+        {% endif %}
+          <label class="option unsure"><input type="radio" name="response" value="unsure" required><span>我暂时还不会</span></label>
+        </fieldset>
+        <label>文字说明 <span class="optional">（也可直接写在答题纸上）</span><textarea name="reasoning" maxlength="10000" rows="3" placeholder="为什么这样列式、画线？也可以记录你卡住的位置。"></textarea></label>
+        <div class="grid two"><label>这次有多确定<select name="confidence"><option value="unknown">未记录</option><option value="high">比较确定</option><option value="medium">有一点犹豫</option><option value="low">主要在猜测</option></select></label><label>帮助情况<select name="help"><option value="unknown">未记录</option><option value="independent">独立完成，未查提示或答案</option><option value="assisted">查过讲义 / 得到帮助</option></select></label></div>
+        <button class="button full">{{ '提交原稿并查看参考推导' if q.type=='handwriting' else '提交答案与笔迹，查看反馈' }} →</button>
+      </form>
+      <form method="post" class="hint-form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="question_id" value="{{ q.id }}"><button class="text-button" name="action" value="hint">{{ '提示已记录' if hint else '需要一点提示' }}</button></form>
+      {% if hint %}<div class="hint">{{ q.hint }}</div>{% endif %}
+      <p class="fine">笔迹、底图与文字一起保存。手写过程待评阅，不以字迹工整、图形比例或关键词自动判分。首次原稿会保留，订正另存新版本。</p>
+    </section>
+    {% set ink_form_id='answer-form' %}{% include 'ink_editor.html' %}
+  </div>
+</div>
+{% endblock %}

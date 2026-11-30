@@ -1,0 +1,106 @@
+"""Validated vector ink, immutable snapshots and additive SQLite workspaces."""
+import json
+import math
+import re
+import xml.etree.ElementTree as ET
+from flask import abort
+
+WIDTH, HEIGHT = 1000, 720
+COLORS = {'#18344d', '#2563b8', '#b34058'}
+
+def board(kind='blank'):
+    elements=[]
+    def line(points): elements.append({'type':'path','points':points})
+    def label(x,y,text): elements.append({'type':'text','x':x,'y':y,'text':text})
+    if kind=='triangle':
+        line([[180,120],[180,370],[780,370],[180,120]])
+        line([[180,350],[200,350],[200,370]])
+        for x,y,t in [(152,106,'A'),(152,400,'B'),(790,400,'C'),(135,250,'5'),(465,405,'12')]: label(x,y,t)
+    elif kind=='proof':
+        line([[270,70],[670,70],[670,470],[270,470],[270,70]])
+        label(428,45,'a + b');label(700,280,'a + b')
+    elif kind=='auxiliary':
+        line([[200,100],[800,350],[200,350],[320,260],[200,100]])
+        line([[311.6,248.8],[300.4,257.2],[308.8,268.4]])
+        for x,y,t in [(174,85,'A'),(818,360,'B'),(170,377,'C'),(340,263,'D'),(500,205,'13'),(490,380,'12'),(270,174,'4'),(262,323,'3')]: label(x,y,t)
+    return {'id':kind+'-v1','width':WIDTH,'height':HEIGHT,'elements':elements}
+
+def empty_doc():
+    return {'schema':1,'width':WIDTH,'height':HEIGHT,'grid':True,'strokes':[]}
+
+def validate_doc(value):
+    if isinstance(value,str):
+        if len(value)>1500000: abort(413)
+        try: value=json.loads(value)
+        except (ValueError,TypeError): abort(400,description='无法读取笔迹，请先保存本机备份。')
+    if not isinstance(value,dict) or value.get('schema')!=1 or value.get('width')!=WIDTH or value.get('height')!=HEIGHT:
+        abort(400,description='笔迹格式或画布版本不匹配。')
+    strokes=value.get('strokes')
+    if not isinstance(strokes,list) or len(strokes)>1500: abort(400,description='笔迹过多，请分步提交。')
+    clean=[];count=0;ids=set()
+    for stroke in strokes:
+        if not isinstance(stroke,dict): abort(400)
+        id=stroke.get('id');color=stroke.get('color');width=stroke.get('width');points=stroke.get('points');kind=stroke.get('tool')
+        if not isinstance(id,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}',id) or id in ids or not isinstance(color,str) or color not in COLORS or kind not in ('pen','line'):
+            abort(400,description='笔迹包含无效的画笔参数。')
+        ids.add(id)
+        if isinstance(width,bool) or not isinstance(width,(int,float)) or not math.isfinite(width) or not 1<=width<=12: abort(400)
+        if not isinstance(points,list) or not 1<=len(points)<=12000 or (kind=='line' and len(points)!=2): abort(400)
+        count+=len(points)
+        if count>40000: abort(413,description='本页笔迹较多，请先下载备份后分步整理。')
+        for point in points:
+            if not isinstance(point,list) or len(point)!=3 or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in point): abort(400)
+            if not (0<=point[0]<=WIDTH and 0<=point[1]<=HEIGHT and 0<=point[2]<=1): abort(400)
+        clean.append({'id':id,'color':color,'width':width,'tool':kind,'points':points})
+    return {'schema':1,'width':WIDTH,'height':HEIGHT,'grid':value.get('grid') is True,'strokes':clean}
+
+def validate_fields(fields):
+    if not isinstance(fields,dict): abort(400)
+    allowed={'reasoning','answer','response','confidence','help','uncertain','note'}
+    result={}
+    for key,value in fields.items():
+        if key not in allowed or not isinstance(value,str) or len(value)>10000: abort(400)
+        result[key]=value
+    return result
+
+def svg_snapshot(doc, background):
+    # Only validated numeric paths and server-authored labels enter SVG; no submitted XML.
+    root=ET.Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 {WIDTH} {HEIGHT}','width':str(WIDTH),'height':str(HEIGHT)})
+    ET.SubElement(root,'rect',{'width':'1000','height':'720','fill':'#fffef9'})
+    if doc['grid']:
+        path=' '.join([f'M{x} 0V720' for x in range(0,1001,25)]+[f'M0 {y}H1000' for y in range(0,721,25)])
+        ET.SubElement(root,'path',{'d':path,'stroke':'#e5edf2','stroke-width':'1','fill':'none'})
+    for item in background['elements']:
+        if item['type']=='path':
+            ET.SubElement(root,'polyline',{'points':' '.join(f'{p[0]},{p[1]}' for p in item['points']),'fill':'none','stroke':'#8b9aaa','stroke-width':'3'})
+        else:
+            el=ET.SubElement(root,'text',{'x':str(item['x']),'y':str(item['y']),'fill':'#61758a','font-size':'25','font-family':'sans-serif'});el.text=item['text']
+    for s in doc['strokes']:
+        pts=s['points']
+        if len(pts)==1:
+            ET.SubElement(root,'circle',{'cx':str(pts[0][0]),'cy':str(pts[0][1]),'r':str(s['width']/2),'fill':s['color']})
+        else:
+            ET.SubElement(root,'polyline',{'points':' '.join(f'{p[0]},{p[1]}' for p in pts),'fill':'none','stroke':s['color'],'stroke-width':str(s['width']),'stroke-linecap':'round','stroke-linejoin':'round'})
+    return ET.tostring(root,encoding='unicode')
+
+def workspace(db,user_id,context,snapshot,background,seed=None):
+    db.execute('INSERT OR IGNORE INTO ink_workspaces(user_id,context,question_snapshot,background,draft_document,draft_fields) VALUES(?,?,?,?,?,?)',
+        (user_id,context,json.dumps(snapshot,ensure_ascii=False),json.dumps(background,ensure_ascii=False),json.dumps(seed or empty_doc()),'{}'))
+    db.commit()
+    return db.execute('SELECT * FROM ink_workspaces WHERE user_id=? AND context=?',(user_id,context)).fetchone()
+
+def state(row):
+    return {'id':row['id'],'version':row['version'],'document':json.loads(row['draft_document']),'fields':json.loads(row['draft_fields']),'updated_at':row['updated_at']}
+
+def save_snapshot(db,user_id,ws,doc,fields,token,answer_id=None,lesson_id=None,parent_id=None):
+    if not isinstance(token,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{16,80}',token): abort(400,description='提交标识无效，请刷新后重试。')
+    old=db.execute('SELECT * FROM ink_submissions WHERE user_id=? AND token=?',(user_id,token)).fetchone()
+    if old:
+        if old['workspace_id']!=ws['id'] or old['answer_id']!=answer_id or old['lesson_answer_id']!=lesson_id or old['parent_id']!=parent_id: abort(409,description='提交标识已用于另一份作答。')
+        if json.loads(old['document'])!=doc or json.loads(old['fields'])!=fields: abort(409,description='这次提交已经保存，请另存新的订正版本。')
+        return old['id']
+    cur=db.execute('INSERT INTO ink_submissions(user_id,workspace_id,answer_id,lesson_answer_id,parent_id,token,document,fields,question_snapshot,background,snapshot_svg) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+        (user_id,ws['id'],answer_id,lesson_id,parent_id,token,json.dumps(doc),json.dumps(fields,ensure_ascii=False),ws['question_snapshot'],ws['background'],svg_snapshot(doc,json.loads(ws['background']))))
+    changed=db.execute('UPDATE ink_workspaces SET draft_document=?,draft_fields=?,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND version=?',(json.dumps(doc),json.dumps(fields,ensure_ascii=False),ws['id'],ws['version']))
+    if not changed.rowcount: abort(409,description='提交期间另一设备更新了草稿，请核对版本后重试。')
+    return cur.lastrowid

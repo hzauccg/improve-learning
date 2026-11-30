@@ -2,8 +2,11 @@
 from .content import SKILLS
 
 def summarize(rows):
-    latest, counts = {}, {}
+    latest, counts, pending = {}, {}, []
     for row in rows:
+        if dict(row).get('grading_status')=='pending':
+            pending.append(dict(row))
+            continue
         qid = row['question_id']
         counts[qid] = counts.get(qid, 0) + 1
         latest[qid] = dict(row, repeated=counts[qid] > 1)
@@ -16,7 +19,11 @@ def summarize(rows):
         assisted = [a for a in samples if a['correct'] and (a['help']=='assisted' or a['hint_used'])]
         points = sum(a['points'] for a in samples)
         possible = sum(a['max_points'] for a in samples)
-        if not samples:
+        pending_samples=[a for a in pending if a['skill']==key]
+        if not samples and pending_samples:
+            status, tone, priority = '手写证据待评阅', 'neutral', 3
+            evidence = f'已提交 {len(pending_samples)} 份手写作答，尚未判断正确性；不按错误处理。'
+        elif not samples:
             status, tone, priority = '尚未测到', 'neutral', 3
             evidence = '没有独立练习记录，不能判断是否存在知识盲点。'
         elif len(wrong) >= 2:
@@ -45,6 +52,6 @@ def summarize(rows):
             percent=round(100*points/possible) if possible else None, samples=samples))
     total = sum(a['max_points'] for a in latest.values())
     earned = sum(a['points'] for a in latest.values())
-    return dict(skills=skills, priorities=sorted(skills,key=lambda x:x['priority'])[:3],
-        total_answers=len(rows), unique_questions=len(latest), tested_skills=sum(bool(s['tested']) for s in skills),
+    return dict(skills=skills, priorities=sorted(skills,key=lambda x:x['priority'])[:3],pending=pending,
+        total_answers=len(rows), unique_questions=len({r['question_id'] for r in rows}), tested_skills=sum(bool(s['tested']) for s in skills),
         earned=earned,possible=total,percent=round(100*earned/total) if total else None)

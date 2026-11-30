@@ -1,0 +1,6 @@
+{% if ink_versions %}
+<section class="ink-history"><h3>原稿与订正记录</h3><p class="fine">首次提交与每次订正各自保存；订正不改写首次答案或客观题分数。</p>
+{% for v in ink_versions %}<details class="version" {% if loop.last %}open{% endif %}><summary>{{ '订正版本' if v.parent_id else '提交原稿' }} · {{ v.created_at }} UTC</summary>
+{% if v.has_ink %}<img class="ink-preview" src="{{ url_for('ink_image',id=v.id) }}" alt="已保存的手写作答原稿" loading="lazy">{% else %}<p class="fine">此版本没有手写笔迹，可在订正时补充。</p>{% endif %}
+<div class="actions"><a href="{{ url_for('ink_revise',id=v.id) }}">在这一版上订正 →</a><a href="{{ url_for('ink_download',id=v.id) }}">下载笔迹与题图备份</a></div>
+</details>{% endfor %}</section>{% endif %}

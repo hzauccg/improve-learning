@@ -1,1 +1,12 @@
-{% extends 'base.html' %}{% block content %}<div class="question-layout"><section class="card question-card"><span class="tag {{ 'good' if answer.correct else 'warning' }}">{{ '本次结果正确' if answer.correct else '这一处值得再想一想' }}</span><h1>{{ q.title }}</h1><p>{{ q.prompt }}</p><div class="answer-comparison"><div><span class="fine">你的选择</span><p>{{ selected }}</p></div><div><span class="fine">参考结果</span><p>{{ q.options[q.correct|int].text }}</p></div></div><h3>解题依据</h3><p>{{ q.explanation }}</p>{% if answer.reasoning %}<h3>你保留的关键步骤</h3><blockquote>{{ answer.reasoning }}</blockquote>{% endif %}<div class="notice">{% if answer.hint_used or answer.help=='assisted' %}本次借助提示或帮助完成，下一步用没见过的题独立核对。{% elif answer.correct %}这道题的客观结果正确。选择正确不等于推理一定成立，试着用自己的话解释关键条件。{% else %}目前只能确认结果有误，尚不能确定错误原因。先检查下面这一环，再看能否独立修正。{% endif %}<p>{{ advice[2] }}</p></div><p class="fine">本题 {{ answer.points }}/{{ answer.max_points }} 分。步骤尚未自动评阅；这些分数只描述本次客观题结果。</p><div class="actions"><a class="button" href="{{ url_for('question',id=answer.session_id) }}">继续 / 查看本轮结果 →</a><a href="{{ url_for('learn',unit_id=advice[1]) }}">回看对应讲解 ↗</a></div></section></div>{% endblock %}
+{% extends 'base.html' %}{% block content %}
+<div class="question-layout"><section class="card question-card">
+<span class="tag {{ 'blue' if answer.grading_status=='pending' else 'good' if answer.correct else 'warning' }}">{{ '手写原稿已保存 · 待评阅' if answer.grading_status=='pending' else '本次结果正确' if answer.correct else '这一处值得再想一想' }}</span>
+<h1>{{ q.title }}</h1><p>{{ q.prompt }}</p>
+{% if answer.grading_status!='pending' %}<div class="answer-comparison"><div><span class="fine">你的选择</span><p>{{ selected }}</p></div><div><span class="fine">参考结果</span><p>{{ q.options[q.correct|int].text }}</p></div></div>{% endif %}
+{% include 'ink_versions.html' %}
+<details {% if answer.grading_status!='pending' %}open{% endif %}><summary>对照参考推导</summary><p>{{ q.explanation }}</p></details>
+{% if answer.reasoning %}<h3>你保留的文字说明</h3><blockquote>{{ answer.reasoning }}</blockquote>{% endif %}
+<div class="notice">{% if answer.grading_status=='pending' %}这是一份手写推理证据，还没有评阅，不计入客观题得分率，也不会因等待评阅而被标为错误。对照参考推导后，可以订正并说明变化。{% elif answer.hint_used or answer.help=='assisted' %}本次借助提示或帮助完成，下一步用没见过的题独立核对。{% elif answer.correct %}这道题的客观结果正确。选择正确不等于推理一定成立，试着用自己的话解释关键条件。{% else %}目前只能确认结果有误，尚不能确定错误原因。先检查下面这一环，再看能否独立修正。{% endif %}<p>{{ advice[2] }}</p></div>
+{% if answer.grading_status!='pending' %}<p class="fine">本题 {{ answer.points }}/{{ answer.max_points }} 分。手写与文字步骤尚未自动评阅；这些分数只描述本次客观题结果。</p>{% endif %}
+<div class="actions"><a class="button" href="{{ url_for('question',id=answer.session_id) }}">继续 / 查看本轮结果 →</a><a href="{{ url_for('learn',unit_id=advice[1]) }}">回看对应讲解 ↗</a></div>
+</section></div>{% endblock %}

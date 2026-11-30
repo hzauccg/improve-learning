@@ -13,6 +13,6 @@ if(window.katex){
  }
 }
 const video=document.getElementById('lesson-video'),checkpoint=document.getElementById('checkpoint'),waiting=document.getElementById('question-waiting');
-function reveal(){if(checkpoint){checkpoint.hidden=false;if(waiting)waiting.hidden=true;checkpoint.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});}}
+function reveal(){document.querySelector('.learn-grid')?.classList.add('writing-active');if(checkpoint){checkpoint.hidden=false;if(waiting)waiting.hidden=true;checkpoint.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});}}
 if(video&&waiting)video.addEventListener('ended',reveal);
 document.getElementById('show-question')?.addEventListener('click',reveal);

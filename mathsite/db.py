@@ -38,6 +38,26 @@ CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY, applie
 INSERT OR IGNORE INTO schema_migrations(version) VALUES(1);
 '''
 
+INK_SCHEMA = '''
+CREATE TABLE IF NOT EXISTS ink_workspaces (
+ id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), context TEXT NOT NULL,
+ question_snapshot TEXT NOT NULL, background TEXT NOT NULL,
+ draft_document TEXT NOT NULL, draft_fields TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 0,
+ updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(user_id,context)
+);
+CREATE TABLE IF NOT EXISTS ink_submissions (
+ id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
+ workspace_id INTEGER NOT NULL REFERENCES ink_workspaces(id),
+ answer_id INTEGER REFERENCES answers(id), lesson_answer_id INTEGER REFERENCES lesson_answers(id),
+ parent_id INTEGER REFERENCES ink_submissions(id), token TEXT NOT NULL,
+ document TEXT NOT NULL, fields TEXT NOT NULL, question_snapshot TEXT NOT NULL,
+ background TEXT NOT NULL, snapshot_svg TEXT NOT NULL,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(user_id,token)
+);
+CREATE INDEX IF NOT EXISTS ink_owner ON ink_submissions(user_id,id);
+CREATE INDEX IF NOT EXISTS ink_answer ON ink_submissions(answer_id);
+'''
+
 def connect(path):
     db = sqlite3.connect(str(path), timeout=15)
     db.row_factory = sqlite3.Row
@@ -50,6 +70,13 @@ def init_db(path):
     db = connect(path)
     db.execute('PRAGMA journal_mode=WAL')
     db.executescript(SCHEMA)
+    # Additive migration: existing accounts and submissions are never rebuilt.
+    with db:
+        if 'grading_status' not in {r['name'] for r in db.execute('PRAGMA table_info(answers)')}:
+            db.execute("ALTER TABLE answers ADD COLUMN grading_status TEXT NOT NULL DEFAULT 'graded'")
+    db.executescript(INK_SCHEMA)
+    with db:
+        db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(2)')
     db.close()
 
 def get_db():

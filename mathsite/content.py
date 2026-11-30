@@ -72,5 +72,22 @@ add('P25','synthesis',3,'先求公共边，再判角','凹四边形 ABCD 中，D
     'ADC 有直角，可由定理求 AC=5。再用 5²+12²=13²，由逆定理判定 ACB 在 C 处直角。','定理与逆定理的出发条件分别是什么？')
 add('P26','synthesis',3,'凹进去的面积','上题中大三角形 ABC 的面积为 30，小三角形 ADC 的面积为 6，D 在三角形 ABC 内。凹四边形 ABCD 的面积为？',['36','24','30','6'],1,
     '凹进去的小三角形不属于四边形内部，应从大三角形中去掉：30−6=24。','画出四边形边界，判断小三角形是缺口还是新增区域。')
+QUESTIONS.extend([
+    dict(id='H01',version=1,type='handwriting',board='triangle',skill='direct',level=1,points=5,
+         title='画出关系，再求斜边',
+         prompt='图中 ∠B=90°，AB=5，BC=12。请在图上标出斜边，写出平方关系，并求 AC。可以在图下方列计算步骤。',
+         options=[],correct=None,hint='先找直角 B 的对边，把未知边平方单独写在等式一侧。',
+         explanation='斜边是 AC。由勾股定理，AC²=AB²+BC²=25+144=169，AC=13。核对斜边角色、列式和取正平方根三步。'),
+    dict(id='H02',version=1,type='handwriting',board='proof',skill='proof',level=3,points=7,
+         title='亲手重建面积证明',
+         prompt='在边长为 a+b 的正方形底图中，画出四个全等直角三角形（直角边 a、b，斜边 c）的拼图。说明中央图形为何是正方形，再写出两种面积表达式，推导勾股定理。示意图不要求精确比例。',
+         options=[],correct=None,hint='让四个三角形的直角位于大正方形四角。中央每个角与两个互余锐角组成平角。',
+         explanation='中央四边均为 c，每角等于 180° 减去两个锐角之和，故为 90°。两种面积表达式：(a+b)²=4×ab/2+c²。展开并同时减去 2ab，得到 a²+b²=c²。图形与理由需要一起核对。'),
+    dict(id='H03',version=1,type='handwriting',board='auxiliary',skill='synthesis',level=3,points=7,
+         title='一条辅助线，让推理接起来',
+         prompt='凹四边形 ABCD 中，D 在三角形 ABC 内，AD=4，CD=3，AD⊥CD，AB=13，BC=12。请在底图上画一条有用的辅助线，标记由推理得到的关系，并求凹四边形面积。说明每一步使用定理还是逆定理。',
+         options=[],correct=None,hint='哪一条线能同时把 3、4 联系起来，又能与 12、13 组成另一个三角形？',
+         explanation='连接 AC。在直角三角形 ADC 中，由定理得 AC=5；再由 5²+12²=13²，用逆定理判定 ∠ACB=90°。所求面积为 5×12/2−3×4/2=24。底图为示意，判断依据是条件和推理。'),
+])
 BY_ID = {q['id']:q for q in QUESTIONS}
 LEVELS = {1:'基础辨认',2:'关系应用',3:'推理与迁移'}

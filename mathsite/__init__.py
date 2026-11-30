@@ -3,6 +3,7 @@ import json
 import os
 import re
 import secrets
+import base64
 import sqlite3
 from datetime import timedelta
 from functools import wraps
@@ -12,6 +13,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from .db import init_db, get_db, close_db
 from .content import QUESTIONS, BY_ID, SKILLS, LEVELS
 from .analysis import summarize
+from . import ink
 
 ROOT = Path(__file__).resolve().parents[1]
 LESSON = ROOT / 'docs/初中数学/lessons/pythagorean'
@@ -20,7 +22,7 @@ def create_app(config=None):
     app = Flask(__name__)
     data = Path(os.environ.get('MATH_DATA_DIR', ROOT/'var')).expanduser()
     app.config.update(DATABASE=str(data/'learning.sqlite3'), MEDIA_DIR=os.environ.get('MATH_MEDIA_DIR', str(LESSON/'media/videos')),
-        SECRET_KEY=os.environ.get('MATH_SECRET_KEY'), MAX_CONTENT_LENGTH=256*1024,
+        SECRET_KEY=os.environ.get('MATH_SECRET_KEY'), MAX_CONTENT_LENGTH=6*1024*1024, MAX_FORM_MEMORY_SIZE=3*1024*1024,
         SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax',
         SESSION_COOKIE_SECURE=os.environ.get('MATH_HTTPS')=='1', PERMANENT_SESSION_LIFETIME=timedelta(days=7))
     if config:
@@ -48,7 +50,7 @@ def create_app(config=None):
         if 'csrf' not in session:
             session['csrf'] = secrets.token_hex(24)
         if request.method == 'POST':
-            token=request.form.get('csrf','')
+            token=request.headers.get('X-CSRF-Token','') if request.is_json else request.form.get('csrf','')
             if not hmac.compare_digest(token.encode(), session['csrf'].encode()):
                 abort(400, description='页面已过期或请求校验失败，请刷新后再提交。')
 
@@ -69,6 +71,8 @@ def create_app(config=None):
         @wraps(fn)
         def inner(*args,**kwargs):
             if not g.user:
+                if request.path.startswith('/ink/') and request.is_json:
+                    return jsonify(error='登录已过期，请重新登录后回到本题同步本机草稿。'),401
                 return redirect(url_for('login'))
             return fn(*args,**kwargs)
         return inner
@@ -86,6 +90,28 @@ def create_app(config=None):
 
     def all_answers():
         return get_db().execute('SELECT * FROM answers WHERE user_id=? ORDER BY id',(g.user['id'],)).fetchall()
+
+    def ink_workspace(context,snapshot,kind='blank',seed=None):
+        return ink.workspace(get_db(),g.user['id'],context,snapshot,kind if isinstance(kind,dict) else ink.board(kind),seed)
+
+    def ink_config(ws):
+        return dict(ink.state(ws), user_id=g.user['id'], background=json.loads(ws['background']),
+            url=url_for('ink_draft',id=ws['id']),csrf=session['csrf'],context=ws['context'])
+
+    def submitted_ink(ws):
+        expected=request.form.get('ink_version')
+        if expected is not None and expected!=str(ws['version']):
+            retry=get_db().execute('SELECT 1 FROM ink_submissions WHERE user_id=? AND workspace_id=? AND token=?',(g.user['id'],ws['id'],request.form.get('ink_token',''))).fetchone()
+            if not retry: abort(409,description='草稿版本已更新，请核对另一设备的修改后再提交。')
+        raw=request.form.get('ink_document')
+        if raw is None:
+            return ink.validate_doc(json.loads(ws['draft_document']))
+        return ink.validate_doc(raw)
+
+    def ink_versions(answer_id=None,lesson_id=None):
+        column,value=('answer_id',answer_id) if answer_id is not None else ('lesson_answer_id',lesson_id)
+        rows=get_db().execute(f'SELECT id,parent_id,created_at,document FROM ink_submissions WHERE user_id=? AND {column}=? ORDER BY id',(g.user['id'],value)).fetchall()
+        return [dict(row,has_ink=bool(json.loads(row['document'])['strokes'])) for row in rows]
 
     @app.get('/healthz')
     def health():
@@ -149,6 +175,7 @@ def create_app(config=None):
         unit=next((u for u in course['units'] if u['id']==unit_id),None)
         if not unit: abort(404)
         index=course['units'].index(unit)
+        ws=ink_workspace('lesson:'+fingerprint+':'+unit_id,{'id':unit_id,'title':unit['title'],'prompt':unit['question'],'course_fingerprint':fingerprint}, {'s02':'proof','s11':'auxiliary'}.get(unit_id,'blank'))
         previous=get_db().execute('SELECT * FROM lesson_answers WHERE user_id=? AND unit_id=? AND course_fingerprint=? ORDER BY id DESC LIMIT 1',(g.user['id'],unit_id,fingerprint)).fetchone()
         hint_key='lesson_hint_'+unit_id
         if request.method=='POST':
@@ -157,16 +184,24 @@ def create_app(config=None):
             else:
                 answer=request.form.get('answer','').strip()
                 uncertain=request.form.get('uncertain')=='yes'
-                if len(answer)>10000 or (not answer and not uncertain):
+                doc=submitted_ink(ws)
+                if len(answer)>10000 or (not answer and not uncertain and not doc['strokes']):
                     flash('请写下思路，或者勾选“暂时不会”。最多 10000 字。','error')
                 else:
                     with get_db() as db:
-                        db.execute('INSERT INTO lesson_answers(user_id,unit_id,course_fingerprint,question,answer,uncertain,hint_used) VALUES(?,?,?,?,?,?,?)',
-                            (g.user['id'],unit_id,fingerprint,unit['question'],answer,int(uncertain),int(bool(session.get(hint_key)))))
+                        token=request.form.get('ink_token') or secrets.token_hex(24)
+                        old=db.execute('SELECT id,workspace_id,document,fields FROM ink_submissions WHERE user_id=? AND token=?',(g.user['id'],token)).fetchone()
+                        if old and old['workspace_id']!=ws['id']: abort(409)
+                        if old and (json.loads(old['document'])!=doc or json.loads(old['fields'])!={'answer':answer,'uncertain':'yes' if uncertain else ''}): abort(409)
+                        if not old:
+                            lid=db.execute('INSERT INTO lesson_answers(user_id,unit_id,course_fingerprint,question,answer,uncertain,hint_used) VALUES(?,?,?,?,?,?,?)',
+                                (g.user['id'],unit_id,fingerprint,unit['question'],answer,int(uncertain),int(bool(session.get(hint_key))))).lastrowid
+                            ink.save_snapshot(db,g.user['id'],ws,doc,{'answer':answer,'uncertain':'yes' if uncertain else ''},token,lesson_id=lid)
                     return redirect(url_for('learn',unit_id=unit_id,phase='explanation'))
         phase='explanation' if request.args.get('phase')=='explanation' and previous else 'intro'
         clip=manifest['clips'][unit_id+'-'+phase]
         return render_template('learn.html',unit=unit,course=course,index=index,previous=previous,phase=phase,
+            ink_config=ink_config(ws),ink_versions=ink_versions(lesson_id=previous['id']) if previous else [],
             hint_used=session.get(hint_key,False),next_unit=course['units'][index+1]['id'] if index+1<len(course['units']) else None,
             clip_name=Path(clip['file']).name,media_exists=(Path(app.config['MEDIA_DIR'])/Path(clip['file']).name).is_file())
 
@@ -197,8 +232,8 @@ def create_app(config=None):
     def practice():
         if request.method=='POST':
             mode=request.form.get('mode','mixed')
-            if mode not in ('mixed','1','2','3') and mode not in SKILLS: abort(400)
-            candidates=[q for q in QUESTIONS if mode=='mixed' or str(q['level'])==mode or q['skill']==mode]
+            if mode not in ('mixed','handwriting','1','2','3') and mode not in SKILLS: abort(400)
+            candidates=[q for q in QUESTIONS if (q.get('type')=='handwriting')==(mode=='handwriting') and (mode in ('mixed','handwriting') or str(q['level'])==mode or q['skill']==mode)]
             counts={r['question_id']:r['n'] for r in get_db().execute('SELECT question_id,COUNT(*) n FROM answers WHERE user_id=? GROUP BY question_id',(g.user['id'],))}
             # Prefer unseen variants, then progress from simpler to harder tasks.
             candidates.sort(key=lambda q:(counts.get(q['id'],0),q['level'],q['id']))
@@ -216,6 +251,8 @@ def create_app(config=None):
         plan,answered,todo=progress(row)
         if not todo: return redirect(url_for('practice_result',id=id))
         q=BY_ID[todo[0]]
+        ws=ink_workspace('practice:'+id+':'+q['id'],q,q.get('board','blank'))
+        q=json.loads(ws['question_snapshot'])
         hint=get_db().execute('SELECT 1 FROM hints WHERE session_id=? AND question_id=?',(id,q['id'])).fetchone() is not None
         if request.method=='POST':
             posted=request.form.get('question_id')
@@ -227,19 +264,26 @@ def create_app(config=None):
                     db.execute('INSERT OR IGNORE INTO hints(session_id,question_id) VALUES(?,?)',(id,q['id']))
                 return redirect(url_for('question',id=id))
             response=request.form.get('response','')
+            written=q.get('type')=='handwriting'
+            if written and not response: response='written'
             reasoning=request.form.get('reasoning','').strip()
             confidence=request.form.get('confidence','unknown')
             help_=request.form.get('help','unknown')
-            if response not in {o['id'] for o in q['options']}|{'unsure'} or len(reasoning)>10000 or confidence not in ('high','medium','low','unknown') or help_ not in ('independent','assisted','unknown'):
+            if response not in {o['id'] for o in q['options']}|({'unsure','written'} if written else {'unsure'}) or len(reasoning)>10000 or confidence not in ('high','medium','low','unknown') or help_ not in ('independent','assisted','unknown'):
                 abort(400,description='答案格式不正确，请返回检查。')
+            doc=submitted_ink(ws)
+            if written and response!='unsure' and not reasoning and not doc['strokes']:
+                abort(400,description='请保留手写步骤、文字说明，或选择暂时不会。')
             correct=response==q['correct']
             with get_db() as db:
-                db.execute('INSERT OR IGNORE INTO answers(session_id,user_id,question_id,question_snapshot,skill,response,reasoning,confidence,help,hint_used,correct,points,max_points) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                    (id,g.user['id'],q['id'],json.dumps(q,ensure_ascii=False),q['skill'],response,reasoning,confidence,help_,int(hint),int(correct),q['points'] if correct else 0,q['points']))
+                cur=db.execute('INSERT OR IGNORE INTO answers(session_id,user_id,question_id,question_snapshot,skill,response,reasoning,confidence,help,hint_used,correct,points,max_points,grading_status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                    (id,g.user['id'],q['id'],json.dumps(q,ensure_ascii=False),q['skill'],response,reasoning,confidence,help_,int(hint),int(correct),q['points'] if correct else 0,q['points'],'pending' if written else 'graded'))
+                if cur.rowcount:
+                    ink.save_snapshot(db,g.user['id'],ws,doc,dict(response=response,reasoning=reasoning,confidence=confidence,help=help_),request.form.get('ink_token') or secrets.token_hex(24),answer_id=cur.lastrowid)
                 if len(answered)+1==len(plan):
                     db.execute('UPDATE practice_sessions SET completed_at=CURRENT_TIMESTAMP WHERE id=?',(id,))
             return redirect(url_for('feedback',id=id,qid=q['id']))
-        return render_template('question.html',q=q,practice=row,index=len(answered),count=len(plan),hint=hint)
+        return render_template('question.html',q=q,practice=row,index=len(answered),count=len(plan),hint=hint,ink_config=ink_config(ws))
 
     @app.get('/practice/<id>/feedback/<qid>')
     @login_required
@@ -248,24 +292,27 @@ def create_app(config=None):
         answer=get_db().execute('SELECT * FROM answers WHERE session_id=? AND question_id=? AND user_id=?',(id,qid,g.user['id'])).fetchone()
         if answer is None: abort(404)
         q=json.loads(answer['question_snapshot'])
-        return render_template('feedback.html',q=q,answer=answer,advice=SKILLS[q['skill']],selected=next((o['text'] for o in q['options'] if o['id']==answer['response']),'暂时不会'))
+        return render_template('feedback.html',q=q,answer=answer,advice=SKILLS[q['skill']],ink_versions=ink_versions(answer_id=answer['id']),selected=next((o['text'] for o in q['options'] if o['id']==answer['response']),'暂时不会'))
 
     @app.get('/practice/<id>/result')
     @login_required
     def practice_result(id):
         row=owned_practice(id)
         rows=get_db().execute('SELECT * FROM answers WHERE session_id=? ORDER BY id',(id,)).fetchall()
-        return render_template('result.html',practice=row,rows=rows,earned=sum(r['points'] for r in rows),possible=sum(r['max_points'] for r in rows))
+        graded=[r for r in rows if r['grading_status']=='graded']
+        return render_template('result.html',practice=row,rows=rows,pending=len(rows)-len(graded),earned=sum(r['points'] for r in graded),possible=sum(r['max_points'] for r in graded))
 
     @app.get('/report')
     @login_required
     def report():
         rows=all_answers()
         lessons=get_db().execute('SELECT * FROM lesson_answers WHERE user_id=? ORDER BY id DESC LIMIT 12',(g.user['id'],)).fetchall()
-        html=render_template('report.html',report=summarize(rows),lessons=lessons,download=request.args.get('download')=='1')
+        drawings=get_db().execute('SELECT id,parent_id,created_at,question_snapshot,snapshot_svg,document,fields FROM ink_submissions WHERE user_id=? ORDER BY id DESC',(g.user['id'],)).fetchall()
+        drawings=[dict(d,title=json.loads(d['question_snapshot']).get('title','手写作答'),note=json.loads(d['fields']).get('note',''),image='data:image/svg+xml;base64,'+base64.b64encode(d['snapshot_svg'].encode()).decode()) for d in drawings if json.loads(d['document'])['strokes'] or d['parent_id']][:50]
+        html=render_template('report.html',report=summarize(rows),lessons=lessons,drawings=drawings,download=request.args.get('download')=='1')
         if request.args.get('download')=='1':
             # Inline local styles/scripts so the downloaded report can render formulas offline.
-            css=(ROOT/'mathsite/static/site.css').read_text()
+            css=(ROOT/'mathsite/static/site.css').read_text()+'\n'+(ROOT/'mathsite/static/ink.css').read_text()
             html=html.replace('<link rel="stylesheet" href="/static/site.css">','<style>'+css+'</style>')
             return app.response_class(html,headers={'Content-Disposition':'attachment; filename="learning-report.html"'})
         return html
@@ -276,10 +323,71 @@ def create_app(config=None):
         answers=[dict(r) for r in all_answers()]
         for r in answers: r['question_snapshot']=json.loads(r['question_snapshot'])
         lessons=[dict(r) for r in get_db().execute('SELECT * FROM lesson_answers WHERE user_id=? ORDER BY id',(g.user['id'],))]
-        response=jsonify(schema=1,kind='mathsite-learning-record',student=g.user['username'],answers=answers,lesson_answers=lessons,
+        drawings=[]
+        for row in get_db().execute('SELECT * FROM ink_submissions WHERE user_id=? ORDER BY id',(g.user['id'],)):
+            item=dict(row)
+            for k in ('document','fields','background','question_snapshot'): item[k]=json.loads(item[k])
+            drawings.append(item)
+        response=jsonify(schema=2,kind='mathsite-learning-record',student=g.user['username'],answers=answers,lesson_answers=lessons,handwriting=drawings,
             notice='客观结果自动核对；解题过程未自动评阅。帮助情况为学生自报，提示使用由服务器记录。')
         response.headers['Content-Disposition']='attachment; filename="learning-record.json"'
         return response
+
+    @app.route('/ink/workspaces/<int:id>',methods=['GET','POST'])
+    @login_required
+    def ink_draft(id):
+        db=get_db()
+        ws=db.execute('SELECT * FROM ink_workspaces WHERE id=? AND user_id=?',(id,g.user['id'])).fetchone()
+        if ws is None: abort(404)
+        if request.method=='GET': return jsonify(ink.state(ws))
+        data=request.get_json()
+        if not isinstance(data,dict) or type(data.get('version')) is not int: abort(400)
+        doc=ink.validate_doc(data.get('document'));fields=ink.validate_fields(data.get('fields',{}))
+        # Submitted practice answers are immutable; use a separate correction workspace.
+        if ws['context'].startswith('practice:'):
+            _,sid,qid=ws['context'].split(':')
+            if db.execute('SELECT 1 FROM answers WHERE user_id=? AND session_id=? AND question_id=?',(g.user['id'],sid,qid)).fetchone():
+                return jsonify(error='本题已经提交，请从反馈页进入订正。'),410
+        with db:
+            cur=db.execute('UPDATE ink_workspaces SET draft_document=?,draft_fields=?,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND version=?',
+                (json.dumps(doc),json.dumps(fields,ensure_ascii=False),id,data['version']))
+        ws=db.execute('SELECT * FROM ink_workspaces WHERE id=?',(id,)).fetchone()
+        if not cur.rowcount: return jsonify(error='另一窗口或设备保存了新版本；本机草稿已保留，请选择要继续的版本。',state=ink.state(ws)),409
+        return jsonify(ink.state(ws))
+
+    def owned_ink(id):
+        row=get_db().execute('SELECT * FROM ink_submissions WHERE id=? AND user_id=?',(id,g.user['id'])).fetchone()
+        if row is None: abort(404)
+        return row
+
+    @app.get('/ink/submissions/<int:id>/image.svg')
+    @login_required
+    def ink_image(id):
+        row=owned_ink(id)
+        return app.response_class(row['snapshot_svg'],mimetype='image/svg+xml',headers={'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; sandbox"})
+
+    @app.get('/ink/submissions/<int:id>/download')
+    @login_required
+    def ink_download(id):
+        row=dict(owned_ink(id))
+        for k in ('document','fields','background','question_snapshot'): row[k]=json.loads(row[k])
+        result=jsonify(row)
+        result.headers['Content-Disposition']=f'attachment; filename="handwriting-{id}.json"'
+        return result
+
+    @app.route('/ink/submissions/<int:id>/revise',methods=['GET','POST'])
+    @login_required
+    def ink_revise(id):
+        original=owned_ink(id);snapshot=json.loads(original['question_snapshot'])
+        ws=ink_workspace('revision:'+str(id),snapshot,json.loads(original['background']),json.loads(original['document']))
+        if request.method=='POST':
+            doc=submitted_ink(ws);note=request.form.get('note','').strip()
+            if len(note)>10000 or (not doc['strokes'] and not note): abort(400,description='请留下订正笔迹或说明。')
+            with get_db() as db:
+                ink.save_snapshot(db,g.user['id'],ws,doc,{'note':note},request.form.get('ink_token') or secrets.token_hex(24),answer_id=original['answer_id'],lesson_id=original['lesson_answer_id'],parent_id=id)
+            flash('订正已另存为新版本，首次作答和原有分数没有被覆盖。','success')
+            return redirect(url_for('report'))
+        return render_template('revise.html',original=original,q=snapshot,ink_config=ink_config(ws))
 
     @app.errorhandler(400)
     @app.errorhandler(404)

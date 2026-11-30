@@ -58,9 +58,23 @@ def install():
     if os.environ.get('MATH_HTTPS')=='1': values['EnvironmentVariables']['MATH_HTTPS']='1'
     domain=f'gui/{os.getuid()}'
     subprocess.run(['launchctl','print',domain],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)
+    previous=plistlib.loads(plist.read_bytes()) if plist.exists() else None
+    target=f'{domain}/{LABEL}'
+    loaded=subprocess.run(['launchctl','print',target],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
     plist.write_bytes(plistlib.dumps(values))
-    subprocess.run(['launchctl','bootout',f'{domain}/{LABEL}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    subprocess.run(['launchctl','bootstrap',domain,str(plist)],check=True)
+    if loaded and previous==values:
+        # Ordinary code updates keep the same service definition. Restart in place;
+        # bootout followed immediately by bootstrap races launchd's asynchronous teardown.
+        subprocess.run(['launchctl','kickstart','-k',target],check=True)
+    else:
+        if loaded:
+            subprocess.run(['launchctl','bootout',target],check=True)
+        for attempt in range(15):
+            result=subprocess.run(['launchctl','bootstrap',domain,str(plist)],capture_output=True,text=True)
+            if result.returncode==0: break
+            if attempt==14:
+                raise SystemExit('Service registration failed: '+result.stderr)
+            time.sleep(1)
     for _ in range(30):
         try:
             with urllib.request.urlopen(f'http://127.0.0.1:{PORT}/healthz',timeout=2) as response:

@@ -396,7 +396,7 @@ def create_app(config=None):
     @login_required
     def ink_image(id):
         row=owned_ink(id)
-        return app.response_class(row['snapshot_svg'],mimetype='image/svg+xml',headers={'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; sandbox"})
+        return app.response_class(row['snapshot_svg'],mimetype='image/svg+xml',headers={'Content-Security-Policy':"default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox"})
 
     @app.get('/ink/submissions/<int:id>/download')
     @login_required
@@ -411,7 +411,11 @@ def create_app(config=None):
     @login_required
     def ink_revise(id):
         original=owned_ink(id);snapshot=json.loads(original['question_snapshot'])
-        ws=ink_workspace('revision:'+str(id),snapshot,json.loads(original['background']),json.loads(original['document']))
+        background=json.loads(original['background'])
+        if background.get('id')=='blank-v1' and snapshot.get('stemHtml'):
+            from .exam_figures import figure_board
+            background=figure_board(snapshot['stemHtml'])
+        ws=ink_workspace('revision:'+str(id),snapshot,background,json.loads(original['document']))
         if request.method=='POST':
             doc=submitted_ink(ws);note=request.form.get('note','').strip()
             if len(note)>10000 or (not doc['strokes'] and not note): abort(400,description='请留下订正笔迹或说明。')

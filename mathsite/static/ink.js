@@ -12,6 +12,21 @@ let model=new M.History(cfg.document),version=cfg.version,dirty=false,revision=0
 let flight=null,timer=null,localQueue=Promise.resolve(),conflict=null,active=null,tool='pen',zoom=1,offset=[0,0],gesture=null,submitting=false,nativeHint=false,frame=0;
 const mode=button('mode');mode.value=navigator.maxTouchPoints>1?'pen':'all';
 const initialFields=cfg.fields||{};
+const backgroundImages=new Map(),figureStatus=document.createElement('p');figureStatus.className='ink-figure-status';figureStatus.setAttribute('role','status');figureStatus.hidden=true;root.querySelector('.ink-paper').before(figureStatus);
+function loadBackground(background=cfg.background){
+ cfg.background=background;
+ const items=background.elements.filter(e=>e.type==='image');figureStatus.hidden=!items.length;
+ function loaded(){
+  if(cfg.background!==background)return;
+  const states=items.map(e=>backgroundImages.get(e.src));
+  figureStatus.replaceChildren();
+  if(states.some(s=>s?.failed)){figureStatus.append('原题配图未能载入，笔迹仍保留。');const retry=document.createElement('button');retry.type='button';retry.textContent='重新载入配图';retry.onclick=()=>{for(const el of items)if(backgroundImages.get(el.src)?.failed)backgroundImages.delete(el.src);loadBackground();};figureStatus.append(retry);}
+  else figureStatus.textContent=states.every(s=>s?.ready)?'原题配图已锁定，可直接画辅助线；清空和橡皮只影响你的笔迹。':'正在载入原题配图…';
+  render();
+ }
+ for(const el of items){if(backgroundImages.has(el.src))continue;const image=new Image(),entry={image,ready:false,failed:false};backgroundImages.set(el.src,entry);image.onload=()=>{entry.ready=true;loaded();};image.onerror=()=>{entry.failed=true;loaded();};image.src=el.src;}
+ loaded();
+}
 function message(text,state=''){status.textContent=text;status.dataset.state=state;}
 function submissionMessage(text,state=''){message(text,state);submitStatus.textContent=text;submitStatus.hidden=false;submitStatus.classList.toggle('error',state==='error');}
 function fields(){const result={};for(const name of ['reasoning','answer','response','confidence','help','uncertain','note']){const els=[...form.elements].filter(e=>e.name===name);if(!els.length)continue;const choice=els.find(e=>['checkbox','radio'].includes(e.type)&&e.checked);result[name]=els.some(e=>['checkbox','radio'].includes(e.type))?(choice?choice.value:''):els[0].value;}return result;}
@@ -57,6 +72,7 @@ async function sync(){
   const response=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':cfg.csrf},body:JSON.stringify({version,document:saved.document,fields:saved.fields}),signal:controller.signal});
   if(response.status===401||response.redirected){message('登录可能已过期。请另开页面登录，再刷新本页恢复草稿；本机草稿保留。','error');return false;}
   const data=await response.json();
+  const background=data.background||data.state?.background;if(background&&background.id!==cfg.background.id)loadBackground(background);
   if(response.status===409){if(equivalent(data.state,saved)){version=data.state.version;dirty=revision!==sentRevision;}else{showConflict(data.state);return false;}}
   else if(!response.ok){message(data.error||`同步未成功（${response.status}），请保留本机备份。`,'error');return false;}
   else{version=data.version;dirty=revision!==sentRevision;}
@@ -76,7 +92,7 @@ function paint(){
  const t=transform();ctx.translate(t.x,t.y);ctx.scale(t.scale,t.scale);ctx.save();ctx.beginPath();ctx.rect(0,0,1000,720);ctx.clip();ctx.fillStyle='#fffef9';ctx.fillRect(0,0,1000,720);
  if(model.doc.grid){ctx.beginPath();for(let x=0;x<=1000;x+=25){ctx.moveTo(x,0);ctx.lineTo(x,720);}for(let y=0;y<=720;y+=25){ctx.moveTo(0,y);ctx.lineTo(1000,y);}ctx.strokeStyle='#e5edf2';ctx.lineWidth=1;ctx.stroke();}
  ctx.strokeStyle='#8b9aaa';ctx.lineWidth=3;ctx.fillStyle='#61758a';ctx.font='25px sans-serif';ctx.lineJoin='round';ctx.lineCap='round';
- for(const el of cfg.background.elements){if(el.type==='text')ctx.fillText(el.text,el.x,el.y);else{ctx.beginPath();el.points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();}}
+ for(const el of cfg.background.elements){if(el.type==='image'){const cached=backgroundImages.get(el.src);if(cached?.ready)ctx.drawImage(cached.image,el.x,el.y,el.width,el.height);}else if(el.type==='text')ctx.fillText(el.text,el.x,el.y);else{ctx.beginPath();el.points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();}}
  function draw(s){ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.width;if(s.points.length===1){ctx.beginPath();ctx.arc(s.points[0][0],s.points[0][1],s.width/2,0,Math.PI*2);ctx.fill();}else{ctx.beginPath();s.points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();}}
  model.doc.strokes.forEach(draw);if(active?.stroke)draw(active.stroke);ctx.restore();
  button('undo').disabled=!model.undoStack.length;button('redo').disabled=!model.redoStack.length;
@@ -121,7 +137,7 @@ button('zoom-in').onclick=()=>zoomBy(1.25);button('zoom-out').onclick=()=>zoomBy
 function expand(value){root.classList.toggle('expanded',value);button('expand').textContent=value?'收起答题纸 ↙':'展开答题纸 ↗';button('expand').setAttribute('aria-pressed',String(value));document.body.style.overflow=value?'hidden':'';render();}
 button('expand').onclick=()=>expand(!root.classList.contains('expanded'));document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false);});
 button('sync').onclick=()=>sync();
-button('backup').onclick=()=>{finish();const url=URL.createObjectURL(new Blob([JSON.stringify(record())],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=`数学手写草稿-${cfg.id}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);};
+button('backup').onclick=()=>{finish();const url=URL.createObjectURL(new Blob([JSON.stringify({...record(),background:cfg.background})],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=`数学手写草稿-${cfg.id}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);};
 button('import').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error();const r=JSON.parse(await file.text());if(r.context!==cfg.context||r.user!==cfg.user_id||!M.valid(r.document)||!r.fields||typeof r.fields!=='object'||Object.values(r.fields).some(v=>typeof v!=='string'||v.length>10000))throw Error();model=new M.History(r.document);restoreFields(r.fields);button('grid').checked=model.doc.grid;token=random();changed();message('已导入本题备份，正在同步。');}catch(_){message('备份格式不正确，或不属于当前账号的这份答题纸。','error');}e.target.value='';};
 button('use-local').onclick=()=>{if(!conflict)return;version=conflict.version;token=random();conflict=null;document.getElementById('ink-conflict').hidden=true;dirty=true;saveLocal();sync();};
 button('use-server').onclick=()=>{if(!conflict)return;model=new M.History(conflict.document);restoreFields(conflict.fields);version=conflict.version;conflict=null;dirty=false;token=random();document.getElementById('ink-conflict').hidden=true;button('grid').checked=model.doc.grid;saveLocal();render();message('已载入服务器版本。','saved');};
@@ -162,5 +178,6 @@ async function init(){
 }
 // The tutor captures current work only when the student opts to attach it.
 window.MathInk={capture:()=>{if(!ready)throw Error('答题纸仍在恢复，请稍候再附上作答。');finish();return {document:M.clone(model.doc),fields:fields()};}};
+loadBackground();
 init().catch(()=>{ready=true;render();message('本机草稿未能完整恢复，服务器内容仍可编辑。请先下载备份再继续。','error');});
 })();

@@ -132,7 +132,8 @@ def progress(row):
     return plan,answers,[q for q in plan if q['id'] not in answers]
 
 def workspace(sid,q):
-    return ink.workspace(get_db(),g.user['id'],'real:'+sid+':'+q['id'],q,ink.board())
+    from .exam_figures import figure_board
+    return ink.workspace(get_db(),g.user['id'],'real:'+sid+':'+q['id'],q,figure_board(q['stemHtml']))
 
 def ink_config(ws):
     return dict(ink.state(ws),user_id=g.user['id'],background=json.loads(ws['background']),url=url_for('ink_draft',id=ws['id']),csrf=session['csrf'],context=ws['context'])

@@ -1,5 +1,6 @@
 """Validated vector ink, immutable snapshots and additive SQLite workspaces."""
 import json
+import base64
 import math
 import re
 import xml.etree.ElementTree as ET
@@ -83,7 +84,10 @@ def svg_snapshot(doc, background):
         path=' '.join([f'M{x} 0V720' for x in range(0,1001,25)]+[f'M0 {y}H1000' for y in range(0,721,25)])
         ET.SubElement(root,'path',{'d':path,'stroke':'#e5edf2','stroke-width':'1','fill':'none'})
     for item in background['elements']:
-        if item['type']=='path':
+        if item['type']=='image':
+            ET.SubElement(root,'image',{'x':str(item['x']),'y':str(item['y']),'width':str(item['width']),'height':str(item['height']),
+                'href':item['src'],'preserveAspectRatio':'xMidYMid meet'})
+        elif item['type']=='path':
             ET.SubElement(root,'polyline',{'points':' '.join(f'{p[0]},{p[1]}' for p in item['points']),'fill':'none','stroke':'#8b9aaa','stroke-width':'3'})
         else:
             el=ET.SubElement(root,'text',{'x':str(item['x']),'y':str(item['y']),'fill':'#61758a','font-size':'25','font-family':'sans-serif'});el.text=item['text']
@@ -104,7 +108,11 @@ def png_snapshot(doc, background):
         for y in range(0,HEIGHT+1,25): draw.line([(0,y),(WIDTH,y)],fill='#e5edf2')
     font=ImageFont.load_default(size=24)
     for item in background['elements']:
-        if item['type']=='path': draw.line([tuple(p) for p in item['points']],fill='#8b9aaa',width=3)
+        if item['type']=='image':
+            with Image.open(BytesIO(base64.b64decode(item['src'].split(',',1)[1]))) as source:
+                source=source.convert('RGB').resize((round(item['width']),round(item['height'])),Image.Resampling.LANCZOS)
+                image.paste(source,(round(item['x']),round(item['y'])))
+        elif item['type']=='path': draw.line([tuple(p) for p in item['points']],fill='#8b9aaa',width=3)
         else: draw.text((item['x'],item['y']-24),item['text'],fill='#61758a',font=font)
     for stroke in doc['strokes']:
         points=[tuple(p[:2]) for p in stroke['points']];width=max(1,round(stroke['width']))
@@ -121,11 +129,15 @@ def workspace(db,user_id,context,snapshot,background,seed=None):
     previous=json.loads(row['background'])
     if background.get('id') in ('triangle-v2','proof-v2','auxiliary-v2') and previous.get('id')==background['id'].replace('-v2','-v1'):
         db.execute('UPDATE ink_workspaces SET background=? WHERE id=?',(json.dumps(background,ensure_ascii=False),row['id']))
+    if background.get('id','').startswith('real-figures-') and previous.get('id')=='blank-v1':
+        # Existing strokes/fields stay at their exact coordinates. Saved submissions
+        # remain immutable; a stale browser must reconcile the new draft version.
+        db.execute('UPDATE ink_workspaces SET background=?,version=version+1 WHERE id=?',(json.dumps(background,ensure_ascii=False),row['id']))
     db.commit()
     return db.execute('SELECT * FROM ink_workspaces WHERE id=?',(row['id'],)).fetchone()
 
 def state(row):
-    return {'id':row['id'],'version':row['version'],'document':json.loads(row['draft_document']),'fields':json.loads(row['draft_fields']),'updated_at':row['updated_at']}
+    return {'id':row['id'],'version':row['version'],'document':json.loads(row['draft_document']),'fields':json.loads(row['draft_fields']),'background':json.loads(row['background']),'updated_at':row['updated_at']}
 
 def save_snapshot(db,user_id,ws,doc,fields,token,answer_id=None,lesson_id=None,parent_id=None):
     if not isinstance(token,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{16,80}',token): abort(400,description='提交标识无效，请刷新后重试。')

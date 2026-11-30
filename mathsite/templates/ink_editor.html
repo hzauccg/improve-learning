@@ -1,6 +1,6 @@
 <section class="ink-editor" id="ink-editor" aria-label="手写答题纸">
   <div class="ink-heading"><div><strong>手写答题纸</strong><small>题图已锁定 · 笔迹与文字一起保存</small></div><button type="button" data-ink="expand" aria-pressed="false">展开答题纸 ↗</button></div>
-  <p class="ink-context">{{ q.prompt if q is defined else unit.question }}</p>
+  <p class="ink-context">{% if ink_config.background.id.startswith('real-figures-') %}原题配图按题干顺序排列，保留图中标注；可展开或放大后直接添线，其他演算可写在下方空白处。{% else %}{{ q.prompt if q is defined else unit.question }}{% endif %}</p>
   <div class="ink-toolbar" role="toolbar" aria-label="画笔工具">
     <button type="button" data-tool="pen" aria-pressed="true">笔</button><button type="button" data-tool="line" aria-pressed="false">直线</button><button type="button" data-tool="eraser" aria-pressed="false">橡皮</button>
     <button type="button" data-ink="undo" aria-label="撤销上一笔">撤销</button><button type="button" data-ink="redo" aria-label="重做上一笔">重做</button>
@@ -23,4 +23,4 @@
 <script id="ink-config" type="application/json">{{ ink_config|tojson }}</script>
 <script defer src="{{ url_for('static',filename='ink-model.js') }}"></script>
 <script defer src="{{ url_for('static',filename='ink-input.js',v='20261130-3') }}"></script>
-<script defer src="{{ url_for('static',filename='ink.js',v='20261130-5') }}"></script>
+<script defer src="{{ url_for('static',filename='ink.js',v='20261130-6') }}"></script>

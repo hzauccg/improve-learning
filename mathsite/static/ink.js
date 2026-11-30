@@ -4,6 +4,7 @@ const root=document.getElementById('ink-editor');if(!root)return;
 const cfg=JSON.parse(document.getElementById('ink-config').textContent),M=window.InkModel;
 const canvas=document.getElementById('ink-canvas'),ctx=canvas.getContext('2d'),status=document.getElementById('ink-status');
 const hidden=document.getElementById('ink-document'),tokenField=document.getElementById('ink-token'),form=document.getElementById(hidden.getAttribute('form'));
+const submitStatus=document.createElement('p');submitStatus.className='notice';submitStatus.setAttribute('role','status');submitStatus.hidden=true;form.append(submitStatus);
 const key=`math-ink-v1:${cfg.user_id}:${cfg.context}`,emergencyKey=key+':emergency';
 const button=name=>root.querySelector(`[data-ink="${name}"]`);
 const random=()=>{const b=new Uint8Array(16);crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');};
@@ -12,6 +13,7 @@ let flight=null,timer=null,localQueue=Promise.resolve(),conflict=null,active=nul
 const mode=button('mode');mode.value=navigator.maxTouchPoints>1?'pen':'all';
 const initialFields=cfg.fields||{};
 function message(text,state=''){status.textContent=text;status.dataset.state=state;}
+function submissionMessage(text,state=''){message(text,state);submitStatus.textContent=text;submitStatus.hidden=false;submitStatus.classList.toggle('error',state==='error');}
 function fields(){const result={};for(const name of ['reasoning','answer','response','confidence','help','uncertain','note']){const els=[...form.elements].filter(e=>e.name===name);if(!els.length)continue;const choice=els.find(e=>['checkbox','radio'].includes(e.type)&&e.checked);result[name]=els.some(e=>['checkbox','radio'].includes(e.type))?(choice?choice.value:''):els[0].value;}return result;}
 function restoreFields(values){for(const [name,value] of Object.entries(values||{})){for(const e of [...form.elements].filter(e=>e.name===name)){if(['radio','checkbox'].includes(e.type))e.checked=e.value===value;else e.value=value;}}}
 function record(){return {schema:1,context:cfg.context,user:cfg.user_id,document:M.clone(model.doc),fields:fields(),serverVersion:version,dirty,token,updatedAt:Date.now()};}
@@ -102,22 +104,25 @@ button('use-server').onclick=()=>{if(!conflict)return;model=new M.History(confli
 form.addEventListener('input',e=>{if(ready&&['reasoning','answer','response','confidence','help','uncertain','note'].includes(e.target.name))changed();});
 form.addEventListener('change',e=>{if(ready&&['response','confidence','help','uncertain'].includes(e.target.name))changed();});
 form.addEventListener('submit',async e=>{
- if(nativeHint){nativeHint=false;return;}e.preventDefault();if(!ready||submitting)return;finish();
- submitting=true;const submitter=e.submitter;try{
+ if(nativeHint){nativeHint=false;return;}e.preventDefault();if(submitting)return;
+ if(!ready){submissionMessage('答题纸仍在恢复，请稍候再提交。');return;}finish();
+ submitting=true;form.setAttribute('aria-busy','true');submissionMessage('正在保存文字与笔迹，请稍候…');const submitter=e.submitter;try{
   await saveLocal();if(flight)await flight;if(dirty)await sync();
-  if(dirty||conflict||!navigator.onLine){message('提交尚未完成。请先联网同步草稿，解决版本冲突后再提交。','error');return;}
+  if(dirty||conflict||!navigator.onLine){submissionMessage('提交尚未完成。请先联网同步草稿，解决版本冲突后再提交。','error');return;}
   hidden.value=JSON.stringify(model.doc);tokenField.value=token;document.getElementById('ink-version').value=String(version);
   if(submitter?.value==='hint'){nativeHint=true;form.requestSubmit(submitter);return;}
   const body=new FormData(form);if(submitter?.name)body.set(submitter.name,submitter.value);
-  message('正在提交，原稿将保存为独立快照…');
+  submissionMessage('正在提交，原稿将保存为独立快照…');
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);let response;
-  try{response=await fetch(form.action||location.href,{method:'POST',body,signal:controller.signal});}finally{clearTimeout(timeout);}
-  if(response.status===409){const latest=await fetch(cfg.url);if(latest.ok&&!latest.redirected){dirty=true;showConflict(await latest.json());}return;}
+  // Controls named "action" shadow form.action (the lesson has two such buttons).
+  const target=submitter?.getAttribute('formaction')??form.getAttribute('action');
+  try{response=await fetch(target||location.href,{method:'POST',body,signal:controller.signal});}finally{clearTimeout(timeout);}
+  if(response.status===409){submissionMessage('草稿版本已更新，请在答题纸下方选择要保留的版本，再提交。','error');const latest=await fetch(cfg.url);if(latest.ok&&!latest.redirected){dirty=true;showConflict(await latest.json());}return;}
   if(response.ok&&response.redirected&&!new URL(response.url).pathname.endsWith('/login')){
    await storage('delete');try{localStorage.removeItem(emergencyKey);}catch(_){}dirty=false;ready=false;location.assign(response.url);return;
   }
-  message('提交未成功，请检查答案是否完整或登录是否过期；本机草稿仍保留。','error');
- }catch(_){message('未收到提交确认，原稿保留在本机；联网后再点提交，不会重复计分。','error');}finally{submitting=false;}
+  submissionMessage('提交未成功，请确认已填写文字、手写笔迹或勾选“暂时还不会”，并检查登录状态；本机草稿仍保留。','error');
+ }catch(_){submissionMessage('未收到提交确认，原稿保留在本机；联网后再点提交，不会重复计分。','error');}finally{submitting=false;form.removeAttribute('aria-busy');}
 });
 window.addEventListener('online',()=>sync());window.addEventListener('offline',()=>message('当前离线；继续作答会先保存在本机。','error'));
 window.addEventListener('pagehide',()=>{finish();if(ready)saveLocal();});

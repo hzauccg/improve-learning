@@ -1,6 +1,6 @@
 {
   "courseId": "pythagorean-video-v1",
-  "fingerprint": "d830f646ba5af8d808d9ad7714c30415075d38fd7d794de649b358a588fa9f3a",
+  "fingerprint": "4385e894a26d62db51479cf9bb66ec73d9d91c7cc6042bca2a2f15aa0230105d",
   "narration": {
     "provider": "OpenAI",
     "aiGenerated": true,
@@ -12,170 +12,170 @@
   "clips": {
     "s01-intro": {
       "file": "media/videos/s01-intro.mp4",
-      "duration": 19.8,
-      "bytes": 541875,
-      "sha256": "1c8d24bc633c21325cd638f4e53c0a61a0f96c85de9c0ee78047c947aeda723a",
-      "speechSignature": "fc656a74f8f5b0527eec1f7d5f07824f896cea48f5dbd6f14c60d62075ad089d"
+      "duration": 49.75,
+      "bytes": 1602163,
+      "sha256": "9621965a9c00bdb0c80fd79b9efd5744b26a6bc459ebb29f44f87ee2ea02b17f",
+      "speechSignature": "e14308f26f6b10a6aaba25aa0fa33fc24737bb3fe26fc83cea07d40c202830b8"
     },
     "s01-explanation": {
       "file": "media/videos/s01-explanation.mp4",
-      "duration": 36.15,
-      "bytes": 875993,
-      "sha256": "3dd88be307aa000693b4362effae3e0c12e54e4faeb195a9f72f146deb0998d0",
-      "speechSignature": "88902a0b534f457550b03a3e166beca391681b0f9bfc0e01e76f716dfd20d76d"
+      "duration": 71.198,
+      "bytes": 2264343,
+      "sha256": "458f18ad500a97ee203e6ce7a28ec085ae4661cf554b1535e009b852569f3e10",
+      "speechSignature": "64c94a91cf0fc8ae221c72896127c5ef1571c0526bdd6f6808f806fb8fb68151"
     },
     "s02-intro": {
       "file": "media/videos/s02-intro.mp4",
       "duration": 23.75,
       "bytes": 878308,
-      "sha256": "0964e52f738722103c0eda7155763669fa29c34ed1e80913bd082c69cfe2db28",
+      "sha256": "aa6886b74dd63630a6e31905affa0b83df872a75519ec59472bc41db59cbfa8a",
       "speechSignature": "995e1038ee200dc066181f17954c4175e6f4250fccf82774f399a9426f5f4fee"
     },
     "s02-explanation": {
       "file": "media/videos/s02-explanation.mp4",
       "duration": 40.7,
       "bytes": 1448158,
-      "sha256": "509a4daf4a12898ef0ad85d48717e0eef1dee1bf1d738da92ee435339bf2235b",
+      "sha256": "d3eac587a0b73fe0531ec3f41bd7beed8ddc3daf1ff149886e6914cbaced4006",
       "speechSignature": "e3efa7b8d35eab85535d20829ce9f953c7311669e5292a097c69cedaca755af3"
     },
     "s03-intro": {
       "file": "media/videos/s03-intro.mp4",
       "duration": 22.7,
       "bytes": 747857,
-      "sha256": "83dfab868311a09831c9aa3bdd9e6f33f539d3c47224898703edd2d25fc8eac3",
+      "sha256": "e0d580c978b40cddd0f9c7f1f0ae13c4e164d9c5b3abea5d28c74b555c7e3503",
       "speechSignature": "f9b402210d6fb1709cf6dfca66f88b65e12e57f7a296e89429fbc9ef6f267342"
     },
     "s03-explanation": {
       "file": "media/videos/s03-explanation.mp4",
       "duration": 30.2,
       "bytes": 627043,
-      "sha256": "d5dfe0fe2e7b682a135565055d1107919d1aa2d7ed079f7277f59730da6ecba3",
+      "sha256": "f32ae9f4d7256b6d529b245d2bffdc6f40210b653f6d687026435eee394f545d",
       "speechSignature": "96dd53d9d8c9c753590b4581ffbafcb01c5f584e0bad9cdf7a7459b437a18b3a"
     },
     "s04-intro": {
       "file": "media/videos/s04-intro.mp4",
       "duration": 21.65,
       "bytes": 572821,
-      "sha256": "2142b14fa8694e5d7b0c0b5f84bb2c449ea4a6d31e1662f5d37c03b0e7691ecb",
+      "sha256": "53345813d65fa1a453ffa087040f9fbfac6fd9c6893cce22d73d2dedbfaa9124",
       "speechSignature": "e57aa85a5b3f4373243be74732dce2ad74931d94803eec4bf1e2efa146a96f6a"
     },
     "s04-explanation": {
       "file": "media/videos/s04-explanation.mp4",
       "duration": 33.4,
       "bytes": 1054541,
-      "sha256": "ff0ba6607fee27df5fc35582aec5ffe2491c1ab9996be59f0cbf6f79be9fbf26",
+      "sha256": "377bb684dee5f21e1c84b40e04e4e548fe26f22cfc1c1bb04d7f7dbd36dadb66",
       "speechSignature": "744c6ffa389c679820ac391b21734f83b41434a6ee9b7636c927ae36744aea9e"
     },
     "s05-intro": {
       "file": "media/videos/s05-intro.mp4",
       "duration": 20.15,
-      "bytes": 498360,
-      "sha256": "64025c55092d3ef111dd187d9d8d92b91d96760b159c86f5f56fed9fd0a95e69",
+      "bytes": 498372,
+      "sha256": "432ceee4a9bdab29dd1fc975d6833ea5e0829270a22a3114ccfb17619b1bcf29",
       "speechSignature": "4b6c69c2a0272760993254c2d8012519c5089f7280f053164158ec221938531d"
     },
     "s05-explanation": {
       "file": "media/videos/s05-explanation.mp4",
       "duration": 43.35,
-      "bytes": 1043817,
-      "sha256": "bd603f6bdee7dfc53cddf3c7f3fccc6c317827f62e6259aa76ff7aeb016ec3db",
+      "bytes": 1033138,
+      "sha256": "97cf9840a98b5c2719e45190960da2b1001141d2f03d2c91a4843d41826bc474",
       "speechSignature": "d9fe7f65a2317058a1d25b56ea9731c0dd39326654ddbd7e0adff99ff09f9278"
     },
     "s06-intro": {
       "file": "media/videos/s06-intro.mp4",
       "duration": 22.8,
       "bytes": 578681,
-      "sha256": "fe75e4c5690a597d8cf97eed817da32804d2dff89771e1175ff0d4d5b4fa6313",
+      "sha256": "e7f48c957177fe58bd6e593a77c0796ef5403006adf7dbe42574fccf4d9e703b",
       "speechSignature": "dbecfcbc770638b22663d52683fe3c8960d5bb5e0bf8cd0016b3554b7f610696"
     },
     "s06-explanation": {
       "file": "media/videos/s06-explanation.mp4",
       "duration": 37.5,
       "bytes": 1061301,
-      "sha256": "abd75b0600456ce200a57f0a6c70db96f9b0332582ab0a2219b99b0aee9481cf",
+      "sha256": "b0e343acbe70193b7826bd0f8c896724a4e95a92626035859eb0992f304e0eb5",
       "speechSignature": "5cb09bcb9e9baf4375d66d520ed062e58b7f5526cd2002e3b074de1c8b592230"
     },
     "s07-intro": {
       "file": "media/videos/s07-intro.mp4",
       "duration": 21.75,
-      "bytes": 651594,
-      "sha256": "3263f2544b9e243f5b071f4e6992472c72464d16f7502f97a8722fbd9913006f",
+      "bytes": 654789,
+      "sha256": "66412e525f3bf36215ca92331a6a1004526cac9859062605c4e734abac792566",
       "speechSignature": "9bb7b44d90c2fd9f59163ad43f79f2e49743aa81c6bf99db79eaff7021355499"
     },
     "s07-explanation": {
       "file": "media/videos/s07-explanation.mp4",
       "duration": 40.45,
       "bytes": 1002330,
-      "sha256": "47dd6d5a6bd4fd2f8094bbccbc6a8a5e8abb9ac69228737780c5c0e06d0d4017",
+      "sha256": "0e6bb8eb3ab076ec5fe3188557ddf21c66f6f7e1c65291e981915d0b238f05dc",
       "speechSignature": "24b90d21b7e434bbbc9ecd1bf3203e21108a390b7cde00472ec44cc1d995c9bb"
     },
     "s08-intro": {
       "file": "media/videos/s08-intro.mp4",
       "duration": 24.05,
       "bytes": 628930,
-      "sha256": "02790e945079bb20dde7d71a3b89fb720cdc55987e89623b20abf7adf21a8671",
+      "sha256": "d5caa99bf79bdaf5ab64e9585b7a5cb929be3ce681695cb6398c3d19ecaad434",
       "speechSignature": "203d211b69b46adb03e20187ce383cf8b6e3dfd2c5d141226c88729982620592"
     },
     "s08-explanation": {
       "file": "media/videos/s08-explanation.mp4",
       "duration": 33.25,
-      "bytes": 1049179,
-      "sha256": "fcc75f8d77ee6cb7ba91b62906248be8dd3c1fee6207d5bb5198e6f071bcab94",
+      "bytes": 1049631,
+      "sha256": "2d04caf7175f9d5e30a7ca0516ac40cd084ff0b430cc063193cfa52cf424f74d",
       "speechSignature": "8707f4dadc11ac49722339269bdce80825702fc46dd23668379193cef2d7cd34"
     },
     "s09-intro": {
       "file": "media/videos/s09-intro.mp4",
       "duration": 24.35,
       "bytes": 816010,
-      "sha256": "97f2389c70c05a3e2a317d5554da7199631ce12ff7136b6458668e659afe161a",
+      "sha256": "e595f2360ecdc7743f9f49cdc30c239741f89c87b6bbbd617ab8ef497d976650",
       "speechSignature": "f9a9503200ff600bf6be312b32b4f4541eb6356a0f0a06fcff1d9048183934ba"
     },
     "s09-explanation": {
       "file": "media/videos/s09-explanation.mp4",
       "duration": 42.4,
       "bytes": 1175745,
-      "sha256": "cfb0a96e0b81142e029020515b4fa0f9ade003e71158c8e589c015c3f2560bea",
+      "sha256": "7b9aed2fe2b2eb4ba02c7c39e56ad55a8fc00eee0a2e5d690fe640f8c2de8649",
       "speechSignature": "b38f272c82f0cac546d2e1dd7acc19d792575ac9d75258f19ec9edb3e8ceea75"
     },
     "s10-intro": {
       "file": "media/videos/s10-intro.mp4",
       "duration": 23.0,
       "bytes": 1443706,
-      "sha256": "38c109aedc84a72366da5a8c9675b9d69b9be465bf5160a9e4b5aade3068cc64",
+      "sha256": "1974e6e9497de0d9ca82a3003f20f59ce0b595f138ffee3d9abdff5f6c8b2d2b",
       "speechSignature": "d61aa378e4d93a73312f111058986774fad79afbdca6c98bda7890884eb879e6"
     },
     "s10-explanation": {
       "file": "media/videos/s10-explanation.mp4",
       "duration": 40.35,
-      "bytes": 2463303,
-      "sha256": "2b111dfa32cbc892bbe80b4b2f0ceb41f56674dd235a4bd989da7a5f30fd361e",
+      "bytes": 2463262,
+      "sha256": "11d03da2e0503705815e8df7407d01134bb3526d96819476658bb95b592bbe89",
       "speechSignature": "51c1b0f5ef4d668f484fd59e5195bc3f6e253773925af65e0406bf239c367630"
     },
     "s11-intro": {
       "file": "media/videos/s11-intro.mp4",
       "duration": 24.0,
       "bytes": 638365,
-      "sha256": "1f22a314326e8b3025f0d3aaf6d01c7b793fcd43cb8ad0774c06f8a862a60dd6",
+      "sha256": "7591e72a6fb5dfefadaf2b4a538a9ce1aabbcec24486e4e64bf1e94cbc22813c",
       "speechSignature": "f89e188631aca1777abba5ec7cf8399b240ade96bb18cede3dca6e9138111996"
     },
     "s11-explanation": {
       "file": "media/videos/s11-explanation.mp4",
       "duration": 33.8,
       "bytes": 825922,
-      "sha256": "5ea76d1d0621ee6c5f375cd9823dec19020624a551c9536a9389fbd6a99df3ec",
+      "sha256": "acdb60162472aaead04061016cec2dcdbe8b979ceee0ae05e9245b5d162705b2",
       "speechSignature": "9d65e09657aa11fae19cb79e79f7d11c0b9ba1ec1a8f586b1ae17290d1e6cfad"
     },
     "s12-intro": {
       "file": "media/videos/s12-intro.mp4",
       "duration": 22.5,
       "bytes": 646963,
-      "sha256": "9951f8c9b783114d218ecd2e83e6726eeb07e006134f1fac3a7fc289091a5bf0",
+      "sha256": "7f9fe7e8a597ade7c06a6004c0dfe1bab3aa2e79ac8f3f7c94f5d6e51829889c",
       "speechSignature": "e3e45b3d83cfc334c7a4458dc9517ac974b791c9c98f9640248df91b15eb6f7f"
     },
     "s12-explanation": {
       "file": "media/videos/s12-explanation.mp4",
       "duration": 41.7,
       "bytes": 1223559,
-      "sha256": "d0ffef2c01a4db4e7b14326b2a43971372f8770bd903ee866bbe481420a8c9b4",
+      "sha256": "d58e196b4bd0194e0302f166b59bb987c83a22cf9e68068d13c8d4f352864f94",
       "speechSignature": "ee3f5fc2f0259e7c4ae368469f7f8f763aa6c91919519b0decd32b828696776e"
     }
   }

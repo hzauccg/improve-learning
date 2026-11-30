@@ -2,7 +2,7 @@
 <a class="back-link" href="{{ url_for('chapter') }}">← 返回章节目录</a>
 <div class="page-heading"><div><p class="eyebrow">{{ '%02d'|format(index+1) }} / 12 · {{ '推导讲解' if phase=='explanation' else '观察与提问' }}</p><h1>{{ unit.title }}</h1></div><a href="{{ url_for('geometry') }}#{{ unit.id }}">配套几何演示 ↗</a></div>
 <div class="learn-grid {% if hint_used or request.method=='POST' %}writing-active{% endif %}">
-<section><div class="video-shell">{% if media_exists %}<video id="lesson-video" controls playsinline {% if phase=='explanation' %}autoplay{% endif %} preload="metadata" src="{{ url_for('media',name=clip_name) }}" aria-label="{{ unit.title }}视频"></video>{% else %}<p class="notice">视频尚未就绪，可以先阅读下面的讲稿完成思考。</p>{% endif %}</div>
+<section><div class="video-shell">{% if media_exists %}<video id="lesson-video" controls playsinline {% if phase=='explanation' %}autoplay{% endif %} preload="metadata" src="{{ url_for('media',name=clip_name,v=clip_version) }}" aria-label="{{ unit.title }}视频"></video>{% else %}<p class="notice">视频尚未就绪，可以先阅读下面的讲稿完成思考。</p>{% endif %}</div>
 <p class="fine">OpenAI AI 生成旁白 · {{ '将你的思路与推导对照；若浏览器未自动播放，请点击播放。' if phase=='explanation' else '片段结束时停下，提交文字或手写想法后再看推导。' }}</p>
 <details class="card transcript"><summary>阅读本段讲稿</summary>{% for line in unit[phase] %}<p>{{ line }}</p>{% endfor %}</details>
 {% if phase=='intro' %}<button type="button" class="text-button" id="show-question">我已看完 / 已阅读讲稿，开始思考 →</button>{% else %}<div id="after-explanation" class="notice">{% if next_unit %}<a class="button" href="{{ url_for('learn',unit_id=next_unit) }}">完成本幕，进入下一幕 →</a>{% else %}<a class="button" href="{{ url_for('practice') }}">完成学习，开始独立练习 →</a>{% endif %}</div>{% endif %}

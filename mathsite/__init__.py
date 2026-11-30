@@ -208,7 +208,8 @@ def create_app(config=None):
             assistant_config=assistant.widget({'kind':'lesson','unit_id':unit_id},unit['title']),
             ink_config=ink_config(ws),ink_versions=ink_versions(lesson_id=previous['id']) if previous else [],
             hint_used=session.get(hint_key,False),next_unit=course['units'][index+1]['id'] if index+1<len(course['units']) else None,
-            clip_name=Path(clip['file']).name,media_exists=(Path(app.config['MEDIA_DIR'])/Path(clip['file']).name).is_file())
+            clip_name=Path(clip['file']).name,clip_version=clip['sha256'][:12],
+            media_exists=(Path(app.config['MEDIA_DIR'])/Path(clip['file']).name).is_file())
 
     @app.get('/geometry')
     @login_required

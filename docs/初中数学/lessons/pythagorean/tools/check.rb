@@ -43,7 +43,10 @@ checks=<<~'JS'
   function capture(){svgIds.forEach(id=>{assert(elements[id].innerHTML.length>50,'empty '+id);assert(!/NaN|undefined|Infinity/.test(elements[id].innerHTML),'bad coordinate '+id);snapshots.push('<svg xmlns="http://www.w3.org/2000/svg">'+elements[id].innerHTML+'</svg>');});}
   capture();
   // Boundary sweeps use the real render functions, not replicas of their output.
-  for(const a of [2,3,5])for(const b of [2,4,5]){$('area-a').value=a;$('area-b').value=b;area();capture();}
+  for(const a of [2,3,5])for(const b of [2,4,5])for(let step=0;step<3;step++){
+    $('area-a').value=a;$('area-b').value=b;areaSet(step);capture();
+    if(step>0){assert($('area-svg').innerHTML.includes('c² cm²'),'unknown hypotenuse square has an area unit');assert(!/c² =|c ≈/.test($('area-svg').innerHTML+$('area-readout').textContent),'do not calculate the unproved hypotenuse');}
+  }
   for(const theta of [35,60,90,120,140]){$('angle').value=theta;angle();capture();}
   $('angle').value=90;angle();assert($('angle-readout').textContent.includes('此时才相等'),'angle equality');
   for(let m=2;m<=8;m++)for(let n=1;n<m;n++){$('triple-m').value=m;$('triple-n').value=n;triples();let a=m*m-n*n,b=2*m*n,c=m*m+n*n;assert(a>0&&b>0&&a+b>c&&a*a+b*b===c*c,'triple invariant');capture();}

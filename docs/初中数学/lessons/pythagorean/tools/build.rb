@@ -33,7 +33,7 @@ body.gsub!('<!-- VIDEO VOICE -->', CGI.escapeHTML(voice_label))
 media=manifest.fetch('clips').to_h do |id,clip|
   path=File.join(ROOT,clip.fetch('file'))
   raise "Video hash mismatch: #{id}" if File.exist?(path) && Digest::SHA256.file(path).hexdigest!=clip.fetch('sha256')
-  payload = EMBED_VIDEO ? {base64:Base64.strict_encode64(File.binread(path))} : {url:clip.fetch('file')}
+  payload = EMBED_VIDEO ? {base64:Base64.strict_encode64(File.binread(path))} : {url:"#{clip.fetch('file')}?v=#{clip.fetch('sha256')[0,12]}"}
   [id,{duration:clip.fetch('duration')}.merge(payload)]
 end
 video_scripts="<script id=\"video-course-data\" type=\"application/json\">#{JSON.generate(course).gsub('<','\\u003c')}</script><script id=\"video-media-data\" type=\"application/json\">#{JSON.generate(media)}</script><script>#{File.read(File.join(ROOT,'video-model.js'))}</script><script>#{File.read(File.join(ROOT,'video-player.js'))}</script>"

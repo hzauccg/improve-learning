@@ -15,16 +15,32 @@ func text(_ s:String,_ x:Double,_ y:Double,_ w:Double,_ h:Double,_ size:Double,_
 func line(_ c:CGContext,_ ps:[P],_ color:NSColor=white,_ dash:Bool=false){c.setStrokeColor(color.cgColor);c.setLineWidth(2);c.setLineDash(phase:0,lengths:dash ? [6,5]:[]);c.beginPath();c.addLines(between:ps);c.strokePath();c.setLineDash(phase:0,lengths:[])}
 func poly(_ c:CGContext,_ ps:[P],_ color:NSColor){c.setFillColor(color.withAlphaComponent(0.15).cgColor);c.setStrokeColor(color.cgColor);c.setLineWidth(2);c.beginPath();c.addLines(between:ps);c.closePath();c.drawPath(using:.fillStroke)}
 func label(_ s:String,_ pt:P,_ color:NSColor=white){text(s,pt.x-15,pt.y-12,130,32,19,color)}
-func geom(_ c:CGContext,_ job:Job,_ t:Double){
+func geom(_ c:CGContext,_ job:Job,_ t:Double,_ sentence:Int){
  let explain=job.phase=="explanation", smooth=t*t*(3-2*t)
  c.saveGState();c.translateBy(x:65,y:88);c.scaleBy(x:0.85,y:0.85)
  switch job.scene {
  case 1:
-  c.saveGState();c.translateBy(x:0,y:30)
-  let O=p(210,245),A=p(330,245),B=p(210,85)
-  poly(c,[O,A,p(330,365),p(210,365)],blue);poly(c,[O,B,p(50,85),p(50,245)],gold);poly(c,[A,B,p(370,-35),p(490,125)],pink)
-  line(c,[O,A,B,O]);label("3",p(260,230),blue);label("4",p(210,175),gold);label("9",p(265,305),blue);label("16",p(110,160),gold);label(explain ? "25":"?",p(360,100),pink)
-  c.restoreGState()
+  if sentence < (explain ? 1:2) {
+   let x=130.0,y=65.0,cell=80.0
+   for row in 0..<3 {for col in 0..<3 {
+    let px=x+Double(col)*cell,py=y+Double(row)*cell
+    poly(c,[p(px,py),p(px+cell,py),p(px+cell,py+cell),p(px,py+cell)],blue)
+    text("1 cm²",px+10,py+28,75,32,17,blue)
+   }}
+   text("边长 3 cm",175,15,230,40,24,blue)
+   text(explain ? "3 行 × 每行 3 格 = 9 cm²":"3 行，每行 3 个小方格",110,325,440,45,24,white)
+  } else {
+   c.saveGState();c.translateBy(x:0,y:30)
+   let O=p(210,245),A=p(330,245),B=p(210,85)
+   poly(c,[O,A,p(330,365),p(210,365)],blue);poly(c,[O,B,p(50,85),p(50,245)],gold);poly(c,[A,B,p(370,-35),p(490,125)],pink)
+   line(c,[O,A,B,O]);line(c,[p(210,230),p(225,230),p(225,245)],gray)
+   text("3 cm",245,215,85,32,19,blue);text("4 cm",215,170,85,32,19,gold);text("c cm",265,135,90,32,19,pink)
+   text(explain ? "9 cm²":"面积？",235,295,110,32,22,blue)
+   text(explain ? "16 cm²":"面积？",85,150,120,32,22,gold)
+   text(explain ? "c² cm²":"面积？",320,65,150,32,22,pink)
+   text("数值未知",335,103,130,30,17,pink)
+   c.restoreGState()
+  }
  case 2:
   let x=150.0,y=65.0,a=100.0,b=140.0,L=a+b,pack=min(1,t*2)
   let tris=[[p(0,0),p(a,0),p(0,b)],[p(L,0),p(L,a),p(a,0)],[p(L,L),p(b,L),p(L,a)],[p(0,L),p(0,b),p(b,L)]]
@@ -97,9 +113,9 @@ func geom(_ c:CGContext,_ job:Job,_ t:Double){
     let t=min(1,Double(frame)/Double(fps)/seconds)
     text(String(format:"%02d / 12",job.scene)+"  ·  "+job.title,32,22,880,60,29,white)
     line(ctx,[p(30,80),p(930,80)],gray)
-    geom(ctx,job,t)
     let fraction=t*sum;var accumulated=0.0,index=0
     for (i,w) in weights.enumerated(){accumulated+=w;index=i;if fraction<=accumulated {break}}
+    geom(ctx,job,t,index)
     text(job.phase=="intro" ? "观察 · 预测":"推理 · 核对",640,125,280,50,25,gold)
     let fi=min(job.formulas.count-1,index)
     text(job.phase=="intro" ? "先提出你的解释\n\n视频结束后暂停\n提交答案再继续":job.formulas[fi],640,185,285,230,24,blue)

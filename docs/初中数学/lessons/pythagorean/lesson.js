@@ -27,17 +27,34 @@ $('motion-toggle').addEventListener('click',()=>{reduced=!reduced;syncMotion();i
 function bindSlider(id,render,key){$(id).addEventListener('input',()=>{if(key)stop(key);render();});}
 function playSlider(button,id,key,render){$(button).addEventListener('click',()=>{const input=$(id);const from=Number(input.value);const to=from>=99?0:100;animate(key,from,to,1800,v=>{input.value=String(Math.round(v));render();});});}
 
+let areaStep=0;
 function area(){
-  const a=+$('area-a').value,b=+$('area-b').value,c=Math.hypot(a,b),s=Math.min(450/(a+2*b),360/(2*a+b));
-  const project=([x,y])=>[55+(x+b)*s,410-(y+a)*s];
-  const O=[0,0],A=[a,0],B=[0,b];let svg='';
-  svg+=polygon([O,A,[a,-a],[0,-a]].map(project),C.a)+polygon([O,B,[-b,b],[-b,0]].map(project),C.b)+polygon([A,B,[b,a+b],[a+b,a]].map(project),C.c);
-  svg+=polygon([O,A,B].map(project),C.ink,.02)+right(project(O),[1,0],[0,-1]);
-  svg+=label(project([a/2,-a/2]),`a² = ${num(a*a)}`,C.a)+label(project([-b/2,b/2]),`b² = ${num(b*b)}`,C.b)+label(project([(a+b)/2,(a+b)/2]),`c² = ${num(c*c)}`,C.c);
-  svg+=label(project([a/2,.2]),`a = ${a}`,C.a,'small')+label(project([.45,b/2]),`b = ${b}`,C.b,'small');
+  const a=+$('area-a').value,b=+$('area-b').value;
+  let svg='';
+  if(areaStep===0){
+    const x=140,y=90,size=240,cell=size/a;
+    svg+=polygon([[x,y],[x+size,y],[x+size,y+size],[x,y+size]],C.a);
+    for(let i=1;i<a;i++)svg+=line([x+i*cell,y],[x+i*cell,y+size],C.a)+line([x,y+i*cell],[x+size,y+i*cell],C.a);
+    svg+=label([260,65],`边长 ${a} cm`,C.a)+label([260,370],`${a} 行 × 每行 ${a} 格 = ${num(a*a)} 格`,C.a);
+    svg+=label([260,410],'每个小方格的面积：1 cm²',C.ink);
+    $('area-readout').textContent=`先数方格：边长 ${a} 厘米，对应面积 ${num(a*a)} 平方厘米。长度与面积描述不同的量。`;
+  }else{
+    const s=Math.min(450/(a+2*b),360/(2*a+b));
+    const project=([x,y])=>[55+(x+b)*s,410-(y+a)*s];
+    const O=[0,0],A=[a,0],B=[0,b];
+    svg+=polygon([O,A,[a,-a],[0,-a]].map(project),C.a)+polygon([O,B,[-b,b],[-b,0]].map(project),C.b)+polygon([A,B,[b,a+b],[a+b,a]].map(project),C.c);
+    svg+=polygon([O,A,B].map(project),C.ink,.02)+right(project(O),[1,0],[0,-1]);
+    svg+=label(project([a/2,-a/2]),`${num(a*a)} cm²`,C.a)+label(project([-b/2,b/2]),`${num(b*b)} cm²`,C.b)+label(project([(a+b)/2,(a+b)/2]),'c² cm²',C.c);
+    svg+=label(project([a/2,.25]),`${a} cm`,C.a,'small')+label(project([.55,b/2]),`${b} cm`,C.b,'small');
+    svg+=label(project([a/2+.35,b/2+.3]),'c cm',C.c,'small');
+    $('area-readout').textContent=areaStep===1?`给三边配正方形：蓝色 ${num(a*a)} 平方厘米，黄色 ${num(b*b)} 平方厘米，粉色 c² 平方厘米（数值未知）。`:`已知：蓝色＋黄色 = ${num(a*a+b*b)} 平方厘米。待证明：这个和是否等于粉色的 c² 平方厘米？`;
+  }
   $('area-svg').innerHTML=svg;$('area-a-out').textContent=a;$('area-b-out').textContent=b;
-  $('area-readout').textContent=`面积观察：${num(a*a)} + ${num(b*b)} = ${num(c*c)}；斜边 c ≈ ${num(c)}`;
+  $('area-step').textContent=`${areaStep+1} / 3`;$('area-prev').disabled=areaStep===0;$('area-next').disabled=areaStep===2;
+  $('area-b').disabled=areaStep===0;
 }
+function areaSet(step){areaStep=Math.max(0,Math.min(2,step));area();}
+$('area-prev').addEventListener('click',()=>areaSet(areaStep-1));$('area-next').addEventListener('click',()=>areaSet(areaStep+1));
 bindSlider('area-a',area);bindSlider('area-b',area);area();
 
 let proofStep=0,packed=0;

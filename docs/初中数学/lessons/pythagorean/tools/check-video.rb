@@ -22,7 +22,7 @@ manifest['clips'].each do |id,m|
   if item['base64']
     raise "Embedded media mismatch #{id}" unless Digest::SHA256.hexdigest(Base64.strict_decode64(item['base64']))==m['sha256']
   else
-    raise "Media path mismatch #{id}" unless item.fetch('url')==m['file']
+    raise "Media path/version mismatch #{id}" unless item.fetch('url')=="#{m['file']}?v=#{m['sha256'][0,12]}"
   end
 end
 raise 'Should not fetch external video' if html.match?(/<video[^>]+src="https?:/)

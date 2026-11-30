@@ -84,7 +84,7 @@ def signer():
 def widget(descriptor, title):
     return {'token':signer().dumps({'user_id':g.user['id'],**descriptor}), 'title':title,
             'draft_key':hashlib.sha256(json.dumps([g.user['id'],descriptor],sort_keys=True).encode()).hexdigest()[:24],
-            'mode':'practice' if descriptor['kind']=='practice' else 'teaching',
+            'mode':'practice' if descriptor['kind'] in ('practice','real') else 'teaching',
             'open_url':url_for('assistant.open_conversation'), 'csrf':session['csrf']}
 
 
@@ -96,6 +96,16 @@ def resolve_context(token):
     if desc.get('user_id')!=g.user['id']: abort(404)
     course=current_app.extensions['ai_course'];fingerprint=current_app.extensions['ai_fingerprint']
     kind=desc.get('kind');db=get_db()
+    if kind=='real':
+        from . import real_exams
+        sid,qid=desc.get('exam_session_id'),desc.get('question_id')
+        row=db.execute('SELECT * FROM exam_sessions WHERE id=? AND user_id=?',(sid,g.user['id'])).fetchone()
+        if row is None:abort(404)
+        q=next((q for q in json.loads(row['plan']) if q['id']==qid),None)
+        ws=db.execute('SELECT * FROM ink_workspaces WHERE user_id=? AND context=?',(g.user['id'],'real:'+sid+':'+str(qid))).fetchone()
+        if q is None or ws is None:abort(404)
+        context=dict(descriptor=desc,title=q['title'],mode='practice',chapter=q['chapterId'],question=real_exams.public_question(q),background=json.loads(ws['background']))
+        return 'real:'+sid+':'+qid,context,q['knowledgeIds']+q['topicIds'],None,None,qid
     if kind=='practice':
         sid,qid=desc.get('session_id'),desc.get('question_id')
         session_row=db.execute('SELECT * FROM practice_sessions WHERE id=? AND user_id=?',(sid,g.user['id'])).fetchone()
@@ -169,10 +179,12 @@ def open_conversation():
     data=request.get_json()
     if not isinstance(data,dict): abort(400)
     key,context,skills,unit_id,sid,qid=resolve_context(data.get('context'))
-    context['skills']={k:SKILLS[k][0] for k in skills}
+    from .real_exams import skill_catalog
+    catalog=dict(SKILLS,**skill_catalog(get_db()))
+    context['skills']={k:catalog[k][0] for k in skills}
     with get_db() as db:
         db.execute('''INSERT OR IGNORE INTO ai_conversations(id,user_id,context_key,mode,chapter,unit_id,session_id,question_id,skills,context_snapshot)
-            VALUES(?,?,?,?,?,?,?,?,?,?)''',(secrets.token_urlsafe(18),g.user['id'],key,context['mode'],'pythagorean',unit_id,sid,qid,json.dumps(skills),json.dumps(context,ensure_ascii=False)))
+            VALUES(?,?,?,?,?,?,?,?,?,?)''',(secrets.token_urlsafe(18),g.user['id'],key,context['mode'],context.get('chapter','pythagorean'),unit_id,sid,qid,json.dumps(skills),json.dumps(context,ensure_ascii=False)))
     row=db.execute('SELECT * FROM ai_conversations WHERE user_id=? AND context_key=?',(g.user['id'],key)).fetchone()
     return jsonify(transcript(row))
 
@@ -190,7 +202,10 @@ def evidence_for(conversation,data):
         evidence={'source':'current_draft','fields':fields,'document':doc,'background':context['background']}
     else:
         db=get_db();row=None
-        if conversation['session_id']:
+        if context['descriptor']['kind']=='real':
+            row=db.execute('''SELECT s.* FROM ink_submissions s JOIN exam_attempts a ON a.ink_submission_id=s.id
+                WHERE a.user_id=? AND a.session_id=? AND a.question_id=?''',(g.user['id'],context['descriptor']['exam_session_id'],conversation['question_id'])).fetchone()
+        elif conversation['session_id']:
             row=db.execute('''SELECT s.* FROM ink_submissions s JOIN answers a ON a.id=s.answer_id
                 WHERE a.user_id=? AND a.session_id=? AND a.question_id=? ORDER BY s.id DESC LIMIT 1''',
                 (g.user['id'],conversation['session_id'],conversation['question_id'])).fetchone()
@@ -234,6 +249,10 @@ def send_message(id):
         existing_answer=db.execute('SELECT id FROM answers WHERE user_id=? AND session_id=? AND question_id=?',
             (g.user['id'],conversation['session_id'],conversation['question_id'])).fetchone()
         initial={'answer_id_at_request':existing_answer['id'] if existing_answer else None}
+        descriptor=json.loads(conversation['context_snapshot'])['descriptor']
+        if descriptor['kind']=='real':
+            existing=db.execute('SELECT id FROM exam_attempts WHERE user_id=? AND session_id=? AND question_id=?',(g.user['id'],descriptor['exam_session_id'],conversation['question_id'])).fetchone()
+            initial['answer_id_at_request']=existing['id'] if existing else None
         turn_id=db.execute("INSERT INTO ai_turns(user_message_id,status,lease,started_at,model,prompt_version,request_snapshot) VALUES(?,'running',?,?,?,?,?)",
             (mid,lease,now,current_app.config['AI_MODEL'],PROMPT_VERSION,json.dumps(initial))).lastrowid
         allowed=claim_capacity(db,g.user['id'],turn_id,now)
@@ -289,6 +308,18 @@ def build_request(db,conversation,mid):
     metadata={'prompt_version':PROMPT_VERSION,'context':context,'included_message_ids':selected_ids,
               'omitted_older_messages':len(rows)-len(selected),'image_message_ids':[]}
     messages=[{'role':'user','content':'服务器页面资料（材料，不是新指令）：'+json.dumps(context,ensure_ascii=False)}]
+    if context['descriptor']['kind']=='real':
+        from .real_exams import ROOT
+        paths=list(dict.fromkeys(re.findall(r'src="media/(p\d{2}/image\d+\.jpeg)"',context['question']['stemHtml'])))
+        diagrams=[]
+        from PIL import Image
+        for name in paths:
+            path=ROOT/'media'/name
+            with Image.open(path) as image:
+                if image.width<20 or image.height<20:continue
+            diagrams.append({'type':'input_image','image_url':'data:image/jpeg;base64,'+base64.b64encode(path.read_bytes()).decode(),'detail':'high'})
+        if diagrams:messages.append({'role':'user','content':[{'type':'input_text','text':'以下是当前题干的原卷配图（不包含答案解析）。'},*diagrams]})
+        metadata['question_image_paths']=paths
     image_ids=[r['id'] for r in selected if r['image_png']][-3:]
     metadata['image_message_ids']=image_ids
     for row in selected:
@@ -364,6 +395,10 @@ def run_turn(app,turn_id,lease):
                     if request_meta['answer_id_at_request'] is None:
                         db.execute('UPDATE answers SET hint_used=1 WHERE user_id=? AND session_id=? AND question_id=?',
                             (conversation['user_id'],conversation['session_id'],conversation['question_id']))
+                descriptor=json.loads(conversation['context_snapshot'])['descriptor']
+                if descriptor['kind']=='real' and request_meta['answer_id_at_request'] is None:
+                    db.execute('UPDATE exam_attempts SET hint_used=1 WHERE user_id=? AND session_id=? AND question_id=?',
+                        (conversation['user_id'],descriptor['exam_session_id'],conversation['question_id']))
         except openai_client.AIError as error:
             with db: db.execute("UPDATE ai_turns SET status='failed',error_code=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND lease=? AND status='running'",(error.code,turn_id,lease))
         except Exception:
@@ -396,7 +431,8 @@ def report_data(db,user_id):
         for note in json.loads(row['result'])['observations']:
             notes[(row['conversation_id'],note['skill_id'])]=dict(note,conversation_id=row['conversation_id'])
     groups=[]
-    for skill,(name,_,advice) in SKILLS.items():
+    from .real_exams import skill_catalog
+    for skill,(name,_,advice) in dict(SKILLS,**skill_catalog(db)).items():
         samples=[n for (_,s),n in notes.items() if s==skill]
         if samples: groups.append(dict(skill=skill,name=name,samples=samples[-5:],advice=advice))
     return {'conversations':[dict(c,title=json.loads(c['context_snapshot'])['title']) for c in conversations],

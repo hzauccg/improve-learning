@@ -32,7 +32,7 @@ def test_migration_preserves_existing_records_and_is_repeatable(tmp_path):
     init_db(path);init_db(path)
     conn=sqlite3.connect(path)
     assert conn.execute('SELECT reasoning,points,grading_status FROM answers').fetchone()==('old reasoning',3,'graded')
-    assert conn.execute('SELECT version FROM schema_migrations ORDER BY version').fetchall()==[(1,),(2,),(3,),(4,)]
+    assert conn.execute('SELECT version FROM schema_migrations ORDER BY version').fetchall()==[(1,),(2,),(3,),(4,),(5,)]
     assert conn.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
 
 def test_drafts_cas_csrf_and_account_isolation(app):

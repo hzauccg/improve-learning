@@ -117,6 +117,10 @@ def init_db(path):
     db.executescript(GUIDED_SCHEMA)
     with db:
         db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(4)')
+    from .real_exams import SCHEMA as EXAM_SCHEMA
+    db.executescript(EXAM_SCHEMA)
+    with db:
+        db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(5)')
     db.close()
 
 def get_db():

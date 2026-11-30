@@ -16,6 +16,7 @@ from .analysis import summarize
 from . import ink
 from . import assistant
 from . import guided
+from . import real_exams
 
 ROOT = Path(__file__).resolve().parents[1]
 LESSON = ROOT / 'docs/初中数学/lessons/pythagorean'
@@ -47,6 +48,7 @@ def create_app(config=None):
     fingerprint = manifest['fingerprint']
     assistant.init_app(app,course,fingerprint)
     guided.init_app(app,course,manifest)
+    real_exams.init_app(app)
 
     @app.before_request
     def prepare():
@@ -331,7 +333,7 @@ def create_app(config=None):
         drawings=get_db().execute('SELECT id,parent_id,created_at,question_snapshot,snapshot_svg,document,fields FROM ink_submissions WHERE user_id=? ORDER BY id DESC',(g.user['id'],)).fetchall()
         drawings=[dict(d,title=json.loads(d['question_snapshot']).get('title','手写作答'),note=json.loads(d['fields']).get('note',''),image='data:image/svg+xml;base64,'+base64.b64encode(d['snapshot_svg'].encode()).decode()) for d in drawings if json.loads(d['document'])['strokes'] or d['parent_id']][:50]
         html=render_template('report.html',report=summarize(rows),lessons=lessons,drawings=drawings,
-            guided_report=guided.report_data(g.user['id']),ai_report=assistant.report_data(get_db(),g.user['id']),download=request.args.get('download')=='1')
+            real_report=real_exams.report_data(g.user['id']),guided_report=guided.report_data(g.user['id']),ai_report=assistant.report_data(get_db(),g.user['id']),download=request.args.get('download')=='1')
         if request.args.get('download')=='1':
             # Inline local styles/scripts so the downloaded report can render formulas offline.
             css=(ROOT/'mathsite/static/site.css').read_text()+'\n'+(ROOT/'mathsite/static/ink.css').read_text()
@@ -351,6 +353,7 @@ def create_app(config=None):
             for k in ('document','fields','background','question_snapshot'): item[k]=json.loads(item[k])
             drawings.append(item)
         response=jsonify(schema=3,kind='mathsite-learning-record',student=g.user['username'],answers=answers,lesson_answers=lessons,handwriting=drawings,
+            real_exam_attempts=real_exams.export_data(g.user['id']),
             guided_answers=[dict(r,question_snapshot=json.loads(r['question_snapshot'])) for r in get_db().execute('SELECT * FROM lesson_checkpoint_answers WHERE user_id=? ORDER BY id',(g.user['id'],))],
             guided_completions=[dict(r) for r in get_db().execute('SELECT * FROM lesson_completions WHERE user_id=?',(g.user['id'],))],
             ai_conversations=assistant.export_data(get_db(),g.user['id']),
@@ -372,6 +375,10 @@ def create_app(config=None):
         if ws['context'].startswith('practice:'):
             _,sid,qid=ws['context'].split(':')
             if db.execute('SELECT 1 FROM answers WHERE user_id=? AND session_id=? AND question_id=?',(g.user['id'],sid,qid)).fetchone():
+                return jsonify(error='本题已经提交，请从反馈页进入订正。'),410
+        if ws['context'].startswith('real:'):
+            _,sid,qid=ws['context'].split(':')
+            if db.execute('SELECT 1 FROM exam_attempts WHERE user_id=? AND session_id=? AND question_id=?',(g.user['id'],sid,qid)).fetchone():
                 return jsonify(error='本题已经提交，请从反馈页进入订正。'),410
         with db:
             cur=db.execute('UPDATE ink_workspaces SET draft_document=?,draft_fields=?,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND version=?',
@@ -415,10 +422,18 @@ def create_app(config=None):
         if original['answer_id']:
             linked=get_db().execute('SELECT session_id,question_id FROM answers WHERE id=?',(original['answer_id'],)).fetchone()
             descriptor={'kind':'practice','session_id':linked['session_id'],'question_id':linked['question_id']}
-        else:
+        elif original['lesson_answer_id']:
             linked=get_db().execute('SELECT unit_id FROM lesson_answers WHERE id=?',(original['lesson_answer_id'],)).fetchone()
             descriptor={'kind':'lesson','unit_id':linked['unit_id']}
+        else:
+            ancestor=original
+            while ancestor['parent_id']:
+                ancestor=owned_ink(ancestor['parent_id'])
+            linked=get_db().execute('SELECT session_id,question_id FROM exam_attempts WHERE ink_submission_id=? AND user_id=?',(ancestor['id'],g.user['id'])).fetchone()
+            if not linked:abort(404)
+            descriptor={'kind':'real','exam_session_id':linked['session_id'],'question_id':linked['question_id']}
         return render_template('revise.html',original=original,q=snapshot,ink_config=ink_config(ws),
+            real_stem=real_exams.rendered(snapshot['stemHtml']) if descriptor['kind']=='real' else None,
             assistant_config=assistant.widget(descriptor,snapshot.get('title','订正思路')))
 
     @app.errorhandler(400)

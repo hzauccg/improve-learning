@@ -1,0 +1,1 @@
+<div class="pills">{% for link in links %}{% if link %}<a class="tag neutral" href="{{ url_for('real.catalog',chapter=link.id) if link.scope=='chapter' else url_for('real.catalog',knowledge=link.id) }}">{{ link.title }}</a>{% endif %}{% endfor %}</div>

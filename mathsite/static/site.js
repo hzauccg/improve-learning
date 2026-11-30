@@ -1,6 +1,7 @@
 'use strict';
 // Render only authored TeX text; answers and reasoning remain escaped plain text.
 if(window.katex){
+ document.querySelectorAll('.formula[data-tex]').forEach(node=>katex.render(node.dataset.tex,node,{throwOnError:false,trust:false}));
  const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  for(const node of nodes){

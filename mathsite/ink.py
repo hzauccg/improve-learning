@@ -13,18 +13,29 @@ def board(kind='blank'):
     elements=[]
     def line(points): elements.append({'type':'path','points':points})
     def label(x,y,text): elements.append({'type':'text','x':x,'y':y,'text':text})
+    def length(a,b,text,offset=30):
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        size=math.hypot(dx,dy);nx,ny=-dy/size,dx/size
+        mid=[(a[0]+b[0])/2,(a[1]+b[1])/2]
+        x,y=mid[0]+nx*offset,mid[1]+ny*offset
+        clearance=max(13,abs(nx)*7*len(text)+4)
+        line([mid,[x-nx*math.copysign(clearance,offset),y-ny*math.copysign(clearance,offset)]])
+        label(x-7*len(text),y+8,text)
     if kind=='triangle':
         line([[180,120],[180,370],[780,370],[180,120]])
         line([[180,350],[200,350],[200,370]])
-        for x,y,t in [(152,106,'A'),(152,400,'B'),(790,400,'C'),(135,250,'5'),(465,405,'12')]: label(x,y,t)
+        for x,y,t in [(152,106,'A'),(152,400,'B'),(790,400,'C')]: label(x,y,t)
+        length([180,120],[180,370],'5',34);length([180,370],[780,370],'12',34)
     elif kind=='proof':
         line([[270,70],[670,70],[670,470],[270,470],[270,70]])
-        label(428,45,'a + b');label(700,280,'a + b')
+        length([270,70],[670,70],'a + b',-30);length([670,70],[670,470],'a + b',-48)
     elif kind=='auxiliary':
         line([[200,100],[800,350],[200,350],[320,260],[200,100]])
         line([[311.6,248.8],[300.4,257.2],[308.8,268.4]])
-        for x,y,t in [(174,85,'A'),(818,360,'B'),(170,377,'C'),(340,263,'D'),(500,205,'13'),(490,380,'12'),(270,174,'4'),(262,323,'3')]: label(x,y,t)
-    return {'id':kind+'-v1','width':WIDTH,'height':HEIGHT,'elements':elements}
+        for x,y,t in [(174,85,'A'),(818,360,'B'),(170,377,'C'),(340,263,'D')]: label(x,y,t)
+        a,b,c,d=[200,100],[800,350],[200,350],[320,260]
+        length(a,b,'13',-28);length(c,b,'12',32);length(a,d,'4',-24);length(d,c,'3',-24)
+    return {'id':kind+('-v2' if kind in ('triangle','proof','auxiliary') else '-v1'),'width':WIDTH,'height':HEIGHT,'elements':elements}
 
 def empty_doc():
     return {'schema':1,'width':WIDTH,'height':HEIGHT,'grid':True,'strokes':[]}
@@ -105,8 +116,13 @@ def png_snapshot(doc, background):
 def workspace(db,user_id,context,snapshot,background,seed=None):
     db.execute('INSERT OR IGNORE INTO ink_workspaces(user_id,context,question_snapshot,background,draft_document,draft_fields) VALUES(?,?,?,?,?,?)',
         (user_id,context,json.dumps(snapshot,ensure_ascii=False),json.dumps(background,ensure_ascii=False),json.dumps(seed or empty_doc()),'{}'))
+    row=db.execute('SELECT * FROM ink_workspaces WHERE user_id=? AND context=?',(user_id,context)).fetchone()
+    # Only label positions changed in v2; preserve geometry, ink coordinates and immutable submissions.
+    previous=json.loads(row['background'])
+    if background.get('id') in ('triangle-v2','proof-v2','auxiliary-v2') and previous.get('id')==background['id'].replace('-v2','-v1'):
+        db.execute('UPDATE ink_workspaces SET background=? WHERE id=?',(json.dumps(background,ensure_ascii=False),row['id']))
     db.commit()
-    return db.execute('SELECT * FROM ink_workspaces WHERE user_id=? AND context=?',(user_id,context)).fetchone()
+    return db.execute('SELECT * FROM ink_workspaces WHERE id=?',(row['id'],)).fetchone()
 
 def state(row):
     return {'id':row['id'],'version':row['version'],'document':json.loads(row['draft_document']),'fields':json.loads(row['draft_fields']),'updated_at':row['updated_at']}

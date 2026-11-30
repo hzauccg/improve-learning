@@ -41,6 +41,8 @@ checks=<<~'JS'
   const svgIds=['area-svg','proof-svg','zhao-svg','angle-svg','inverse-svg','triple-svg','root-svg','ladder-svg','reflect-svg','fold-svg','surface-svg','synthesis-svg'];
   const snapshots=[];
   function capture(){svgIds.forEach(id=>{assert(elements[id].innerHTML.length>50,'empty '+id);assert(!/NaN|undefined|Infinity/.test(elements[id].innerHTML),'bad coordinate '+id);snapshots.push('<svg xmlns="http://www.w3.org/2000/svg">'+elements[id].innerHTML+'</svg>');});}
+  function segments(id){return [...$(id).innerHTML.matchAll(/data-segment="([^"]+)" data-label-center="([^"]+)"[\s\S]*?<text[^>]*>([^<]+)<\/text>/g)].map(m=>({ends:m[1].split(' ').map(p=>p.split(',').map(Number)),center:m[2].split(',').map(Number),text:m[3]}));}
+  function segment(id,text,a,b){const item=segments(id).find(s=>s.text===String(text));assert(item,'missing length '+id+' '+text);item.ends.flat().forEach((v,i)=>close(v,[...a,...b][i],id+' '+text+' endpoint',.02));return item;}
   capture();
   // Boundary sweeps use the real render functions, not replicas of their output.
   for(const a of [2,3,5])for(const b of [2,4,5])for(let step=0;step<3;step++){
@@ -53,6 +55,16 @@ checks=<<~'JS'
   $('triple-m').value=2;$('triple-n').value=7;triples();assert(+$('triple-n').value===1,'clamp n');
   for(let i=0;i<4;i++){proofSet(i);assert($('proof-step').textContent===`${i+1} / 4`,'proof step');capture();}
   assert($('proof-next').disabled,'proof last step');
+  // Labels must follow the actual moving pieces, not the stationary packing frame.
+  for(const t of [0,.25,.5,.75,1]){
+    packed=t;proofDraw();segment('proof-svg','a',[140-45*(1-t),75-35*(1-t)],[260-45*(1-t),75-35*(1-t)]);
+    $('root-turn').value=t*100;root();const angle=Math.atan2(1,2)*(1-t),r=Math.sqrt(5)*130;
+    segment('root-svg','√5',[70,290],[70+r*Math.cos(angle),290-r*Math.sin(angle)]);capture();
+  }
+  for(const yaw of [-55,0,55]){
+    $('surface-t').value=100;$('surface-yaw').value=yaw;surface();const a=yaw*Math.PI/180;
+    segment('surface-svg','5 m',[280+180*Math.cos(a),285-72*Math.sin(a)],[280+180*Math.cos(a),95-72*Math.sin(a)]);capture();
+  }
   // Central square sides/angles and exact decomposition areas for two general constructions.
   const areaOf=ps=>Math.abs(ps.reduce((s,p,i)=>{const q=ps[(i+1)%ps.length];return s+p[0]*q[1]-p[1]*q[0];},0))/2;
   for(const [a,b] of [[3,4],[2,7],[4,4]]){
@@ -72,6 +84,12 @@ checks=<<~'JS'
   $('reflect-x').value=1.5;reflect();assert($('reflect-readout').textContent.includes('取到最小值'),'reflection minimum');
   for(const x of [1,3,4.5]){$('ladder-x').value=x;ladder();capture();}
   for(let step=0;step<=3;step++){synthesisStep=step;synthesis();capture();}assert($('synthesis-next').disabled,'synthesis end');
+  segment('synthesis-svg','4',[85,75],[171.4,139.8]);segment('synthesis-svg','3',[171.4,139.8],[220,75]);
+  // All screen labels stay normal to their segment midpoint through the sweeps.
+  for(const svg of snapshots){for(const m of svg.matchAll(/data-segment="([^"]+)" data-label-center="([^"]+)"/g)){
+    const [p,q]=m[1].split(' ').map(p=>p.split(',').map(Number)),at=m[2].split(',').map(Number),dx=q[0]-p[0],dy=q[1]-p[1];
+    close(((at[0]-(p[0]+q[0])/2)*dx+(at[1]-(p[1]+q[1])/2)*dy)/Math.hypot(dx,dy),0,'label follows segment midpoint',.02);
+  }}
   choiceButtons[0].handler();assert(feed.textContent.includes('先检查条件'),'wrong-answer feedback');choiceButtons[1].handler();assert(feed.textContent.includes('这一步判断正确'),'right-answer feedback');
   wh.beforeprint();assert(detailEls.every(d=>d.open),'print expansion');wh.afterprint();assert(detailEls[0].open&&!detailEls[1].open,'print restore');
   // Real animation scheduling can be finished immediately by reduced-motion toggle.

@@ -37,7 +37,7 @@ def test_migration_preserves_existing_records_and_is_repeatable(tmp_path):
 
 def test_drafts_cas_csrf_and_account_isolation(app):
     a,b=app.test_client(),app.test_client();register(a,'writer_a');sid=start(a,'handwriting');ws=workspace(a,'/practice/'+sid)
-    assert 'correct' not in ws and ws['background']['id']=='triangle-v1'
+    assert 'correct' not in ws and ws['background']['id']=='triangle-v2'
     assert a.post(ws['url'],json={'version':0,'document':DOC,'fields':{}}).status_code==400
     result=save(a,ws);assert result.status_code==200 and result.json['version']==1
     stale=save(a,ws);assert stale.status_code==409 and stale.json['state']['document']==DOC
@@ -63,6 +63,22 @@ def test_written_submission_is_immutable_pending_and_exported(app):
     assert 'snapshot_svg' in data['handwriting'][0]
     downloaded=c.get('/report?download=1').text;assert 'data:image/svg+xml;base64,' in downloaded
     assert '<link rel="stylesheet"' not in downloaded and '<script defer' not in downloaded
+
+def test_label_refresh_preserves_draft_coordinates_and_revision(app):
+    c=app.test_client();register(c);sid=start(c,'handwriting');ws=workspace(c,'/practice/'+sid)
+    assert save(c,ws).status_code==200
+    legacy=copy.deepcopy(ws['background']);legacy['id']='triangle-v1'
+    legacy['elements']=[{'type':'path','points':[[180,120],[180,370],[780,370],[180,120]]},
+                        {'type':'text','x':135,'y':250,'text':'5'}]
+    with db(app) as conn:
+        conn.execute('UPDATE ink_workspaces SET background=? WHERE id=?',(json.dumps(legacy),ws['id']))
+    refreshed=workspace(c,'/practice/'+sid)
+    assert refreshed['background']['id']=='triangle-v2'
+    assert refreshed['background']['elements'][0]==legacy['elements'][0]
+    assert refreshed['document']==DOC and refreshed['version']==1
+    assert refreshed['fields']['reasoning']=='TEST_ONLY，不是真实学生作答。'
+    again=workspace(c,'/practice/'+sid)
+    assert again['background']==refreshed['background'] and again['document']==DOC
 
 def test_revision_preserves_first_evidence_and_is_idempotent(app):
     c=app.test_client();register(c);sid=start(c,'handwriting');ws=workspace(c,'/practice/'+sid);submit_written(c,sid,ws)

@@ -23,6 +23,22 @@ Python / Flask + SQLite，当前开放 **勾股定理** 一章。复用仓库中
 
 浏览器测试覆盖鼠标书写、刷新恢复、服务器断线后重连、提交和订正；Apple Pencil 的延迟、防误触与双指操作仍需在实际 iPad 上确认。
 
+### AI 学习助手
+
+课程目录、视频教学、几何演示、练习和订正页面右下角提供“问问 AI 助手”。教学模式可以解释概念与推导；练习模式只给前置问题、条件提醒与局部提示，不直接提供当前题的正确选项、最终结果或完整解法。服务器签名绑定页面模式与题目，客户端不能把练习会话改成教学模式。练习回复及报告线索还会经过第二次模型检查；未通过或检查服务不可用时，改用保守的引导问题。模型检查不能保证永不误判，实际教学中仍应核对。
+
+发送前可以取消“附上当前作答”。选中时附带当前文字、选择及手写快照，手写由服务器从校验后的矢量笔迹生成 PNG，供模型辨认；未勾选的作答不发送。账号名、密码和密钥不会加入模型请求。助手不自动给手写题判分，图形或字迹不清时应请学生确认。
+
+每个账号、课程片段或练习题分别保存对话。SQLite 版本 3 增量增加 `ai_conversations`、`ai_messages`、`ai_turns`、`ai_attempts`，保留消息正文、题目/课程快照、关联知识点、作答附件、时间、模型与提示词版本、使用的上下文消息编号、回复状态和用量。模型每轮使用最近 24 条消息及其中最近 3 张图；更早内容仍完整保留在数据库和 JSON 导出中，实际使用范围随每轮记录保存。服务端使用 Responses API，设置 `store=false`；本站数据库继续保留学习记录。
+
+提问先入库，再由后台任务调用 API。收起窗口或刷新不会取消回复；网络重试不会重复保存同一条消息。失败有明确状态，可重试；服务重启中断的任务在 150 秒后可重试。每个会话同一时刻处理一个问题，全站最多两个同时调用；每账号限制每 5 分钟 20 次、每天 200 次尝试。
+
+学习报告新增“AI 对话中的学习线索”，按知识点显示待验证卡点、提示后的进展、原话或手写证据及下一步任务，并链接完整对话。只有能对应到学生真实消息的线索才保存。求助频率不等于薄弱程度，提示后的答对不会作为独立掌握证据；提交后才发起的求助也不会改写先前作答的独立性记录。报告 HTML 包含线索，完整对话及附件通过作答 JSON 导出。
+
+OpenAI 配置在服务器本机完成：默认从进程环境读取 `OPENAI_API_KEY`，否则只解析 `~/.zshrc` 中的字面量赋值，例如 `export OPENAI_API_KEY="你的密钥"`。不会执行或 source 整个 shell 配置，也不会将密钥写入 Git、SQLite、浏览器或 LaunchAgent。更新 `.zshrc` 的密钥后，下一次调用即读取新值。默认模型为 `gpt-5.4-mini`；`MATH_AI_MODEL` 可覆盖模型，`MATH_OPENAI_KEY_FILE` 可覆盖密钥配置文件路径，重新安装服务时会传入这两个非密钥配置。
+
+实现依据：[OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)、[结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses)、[图像输入](https://developers.openai.com/api/docs/guides/images-vision)。
+
 ## 本地开发
 
 项目约定使用 Conda 环境 `alpha1`（Python 3.11），见 `environment.yml`。已有环境时：
@@ -33,7 +49,7 @@ conda run -n alpha1 python -m pytest -q tests
 MATH_HOST=127.0.0.1 conda run --no-capture-output -n alpha1 python -m mathsite.server
 ```
 
-访问 `http://127.0.0.1:8088`。默认数据库为仓库内被忽略的 `var/learning.sqlite3`；服务器使用仓库外路径。运行环境只需 Flask / Waitress，SQLite 来自 Python 标准库。开发测试使用 pytest（本机 alpha1 已安装）。服务由生产 WSGI 服务器 Waitress 承载，不使用 Flask 调试服务器。
+访问 `http://127.0.0.1:8088`。默认数据库为仓库内被忽略的 `var/learning.sqlite3`；服务器使用仓库外路径。运行环境为 Flask / Waitress / Pillow，SQLite 与 OpenAI HTTP 客户端使用 Python 标准库。开发测试使用 pytest（本机 alpha1 已安装）。服务由生产 WSGI 服务器 Waitress 承载，不使用 Flask 调试服务器。
 
 | 配置 | 默认值 / 用途 |
 | --- | --- |
@@ -79,7 +95,7 @@ ssh alpha@train.local 'cd /Users/alpha/works/improve-learning && bash deploy/upd
 
 ### 视频单独发布，绝不进入 Git
 
-所有 MP4、WAV、AIFF、SQLite 数据库、密钥和本地完整离线包均已忽略。Git 中的 `index.html` **只引用视频路径，不内嵌 Base64 视频**。音频由作者本机生成，不要求服务器配置 OpenAI 密钥；学生答案不发送给 OpenAI。
+所有 MP4、WAV、AIFF、SQLite 数据库、密钥和本地完整离线包均已忽略。Git 中的 `index.html` **只引用视频路径，不内嵌 Base64 视频**。视频配音由作者本机预先生成；播放不调用 OpenAI。学生主动向 AI 助手求助时，才发送提问、相关课程/题目上下文及勾选的作答附件。
 
 新增或修改视频时，从制作机器单独上传：
 
@@ -113,9 +129,11 @@ ruby docs/初中数学/lessons/pythagorean/tools/build.rb
 - `mathsite/ink.py`：笔迹校验、锁定底图、SVG 快照与不可覆盖的提交版本；数据库版本 2 增量迁移保留已有作答。
 - `mathsite/static/ink-model.js`、`ink.js`：坐标与撤销模型、画布交互、本机缓存和版本同步。
 - `mathsite/analysis.py`：可解释的证据汇总与下一步规则。
+- `mathsite/assistant.py`、`openai_client.py`：上下文绑定、持久聊天、辅导规则、答案检查、证据线索与服务器 API 调用。
 - `mathsite/templates/`、`static/`：响应式页面，KaTeX 使用仓库本地资源。
 - `tests/test_site.py`：身份隔离、CSRF、持久化、重复提交、提示、加权统计、视频暂停解锁与媒体 Range 请求。
 - `tests/test_ink.py`：迁移保留旧记录、草稿版本冲突、原稿与订正隔离、待评阅统计、数据校验与导出；`tests/ink-model-check.js` 可用 macOS JavaScriptCore 的 `jsc` 运行，检查缩放坐标、撤销和橡皮模型。
+- `tests/test_assistant.py`：上下文签名、账号隔离、答案防泄漏、提示记录、聊天恢复/重试、手写附件、证据引用、完整导出与密钥加载；默认使用模拟 API，不产生外部调用。
 - `deploy/`：macOS 后台运行、校验、备份与 pull 发布。
 
 当前单章路由明确标识 `pythagorean`，练习会话带章节字段。增加下一章时，可把内容注册为章节配置，再复用作答表、评阅规则和报告模板。网站不会对未开放章节伪造课程或学生表现。

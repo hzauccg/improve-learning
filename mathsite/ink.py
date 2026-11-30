@@ -3,6 +3,7 @@ import json
 import math
 import re
 import xml.etree.ElementTree as ET
+from io import BytesIO
 from flask import abort
 
 WIDTH, HEIGHT = 1000, 720
@@ -82,6 +83,24 @@ def svg_snapshot(doc, background):
         else:
             ET.SubElement(root,'polyline',{'points':' '.join(f'{p[0]},{p[1]}' for p in pts),'fill':'none','stroke':s['color'],'stroke-width':str(s['width']),'stroke-linecap':'round','stroke-linejoin':'round'})
     return ET.tostring(root,encoding='unicode')
+
+def png_snapshot(doc, background):
+    """Render validated vector ink for vision input; no client image decoding."""
+    from PIL import Image, ImageDraw, ImageFont
+    image=Image.new('RGB',(WIDTH,HEIGHT),'#fffef9');draw=ImageDraw.Draw(image)
+    if doc['grid']:
+        for x in range(0,WIDTH+1,25): draw.line([(x,0),(x,HEIGHT)],fill='#e5edf2')
+        for y in range(0,HEIGHT+1,25): draw.line([(0,y),(WIDTH,y)],fill='#e5edf2')
+    font=ImageFont.load_default(size=24)
+    for item in background['elements']:
+        if item['type']=='path': draw.line([tuple(p) for p in item['points']],fill='#8b9aaa',width=3)
+        else: draw.text((item['x'],item['y']-24),item['text'],fill='#61758a',font=font)
+    for stroke in doc['strokes']:
+        points=[tuple(p[:2]) for p in stroke['points']];width=max(1,round(stroke['width']))
+        if len(points)>1: draw.line(points,fill=stroke['color'],width=width,joint='curve')
+        for x,y in (points[0],points[-1]):
+            r=width/2;draw.ellipse((x-r,y-r,x+r,y+r),fill=stroke['color'])
+    output=BytesIO();image.save(output,format='PNG');return output.getvalue()
 
 def workspace(db,user_id,context,snapshot,background,seed=None):
     db.execute('INSERT OR IGNORE INTO ink_workspaces(user_id,context,question_snapshot,background,draft_document,draft_fields) VALUES(?,?,?,?,?,?)',

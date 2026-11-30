@@ -32,7 +32,7 @@ def test_migration_preserves_existing_records_and_is_repeatable(tmp_path):
     init_db(path);init_db(path)
     conn=sqlite3.connect(path)
     assert conn.execute('SELECT reasoning,points,grading_status FROM answers').fetchone()==('old reasoning',3,'graded')
-    assert conn.execute('SELECT version FROM schema_migrations ORDER BY version').fetchall()==[(1,),(2,)]
+    assert conn.execute('SELECT version FROM schema_migrations ORDER BY version').fetchall()==[(1,),(2,),(3,)]
     assert conn.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
 
 def test_drafts_cas_csrf_and_account_isolation(app):
@@ -59,7 +59,7 @@ def test_written_submission_is_immutable_pending_and_exported(app):
     assert save(c,ws,version=1).status_code==410
     page=c.get(result.location).text;assert '手写原稿已保存' in page and '不计入客观题得分率' in page
     report=c.get('/report').text;assert '手写证据待评阅' in report and '暂无客观结果' in report
-    data=c.get('/export').json;assert data['schema']==2 and data['handwriting'][0]['document']==DOC
+    data=c.get('/export').json;assert data['schema']==3 and data['handwriting'][0]['document']==DOC
     assert 'snapshot_svg' in data['handwriting'][0]
     downloaded=c.get('/report?download=1').text;assert 'data:image/svg+xml;base64,' in downloaded
     assert '<link rel="stylesheet"' not in downloaded and '<script defer' not in downloaded

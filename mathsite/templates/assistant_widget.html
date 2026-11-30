@@ -1,0 +1,23 @@
+{% if assistant_config and not download %}
+<link rel="stylesheet" href="{{ url_for('static',filename='assistant.css') }}">
+<div id="math-assistant" class="math-assistant">
+  <button type="button" class="ai-launch" id="ai-launch" aria-expanded="false" aria-controls="ai-panel"><span aria-hidden="true">✦</span> 问问 AI 助手</button>
+  <section id="ai-panel" class="ai-panel" aria-label="AI 学习助手" hidden>
+    <header class="ai-header"><div><strong>一起想一想</strong><small id="ai-mode">{{ '练习辅导 · 用问题和提示推进' if assistant_config.mode=='practice' else '知识讲解 · 解释为什么' }}</small></div><button type="button" id="ai-close" aria-label="收起 AI 助手">×</button></header>
+    <div class="ai-context"><span id="ai-context-title">{{ assistant_config.title }}</span><a id="ai-history-link" hidden>完整对话 ↗</a></div>
+    {% if assistant_config.scenes %}<label class="ai-scene-label">正在讨论的画面<select id="ai-scene">{% for id,c in assistant_config.scenes.items() %}<option value="{{ id }}">{{ id }} · {{ c.title }}</option>{% endfor %}</select></label>{% endif %}
+    <p class="ai-notice">{{ '先说你想到哪一步了。助手会提示条件、追问依据，不直接给本题答案。' if assistant_config.mode=='practice' else '可以问概念、公式的由来，或指出哪一步没理解。' }}</p>
+    <div id="ai-messages" class="ai-messages" role="log" aria-label="辅导对话" aria-live="polite"></div>
+    <p id="ai-status" class="ai-status" role="status"></p>
+    <form id="ai-form" class="ai-form">
+      <label class="ai-attach"><input type="checkbox" id="ai-attach" checked>附上当前作答（文字与手写，若有）</label>
+      <label class="ai-input-label" for="ai-input">你的问题或思路</label>
+      <textarea id="ai-input" rows="3" maxlength="4000" placeholder="我知道……，但不确定……" required></textarea>
+      <div class="ai-actions"><small>Enter 换行 · ⌘/Ctrl + Enter 发送</small><button type="submit" id="ai-send">发送 →</button></div>
+    </form>
+    <p class="ai-privacy">发送内容、关联课程/题目及勾选的作答交由 OpenAI 分析；对话保存在本站学习记录中。AI 的判断需结合后续作答核对。</p>
+  </section>
+</div>
+<script type="application/json" id="ai-config">{{ assistant_config|tojson }}</script>
+<script defer src="{{ url_for('static',filename='assistant.js') }}"></script>
+{% endif %}

@@ -135,5 +135,7 @@ async function init(){
  ready=true;button('grid').checked=model.doc.grid;hidden.value=JSON.stringify(model.doc);tokenField.value=token;render();
  if(!conflict){message(dirty?'已恢复本机未同步草稿。':'已恢复草稿 · 可用笔、鼠标或手指作答',dirty?'':'saved');if(dirty)sync();}
 }
+// The tutor captures current work only when the student opts to attach it.
+window.MathInk={capture:()=>{if(!ready)throw Error('答题纸仍在恢复，请稍候再附上作答。');finish();return {document:M.clone(model.doc),fields:fields()};}};
 init();
 })();

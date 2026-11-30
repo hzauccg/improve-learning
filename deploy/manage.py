@@ -56,6 +56,8 @@ def install():
         'EnvironmentVariables':{'MATH_DATA_DIR':str(DATA),'MATH_MEDIA_DIR':str(MEDIA),'MATH_PORT':str(PORT),'MATH_HOST':'0.0.0.0','PYTHONUNBUFFERED':'1'},
         'StandardOutPath':str(DATA/'logs/server.log'),'StandardErrorPath':str(DATA/'logs/error.log')}
     if os.environ.get('MATH_HTTPS')=='1': values['EnvironmentVariables']['MATH_HTTPS']='1'
+    for name in ('MATH_AI_MODEL','MATH_OPENAI_KEY_FILE'):
+        if os.environ.get(name): values['EnvironmentVariables'][name]=os.environ[name]
     domain=f'gui/{os.getuid()}'
     subprocess.run(['launchctl','print',domain],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)
     previous=plistlib.loads(plist.read_bytes()) if plist.exists() else None

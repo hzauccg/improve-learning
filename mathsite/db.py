@@ -58,6 +58,39 @@ CREATE INDEX IF NOT EXISTS ink_owner ON ink_submissions(user_id,id);
 CREATE INDEX IF NOT EXISTS ink_answer ON ink_submissions(answer_id);
 '''
 
+AI_SCHEMA = '''
+CREATE TABLE IF NOT EXISTS ai_conversations (
+ id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), context_key TEXT NOT NULL,
+ mode TEXT NOT NULL CHECK(mode IN ('teaching','practice')), chapter TEXT NOT NULL,
+ unit_id TEXT, session_id TEXT REFERENCES practice_sessions(id), question_id TEXT,
+ skills TEXT NOT NULL, context_snapshot TEXT NOT NULL,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(user_id,context_key)
+);
+CREATE TABLE IF NOT EXISTS ai_messages (
+ id INTEGER PRIMARY KEY, conversation_id TEXT NOT NULL REFERENCES ai_conversations(id),
+ role TEXT NOT NULL CHECK(role IN ('user','assistant')), content TEXT NOT NULL,
+ client_token TEXT, reply_to INTEGER REFERENCES ai_messages(id),
+ evidence TEXT NOT NULL DEFAULT '{}', image_png BLOB,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(conversation_id,client_token), UNIQUE(reply_to)
+);
+CREATE TABLE IF NOT EXISTS ai_turns (
+ id INTEGER PRIMARY KEY, user_message_id INTEGER NOT NULL UNIQUE REFERENCES ai_messages(id),
+ status TEXT NOT NULL CHECK(status IN ('running','completed','failed')),
+ attempt INTEGER NOT NULL DEFAULT 1, lease TEXT NOT NULL, started_at REAL NOT NULL,
+ error_code TEXT, model TEXT NOT NULL, prompt_version TEXT NOT NULL,
+ request_snapshot TEXT NOT NULL DEFAULT '{}', result TEXT, provider_meta TEXT,
+ updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS ai_attempts (
+ id INTEGER PRIMARY KEY, turn_id INTEGER NOT NULL REFERENCES ai_turns(id),
+ user_id INTEGER NOT NULL REFERENCES users(id), started_at REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ai_conversations_owner ON ai_conversations(user_id);
+CREATE INDEX IF NOT EXISTS ai_messages_conversation ON ai_messages(conversation_id,id);
+CREATE INDEX IF NOT EXISTS ai_attempts_owner ON ai_attempts(user_id,started_at);
+'''
+
 def connect(path):
     db = sqlite3.connect(str(path), timeout=15)
     db.row_factory = sqlite3.Row
@@ -77,6 +110,9 @@ def init_db(path):
     db.executescript(INK_SCHEMA)
     with db:
         db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(2)')
+    db.executescript(AI_SCHEMA)
+    with db:
+        db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(3)')
     db.close()
 
 def get_db():

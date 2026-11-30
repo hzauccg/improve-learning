@@ -14,6 +14,7 @@ from .db import init_db, get_db, close_db
 from .content import QUESTIONS, BY_ID, SKILLS, LEVELS
 from .analysis import summarize
 from . import ink
+from . import assistant
 
 ROOT = Path(__file__).resolve().parents[1]
 LESSON = ROOT / 'docs/初中数学/lessons/pythagorean'
@@ -43,6 +44,7 @@ def create_app(config=None):
     course = json.loads((LESSON/'data/video-course.json').read_text())
     manifest = json.loads((LESSON/'data/video-manifest.json').read_text())
     fingerprint = manifest['fingerprint']
+    assistant.init_app(app,course,fingerprint)
 
     @app.before_request
     def prepare():
@@ -167,7 +169,8 @@ def create_app(config=None):
     @login_required
     def chapter():
         answered={r['unit_id'] for r in get_db().execute('SELECT DISTINCT unit_id FROM lesson_answers WHERE user_id=? AND course_fingerprint=?',(g.user['id'],fingerprint))}
-        return render_template('chapter.html',course=course,answered=answered)
+        return render_template('chapter.html',course=course,answered=answered,
+            assistant_config=assistant.widget({'kind':'chapter'},'勾股定理 · 知识讲解'))
 
     @app.route('/learn/<unit_id>',methods=['GET','POST'])
     @login_required
@@ -178,6 +181,7 @@ def create_app(config=None):
         ws=ink_workspace('lesson:'+fingerprint+':'+unit_id,{'id':unit_id,'title':unit['title'],'prompt':unit['question'],'course_fingerprint':fingerprint}, {'s02':'proof','s11':'auxiliary'}.get(unit_id,'blank'))
         previous=get_db().execute('SELECT * FROM lesson_answers WHERE user_id=? AND unit_id=? AND course_fingerprint=? ORDER BY id DESC LIMIT 1',(g.user['id'],unit_id,fingerprint)).fetchone()
         hint_key='lesson_hint_'+unit_id
+        ai_hint=assistant.lesson_help(get_db(),g.user['id'],unit_id,fingerprint)
         if request.method=='POST':
             if request.form.get('action')=='hint':
                 session[hint_key]=True
@@ -195,12 +199,13 @@ def create_app(config=None):
                         if old and (json.loads(old['document'])!=doc or json.loads(old['fields'])!={'answer':answer,'uncertain':'yes' if uncertain else ''}): abort(409)
                         if not old:
                             lid=db.execute('INSERT INTO lesson_answers(user_id,unit_id,course_fingerprint,question,answer,uncertain,hint_used) VALUES(?,?,?,?,?,?,?)',
-                                (g.user['id'],unit_id,fingerprint,unit['question'],answer,int(uncertain),int(bool(session.get(hint_key))))).lastrowid
+                                (g.user['id'],unit_id,fingerprint,unit['question'],answer,int(uncertain),int(bool(session.get(hint_key)) or ai_hint))).lastrowid
                             ink.save_snapshot(db,g.user['id'],ws,doc,{'answer':answer,'uncertain':'yes' if uncertain else ''},token,lesson_id=lid)
                     return redirect(url_for('learn',unit_id=unit_id,phase='explanation'))
         phase='explanation' if request.args.get('phase')=='explanation' and previous else 'intro'
         clip=manifest['clips'][unit_id+'-'+phase]
         return render_template('learn.html',unit=unit,course=course,index=index,previous=previous,phase=phase,
+            assistant_config=assistant.widget({'kind':'lesson','unit_id':unit_id},unit['title']),
             ink_config=ink_config(ws),ink_versions=ink_versions(lesson_id=previous['id']) if previous else [],
             hint_used=session.get(hint_key,False),next_unit=course['units'][index+1]['id'] if index+1<len(course['units']) else None,
             clip_name=Path(clip['file']).name,media_exists=(Path(app.config['MEDIA_DIR'])/Path(clip['file']).name).is_file())
@@ -214,6 +219,9 @@ def create_app(config=None):
         body=body.replace('../../index.html#chapter-20',url_for('chapter')).replace('../../diagnostics/pythagorean/index.html',url_for('practice'))
         body=body.replace('href="#video-course"','href="/learn/s01"').replace('观看讲解，边看边想','进入视频学习与作答')
         body=body.replace('此文件可离线打开，无需联网。视频学习答案与进度仅保存在当前浏览器，可导出，不上传。','本站的视频思考与练习答案保存在服务器，可在学习报告中导出。')
+        configs={u['id']:assistant.widget({'kind':'geometry','unit_id':u['id']},u['title']) for u in course['units']}
+        config=dict(configs['s01'],scenes=configs)
+        body=body.replace('</body>',render_template('assistant_widget.html',assistant_config=config)+'</body>')
         return body
 
     @app.get('/media/<name>')
@@ -276,6 +284,11 @@ def create_app(config=None):
                 abort(400,description='请保留手写步骤、文字说明，或选择暂时不会。')
             correct=response==q['correct']
             with get_db() as db:
+                db.execute('BEGIN IMMEDIATE')
+                # Serialize with AI reply delivery so a concurrently supplied hint cannot
+                # be missed by the earlier page-level read.
+                hint=db.execute('SELECT 1 FROM hints WHERE session_id=? AND question_id=?',(id,q['id'])).fetchone() is not None
+                hint=hint or assistant.practice_help(db,g.user['id'],id,q['id'])
                 cur=db.execute('INSERT OR IGNORE INTO answers(session_id,user_id,question_id,question_snapshot,skill,response,reasoning,confidence,help,hint_used,correct,points,max_points,grading_status) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                     (id,g.user['id'],q['id'],json.dumps(q,ensure_ascii=False),q['skill'],response,reasoning,confidence,help_,int(hint),int(correct),q['points'] if correct else 0,q['points'],'pending' if written else 'graded'))
                 if cur.rowcount:
@@ -283,7 +296,8 @@ def create_app(config=None):
                 if len(answered)+1==len(plan):
                     db.execute('UPDATE practice_sessions SET completed_at=CURRENT_TIMESTAMP WHERE id=?',(id,))
             return redirect(url_for('feedback',id=id,qid=q['id']))
-        return render_template('question.html',q=q,practice=row,index=len(answered),count=len(plan),hint=hint,ink_config=ink_config(ws))
+        return render_template('question.html',q=q,practice=row,index=len(answered),count=len(plan),hint=hint,ink_config=ink_config(ws),
+            assistant_config=assistant.widget({'kind':'practice','session_id':id,'question_id':q['id']},q['title']))
 
     @app.get('/practice/<id>/feedback/<qid>')
     @login_required
@@ -292,7 +306,9 @@ def create_app(config=None):
         answer=get_db().execute('SELECT * FROM answers WHERE session_id=? AND question_id=? AND user_id=?',(id,qid,g.user['id'])).fetchone()
         if answer is None: abort(404)
         q=json.loads(answer['question_snapshot'])
-        return render_template('feedback.html',q=q,answer=answer,advice=SKILLS[q['skill']],ink_versions=ink_versions(answer_id=answer['id']),selected=next((o['text'] for o in q['options'] if o['id']==answer['response']),'暂时不会'))
+        return render_template('feedback.html',q=q,answer=answer,advice=SKILLS[q['skill']],ink_versions=ink_versions(answer_id=answer['id']),
+            assistant_config=assistant.widget({'kind':'practice','session_id':id,'question_id':q['id']},q['title']),
+            selected=next((o['text'] for o in q['options'] if o['id']==answer['response']),'暂时不会'))
 
     @app.get('/practice/<id>/result')
     @login_required
@@ -309,7 +325,8 @@ def create_app(config=None):
         lessons=get_db().execute('SELECT * FROM lesson_answers WHERE user_id=? ORDER BY id DESC LIMIT 12',(g.user['id'],)).fetchall()
         drawings=get_db().execute('SELECT id,parent_id,created_at,question_snapshot,snapshot_svg,document,fields FROM ink_submissions WHERE user_id=? ORDER BY id DESC',(g.user['id'],)).fetchall()
         drawings=[dict(d,title=json.loads(d['question_snapshot']).get('title','手写作答'),note=json.loads(d['fields']).get('note',''),image='data:image/svg+xml;base64,'+base64.b64encode(d['snapshot_svg'].encode()).decode()) for d in drawings if json.loads(d['document'])['strokes'] or d['parent_id']][:50]
-        html=render_template('report.html',report=summarize(rows),lessons=lessons,drawings=drawings,download=request.args.get('download')=='1')
+        html=render_template('report.html',report=summarize(rows),lessons=lessons,drawings=drawings,
+            ai_report=assistant.report_data(get_db(),g.user['id']),download=request.args.get('download')=='1')
         if request.args.get('download')=='1':
             # Inline local styles/scripts so the downloaded report can render formulas offline.
             css=(ROOT/'mathsite/static/site.css').read_text()+'\n'+(ROOT/'mathsite/static/ink.css').read_text()
@@ -328,7 +345,8 @@ def create_app(config=None):
             item=dict(row)
             for k in ('document','fields','background','question_snapshot'): item[k]=json.loads(item[k])
             drawings.append(item)
-        response=jsonify(schema=2,kind='mathsite-learning-record',student=g.user['username'],answers=answers,lesson_answers=lessons,handwriting=drawings,
+        response=jsonify(schema=3,kind='mathsite-learning-record',student=g.user['username'],answers=answers,lesson_answers=lessons,handwriting=drawings,
+            ai_conversations=assistant.export_data(get_db(),g.user['id']),
             notice='客观结果自动核对；解题过程未自动评阅。帮助情况为学生自报，提示使用由服务器记录。')
         response.headers['Content-Disposition']='attachment; filename="learning-record.json"'
         return response
@@ -387,7 +405,14 @@ def create_app(config=None):
                 ink.save_snapshot(db,g.user['id'],ws,doc,{'note':note},request.form.get('ink_token') or secrets.token_hex(24),answer_id=original['answer_id'],lesson_id=original['lesson_answer_id'],parent_id=id)
             flash('订正已另存为新版本，首次作答和原有分数没有被覆盖。','success')
             return redirect(url_for('report'))
-        return render_template('revise.html',original=original,q=snapshot,ink_config=ink_config(ws))
+        if original['answer_id']:
+            linked=get_db().execute('SELECT session_id,question_id FROM answers WHERE id=?',(original['answer_id'],)).fetchone()
+            descriptor={'kind':'practice','session_id':linked['session_id'],'question_id':linked['question_id']}
+        else:
+            linked=get_db().execute('SELECT unit_id FROM lesson_answers WHERE id=?',(original['lesson_answer_id'],)).fetchone()
+            descriptor={'kind':'lesson','unit_id':linked['unit_id']}
+        return render_template('revise.html',original=original,q=snapshot,ink_config=ink_config(ws),
+            assistant_config=assistant.widget(descriptor,snapshot.get('title','订正思路')))
 
     @app.errorhandler(400)
     @app.errorhandler(404)

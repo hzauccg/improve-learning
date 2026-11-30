@@ -28,6 +28,20 @@ def media_check():
     if bad: raise SystemExit('Missing or mismatched media: '+', '.join(bad))
     print('Verified all 24 external videos')
 
+def cpp_check():
+    sys.path.insert(0,str(ROOT))
+    from mathsite.cpp_content import BOOKS
+    from mathsite.cpp_runner import evaluate
+    folder=Path(os.environ.get('CPP_BOOK_DIR',str(DATA/'books/cpp')))
+    for book in BOOKS:
+        path=folder/book['file']
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=book['sha256']:
+            raise SystemExit('Missing or mismatched CCF textbook: '+book['file'])
+    result=evaluate('#include <iostream>\nint main(){std::cout << 42;}')
+    if result.get('status')!='ok' or result.get('stdout')!='42':
+        raise SystemExit('C++ sandbox preflight failed: '+json.dumps(result))
+    print('Verified 3 external CCF textbooks and sandboxed C++17 compilation/run')
+
 def backup():
     path=DATA/'learning.sqlite3'
     if not path.exists(): return
@@ -40,6 +54,7 @@ def backup():
 
 def install():
     media_check()
+    cpp_check()
     DATA.mkdir(parents=True,exist_ok=True);DATA.chmod(0o700)
     (DATA/'logs').mkdir(exist_ok=True)
     backup()
@@ -56,7 +71,7 @@ def install():
         'EnvironmentVariables':{'MATH_DATA_DIR':str(DATA),'MATH_MEDIA_DIR':str(MEDIA),'MATH_PORT':str(PORT),'MATH_HOST':'0.0.0.0','PYTHONUNBUFFERED':'1'},
         'StandardOutPath':str(DATA/'logs/server.log'),'StandardErrorPath':str(DATA/'logs/error.log')}
     if os.environ.get('MATH_HTTPS')=='1': values['EnvironmentVariables']['MATH_HTTPS']='1'
-    for name in ('MATH_AI_MODEL','MATH_OPENAI_KEY_FILE'):
+    for name in ('MATH_AI_MODEL','MATH_OPENAI_KEY_FILE','CPP_BOOK_DIR'):
         if os.environ.get(name): values['EnvironmentVariables'][name]=os.environ[name]
     domain=f'gui/{os.getuid()}'
     subprocess.run(['launchctl','print',domain],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)

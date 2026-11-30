@@ -36,7 +36,7 @@ function render(data){
    const who=document.createElement('strong');who.textContent=m.role==='user'?'你':'AI 助手';box.append(who);
    const text=document.createElement('div');text.className='ai-text';textWithMath(text,m.content);box.append(text);
    if(Object.keys(m.evidence).length){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='已附上这次作答';details.append(summary);
-    for(const [key,value] of Object.entries(m.evidence.fields||{})){if(value&&value!=='unknown'){const p=document.createElement('p');const display=key==='response'&&m.evidence.selected_option?m.evidence.selected_option:({high:'比较确定',medium:'有些犹豫',low:'主要在猜测',independent:'自报独立完成',assisted:'得到过帮助',written:'手写作答',unsure:'暂时不会',yes:'是'}[value]||value);p.textContent=({reasoning:'文字步骤',answer:'思路',response:'选择',note:'订正',confidence:'信心',help:'帮助',uncertain:'暂时不会'}[key]||key)+'：'+display;details.append(p);}}
+    for(const [key,value] of Object.entries(m.evidence.fields||{})){if(value&&value!=='unknown'){const p=document.createElement('p');const display=key==='response'&&m.evidence.selected_option?m.evidence.selected_option:({high:'比较确定',medium:'有些犹豫',low:'主要在猜测',independent:'自报独立完成',assisted:'得到过帮助',written:'手写作答',unsure:'暂时不会',yes:'是'}[value]||value);p.textContent=({code:'代码',stdin:'运行输入',latest_run_feedback:'最近运行反馈',reasoning:'文字步骤',answer:'思路',response:'选择',note:'订正',confidence:'信心',help:'帮助',uncertain:'暂时不会'}[key]||key)+'：'+display;details.append(p);}}
     if(m.image_url){const img=document.createElement('img');img.src=m.image_url;img.alt='本次提问所附手写作答';img.loading='lazy';details.append(img);}box.append(details);}
    if(m.status==='failed'){const warning=document.createElement('p');warning.className='ai-error';warning.textContent=m.error;box.append(warning);
     const retry=document.createElement('button');retry.type='button';retry.textContent='重试这次回复';retry.onclick=async()=>{retry.disabled=true;try{render(await request(`/ai/turns/${m.turn_id}/retry`,{}));schedule();}catch(error){message(error.message);}finally{retry.disabled=false;}};box.append(retry);}
@@ -51,10 +51,10 @@ function schedule(){clearTimeout(poll);if(chat&&chat.messages.some(m=>m.status==
 async function refresh(){if(!chat)return;const id=chat.id,epoch=generation;try{const data=await request(`/ai/conversations/${id}`);if(epoch===generation){render(data);schedule();}}catch(error){message('暂时无法刷新。已有对话保留；恢复连接后继续检查。');if(!panel.hidden)poll=setTimeout(refresh,8000);}}
 async function open(){
  panel.hidden=false;launcher.setAttribute('aria-expanded','true');fit();
- if(loading)return;if(chat){refresh();return;}loading=true;message('正在恢复这页的对话…');const epoch=generation;
+ if(loading)return;if(chat){refresh();return;}loading=true;el('ai-send').disabled=true;message('正在恢复这页的对话…');const epoch=generation;
  try{const data=await request(config.open_url,{context:config.token});if(epoch===generation){render(data);schedule();}}
  catch(error){message(error.message||'暂时无法连接，请再次打开助手重试。');}
- finally{loading=false;}
+ finally{loading=false;el('ai-send').disabled=sending||Boolean(chat?.messages.some(m=>m.status==='running'));}
 }
 function close(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');clearTimeout(poll);launcher.focus();}
 launcher.onclick=()=>panel.hidden?open():close();el('ai-close').onclick=close;
@@ -66,7 +66,7 @@ form.addEventListener('submit',async event=>{
  if(!chat){await open();if(!chat)return;}sending=true;el('ai-send').disabled=true;input.disabled=true;
  const epoch=generation;
  try{
-  if(!pending){const next={message:input.value.trim(),token:random(),attach:el('ai-attach').checked};if(next.attach&&window.MathInk)Object.assign(next,window.MathInk.capture());pending=next;}
+  if(!pending){const next={message:input.value.trim(),token:random(),attach:el('ai-attach').checked};if(next.attach&&window.CppLearning)Object.assign(next,window.CppLearning.capture());if(next.attach&&window.MathInk)Object.assign(next,window.MathInk.capture());pending=next;}
   const cached=cache();message(cached?'正在发送…':'正在发送…本机缓存不可用，请保持页面打开。');
   const data=await request(chat.messages_url,pending);
   if(epoch===generation){if(input.value.trim()===pending.message)input.value='';pending=null;cache();render(data);schedule();}

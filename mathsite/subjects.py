@@ -1,0 +1,5 @@
+"""Shared catalog. Subject modules own lessons, practice and evidence schemas."""
+SUBJECTS=(
+    dict(id='math',title='数学',english='MATHEMATICS',endpoint='math_home',theme='math',description='从几何直觉到严密推导。',detail='勾股定理互动讲解、中考真题实盘、手写答题与薄弱点分析。'),
+    dict(id='cpp',title='C++ 编程',english='COMPUTER SCIENCE',endpoint='cpp.catalog',theme='cpp',description='预测程序，动手验证，解释为什么。',detail='CCF 入门、基础、提高 · 24 章 · 在线编译与评测。'),
+)

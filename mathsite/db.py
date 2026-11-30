@@ -121,6 +121,10 @@ def init_db(path):
     db.executescript(EXAM_SCHEMA)
     with db:
         db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(5)')
+    from .cpp import SCHEMA as CPP_SCHEMA
+    db.executescript(CPP_SCHEMA)
+    with db:
+        db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(6)')
     db.close()
 
 def get_db():

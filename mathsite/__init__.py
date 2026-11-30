@@ -49,6 +49,8 @@ def create_app(config=None):
     assistant.init_app(app,course,fingerprint)
     guided.init_app(app,course,manifest)
     real_exams.init_app(app)
+    from . import cpp
+    cpp.init_app(app)
 
     @app.before_request
     def prepare():
@@ -164,6 +166,12 @@ def create_app(config=None):
     @app.get('/')
     @login_required
     def home():
+        from .subjects import SUBJECTS
+        return render_template('subjects.html',subjects=SUBJECTS)
+
+    @app.get('/subjects/math')
+    @login_required
+    def math_home():
         report=summarize(all_answers())
         completed=get_db().execute('SELECT COUNT(DISTINCT unit_id) FROM lesson_completions WHERE user_id=? AND course_fingerprint=?',(g.user['id'],fingerprint)).fetchone()[0]
         recent=get_db().execute('SELECT * FROM practice_sessions WHERE user_id=? ORDER BY created_at DESC, rowid DESC LIMIT 5',(g.user['id'],)).fetchall()

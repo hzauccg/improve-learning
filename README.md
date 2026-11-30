@@ -157,3 +157,36 @@ ruby docs/初中数学/lessons/pythagorean/tools/build.rb
 - `deploy/`：macOS 后台运行、校验、备份与 pull 发布。
 
 当前单章路由明确标识 `pythagorean`，练习会话带章节字段。增加下一章时，可把内容注册为章节配置，再复用作答表、评阅规则和报告模板。网站不会对未开放章节伪造课程或学生表现。
+
+## 多学科学习与 C++ 模块
+
+网站现在以“知行学习”为学科入口。数学原有章节、视频、手写、实盘和学生记录保持兼容；C++ 通过独立 Blueprint 和增量数据库表加入。入口 `/cpp/`，编程报告 `/cpp/report`，数学空间 `/subjects/math`，原有数学 URL 继续有效。
+
+CCF 三册教材整理为 **24 章、133 个小节、361 个例题/练习页入口**。原书 PDF 保留完整题干、公式、代码和配图，页码链接区分书页与 PDF 页。每章当前配一个核心概念的 Think → Understand 引导（共 48 次选择预测），以及一道本站原创 Try 代码题（共 24 题）。这是一套覆盖各章入口的首批练习，不宣称已经逐题转录全部教材练习，也不把一题通过等同于全章掌握。
+
+学生可编辑 C++17、输入 stdin、编译运行或提交服务端测试。编译诊断显示行列，可点击定位。草稿使用本地缓存与 SQLite 版本冲突检查；代码、输入、运行输出、测试结果、求助情况和反思分别保留不可变尝试记录。请求 token 防止网络重试重复执行，重启后过期任务标为中断，可重新运行。报告使用最近一次有效提交，排除系统故障；区分首次预测、试运行、独立通过与提示后通过。HTML 报告可下载，JSON 包含完整尝试及关联 AI 对话。
+
+### 安装教材（文件不进 Git）
+
+在开发机：
+
+```sh
+conda run -n alpha1 python scripts/install_cpp_books.py --source ~/Downloads/CCF
+```
+
+服务器将三个已校验文件放入 `/Users/alpha/learning-data/books/cpp/{intro,basic,advanced}.pdf`，默认与数据库同属 learning-data 目录。也可设置 `CPP_BOOK_DIR`。教材仅登录后可访问，更新脚本会核验 SHA-256。`scripts/build_cpp_catalog.py --source ~/Downloads/CCF` 可从源文件重新构建版本化目录与引导内容，需要 Poppler 的 `pdftotext`。教材及视频独立同步，日常仍在服务器执行 `bash deploy/update.sh` 拉取并发布代码。
+
+### 编译运行环境与限制
+
+当前执行后端针对现有 **macOS train.local + Apple Command Line Tools**，使用系统 Seatbelt (`sandbox-exec`) 同时限制编译器和生成程序，**不支持无隔离回退**。只允许读取工具链/系统库/本次工作目录；运行阶段只允许写本次 scratch 目录，禁止联网、派生进程和读取账号目录/数据库/密钥。编译器使用固定参数和净化环境，不接受学生编译选项。限制编译 15 秒/768 MB、单次运行 3 秒/256 MB、CPU、输出 64 KB、文件大小/数量、并发两项、每学生一个任务与五分钟 20 次；任务完成清理临时目录。进程监视由 psutil 实现，内存限制为采样终止，不是 VM 的硬隔离。
+
+这是适用于当前内网教学部署的受限本机执行器；`sandbox-exec` 已被 Apple 标记 deprecated，不能描述成容器或虚拟机隔离。若改为公网陌生用户运行，应迁移至专用执行主机/容器或微虚拟机，不让编译服务与学习数据库共用主机。非 macOS 环境保留编辑和记录功能，运行返回明确的环境不可用。发布前会执行真实隔离编译与运行检查。
+
+验证：
+
+```sh
+conda run -n alpha1 python -m pytest -q
+CPP_RUNNER_TEST=1 conda run -n alpha1 python -m pytest -q tests/test_cpp_runner.py
+```
+
+第二组需要 macOS 编译沙箱，实际运行 24 题参考实现，并测试诊断、错误输出、死循环、输出上限、编译期私有文件读取和运行期文件/网络/fork 拒绝。参考实现仅用于服务端回归测试，页面和 AI 练习上下文不下发答案或隐藏测试。

@@ -1,0 +1,4219 @@
+[
+  {
+    "id": "intro",
+    "name": "入门",
+    "title": "CCF中学生计算机程序设计教材入门篇",
+    "offset": 8,
+    "pages": 272,
+    "file": "intro.pdf",
+    "sha256": "0f488cf75ec3f4d0106ee356acd5d4acf011916e667905c58043986a52fdefb6",
+    "chapters": [
+      {
+        "id": "intro-01",
+        "book": "intro",
+        "number": 1,
+        "title": "编程如此简单",
+        "page": 1,
+        "sections": [
+          {
+            "id": "1.1",
+            "title": "程序设计概念",
+            "page": 1
+          },
+          {
+            "id": "1.2",
+            "title": "整数算术运算",
+            "page": 4
+          },
+          {
+            "id": "1.3",
+            "title": "实数算术运算",
+            "page": 8
+          }
+        ],
+        "prerequisites": [],
+        "focus": "把计算写成可执行步骤",
+        "steps": [
+          {
+            "question": "如果 7 / 2 的两个数都是整数，结果是什么？",
+            "options": [
+              "3",
+              "3.5",
+              "4"
+            ],
+            "correct": 0,
+            "explanation": "两个操作数都是整数时，除法保留整数商，余数由 % 得到。先确定数据类型，再计算表达式。",
+            "derive": "为什么同样的 /，7.0 / 2 会得到 3.5？从“操作数的类型”追踪到运算规则，而不是看接收结果的变量。"
+          },
+          {
+            "question": "把 7/2 赋给 double，能恢复被舍掉的 0.5 吗？",
+            "options": [
+              "能",
+              "不能"
+            ],
+            "correct": 1,
+            "explanation": "赋值发生在整数除法完成之后；应先把至少一个操作数变成实数。",
+            "derive": "先用很小的数手算商和余数，再对照输出。"
+          }
+        ],
+        "demo": "cout << 7 / 2 << \" \" << 7 % 2;",
+        "demo_result": "3 1",
+        "advice": "先用很小的数手算商和余数，再对照输出。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 1.1",
+            "title": "用记事本编写一个程序，让计算机告诉大家我爱编程，即“I",
+            "page": 1,
+            "pdf_page": 9
+          },
+          {
+            "kind": "example",
+            "label": "例 1.2",
+            "title": "把20张画平均分给7个同学，每人分得几张，还剩几张？",
+            "page": 4,
+            "pdf_page": 12
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 4,
+            "pdf_page": 12
+          },
+          {
+            "kind": "example",
+            "label": "例 1.3",
+            "title": "阅读下列程序和运行结果，学习表达式的书写格式，了解程序",
+            "page": 6,
+            "pdf_page": 14
+          },
+          {
+            "kind": "example",
+            "label": "例 1.4",
+            "title": "在例1.3中3个表达式的运行结果紧挨在一起，希望改变输出",
+            "page": 6,
+            "pdf_page": 14
+          },
+          {
+            "kind": "example",
+            "label": "例 1.5",
+            "title": "将8000秒表示成小时分钟秒的形式。",
+            "page": 7,
+            "pdf_page": 15
+          },
+          {
+            "kind": "example",
+            "label": "例 1.6",
+            "title": "4个工人3天铺了90m²地板砖，照这样计算，5个工人6天能",
+            "page": 8,
+            "pdf_page": 16
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 8,
+            "pdf_page": 16
+          },
+          {
+            "kind": "example",
+            "label": "例 1.7",
+            "title": "分析下面的程序运行结果。",
+            "page": 9,
+            "pdf_page": 17
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 11,
+            "pdf_page": 19
+          }
+        ],
+        "end_page": 16
+      },
+      {
+        "id": "intro-02",
+        "book": "intro",
+        "number": 2,
+        "title": "数据的存储和读入",
+        "page": 17,
+        "sections": [
+          {
+            "id": "2.1",
+            "title": "变量和变量的类型",
+            "page": 17
+          },
+          {
+            "id": "2.2",
+            "title": "赋值语句和数学表达式",
+            "page": 21
+          },
+          {
+            "id": "2.3",
+            "title": "数据类型转换",
+            "page": 32
+          },
+          {
+            "id": "2.4",
+            "title": "变量的读入",
+            "page": 38
+          },
+          {
+            "id": "2.5",
+            "title": "scanf与printf",
+            "page": 43
+          },
+          {
+            "id": "2.6",
+            "title": "顺序结构程序设计实例",
+            "page": 51
+          }
+        ],
+        "prerequisites": [
+          "intro-01"
+        ],
+        "focus": "变量是状态，不是方程",
+        "steps": [
+          {
+            "question": "a=3; a=a+2; 执行后 a 是多少？",
+            "options": [
+              "3",
+              "5",
+              "这不是合法等式"
+            ],
+            "correct": 1,
+            "explanation": "赋值先计算右边，再用结果覆盖左边。变量保存的是此刻的值。",
+            "derive": "把变量画成一个盒子：读入输入，算右侧表达式，更新盒子。交换两个值时，直接连续覆盖会丢失哪个旧值？"
+          },
+          {
+            "question": "int a=5,b=2; double c=a/b; c 的值是？",
+            "options": [
+              "2",
+              "2.5"
+            ],
+            "correct": 0,
+            "explanation": "表达式 a/b 先按整数计算，再转换成 double。转换位置决定是否保留小数。",
+            "derive": "画变量跟踪表，每一行执行完写出所有变量的值。"
+          }
+        ],
+        "demo": "int a=3; a=a+2; cout << a;",
+        "demo_result": "5",
+        "advice": "画变量跟踪表，每一行执行完写出所有变量的值。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 2.1",
+            "title": "将整数65存储到计算机内存中，并且输出。",
+            "page": 17,
+            "pdf_page": 25
+          },
+          {
+            "kind": "example",
+            "label": "例 2.2",
+            "title": "阅读下列程序的运行结果，说一说变量a的作用。",
+            "page": 18,
+            "pdf_page": 26
+          },
+          {
+            "kind": "example",
+            "label": "例 2.3",
+            "title": "以下合法的变量名是：",
+            "page": 19,
+            "pdf_page": 27
+          },
+          {
+            "kind": "example",
+            "label": "例 2.4",
+            "title": "将实数65.5存储到计算机内存变量a中，并且输出。",
+            "page": 19,
+            "pdf_page": 27
+          },
+          {
+            "kind": "example",
+            "label": "例 2.5",
+            "title": "将字符“A”存储到计算机内存变量a中，并且输出。",
+            "page": 20,
+            "pdf_page": 28
+          },
+          {
+            "kind": "example",
+            "label": "例 2.6",
+            "title": "求长为7.5cm、宽为10.6cm的矩形面积，要求先将矩形长和宽",
+            "page": 20,
+            "pdf_page": 28
+          },
+          {
+            "kind": "example",
+            "label": "例 2.7",
+            "title": "求半径为7cm的圆面积。",
+            "page": 21,
+            "pdf_page": 29
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 21,
+            "pdf_page": 29
+          },
+          {
+            "kind": "example",
+            "label": "例 2.8",
+            "title": "阅读下列程序，理解赋值语句。",
+            "page": 22,
+            "pdf_page": 30
+          },
+          {
+            "kind": "example",
+            "label": "例 2.9",
+            "title": "阅读下列程序，说一说复合算术赋值的功能。",
+            "page": 23,
+            "pdf_page": 31
+          },
+          {
+            "kind": "example",
+            "label": "例 2.10",
+            "title": "编程实现两个变量x、y之间值的交换。",
+            "page": 24,
+            "pdf_page": 32
+          },
+          {
+            "kind": "example",
+            "label": "例 2.11",
+            "title": "阅读程序和程序运行结果，说一说变量自增两种用法的共同",
+            "page": 25,
+            "pdf_page": 33
+          },
+          {
+            "kind": "example",
+            "label": "例 2.12",
+            "title": "已知a=5.5、b=6.7、c=9.3，编程求式子的值。",
+            "page": 26,
+            "pdf_page": 34
+          },
+          {
+            "kind": "example",
+            "label": "例 2.13",
+            "title": "为了激励员工稳定工作，小计所在的公司每年都在元月一次",
+            "page": 27,
+            "pdf_page": 35
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 30,
+            "pdf_page": 38
+          },
+          {
+            "kind": "example",
+            "label": "例 2.15",
+            "title": "已知三角形的底为23，高为51，求三角形的面积。",
+            "page": 32,
+            "pdf_page": 40
+          },
+          {
+            "kind": "example",
+            "label": "例 2.16",
+            "title": "求三个整数的和。",
+            "page": 33,
+            "pdf_page": 41
+          },
+          {
+            "kind": "example",
+            "label": "例 2.17",
+            "title": "将字符赋给整型变量。",
+            "page": 36,
+            "pdf_page": 44
+          },
+          {
+            "kind": "example",
+            "label": "例 2.18",
+            "title": "通过字符数据与整数进行算术运算将小写字母转换为大写",
+            "page": 36,
+            "pdf_page": 44
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 37,
+            "pdf_page": 45
+          },
+          {
+            "kind": "example",
+            "label": "例 2.19",
+            "title": "从键盘上输入一个三位数，然后将它反向输出。例如输入",
+            "page": 38,
+            "pdf_page": 46
+          },
+          {
+            "kind": "example",
+            "label": "例 2.20",
+            "title": "依据五组输入数据和运行结果分析cin数据读入方式。",
+            "page": 40,
+            "pdf_page": 48
+          },
+          {
+            "kind": "example",
+            "label": "例 2.21",
+            "title": "某两城市间公路用A~Z单字符来标识路段，输入某路段的路",
+            "page": 41,
+            "pdf_page": 49
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 43,
+            "pdf_page": 51
+          },
+          {
+            "kind": "example",
+            "label": "例 2.22",
+            "title": "阅读下列程序和程序运行结果，说一说“%d”格式控制字符",
+            "page": 44,
+            "pdf_page": 52
+          },
+          {
+            "kind": "example",
+            "label": "例 2.23",
+            "title": "阅读下列程序和程序运行结果，说一说“%f”格式控制字符",
+            "page": 45,
+            "pdf_page": 53
+          },
+          {
+            "kind": "example",
+            "label": "例 2.24",
+            "title": "阅读下列程序和程序运行结果，理解“%c”格式控制字符串",
+            "page": 45,
+            "pdf_page": 53
+          },
+          {
+            "kind": "example",
+            "label": "例 2.25",
+            "title": "阅读下列程序和程序运行结果，理解“%d”格式控制字符串",
+            "page": 47,
+            "pdf_page": 55
+          },
+          {
+            "kind": "example",
+            "label": "例 2.26",
+            "title": "阅读下列程序和程序运行结果，理解不同“格式控制字符串”、",
+            "page": 48,
+            "pdf_page": 56
+          },
+          {
+            "kind": "example",
+            "label": "例 2.27",
+            "title": "阅读下列程序和程序运行结果，分析“*”格式符的作用。",
+            "page": 49,
+            "pdf_page": 57
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 50,
+            "pdf_page": 58
+          },
+          {
+            "kind": "example",
+            "label": "例 2.28",
+            "title": "鸡兔同笼，共有35个头，94条脚，求鸡和兔子各有多少只。",
+            "page": 51,
+            "pdf_page": 59
+          },
+          {
+            "kind": "example",
+            "label": "例 2.29",
+            "title": "公交车公司要统计公交车从始发站到末站所花费的时间。",
+            "page": 51,
+            "pdf_page": 59
+          },
+          {
+            "kind": "example",
+            "label": "例 2.30",
+            "title": "计算机随机生成一道加减混合运算题，输出题目和运算结果。",
+            "page": 52,
+            "pdf_page": 60
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 56,
+            "pdf_page": 64
+          }
+        ],
+        "end_page": 58
+      },
+      {
+        "id": "intro-03",
+        "book": "intro",
+        "number": 3,
+        "title": "程序的选择执行",
+        "page": 59,
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "if语句和关系表达式",
+            "page": 59
+          },
+          {
+            "id": "3.2",
+            "title": "逻辑表达式和条件表达式",
+            "page": 68
+          },
+          {
+            "id": "3.3",
+            "title": "嵌套if语句",
+            "page": 75
+          },
+          {
+            "id": "3.4",
+            "title": "switch语句",
+            "page": 83
+          },
+          {
+            "id": "3.5",
+            "title": "分支结构实例",
+            "page": 92
+          }
+        ],
+        "prerequisites": [
+          "intro-02"
+        ],
+        "focus": "让条件覆盖所有情况",
+        "steps": [
+          {
+            "question": "判断 x 是否在 [1,10] 内，应使用哪一个条件？",
+            "options": [
+              "1 <= x <= 10",
+              "x >= 1 && x <= 10",
+              "x >= 1 ",
+              "",
+              " x <= 10"
+            ],
+            "correct": 1,
+            "explanation": "区间有两个条件且必须同时满足。链式比较在 C++ 中不会表示数学里的区间。",
+            "derive": "先分出小于下界、位于区间、大于上界三类，再写条件；用 0、1、10、11 检查边界。else 属于最近的未配对 if，花括号能明确分支范围。"
+          },
+          {
+            "question": "要求 x 不在 [1,10] 内，条件如何组合？",
+            "options": [
+              "x<1 && x>10",
+              "x<1 ",
+              "",
+              " x>10"
+            ],
+            "correct": 1,
+            "explanation": "区间外只需满足左侧或右侧之一。用具体边界反例检查逻辑。",
+            "derive": "把每个判断的等号单独核对，并补上恰好等于边界的测试。"
+          }
+        ],
+        "demo": "int x=10; cout << (x>=1 && x<=10);",
+        "demo_result": "1",
+        "advice": "把每个判断的等号单独核对，并补上恰好等于边界的测试。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 3.1",
+            "title": "星星公司致力于信件快递业务，收费标准为：500克以内6元，",
+            "page": 59,
+            "pdf_page": 67
+          },
+          {
+            "kind": "example",
+            "label": "例 3.2",
+            "title": "读入一个整数，输出该数，如果该数是负数，在输出该数前",
+            "page": 60,
+            "pdf_page": 68
+          },
+          {
+            "kind": "example",
+            "label": "例 3.3",
+            "title": "读入一个整数，判定其是偶数还是奇数。",
+            "page": 61,
+            "pdf_page": 69
+          },
+          {
+            "kind": "example",
+            "label": "例 3.4",
+            "title": "星星音乐社团招收社员，依据音乐成绩发放不同的广告，音乐",
+            "page": 62,
+            "pdf_page": 70
+          },
+          {
+            "kind": "example",
+            "label": "例 3.5",
+            "title": "设a=5,b=6,c=7。写出下面关系表达式的值。",
+            "page": 64,
+            "pdf_page": 72
+          },
+          {
+            "kind": "example",
+            "label": "例 3.6",
+            "title": "为了学生的卫生安全，学校给每个住宿生配一个水杯，每只水",
+            "page": 64,
+            "pdf_page": 72
+          },
+          {
+            "kind": "example",
+            "label": "例 3.7",
+            "title": "学校开发了一片区域准备种果树，依据校友捐款选择树种，如",
+            "page": 65,
+            "pdf_page": 73
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 66,
+            "pdf_page": 74
+          },
+          {
+            "kind": "example",
+            "label": "例 3.8",
+            "title": "班级评选先进个人，其中一个条件是语文成绩不低于75分",
+            "page": 68,
+            "pdf_page": 76
+          },
+          {
+            "kind": "example",
+            "label": "例 3.9",
+            "title": "根据问题写出条件表达式。",
+            "page": 70,
+            "pdf_page": 78
+          },
+          {
+            "kind": "example",
+            "label": "例 3.10",
+            "title": "输入年份year，输出该年是否为闰年。",
+            "page": 70,
+            "pdf_page": 78
+          },
+          {
+            "kind": "example",
+            "label": "例 3.12",
+            "title": "阅读下列程序和运行结果，说一说逻辑变量的特点。",
+            "page": 72,
+            "pdf_page": 80
+          },
+          {
+            "kind": "example",
+            "label": "例 3.13",
+            "title": "解释下列条件表达式的作用。",
+            "page": 73,
+            "pdf_page": 81
+          },
+          {
+            "kind": "example",
+            "label": "例 3.14",
+            "title": "输入一个字符，判别它是否为大写字母，如果是，将它转换",
+            "page": 73,
+            "pdf_page": 81
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 74,
+            "pdf_page": 82
+          },
+          {
+            "kind": "example",
+            "label": "例 3.15",
+            "title": "输入年份year，输出该年是否为闰年。",
+            "page": 75,
+            "pdf_page": 83
+          },
+          {
+            "kind": "example",
+            "label": "例 3.16",
+            "title": "分析下面两个程序的区别？",
+            "page": 76,
+            "pdf_page": 84
+          },
+          {
+            "kind": "example",
+            "label": "例 3.17",
+            "title": "某商场优惠活动规定，某商品一次购买5件以上（包含5件）",
+            "page": 78,
+            "pdf_page": 86
+          },
+          {
+            "kind": "example",
+            "label": "例 3.18",
+            "title": "输入三个数，输出其中最大的数。",
+            "page": 79,
+            "pdf_page": 87
+          },
+          {
+            "kind": "example",
+            "label": "例 3.19",
+            "title": "输入三个数，按从大到小的顺序输出。",
+            "page": 80,
+            "pdf_page": 88
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 82,
+            "pdf_page": 90
+          },
+          {
+            "kind": "example",
+            "label": "例 3.20",
+            "title": "一个最简单的计算器支持+,-,*,/四种运算。输入只有一行：",
+            "page": 83,
+            "pdf_page": 91
+          },
+          {
+            "kind": "example",
+            "label": "例 3.21",
+            "title": "阅读下面两个程序和运行结果，说明两个程序的区别。",
+            "page": 85,
+            "pdf_page": 93
+          },
+          {
+            "kind": "example",
+            "label": "例 3.22",
+            "title": "阅读下面程序和运行结果。",
+            "page": 87,
+            "pdf_page": 95
+          },
+          {
+            "kind": "example",
+            "label": "例 3.23",
+            "title": "恩格尔系数是德国统计学家恩格尔在19世纪提出的反映一个",
+            "page": 88,
+            "pdf_page": 96
+          },
+          {
+            "kind": "example",
+            "label": "例 3.25",
+            "title": "在劳动技术课上，老师拿来了不同长度铁丝，给每个同学发",
+            "page": 92,
+            "pdf_page": 100
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 92,
+            "pdf_page": 100
+          },
+          {
+            "kind": "example",
+            "label": "例 3.26",
+            "title": "小计买了一箱苹果共有n个，很不幸的是买完时箱子里混进",
+            "page": 94,
+            "pdf_page": 102
+          },
+          {
+            "kind": "example",
+            "label": "例 3.27",
+            "title": "在大学校园里，由于校区很大，没有自行车上课办事会很不",
+            "page": 95,
+            "pdf_page": 103
+          },
+          {
+            "kind": "example",
+            "label": "例 3.28",
+            "title": "运输公司对所运货物实行分段计费。对于重量为w的货物，",
+            "page": 97,
+            "pdf_page": 105
+          },
+          {
+            "kind": "example",
+            "label": "例 3.29",
+            "title": "小计知道一个“先有鸡还是先有蛋的答案”，他和n个人说",
+            "page": 100,
+            "pdf_page": 108
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 103,
+            "pdf_page": 111
+          }
+        ],
+        "end_page": 104
+      },
+      {
+        "id": "intro-04",
+        "book": "intro",
+        "number": 4,
+        "title": "程序段的反复执行",
+        "page": 105,
+        "sections": [
+          {
+            "id": "4.1",
+            "title": "for语句",
+            "page": 105
+          },
+          {
+            "id": "4.2",
+            "title": "while语句",
+            "page": 119
+          },
+          {
+            "id": "4.3",
+            "title": "do-while语句",
+            "page": 131
+          },
+          {
+            "id": "4.4",
+            "title": "多重循环",
+            "page": 142
+          },
+          {
+            "id": "4.5",
+            "title": "循环中的位运算",
+            "page": 156
+          },
+          {
+            "id": "4.6",
+            "title": "循环结构实例",
+            "page": 167
+          }
+        ],
+        "prerequisites": [
+          "intro-03"
+        ],
+        "focus": "循环：重复之前先说清不变的事实",
+        "steps": [
+          {
+            "question": "s=0; for(int i=1;i<=3;i++) s+=i; 结束后 s 是？",
+            "options": [
+              "3",
+              "5",
+              "6"
+            ],
+            "correct": 2,
+            "explanation": "每轮把新的 i 加进去，处理到 i 时，s 等于 1 到 i 的和。",
+            "derive": "依次写出初始化、条件、循环体、更新。用循环不变量描述“已经完成的部分”，再检查终止时是否覆盖全部。while 可能一次也不执行，do-while 至少执行一次。"
+          },
+          {
+            "question": "循环处理 n 个元素，下标从 0 开始，条件应是？",
+            "options": [
+              "i<=n",
+              "i<n"
+            ],
+            "correct": 1,
+            "explanation": "有效下标为 0 到 n-1。写出 n=1 时的每一步就能识别多做的一次。",
+            "derive": "用 n=0 或 n=1 跟踪循环，再检查更新是否保证终止。"
+          }
+        ],
+        "demo": "int s=0; for(int i=1;i<=3;i++) s+=i; cout << s;",
+        "demo_result": "6",
+        "advice": "用 n=0 或 n=1 跟踪循环，再检查更新是否保证终止。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 4.1",
+            "title": "对于给定的任意正整数n，输出1~n的平方数。",
+            "page": 105,
+            "pdf_page": 113
+          },
+          {
+            "kind": "example",
+            "label": "例 4.2",
+            "title": "写出下面程序的运行结果。",
+            "page": 107,
+            "pdf_page": 115
+          },
+          {
+            "kind": "example",
+            "label": "例 4.5",
+            "title": "输出100以内的所有偶数。",
+            "page": 109,
+            "pdf_page": 117
+          },
+          {
+            "kind": "example",
+            "label": "例 4.6",
+            "title": "分别计算1~100中偶数和奇数之和。",
+            "page": 111,
+            "pdf_page": 119
+          },
+          {
+            "kind": "example",
+            "label": "例 4.7",
+            "title": "已知n个人的身高值，求出其中的最大值。",
+            "page": 113,
+            "pdf_page": 121
+          },
+          {
+            "kind": "example",
+            "label": "例 4.8",
+            "title": "Fibonacci数列是一个特殊的数列：数列的第一项和第二项分",
+            "page": 114,
+            "pdf_page": 122
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 115,
+            "pdf_page": 123
+          },
+          {
+            "kind": "example",
+            "label": "例 4.9",
+            "title": "考试结束后，老师想计算全体学生的平均分，你能帮助老师",
+            "page": 119,
+            "pdf_page": 127
+          },
+          {
+            "kind": "example",
+            "label": "例 4.10",
+            "title": "写出下面程序的运行结果。",
+            "page": 121,
+            "pdf_page": 129
+          },
+          {
+            "kind": "example",
+            "label": "例 4.11",
+            "title": "写出下面程序的运行结果。",
+            "page": 122,
+            "pdf_page": 130
+          },
+          {
+            "kind": "example",
+            "label": "例 4.12",
+            "title": "在银行取款时，我们需要输入密码（由六位数字组成）。",
+            "page": 123,
+            "pdf_page": 131
+          },
+          {
+            "kind": "example",
+            "label": "例 4.13",
+            "title": "判断给定正整数n（保证在正整数范围内）是否为质数，是，",
+            "page": 124,
+            "pdf_page": 132
+          },
+          {
+            "kind": "example",
+            "label": "例 4.14",
+            "title": "输入一个正整数，输出其位数。",
+            "page": 126,
+            "pdf_page": 134
+          },
+          {
+            "kind": "example",
+            "label": "例 4.15",
+            "title": "输入任意两个自然数，求它们的最大公约数。",
+            "page": 126,
+            "pdf_page": 134
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 128,
+            "pdf_page": 136
+          },
+          {
+            "kind": "example",
+            "label": "例 4.16",
+            "title": "对于给定的自然数n，求使1+2+3+4+5+……+i≥n成立的最",
+            "page": 131,
+            "pdf_page": 139
+          },
+          {
+            "kind": "example",
+            "label": "例 4.17",
+            "title": "写出下面程序的运行结果。",
+            "page": 133,
+            "pdf_page": 141
+          },
+          {
+            "kind": "example",
+            "label": "例 4.18",
+            "title": "写出下面程序的运行结果。",
+            "page": 134,
+            "pdf_page": 142
+          },
+          {
+            "kind": "example",
+            "label": "例 4.19",
+            "title": "写出下面程序的运行结果。",
+            "page": 135,
+            "pdf_page": 143
+          },
+          {
+            "kind": "example",
+            "label": "例 4.20",
+            "title": "针对计算机随机产生的两个三位数字，用户计算并输入其和，",
+            "page": 136,
+            "pdf_page": 144
+          },
+          {
+            "kind": "example",
+            "label": "例 4.21",
+            "title": "对于给定的任意正整数，将其各个数位上的数字分离出来，",
+            "page": 137,
+            "pdf_page": 145
+          },
+          {
+            "kind": "example",
+            "label": "例 4.22",
+            "title": "计算与任意输入的十进制正整数等值的二进制数共有几位数字。",
+            "page": 138,
+            "pdf_page": 146
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 139,
+            "pdf_page": 147
+          },
+          {
+            "kind": "example",
+            "label": "例 4.23",
+            "title": "对于给定的自然数n，输出1~n之间的全部质数。",
+            "page": 142,
+            "pdf_page": 150
+          },
+          {
+            "kind": "example",
+            "label": "例 4.24",
+            "title": "写出下面程序的运行结果。",
+            "page": 144,
+            "pdf_page": 152
+          },
+          {
+            "kind": "example",
+            "label": "例 4.25",
+            "title": "写出下面程序的运行结果。",
+            "page": 145,
+            "pdf_page": 153
+          },
+          {
+            "kind": "example",
+            "label": "例 4.26",
+            "title": "对于给定的自然数n（n<20），在屏幕上输出仅由“*”构成",
+            "page": 146,
+            "pdf_page": 154
+          },
+          {
+            "kind": "example",
+            "label": "例 4.27",
+            "title": "百钱买百鸡问题。鸡翁一，值钱五，鸡母一，值钱三，鸡雏三，",
+            "page": 147,
+            "pdf_page": 155
+          },
+          {
+            "kind": "example",
+            "label": "例 4.28",
+            "title": "编程求出所有的水仙花数。",
+            "page": 149,
+            "pdf_page": 157
+          },
+          {
+            "kind": "example",
+            "label": "例 4.29",
+            "title": "把一个合数分解成若干个质因数乘积的形式（即求质因数的",
+            "page": 151,
+            "pdf_page": 159
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 152,
+            "pdf_page": 160
+          },
+          {
+            "kind": "example",
+            "label": "例 4.30",
+            "title": "还记得“宰相的麦子”吗？在8*8的棋盘里，第一个格子放",
+            "page": 156,
+            "pdf_page": 164
+          },
+          {
+            "kind": "example",
+            "label": "例 4.31",
+            "title": "对于n取得十进制1~10之间的每一个数，分别写出表达式",
+            "page": 158,
+            "pdf_page": 166
+          },
+          {
+            "kind": "example",
+            "label": "例 4.32",
+            "title": "写出下面程序的运行结果。",
+            "page": 159,
+            "pdf_page": 167
+          },
+          {
+            "kind": "example",
+            "label": "例 4.33",
+            "title": "写出下面程序的运行结果。",
+            "page": 160,
+            "pdf_page": 168
+          },
+          {
+            "kind": "example",
+            "label": "例 4.34",
+            "title": "学习了一段C++程序设计后，老师组织了验收考核。考核分",
+            "page": 161,
+            "pdf_page": 169
+          },
+          {
+            "kind": "example",
+            "label": "例 4.35",
+            "title": "在一条笔直的街道上，有无数的街灯，每盏街灯有自己的独",
+            "page": 162,
+            "pdf_page": 170
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 164,
+            "pdf_page": 172
+          },
+          {
+            "kind": "example",
+            "label": "例 4.38",
+            "title": "一个寝室有两张上下铺的床位，第一张床上下铺分别编号为",
+            "page": 170,
+            "pdf_page": 178
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 174,
+            "pdf_page": 182
+          }
+        ],
+        "end_page": 182
+      },
+      {
+        "id": "intro-05",
+        "book": "intro",
+        "number": 5,
+        "title": "数据的批量存储",
+        "page": 183,
+        "sections": [
+          {
+            "id": "5.1",
+            "title": "一维数组",
+            "page": 183
+          },
+          {
+            "id": "5.2",
+            "title": "活用数组下标",
+            "page": 192
+          },
+          {
+            "id": "5.3",
+            "title": "数值排序和查找",
+            "page": 204
+          },
+          {
+            "id": "5.4",
+            "title": "字符数组",
+            "page": 220
+          },
+          {
+            "id": "5.5",
+            "title": "二维数组",
+            "page": 233
+          },
+          {
+            "id": "5.6",
+            "title": "数组综合应用",
+            "page": 245
+          }
+        ],
+        "prerequisites": [
+          "intro-04"
+        ],
+        "focus": "用下标把一组数据组织起来",
+        "steps": [
+          {
+            "question": "int a[3]={4,8,9}; a[1] 是？",
+            "options": [
+              "4",
+              "8",
+              "9"
+            ],
+            "correct": 1,
+            "explanation": "数组下标从 0 开始，a[1] 是第二个元素。下标是位置，元素是值。",
+            "derive": "若要找到最大值，不需要保存所有历史比较：保存“已扫描部分最大值”。二维数组用行列两个坐标；字符数组还要给结束符留空间。"
+          },
+          {
+            "question": "全为负数的数组，求最大值时初值用 0 合理吗？",
+            "options": [
+              "合理",
+              "不合理，应取首元素"
+            ],
+            "correct": 1,
+            "explanation": "0 可能根本不是数组元素。用实际首元素初始化能保证不变量。",
+            "derive": "区分下标和值，测试单元素、重复值、全负数。"
+          }
+        ],
+        "demo": "int a[3]={4,8,9}; cout << a[1];",
+        "demo_result": "8",
+        "advice": "区分下标和值，测试单元素、重复值、全负数。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 5.1",
+            "title": "读入n个整数将其反向输出（n≤10000）。",
+            "page": 183,
+            "pdf_page": 191
+          },
+          {
+            "kind": "example",
+            "label": "例 5.2",
+            "title": "斐波那契数列指的是这样一个数列：0、1、1、2、3、5、8、",
+            "page": 185,
+            "pdf_page": 193
+          },
+          {
+            "kind": "example",
+            "label": "例 5.3",
+            "title": "陶陶家的院子里有一棵苹果树，每到秋天树上就会结出10个",
+            "page": 186,
+            "pdf_page": 194
+          },
+          {
+            "kind": "example",
+            "label": "例 5.4",
+            "title": "输入年、月、日，输出该天是这一年的第几天。",
+            "page": 187,
+            "pdf_page": 195
+          },
+          {
+            "kind": "example",
+            "label": "例 5.5",
+            "title": "下面两程序没有初始化数组，观察程序默认的数组变量初值。",
+            "page": 188,
+            "pdf_page": 196
+          },
+          {
+            "kind": "example",
+            "label": "例 5.6",
+            "title": "写出下面程序的运行结果。",
+            "page": 189,
+            "pdf_page": 197
+          },
+          {
+            "kind": "example",
+            "label": "例 5.7",
+            "title": "编译运行下面程序，说出下面程序的错误。",
+            "page": 191,
+            "pdf_page": 199
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 191,
+            "pdf_page": 199
+          },
+          {
+            "kind": "example",
+            "label": "例 5.8",
+            "title": "输入n个整数，存放在数组a[1]至a[n]中，输出最大数所在位",
+            "page": 192,
+            "pdf_page": 200
+          },
+          {
+            "kind": "example",
+            "label": "例 5.9",
+            "title": "有n个人，编号为1~n。开始时，所有人都站着，接着第2个",
+            "page": 194,
+            "pdf_page": 202
+          },
+          {
+            "kind": "example",
+            "label": "例 5.10",
+            "title": "学校推出了10名歌手，校学生会想知道这10名歌手受欢迎",
+            "page": 195,
+            "pdf_page": 203
+          },
+          {
+            "kind": "example",
+            "label": "例 5.11",
+            "title": "输入n个数，存入数组a中，每一个数都是介于0到k之间的",
+            "page": 196,
+            "pdf_page": 204
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 203,
+            "pdf_page": 211
+          },
+          {
+            "kind": "example",
+            "label": "例 5.14",
+            "title": "输入n个数，将n个数按从小到大的顺序输出（n<=100000）。",
+            "page": 205,
+            "pdf_page": 213
+          },
+          {
+            "kind": "example",
+            "label": "例 5.15",
+            "title": "在输入的n个数中，查找输入的数，输出数据存放在数组中",
+            "page": 209,
+            "pdf_page": 217
+          },
+          {
+            "kind": "example",
+            "label": "例 5.16",
+            "title": "这是一个猜数游戏，已知一个8000以内的正整数，让你去猜",
+            "page": 210,
+            "pdf_page": 218
+          },
+          {
+            "kind": "example",
+            "label": "例 5.17",
+            "title": "中考成绩出来了，许多考生想知道自己成绩排名情况，于是",
+            "page": 212,
+            "pdf_page": 220
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 214,
+            "pdf_page": 222
+          },
+          {
+            "kind": "example",
+            "label": "例 5.18",
+            "title": "一串字符如果从左读和从右读完全相同，我们称之为回文。",
+            "page": 220,
+            "pdf_page": 228
+          },
+          {
+            "kind": "example",
+            "label": "例 5.19",
+            "title": "写出下面程序的运行结果。",
+            "page": 221,
+            "pdf_page": 229
+          },
+          {
+            "kind": "example",
+            "label": "例 5.20",
+            "title": "写出下面程序的运行结果。",
+            "page": 223,
+            "pdf_page": 231
+          },
+          {
+            "kind": "example",
+            "label": "例 5.21",
+            "title": "在应用计算机编辑文档的时候，我们经常遇到替换任务。例",
+            "page": 223,
+            "pdf_page": 231
+          },
+          {
+            "kind": "example",
+            "label": "例 5.22",
+            "title": "对于输入的一个英文语句（单词以空格分隔），输出其中最",
+            "page": 225,
+            "pdf_page": 233
+          },
+          {
+            "kind": "example",
+            "label": "例 5.23",
+            "title": "从键盘输入任意两个整数的加法表达式（表达式长度不超过",
+            "page": 226,
+            "pdf_page": 234
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 228,
+            "pdf_page": 236
+          },
+          {
+            "kind": "example",
+            "label": "例 5.24",
+            "title": "某班级有n人（n<80），期末考试的六门学科分别是语文、",
+            "page": 233,
+            "pdf_page": 241
+          },
+          {
+            "kind": "example",
+            "label": "例 5.25",
+            "title": "杨辉三角是一个由数字排列成的三角形数表，一般形式如下：",
+            "page": 236,
+            "pdf_page": 244
+          },
+          {
+            "kind": "example",
+            "label": "例 5.26",
+            "title": "在n*n的方阵中填入1,2,3,……,n*n（n<25），要求填成如下",
+            "page": 238,
+            "pdf_page": 246
+          },
+          {
+            "kind": "example",
+            "label": "例 5.27",
+            "title": "给定一个具有N层的数字三角形如图5.2所示，从顶至底有多",
+            "page": 239,
+            "pdf_page": 247
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 242,
+            "pdf_page": 250
+          },
+          {
+            "kind": "example",
+            "label": "例 5.28",
+            "title": "约瑟夫问题：有n只猴子，按顺序时针方向围成一圈选大王（编",
+            "page": 245,
+            "pdf_page": 253
+          },
+          {
+            "kind": "example",
+            "label": "例 5.29",
+            "title": "求1到N间的素数。",
+            "page": 246,
+            "pdf_page": 254
+          },
+          {
+            "kind": "example",
+            "label": "例 5.30",
+            "title": "给出一个正整数a，求出a(1<=a<=10^12)的因子中最大的",
+            "page": 249,
+            "pdf_page": 257
+          },
+          {
+            "kind": "example",
+            "label": "例 5.32",
+            "title": "恶魔猎手尤迪安野心勃勃，他背叛了暗夜精灵，率深藏在海",
+            "page": 253,
+            "pdf_page": 261
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 256,
+            "pdf_page": 264
+          }
+        ],
+        "end_page": 264
+      }
+    ]
+  },
+  {
+    "id": "basic",
+    "name": "基础",
+    "title": "CCF中学生计算机程序设计教材基础篇",
+    "offset": 8,
+    "pages": 255,
+    "file": "basic.pdf",
+    "sha256": "4f9e7e8006dae6b75397fdbb1cde091649cd87858c14067bac7f9c5f83029480",
+    "chapters": [
+      {
+        "id": "basic-01",
+        "book": "basic",
+        "number": 1,
+        "title": "模块化编程—函数",
+        "page": 1,
+        "sections": [
+          {
+            "id": "1.1",
+            "title": "自定义函数引入",
+            "page": 1
+          },
+          {
+            "id": "1.2",
+            "title": "函数定义",
+            "page": 3
+          },
+          {
+            "id": "1.3",
+            "title": "调用与参数传递",
+            "page": 5
+          },
+          {
+            "id": "1.4",
+            "title": "变量作用域",
+            "page": 9
+          },
+          {
+            "id": "1.5",
+            "title": "函数应用",
+            "page": 11
+          },
+          {
+            "id": "1.6",
+            "title": "递归函数",
+            "page": 20
+          }
+        ],
+        "prerequisites": [
+          "intro-05"
+        ],
+        "focus": "把重复的推理封装成函数",
+        "steps": [
+          {
+            "question": "void f(int x){x++;} 调用 f(a) 会修改外面的 a 吗？",
+            "options": [
+              "会",
+              "不会"
+            ],
+            "correct": 1,
+            "explanation": "值传递给函数一个副本；引用参数才能直接修改原对象。先明确函数输入、输出和副作用。",
+            "derive": "函数像一份契约：输入范围是什么，输出应满足什么。递归把问题交给更小的同类问题，必须同时给出终止条件与规模严格缩小的理由。"
+          },
+          {
+            "question": "递归缺少终止条件，通常会怎样？",
+            "options": [
+              "自动找到答案",
+              "持续调用直到资源耗尽"
+            ],
+            "correct": 1,
+            "explanation": "递归调用不会自动识别数学边界。先手算最小情况，再检查每次调用如何靠近它。",
+            "derive": "先写函数契约，用最小输入测试，再画一层调用关系。"
+          }
+        ],
+        "demo": "int square(int x){ return x*x; } // 输入 x，返回平方",
+        "demo_result": "一个返回值",
+        "advice": "先写函数契约，用最小输入测试，再画一层调用关系。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 1.1",
+            "title": "给出平面上两个点的坐标，求两点之间的曼哈顿距离。",
+            "page": 1,
+            "pdf_page": 9
+          },
+          {
+            "kind": "example",
+            "label": "例 1.2",
+            "title": "给定两个非负整数n和m，编写函数计算组合数Cn。",
+            "page": 4,
+            "pdf_page": 12
+          },
+          {
+            "kind": "example",
+            "label": "例 1.3",
+            "title": "编写函数输出斐波那契数列的第n项。其中斐波那契数列",
+            "page": 5,
+            "pdf_page": 13
+          },
+          {
+            "kind": "example",
+            "label": "例 1.4",
+            "title": "编写程序利用函数交换两个变量的值。",
+            "page": 7,
+            "pdf_page": 15
+          },
+          {
+            "kind": "example",
+            "label": "例 1.5",
+            "title": "输入两个正整数，编程计算两个数的最小公倍数。",
+            "page": 9,
+            "pdf_page": 17
+          },
+          {
+            "kind": "example",
+            "label": "例 1.6",
+            "title": "两个相差为2的素数称为素数对，如5和7，17和19等，本",
+            "page": 11,
+            "pdf_page": 19
+          },
+          {
+            "kind": "example",
+            "label": "例 1.7",
+            "title": "给定一个m*n的矩阵A和r*s的矩阵B，其中0<r<=m,",
+            "page": 13,
+            "pdf_page": 21
+          },
+          {
+            "kind": "example",
+            "label": "例 1.8",
+            "title": "图像旋转翻转变换。给定m行、n列的图像各像素点灰度值，",
+            "page": 15,
+            "pdf_page": 23
+          },
+          {
+            "kind": "example",
+            "label": "例 1.9",
+            "title": "给出正整数n，用递归法求斐波那契数列第n项模1000的值。",
+            "page": 21,
+            "pdf_page": 29
+          },
+          {
+            "kind": "example",
+            "label": "例 1.10",
+            "title": "用递归方法求m和n两个数的最大公约数(m>0,n>0)。",
+            "page": 24,
+            "pdf_page": 32
+          },
+          {
+            "kind": "example",
+            "label": "例 1.11",
+            "title": "分解因数。给出一个正整数a,要求分解成若干个正整数的",
+            "page": 25,
+            "pdf_page": 33
+          },
+          {
+            "kind": "example",
+            "label": "例 1.12",
+            "title": "汉诺塔游戏。汉诺塔由编号为1到n且大小不同的圆盘和3",
+            "page": 27,
+            "pdf_page": 35
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 29,
+            "pdf_page": 37
+          }
+        ],
+        "end_page": 32
+      },
+      {
+        "id": "basic-02",
+        "book": "basic",
+        "number": 2,
+        "title": "字符串处理—string类型",
+        "page": 33,
+        "sections": [
+          {
+            "id": "2.1",
+            "title": "string类型引入",
+            "page": 33
+          },
+          {
+            "id": "2.2",
+            "title": "基本操作",
+            "page": 36
+          },
+          {
+            "id": "2.3",
+            "title": "字母与数字关系",
+            "page": 41
+          },
+          {
+            "id": "2.4",
+            "title": "应用",
+            "page": 48
+          }
+        ],
+        "prerequisites": [
+          "basic-01"
+        ],
+        "focus": "字符串也是可遍历的序列",
+        "steps": [
+          {
+            "question": "读取带空格的一整行，应优先选择？",
+            "options": [
+              "cin >> s",
+              "getline(cin,s)"
+            ],
+            "correct": 1,
+            "explanation": "流提取通常在空白处分隔；getline 读取到换行。混用时要处理前一次提取留下的换行。",
+            "derive": "把每个字符当作一个元素，先判断是否属于所需类别，再更新计数或构造结果。字符 7 与整数 7 不同，数字字符减去字符 0 得到对应数值。"
+          },
+          {
+            "question": "要统计数字字符，条件是？",
+            "options": [
+              "c>='0' && c<='9'",
+              "c>=0 && c<=9"
+            ],
+            "correct": 0,
+            "explanation": "字符编码和整数数值是两种意义；比较同类的字符边界。",
+            "derive": "先确定输入是否包含空格，再测试空行、纯字母、混合字符。"
+          }
+        ],
+        "demo": "string s=\"A7\"; cout << s[1]-'0';",
+        "demo_result": "7",
+        "advice": "先确定输入是否包含空格，再测试空行、纯字母、混合字符。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 2.1",
+            "title": "在屏幕上输出：Helloworld!。",
+            "page": 33,
+            "pdf_page": 41
+          },
+          {
+            "kind": "example",
+            "label": "例 2.2",
+            "title": "屏幕提示输入姓名(inputname：)，键盘输入你的姓名",
+            "page": 33,
+            "pdf_page": 41
+          },
+          {
+            "kind": "example",
+            "label": "例 2.3",
+            "title": "过滤多余的空格（来源：NOI题库）。一个句子中也许有多",
+            "page": 34,
+            "pdf_page": 42
+          },
+          {
+            "kind": "example",
+            "label": "例 2.4",
+            "title": "输入一个1到7的数字，表示星期一到星期日，屏幕输出相",
+            "page": 35,
+            "pdf_page": 43
+          },
+          {
+            "kind": "example",
+            "label": "例 2.5",
+            "title": "找第一个只出现一次的字符（来源：NOI题库）。给定一个",
+            "page": 36,
+            "pdf_page": 44
+          },
+          {
+            "kind": "example",
+            "label": "例 2.6",
+            "title": "统计数字字符个数（来源：NOI题库）。输入1行字符，统",
+            "page": 37,
+            "pdf_page": 45
+          },
+          {
+            "kind": "example",
+            "label": "例 2.7",
+            "title": "摘录文字。输入1行由字母和字符“#”组成的字符串，保",
+            "page": 39,
+            "pdf_page": 47
+          },
+          {
+            "kind": "example",
+            "label": "例 2.8",
+            "title": "选择你喜爱的水果（来源：NOI题库）。程序中保存了七种",
+            "page": 40,
+            "pdf_page": 48
+          },
+          {
+            "kind": "example",
+            "label": "例 2.9",
+            "title": "提取整数。有1行由小写字母和数字组成的字符串，请求出",
+            "page": 41,
+            "pdf_page": 49
+          },
+          {
+            "kind": "example",
+            "label": "例 2.10",
+            "title": "读入1行由0和1字符组成的二进制数字符串，请转换成",
+            "page": 42,
+            "pdf_page": 50
+          },
+          {
+            "kind": "example",
+            "label": "例 2.11",
+            "title": "数字加密。输入2个正整数A和B，计算出A除B的值，",
+            "page": 44,
+            "pdf_page": 52
+          },
+          {
+            "kind": "example",
+            "label": "例 2.12",
+            "title": "有N个人的姓名，请把他们按姓名的字典序排序输出。",
+            "page": 46,
+            "pdf_page": 54
+          },
+          {
+            "kind": "example",
+            "label": "例 2.13",
+            "title": "车牌统计。小计喜欢研究数字，他收集了N块车牌，想研",
+            "page": 48,
+            "pdf_page": 56
+          },
+          {
+            "kind": "example",
+            "label": "例 2.14",
+            "title": "单词替换（改自：NOI题库）。输入一个字符串，以回车",
+            "page": 49,
+            "pdf_page": 57
+          },
+          {
+            "kind": "example",
+            "label": "例 2.15",
+            "title": "旋转操作。把字符串旋转一次操作等价于把字符串的最后",
+            "page": 50,
+            "pdf_page": 58
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 54,
+            "pdf_page": 62
+          }
+        ],
+        "end_page": 60
+      },
+      {
+        "id": "basic-03",
+        "book": "basic",
+        "number": 3,
+        "title": "数据类型的组合—结构和联合",
+        "page": 61,
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "结构类型引入",
+            "page": 61
+          },
+          {
+            "id": "3.2",
+            "title": "结构类型使用",
+            "page": 66
+          },
+          {
+            "id": "3.3",
+            "title": "结构类型扩展",
+            "page": 72
+          },
+          {
+            "id": "3.4",
+            "title": "联合的定义和使用",
+            "page": 76
+          },
+          {
+            "id": "3.5",
+            "title": "枚举的定义和使用",
+            "page": 79
+          }
+        ],
+        "prerequisites": [
+          "basic-02"
+        ],
+        "focus": "让有关联的数据保持在一起",
+        "steps": [
+          {
+            "question": "学生姓名和分数分开排序，可能发生什么？",
+            "options": [
+              "关系不会改变",
+              "姓名与分数可能错配"
+            ],
+            "correct": 1,
+            "explanation": "结构体把一个对象的字段组合起来，排序时整体移动，才能保留对应关系。",
+            "derive": "先定义每条记录，再制定比较规则。主关键字相同时还需要稳定、明确的次关键字。union 的成员共享存储，不等同于能同时保存多个字段的 struct。"
+          },
+          {
+            "question": "比较函数处理完全相同记录时，应返回？",
+            "options": [
+              "true",
+              "false"
+            ],
+            "correct": 1,
+            "explanation": "严格比较不能认为对象小于它自己，否则破坏排序要求。",
+            "derive": "用同分、同名等数据核对次关键字与严格比较。"
+          }
+        ],
+        "demo": "struct Student { string name; int score; };",
+        "demo_result": "一条记录含两个字段",
+        "advice": "用同分、同名等数据核对次关键字与严格比较。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 3.1",
+            "title": "窗口重叠。在Windows操作系统中，最主要的桌面元素",
+            "page": 61,
+            "pdf_page": 69
+          },
+          {
+            "kind": "example",
+            "label": "例 3.2",
+            "title": "成绩统计。输入N个学生的姓名和语文、数学的得分，按总",
+            "page": 63,
+            "pdf_page": 71
+          },
+          {
+            "kind": "example",
+            "label": "例 3.3",
+            "title": "离散化基础。在以后要学习使用的离散化方法编程中，通常",
+            "page": 66,
+            "pdf_page": 74
+          },
+          {
+            "kind": "example",
+            "label": "例 3.5",
+            "title": "生日相同（来源：NOI题库）。在一个有180人的大班级中，",
+            "page": 69,
+            "pdf_page": 77
+          },
+          {
+            "kind": "example",
+            "label": "例 3.6",
+            "title": "时间运算。在某个上网计费系统中，用户使用时间通常格式",
+            "page": 72,
+            "pdf_page": 80
+          },
+          {
+            "kind": "example",
+            "label": "例 3.7",
+            "title": "集合运算。在数学上，2个集合A和B之间的运算通常有：并、",
+            "page": 74,
+            "pdf_page": 82
+          },
+          {
+            "kind": "example",
+            "label": "例 3.8",
+            "title": "注册账号。某网站收集了N个人的注册账号，账号类型有2种：",
+            "page": 76,
+            "pdf_page": 84
+          },
+          {
+            "kind": "example",
+            "label": "例 3.9",
+            "title": "取数。有一个N*N的二维网格，每格里面有1个整数。现在",
+            "page": 79,
+            "pdf_page": 87
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 82,
+            "pdf_page": 90
+          }
+        ],
+        "end_page": 84
+      },
+      {
+        "id": "basic-04",
+        "book": "basic",
+        "number": 4,
+        "title": "功能强大的利器—指针",
+        "page": 85,
+        "sections": [
+          {
+            "id": "4.1",
+            "title": "指针概念定义与内存分配",
+            "page": 85
+          },
+          {
+            "id": "4.2",
+            "title": "指针引用运算",
+            "page": 87
+          },
+          {
+            "id": "4.3",
+            "title": "指针和数组",
+            "page": 90
+          },
+          {
+            "id": "4.4",
+            "title": "指针和字符串",
+            "page": 95
+          },
+          {
+            "id": "4.5",
+            "title": "函数指针数组",
+            "page": 97
+          },
+          {
+            "id": "4.6",
+            "title": "指针扩展",
+            "page": 100
+          }
+        ],
+        "prerequisites": [
+          "basic-03"
+        ],
+        "focus": "指针记录位置，解引用访问内容",
+        "steps": [
+          {
+            "question": "int x=3; int* p=&x; *p=8; x 是多少？",
+            "options": [
+              "3",
+              "8",
+              "地址"
+            ],
+            "correct": 1,
+            "explanation": "&x 取得地址，*p 访问该地址对应的对象；写 *p 就修改 x。",
+            "derive": "画出变量盒子与指向它的箭头。指针并不延长对象寿命，也不保证地址合法；解引用前必须确认对象仍存在且索引未越界。"
+          },
+          {
+            "question": "返回局部变量地址后，函数外继续使用它安全吗？",
+            "options": [
+              "安全",
+              "不安全"
+            ],
+            "correct": 1,
+            "explanation": "局部变量的生命周期结束后，原地址不再代表可用对象。",
+            "derive": "画地址箭头与生命周期；先检查空指针和数组边界。"
+          }
+        ],
+        "demo": "int x=3; int* p=&x; *p=8; cout << x;",
+        "demo_result": "8",
+        "advice": "画地址箭头与生命周期；先检查空指针和数组边界。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 4.1",
+            "title": "输入两个不同的浮点数，通过指针把最大值+10，并输出。",
+            "page": 86,
+            "pdf_page": 94
+          },
+          {
+            "kind": "example",
+            "label": "例 4.2",
+            "title": "输入N个整数，使用指针变量访问输出。",
+            "page": 88,
+            "pdf_page": 96
+          },
+          {
+            "kind": "example",
+            "label": "例 4.3",
+            "title": "无类型指针使用样例。",
+            "page": 89,
+            "pdf_page": 97
+          },
+          {
+            "kind": "example",
+            "label": "例 4.4",
+            "title": "两重指针使用样例。",
+            "page": 90,
+            "pdf_page": 98
+          },
+          {
+            "kind": "example",
+            "label": "例 4.5",
+            "title": "用数组名访问数组。",
+            "page": 90,
+            "pdf_page": 98
+          },
+          {
+            "kind": "example",
+            "label": "例 4.6",
+            "title": "scanf使用数组名。",
+            "page": 91,
+            "pdf_page": 99
+          },
+          {
+            "kind": "example",
+            "label": "例 4.7",
+            "title": "动态数组，计算前缀和数组。b是数组a的前缀和的数组定义：",
+            "page": 92,
+            "pdf_page": 100
+          },
+          {
+            "kind": "example",
+            "label": "例 4.8",
+            "title": "行列转换。矩阵可以认为是N*M的二维数组。现在有一个",
+            "page": 92,
+            "pdf_page": 100
+          },
+          {
+            "kind": "example",
+            "label": "例 4.9",
+            "title": "C语言的字符串编程示例。",
+            "page": 95,
+            "pdf_page": 103
+          },
+          {
+            "kind": "example",
+            "label": "例 4.10",
+            "title": "使用函数指针调用函数示例。",
+            "page": 98,
+            "pdf_page": 106
+          },
+          {
+            "kind": "example",
+            "label": "例 4.11",
+            "title": "使用typedef定义函数指针示例。",
+            "page": 99,
+            "pdf_page": 107
+          },
+          {
+            "kind": "example",
+            "label": "例 4.12",
+            "title": "使用函数指针数组，模拟菜单功能实现方法示例。",
+            "page": 100,
+            "pdf_page": 108
+          },
+          {
+            "kind": "example",
+            "label": "例 4.13",
+            "title": "使用指针变量和引用变量对比示例。",
+            "page": 101,
+            "pdf_page": 109
+          },
+          {
+            "kind": "example",
+            "label": "例 4.14",
+            "title": "函数使用引用参数示例。",
+            "page": 102,
+            "pdf_page": 110
+          },
+          {
+            "kind": "example",
+            "label": "例 4.15",
+            "title": "使用指针变量访问结构体成员示例。",
+            "page": 103,
+            "pdf_page": 111
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 106,
+            "pdf_page": 114
+          }
+        ],
+        "end_page": 108
+      },
+      {
+        "id": "basic-05",
+        "book": "basic",
+        "number": 5,
+        "title": "数据外部存储—文件",
+        "page": 109,
+        "sections": [
+          {
+            "id": "5.1",
+            "title": "数据存储分类",
+            "page": 109
+          },
+          {
+            "id": "5.2",
+            "title": "文件变量的定义与引用",
+            "page": 110
+          },
+          {
+            "id": "5.3",
+            "title": "文件重定向",
+            "page": 116
+          }
+        ],
+        "prerequisites": [
+          "basic-04"
+        ],
+        "focus": "从输入流推导文件读写",
+        "steps": [
+          {
+            "question": "while(!in.eof()) 常见问题是什么？",
+            "options": [
+              "可能在读取失败后仍处理旧值",
+              "永远不能读取文件"
+            ],
+            "correct": 0,
+            "explanation": "eof 状态通常在一次读取失败后才更新；用 while(in >> x) 让读取成功成为处理数据的前提。",
+            "derive": "文件流和标准输入流都通过提取运算读取数据。先检查打开是否成功，再逐项读取，最后检查输出。本站练习统一使用标准输入输出；只允许临时目录内文件。"
+          },
+          {
+            "question": "没有任何数据时，累计和初值应该是？",
+            "options": [
+              "0",
+              "未初始化的变量"
+            ],
+            "correct": 0,
+            "explanation": "空输入也要有定义良好的结果。把读入动作放在条件内避免重复使用旧数据。",
+            "derive": "分别检查文件打不开、空数据和最后一项之后的读取。"
+          }
+        ],
+        "demo": "int x; long long sum=0; while(cin>>x) sum+=x; cout<<sum;",
+        "demo_result": "读取成功才累加",
+        "advice": "分别检查文件打不开、空数据和最后一项之后的读取。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 5.1",
+            "title": "A+Bproblem。输入2个整数A和B，求它们的和A+B。",
+            "page": 110,
+            "pdf_page": 118
+          },
+          {
+            "kind": "example",
+            "label": "例 5.2",
+            "title": "文件结束。已知文件中有不超过1000个的正整数，请计算",
+            "page": 112,
+            "pdf_page": 120
+          },
+          {
+            "kind": "example",
+            "label": "例 5.3",
+            "title": "数据生成。为了准备今年的NOIP，老师让大牛出个题目。",
+            "page": 113,
+            "pdf_page": 121
+          },
+          {
+            "kind": "example",
+            "label": "例 5.4",
+            "title": "排序sort。输入N个不超过1000000的正整数，请把他们递",
+            "page": 114,
+            "pdf_page": 122
+          },
+          {
+            "kind": "example",
+            "label": "例 5.5",
+            "title": "反向输出reverse。输入N个不超过1000000的正整数，请",
+            "page": 117,
+            "pdf_page": 125
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 119,
+            "pdf_page": 127
+          }
+        ],
+        "end_page": 124
+      },
+      {
+        "id": "basic-06",
+        "book": "basic",
+        "number": 6,
+        "title": "数据结构及其运用",
+        "page": 125,
+        "sections": [
+          {
+            "id": "6.1",
+            "title": "什么是数据结构",
+            "page": 125
+          },
+          {
+            "id": "6.2",
+            "title": "线性表存储结构与应用",
+            "page": 126
+          },
+          {
+            "id": "6.3",
+            "title": "队列",
+            "page": 138
+          },
+          {
+            "id": "6.4",
+            "title": "栈",
+            "page": 145
+          },
+          {
+            "id": "6.5",
+            "title": "二分及快速排序",
+            "page": 151
+          }
+        ],
+        "prerequisites": [
+          "basic-05"
+        ],
+        "focus": "数据结构由操作需求决定",
+        "steps": [
+          {
+            "question": "括号匹配要先处理最近尚未匹配的左括号，用什么？",
+            "options": [
+              "队列",
+              "栈"
+            ],
+            "correct": 1,
+            "explanation": "嵌套结构先关闭最里面一层，正好是后进先出。队列则先处理最早加入的元素。",
+            "derive": "先写出需要的操作：入栈、看栈顶、出栈。遇到右括号时检查栈是否为空以及类型是否匹配；扫描结束仍有左括号也失败。"
+          },
+          {
+            "question": "仅左右括号数量相等就一定匹配吗？",
+            "options": [
+              "是",
+              "不是，例如 )("
+            ],
+            "correct": 1,
+            "explanation": "数量相等没有保证前缀合法，也没有保证类型嵌套正确。",
+            "derive": "检查非法前缀、类型不配对和扫描后的剩余元素。"
+          }
+        ],
+        "demo": "// ( [ ] )：入栈 (，入栈 [，匹配 ]，匹配 )",
+        "demo_result": "栈最后为空",
+        "advice": "检查非法前缀、类型不配对和扫描后的剩余元素。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 6.1",
+            "title": "食堂排队打饭，有人进来选择一个窗口排在队尾，每完成一",
+            "page": 125,
+            "pdf_page": 133
+          },
+          {
+            "kind": "example",
+            "label": "例 6.2",
+            "title": "计算机的目录结构，根目录是“计算机”，下面有“C盘”、",
+            "page": 125,
+            "pdf_page": 133
+          },
+          {
+            "kind": "example",
+            "label": "例 6.3",
+            "title": "五一放假，全家人外出自驾游，在手机导航软件中设置好出",
+            "page": 126,
+            "pdf_page": 134
+          },
+          {
+            "kind": "example",
+            "label": "例 6.4",
+            "title": "维护序列。给定一个长度为n的整数序列。现在有m个操作，",
+            "page": 127,
+            "pdf_page": 135
+          },
+          {
+            "kind": "example",
+            "label": "例 6.5",
+            "title": "小A的烦恼。小A生活在一个神奇的国家，这个国家有N(N",
+            "page": 136,
+            "pdf_page": 144
+          },
+          {
+            "kind": "example",
+            "label": "例 6.6",
+            "title": "Blah数集。大数学家高斯小时候偶然间发现一种有趣的自",
+            "page": 141,
+            "pdf_page": 149
+          },
+          {
+            "kind": "example",
+            "label": "例 6.7",
+            "title": "连通块。一个n*m的方格图，一些格子被涂成了黑色，在",
+            "page": 143,
+            "pdf_page": 151
+          },
+          {
+            "kind": "example",
+            "label": "例 6.8",
+            "title": "括号匹配。给定一个只包含左右括号的合法括号序列，按右",
+            "page": 147,
+            "pdf_page": 155
+          },
+          {
+            "kind": "example",
+            "label": "例 6.9",
+            "title": "铁轨。每辆火车都从A方向驶入车站C，再从B方向驶出车",
+            "page": 149,
+            "pdf_page": 157
+          },
+          {
+            "kind": "example",
+            "label": "例 6.10",
+            "title": "找数。给一个长度为n的单调增的正整数序列，即序列中",
+            "page": 151,
+            "pdf_page": 159
+          },
+          {
+            "kind": "example",
+            "label": "例 6.11",
+            "title": "月度开销。农夫约翰是一个精明的会计师。他意识到",
+            "page": 153,
+            "pdf_page": 161
+          },
+          {
+            "kind": "example",
+            "label": "例 6.12",
+            "title": "排序。给你一个长度为n的序列，让你给这个序列从小到",
+            "page": 155,
+            "pdf_page": 163
+          },
+          {
+            "kind": "example",
+            "label": "例 6.13",
+            "title": "合影效果。小云和朋友们去爬香山，为美丽的景色所陶醉，",
+            "page": 158,
+            "pdf_page": 166
+          },
+          {
+            "kind": "example",
+            "label": "例 6.14",
+            "title": "序列第k小。给定一个长度为n的序列，问第k小的元素是",
+            "page": 162,
+            "pdf_page": 170
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 164,
+            "pdf_page": 172
+          }
+        ],
+        "end_page": 168
+      },
+      {
+        "id": "basic-07",
+        "book": "basic",
+        "number": 7,
+        "title": "简单算法",
+        "page": 169,
+        "sections": [
+          {
+            "id": "7.1",
+            "title": "什么是算法",
+            "page": 169
+          },
+          {
+            "id": "7.2",
+            "title": "高精度处理",
+            "page": 171
+          },
+          {
+            "id": "7.3",
+            "title": "简单枚举",
+            "page": 178
+          },
+          {
+            "id": "7.4",
+            "title": "模拟",
+            "page": 184
+          },
+          {
+            "id": "7.5",
+            "title": "简单动态规划",
+            "page": 187
+          },
+          {
+            "id": "7.6",
+            "title": "递归与回溯",
+            "page": 199
+          }
+        ],
+        "prerequisites": [
+          "basic-06"
+        ],
+        "focus": "先找对，再考虑更快",
+        "steps": [
+          {
+            "question": "枚举所有候选答案后，还必须做什么？",
+            "options": [
+              "验证候选是否满足全部条件",
+              "只选看起来接近的"
+            ],
+            "correct": 0,
+            "explanation": "枚举正确性的核心是覆盖所有合法候选并逐一验证，不能遗漏或凭直觉筛选。",
+            "derive": "用最小例子写出状态变化。模拟按规则推进，回溯在选择后撤销状态，动态规划合并重复子问题。先证明枚举范围，再估算候选数与每次验证成本。"
+          },
+          {
+            "question": "回溯尝试下一条分支前通常要？",
+            "options": [
+              "保留上条分支所有修改",
+              "撤销当前分支的局部修改"
+            ],
+            "correct": 1,
+            "explanation": "不同分支表示不同候选，残留状态会污染下一次验证。",
+            "derive": "先画小规模搜索树，核对覆盖范围、重复计数和状态恢复。"
+          }
+        ],
+        "demo": "// 枚举 x，再由条件计算 y，最后核对所有约束",
+        "demo_result": "枚举—验证—统计",
+        "advice": "先画小规模搜索树，核对覆盖范围、重复计数和状态恢复。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 7.1",
+            "title": "高精度加法。现有两个10000位的正整数，要求你将它们加",
+            "page": 172,
+            "pdf_page": 180
+          },
+          {
+            "kind": "example",
+            "label": "例 7.2",
+            "title": "高精度减法。现有两个10000位的正整数，要求你将它们做",
+            "page": 174,
+            "pdf_page": 182
+          },
+          {
+            "kind": "example",
+            "label": "例 7.3",
+            "title": "高精度乘法。给定两个1000位的正整数A、B，求出A*B的值。",
+            "page": 174,
+            "pdf_page": 182
+          },
+          {
+            "kind": "example",
+            "label": "例 7.4",
+            "title": "高精度除法。给定两个1000位的正整数A、B，求出A/B的",
+            "page": 176,
+            "pdf_page": 184
+          },
+          {
+            "kind": "example",
+            "label": "例 7.5",
+            "title": "质数。定义质数为因数只有1和其本身的数，对于n组询问，",
+            "page": 179,
+            "pdf_page": 187
+          },
+          {
+            "kind": "example",
+            "label": "例 7.6",
+            "title": "垃圾炸弹。2014年足球世界杯（2014FIFAWorldCup）",
+            "page": 180,
+            "pdf_page": 188
+          },
+          {
+            "kind": "example",
+            "label": "例 7.7",
+            "title": "神奇的幻方。幻方是一种很神奇的N*N矩阵：它由数字1，",
+            "page": 184,
+            "pdf_page": 192
+          },
+          {
+            "kind": "example",
+            "label": "例 7.8",
+            "title": "众数。对于一个长度为n的序列{an}来说，其众数被定义为",
+            "page": 186,
+            "pdf_page": 194
+          },
+          {
+            "kind": "example",
+            "label": "例 7.9",
+            "title": "数字金字塔。观察下面的数字金字塔。写一个程序查找从最",
+            "page": 188,
+            "pdf_page": 196
+          },
+          {
+            "kind": "example",
+            "label": "例 7.10",
+            "title": "最长不下降子序列。给定一个n个数的序列A，问最长的",
+            "page": 194,
+            "pdf_page": 202
+          },
+          {
+            "kind": "example",
+            "label": "例 7.11",
+            "title": "最长公共子序列。给定两个字符串S,T，求S与T的最长公",
+            "page": 197,
+            "pdf_page": 205
+          },
+          {
+            "kind": "example",
+            "label": "例 7.12",
+            "title": "全排列。给定N（N<10），按照字典序输出所有的N排列。",
+            "page": 199,
+            "pdf_page": 207
+          },
+          {
+            "kind": "example",
+            "label": "例 7.13",
+            "title": "N皇后问题。在N*N(N<=10)的棋盘上放N个皇后，使得",
+            "page": 202,
+            "pdf_page": 210
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 204,
+            "pdf_page": 212
+          }
+        ],
+        "end_page": 206
+      },
+      {
+        "id": "basic-08",
+        "book": "basic",
+        "number": 8,
+        "title": "数学在程序设计中的应用",
+        "page": 207,
+        "sections": [
+          {
+            "id": "8.1",
+            "title": "常用数学函数",
+            "page": 207
+          },
+          {
+            "id": "8.2",
+            "title": "质因数分解",
+            "page": 209
+          },
+          {
+            "id": "8.3",
+            "title": "欧几里德算法",
+            "page": 212
+          },
+          {
+            "id": "8.4",
+            "title": "加法原理与乘法原理",
+            "page": 216
+          },
+          {
+            "id": "8.5",
+            "title": "排列与组合",
+            "page": 219
+          },
+          {
+            "id": "8.6",
+            "title": "圆排列与可重集排列",
+            "page": 222
+          }
+        ],
+        "prerequisites": [
+          "basic-07"
+        ],
+        "focus": "用不变性推导欧几里德算法",
+        "steps": [
+          {
+            "question": "gcd(18,12) 与哪一个相同？",
+            "options": [
+              "gcd(12,6)",
+              "gcd(18,6+12)"
+            ],
+            "correct": 0,
+            "explanation": "18=1×12+6。一个数同时整除 18 和 12，当且仅当它整除 12 和 6。",
+            "derive": "因此 gcd(a,b)=gcd(b,a%b)。每次余数小于除数，规模不断下降；b=0 时返回 a。最小公倍数可由 a/gcd(a,b)*b 得出，先除后乘减小溢出风险。"
+          },
+          {
+            "question": "循环中应先检查什么以避免非法取模？",
+            "options": [
+              "除数是否为 0",
+              "结果是否为偶数"
+            ],
+            "correct": 0,
+            "explanation": "对 0 取模是错误。终止条件本身也是运算合法性的条件。",
+            "derive": "手算整除、互质、一个数为 0 的情况，检查数值范围。"
+          }
+        ],
+        "demo": "// gcd(18,12) → gcd(12,6) → gcd(6,0)",
+        "demo_result": "6",
+        "advice": "手算整除、互质、一个数为 0 的情况，检查数值范围。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 8.1",
+            "title": "计算器。我们需要模拟计算器实现对一个数开根或求其三",
+            "page": 207,
+            "pdf_page": 215
+          },
+          {
+            "kind": "example",
+            "label": "例 8.2",
+            "title": "质因数分解。对于正整数N的质因数分解，指的是将其写成",
+            "page": 209,
+            "pdf_page": 217
+          },
+          {
+            "kind": "example",
+            "label": "例 8.3",
+            "title": "求出正整数a和b的最大公约数。",
+            "page": 212,
+            "pdf_page": 220
+          },
+          {
+            "kind": "example",
+            "label": "例 8.4",
+            "title": "用《九章算术》中的“更相减损法”求正整数a和b的最大",
+            "page": 214,
+            "pdf_page": 222
+          },
+          {
+            "kind": "example",
+            "label": "例 8.5",
+            "title": "使用欧几里德算法求正整数a和b的最大公约数。",
+            "page": 215,
+            "pdf_page": 223
+          },
+          {
+            "kind": "example",
+            "label": "例 8.6",
+            "title": "方案数。有一个类似弹球的游戏，如图8.1所示，小球从上",
+            "page": 216,
+            "pdf_page": 224
+          },
+          {
+            "kind": "example",
+            "label": "例 8.7",
+            "title": "单词数。Jet为了编写打字练习软件，要设计一个随机生成",
+            "page": 218,
+            "pdf_page": 226
+          },
+          {
+            "kind": "example",
+            "label": "例 8.8",
+            "title": "求组合数。有N个任务，每个任务是求一个组合数。",
+            "page": 221,
+            "pdf_page": 229
+          },
+          {
+            "kind": "example",
+            "label": "例 8.9",
+            "title": "求最大路径。把数1到N排放成一周，每2个相邻的数的差",
+            "page": 223,
+            "pdf_page": 231
+          },
+          {
+            "kind": "example",
+            "label": "例 8.10",
+            "title": "某车站有N个入口，入口每次只能进一人，M个人进站的",
+            "page": 224,
+            "pdf_page": 232
+          },
+          {
+            "kind": "exercise",
+            "label": "教材练习",
+            "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",
+            "page": 225,
+            "pdf_page": 233
+          }
+        ],
+        "end_page": 226
+      },
+      {
+        "id": "basic-09",
+        "book": "basic",
+        "number": 9,
+        "title": "STL标准模板库简要说明",
+        "page": 227,
+        "sections": [
+          {
+            "id": "9.1",
+            "title": "新概念",
+            "page": 227
+          },
+          {
+            "id": "9.2",
+            "title": "常见容器",
+            "page": 232
+          },
+          {
+            "id": "9.3",
+            "title": "常见算法函数",
+            "page": 240
+          }
+        ],
+        "prerequisites": [
+          "basic-08"
+        ],
+        "focus": "容器与算法各负责什么",
+        "steps": [
+          {
+            "question": "需要保持有序并去重的整数集合，可以用？",
+            "options": [
+              "set<int>",
+              "vector<int> 自动去重"
+            ],
+            "correct": 0,
+            "explanation": "set 维护有序唯一键；vector 只负责顺序存储，排序和去重需要另外调用算法。",
+            "derive": "选择容器前列出查询、插入、删除与顺序要求。STL 算法常使用半开区间 [first,last)，end 指向末尾之后，不能解引用。"
+          },
+          {
+            "question": "sort 后相同元素会自动消失吗？",
+            "options": [
+              "会",
+              "不会"
+            ],
+            "correct": 1,
+            "explanation": "排序仅改变顺序，去重是另外的操作。unique 返回新逻辑末尾，vector 还要 erase 才改变长度。",
+            "derive": "分别核对容器职责、区间端点、迭代器有效性。"
+          }
+        ],
+        "demo": "vector<int> a={3,1,3}; sort(a.begin(),a.end());",
+        "demo_result": "1 3 3",
+        "advice": "分别核对容器职责、区间端点、迭代器有效性。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 9.1",
+            "title": "括号匹配。输入一个由(、)、[、]4种符号构成的字符串，",
+            "page": 228,
+            "pdf_page": 236
+          },
+          {
+            "kind": "example",
+            "label": "例 9.2",
+            "title": "火星人（来源：NOIP2004普及组）。人类终于登上了火星",
+            "page": 229,
+            "pdf_page": 237
+          },
+          {
+            "kind": "example",
+            "label": "例 9.3",
+            "title": "取扑克牌。有N(<100)张扑克牌放成一堆，每次从上面取一",
+            "page": 233,
+            "pdf_page": 241
+          },
+          {
+            "kind": "example",
+            "label": "例 9.4",
+            "title": "马鞍数。在一个N*N的矩形方格里，其中的M格子里有数字。",
+            "page": 235,
+            "pdf_page": 243
+          },
+          {
+            "kind": "example",
+            "label": "例 9.5",
+            "title": "坐标排序。输入N个不同的坐标，按从左到右、从上到下的",
+            "page": 237,
+            "pdf_page": 245
+          },
+          {
+            "kind": "example",
+            "label": "例 9.6",
+            "title": "购物。T宝网进行优惠活动，每个商品当天第一个订单可以",
+            "page": 239,
+            "pdf_page": 247
+          },
+          {
+            "kind": "example",
+            "label": "例 9.7",
+            "title": "数组线段和查找。对于有N（<1000000）个正整数的数组A，",
+            "page": 240,
+            "pdf_page": 248
+          },
+          {
+            "kind": "example",
+            "label": "例 9.8",
+            "title": "最接近的大数。对于有N（<1000000）个整数，有M",
+            "page": 241,
+            "pdf_page": 249
+          },
+          {
+            "kind": "example",
+            "label": "例 9.9",
+            "title": "合并果子（来源NOIP）。在一个果园里，多多已经将所有",
+            "page": 242,
+            "pdf_page": 250
+          }
+        ],
+        "end_page": 247
+      }
+    ]
+  },
+  {
+    "id": "advanced",
+    "name": "提高",
+    "title": "CCF中学生计算机程序设计教材提高篇",
+    "offset": 10,
+    "pages": 305,
+    "file": "advanced.pdf",
+    "sha256": "1a15d2ded3e44e4a4140dd02a091b26dfa43992e662071649c0393e765f00139",
+    "chapters": [
+      {
+        "id": "advanced-01",
+        "book": "advanced",
+        "number": 1,
+        "title": "树及其应用",
+        "page": 1,
+        "sections": [
+          {
+            "id": "1.1",
+            "title": "树的概念和性质",
+            "page": 1
+          },
+          {
+            "id": "1.2",
+            "title": "树的存储和遍历",
+            "page": 3
+          },
+          {
+            "id": "1.3",
+            "title": "最近公共祖先",
+            "page": 9
+          },
+          {
+            "id": "1.4",
+            "title": "简单应用",
+            "page": 14
+          },
+          {
+            "id": "1.5",
+            "title": "树的统计",
+            "page": 21
+          },
+          {
+            "id": "1.6",
+            "title": "应用实例",
+            "page": 24
+          }
+        ],
+        "prerequisites": [
+          "basic-09"
+        ],
+        "focus": "用父子关系递归地统计树",
+        "steps": [
+          {
+            "question": "树中两个顶点之间有几条简单路径？",
+            "options": [
+              "恰好一条",
+              "任意多条"
+            ],
+            "correct": 0,
+            "explanation": "连通保证至少一条，无环保证不可能有两条。这个性质使父子分解不会重复绕回。",
+            "derive": "以某点为根，每个节点的子树大小等于 1 加上所有子节点的子树大小。先处理孩子再汇总父亲；无向存储遍历时要跳过父亲。深树要注意调用栈。"
+          },
+          {
+            "question": "无向边存两次，遍历时为何记录父亲？",
+            "options": [
+              "避免立即沿原边返回",
+              "改变树的节点数"
+            ],
+            "correct": 0,
+            "explanation": "父子两个方向都在邻接表中，必须排除返回父节点的边。",
+            "derive": "从叶子开始手算子树，测试链形树和星形树。"
+          }
+        ],
+        "demo": "// size[u] = 1 + Σ size[v]，v 为 u 的孩子",
+        "demo_result": "后序汇总",
+        "advice": "从叶子开始手算子树，测试链形树和星形树。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 1.1",
+            "title": "求树中每个点的儿子个数，假设结点1为树的根。",
+            "page": 2,
+            "pdf_page": 12
+          },
+          {
+            "kind": "example",
+            "label": "例 1.2",
+            "title": "求树中每个点的儿子个数，假设结点1为树的根。",
+            "page": 3,
+            "pdf_page": 13
+          },
+          {
+            "kind": "example",
+            "label": "例 1.3",
+            "title": "求树中每棵子树的大小以及每个结点的深度（假设结点1为根）。",
+            "page": 8,
+            "pdf_page": 18
+          },
+          {
+            "kind": "example",
+            "label": "例 1.4",
+            "title": "求树上两个点之间的距离。距离定义为树上两个点之间唯一简",
+            "page": 13,
+            "pdf_page": 23
+          },
+          {
+            "kind": "example",
+            "label": "例 1.5",
+            "title": "给定一棵树，对于每一个点，输出离它最远的点到它的距离。",
+            "page": 17,
+            "pdf_page": 27
+          },
+          {
+            "kind": "example",
+            "label": "例 1.6",
+            "title": "给定一棵树，动态加入叶子，输出每次加入叶子以后树的直径",
+            "page": 17,
+            "pdf_page": 27
+          },
+          {
+            "kind": "example",
+            "label": "例 1.7",
+            "title": "给出一棵有根树，求出每棵子树的重心（各求一个即可）。",
+            "page": 19,
+            "pdf_page": 29
+          },
+          {
+            "kind": "example",
+            "label": "例 1.8",
+            "title": "统计树上所有无序点对之间的距离和。x，y的距离定义为x到",
+            "page": 21,
+            "pdf_page": 31
+          },
+          {
+            "kind": "example",
+            "label": "例 1.9",
+            "title": "一棵以结点1为根的树，每个点有一个颜色col[x]。对每个",
+            "page": 21,
+            "pdf_page": 31
+          },
+          {
+            "kind": "example",
+            "label": "例 1.10",
+            "title": "一棵以结点1为根的树，对于每个点x，都有一个询问",
+            "page": 23,
+            "pdf_page": 33
+          },
+          {
+            "kind": "example",
+            "label": "例 1.11",
+            "title": "道路修建1）。在W星球上有n个国家。为了各自国家的经济",
+            "page": 24,
+            "pdf_page": 34
+          },
+          {
+            "kind": "example",
+            "label": "例 1.12",
+            "title": "逃学的小孩1）。Chris家的电话铃响起了，里面传出了Chris",
+            "page": 25,
+            "pdf_page": 35
+          },
+          {
+            "kind": "example",
+            "label": "例 1.13",
+            "title": "道路重建1）。一场可怕的地震后，人们对农夫杰克的牧场进",
+            "page": 27,
+            "pdf_page": 37
+          },
+          {
+            "kind": "example",
+            "label": "例 1.14",
+            "title": "货车运输1）。A国有n座城市，编号从1到n，城市之间有m",
+            "page": 28,
+            "pdf_page": 38
+          },
+          {
+            "kind": "example",
+            "label": "例 1.15",
+            "title": "灾难1）。阿米巴是小强的好朋友。",
+            "page": 30,
+            "pdf_page": 40
+          }
+        ],
+        "end_page": 32
+      },
+      {
+        "id": "advanced-02",
+        "book": "advanced",
+        "number": 2,
+        "title": "二叉树及其应用",
+        "page": 33,
+        "sections": [
+          {
+            "id": "2.1",
+            "title": "概念和性质",
+            "page": 33
+          },
+          {
+            "id": "2.2",
+            "title": "存储",
+            "page": 35
+          },
+          {
+            "id": "2.3",
+            "title": "遍历",
+            "page": 35
+          },
+          {
+            "id": "2.4",
+            "title": "树森林与二叉树转换",
+            "page": 39
+          },
+          {
+            "id": "2.5",
+            "title": "哈夫曼树",
+            "page": 41
+          },
+          {
+            "id": "2.6",
+            "title": "二叉堆",
+            "page": 45
+          },
+          {
+            "id": "2.7",
+            "title": "二叉排序树",
+            "page": 52
+          }
+        ],
+        "prerequisites": [
+          "advanced-01"
+        ],
+        "focus": "让堆的局部约束提供全局入口",
+        "steps": [
+          {
+            "question": "小根堆保证什么？",
+            "options": [
+              "数组完全有序",
+              "堆顶是最小值"
+            ],
+            "correct": 1,
+            "explanation": "父节点不大于孩子，所以沿任意路径父节点都不大于后代；但兄弟之间不必有序。",
+            "derive": "插入元素后沿父链上浮；删除堆顶后用末尾补位再下沉。每次只修一条高度为 O(log n) 的路径。二叉搜索树按左右键值分区，与堆的约束不同。"
+          },
+          {
+            "question": "要按从小到大取出所有元素，需要？",
+            "options": [
+              "只访问一次堆顶",
+              "反复读取堆顶并删除"
+            ],
+            "correct": 1,
+            "explanation": "每次删除后重建堆约束，新的最小值才会到顶端。",
+            "derive": "区分二叉树、搜索树和堆，检查空堆与重复键。"
+          }
+        ],
+        "demo": "// 小根堆插入 5、2、7：top() 为 2",
+        "demo_result": "2",
+        "advice": "区分二叉树、搜索树和堆，检查空堆与重复键。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 2.1",
+            "title": "给出一棵二叉树，求它的前序遍历，中序遍历，后序遍历。",
+            "page": 36,
+            "pdf_page": 46
+          },
+          {
+            "kind": "example",
+            "label": "例 2.2",
+            "title": "给出一棵树的前序遍历序列和中序遍历序",
+            "page": 36,
+            "pdf_page": 46
+          },
+          {
+            "kind": "example",
+            "label": "例 2.3",
+            "title": "给定一棵二叉树的前序遍历序列和后序遍历序列，求有多少种",
+            "page": 37,
+            "pdf_page": 47
+          },
+          {
+            "kind": "example",
+            "label": "例 2.4",
+            "title": "给定一棵有根树，对于每个非叶结点，给定其每个儿子结点的",
+            "page": 40,
+            "pdf_page": 50
+          },
+          {
+            "kind": "example",
+            "label": "例 2.5",
+            "title": "合并果子1）。在一个果园里，多多已经将所有的果子打了下来，",
+            "page": 43,
+            "pdf_page": 53
+          },
+          {
+            "kind": "example",
+            "label": "例 2.6",
+            "title": "初始一个小根堆为空，需要支持以下3种操作：",
+            "page": 47,
+            "pdf_page": 57
+          },
+          {
+            "kind": "example",
+            "label": "例 2.7",
+            "title": "超级钢琴1）。小Z是一个小有名气的钢琴家，最近C博士送给",
+            "page": 48,
+            "pdf_page": 58
+          },
+          {
+            "kind": "example",
+            "label": "例 2.8",
+            "title": "种树1）。A城市有一个巨大的圆形广场，为了绿化环境和净化",
+            "page": 50,
+            "pdf_page": 60
+          },
+          {
+            "kind": "example",
+            "label": "例 2.9",
+            "title": "排序二叉树。给出n（1≤n≤1000）个数，请输出它们排序",
+            "page": 55,
+            "pdf_page": 65
+          }
+        ],
+        "end_page": 58
+      },
+      {
+        "id": "advanced-03",
+        "book": "advanced",
+        "number": 3,
+        "title": "集合与并查集",
+        "page": 59,
+        "sections": [
+          {
+            "id": "3.1",
+            "title": "集合与并查集",
+            "page": 59
+          },
+          {
+            "id": "3.2",
+            "title": "基本操作",
+            "page": 61
+          },
+          {
+            "id": "3.3",
+            "title": "应用",
+            "page": 62
+          }
+        ],
+        "prerequisites": [
+          "advanced-02"
+        ],
+        "focus": "并查集只维护连通关系",
+        "steps": [
+          {
+            "question": "判断两个元素是否在同一集合，应比较？",
+            "options": [
+              "它们的编号",
+              "它们的代表根"
+            ],
+            "correct": 1,
+            "explanation": "编号不同也可能属于同一集合；沿父指针找到代表根，再判断是否相同。",
+            "derive": "初始每个元素独立。合并时连接两个集合的根，不能任意改一个中间节点。路径压缩让查询访问过的节点直接指向根，不改变集合划分。"
+          },
+          {
+            "question": "重复合并已连通的两个点，集合数量应？",
+            "options": [
+              "减少 1",
+              "保持不变"
+            ],
+            "correct": 1,
+            "explanation": "只有两个不同集合真正合并时，连通分量数才减少。",
+            "derive": "测试重复边、自环和孤立点，核对集合数只在有效合并时减少。"
+          }
+        ],
+        "demo": "// find(x)==find(y) 表示同集合",
+        "demo_result": "比较代表根",
+        "advice": "测试重复边、自环和孤立点，核对集合数只在有效合并时减少。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 3.1",
+            "title": "亲戚。或许你并不知道，你的某个朋友是你的亲戚。但如果",
+            "page": 61,
+            "pdf_page": 71
+          },
+          {
+            "kind": "example",
+            "label": "例 3.2",
+            "title": "银河英雄传说1）。宇宙历七九九年，银河系的两大军事集团在",
+            "page": 63,
+            "pdf_page": 73
+          },
+          {
+            "kind": "example",
+            "label": "例 3.3",
+            "title": "关押罪犯1）。S城现有两座监狱，一共关押着n（1≤n≤2×104）",
+            "page": 65,
+            "pdf_page": 75
+          },
+          {
+            "kind": "example",
+            "label": "例 3.4",
+            "title": "食物链1）。动物王国中有三类动物A、B、C，这三类动物的食",
+            "page": 67,
+            "pdf_page": 77
+          }
+        ],
+        "end_page": 72
+      },
+      {
+        "id": "advanced-04",
+        "book": "advanced",
+        "number": 4,
+        "title": "图及其应用",
+        "page": 73,
+        "sections": [
+          {
+            "id": "4.1",
+            "title": "概念",
+            "page": 73
+          },
+          {
+            "id": "4.2",
+            "title": "存储",
+            "page": 75
+          },
+          {
+            "id": "4.3",
+            "title": "遍历",
+            "page": 78
+          },
+          {
+            "id": "4.4",
+            "title": "图的连通性问题",
+            "page": 86
+          },
+          {
+            "id": "4.5",
+            "title": "无向图生成树",
+            "page": 96
+          },
+          {
+            "id": "4.6",
+            "title": "最短路径",
+            "page": 102
+          },
+          {
+            "id": "4.7",
+            "title": "有向图基本应用",
+            "page": 114
+          }
+        ],
+        "prerequisites": [
+          "advanced-03"
+        ],
+        "focus": "最短路从分层探索开始",
+        "steps": [
+          {
+            "question": "无权图中按最少边数找路，使用？",
+            "options": [
+              "广度优先搜索",
+              "任意深度优先路径"
+            ],
+            "correct": 0,
+            "explanation": "BFS 先处理距离 0，再处理 1、2……，首次发现节点时就得到最少边数。",
+            "derive": "把起点入队并标记距离。每条边第一次到达未访问点时赋值 dist[v]=dist[u]+1。带权边不能直接套用层数；非负权可考虑 Dijkstra，负权需要其他算法。"
+          },
+          {
+            "question": "图可能有环，何时标记节点最稳妥？",
+            "options": [
+              "加入队列时",
+              "每次取出后才考虑"
+            ],
+            "correct": 0,
+            "explanation": "入队即标记可避免同一节点被多个前驱反复加入。",
+            "derive": "测试不可达点、环、自环，先确认边是否带权。"
+          }
+        ],
+        "demo": "// dist[start]=0，其他点初始为 -1",
+        "demo_result": "按距离分层",
+        "advice": "测试不可达点、环、自环，先确认边是否带权。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 4.1",
+            "title": "读入无向图的m条边，用邻接矩阵G存储顶点间是否有边的信息。",
+            "page": 74,
+            "pdf_page": 84
+          },
+          {
+            "kind": "example",
+            "label": "例 4.2",
+            "title": "素数环1）。输入n（2≤n≤20），把1到n这n个数摆成一个环，",
+            "page": 78,
+            "pdf_page": 88
+          },
+          {
+            "kind": "example",
+            "label": "例 4.3",
+            "title": "连通块1）。一个n×m的方格图，一些格子被涂成了黑色，在",
+            "page": 82,
+            "pdf_page": 92
+          },
+          {
+            "kind": "example",
+            "label": "例 4.4",
+            "title": "无向图的连通分量1）。给出一个无向图，求图的连通分量（连",
+            "page": 85,
+            "pdf_page": 95
+          },
+          {
+            "kind": "example",
+            "label": "例 4.5",
+            "title": "国家宝藏1）。某宝藏区域是个N×N（1≤N≤1000）的矩形方块。",
+            "page": 86,
+            "pdf_page": 96
+          },
+          {
+            "kind": "example",
+            "label": "例 4.6",
+            "title": "受欢迎的牛1）。每一头牛的愿望就是变成一头最受欢迎的牛。",
+            "page": 90,
+            "pdf_page": 100
+          },
+          {
+            "kind": "example",
+            "label": "例 4.7",
+            "title": "货车运输1）。A国有n座城市，编号从1到n，城市之间有m条",
+            "page": 97,
+            "pdf_page": 107
+          },
+          {
+            "kind": "example",
+            "label": "例 4.8",
+            "title": "小明的网吧1）。小明的网吧里呈星点式地分布有n（1≤n≤150）",
+            "page": 101,
+            "pdf_page": 111
+          },
+          {
+            "kind": "example",
+            "label": "例 4.9",
+            "title": "Frogger1）。一个池塘中分布着n块可供青蛙跳跃的石头，坐标",
+            "page": 107,
+            "pdf_page": 117
+          },
+          {
+            "kind": "example",
+            "label": "例 4.10",
+            "title": "SpellCard。在这个大陆上有n个城市，m条双向的道路。城",
+            "page": 108,
+            "pdf_page": 118
+          },
+          {
+            "kind": "example",
+            "label": "例 4.11",
+            "title": "判断负环。给出一张n(n≤100）个点m（m≤500）条边的",
+            "page": 110,
+            "pdf_page": 120
+          },
+          {
+            "kind": "example",
+            "label": "例 4.12",
+            "title": "杂务1）。John的农场在给奶牛挤奶前有很多杂务要完成，每",
+            "page": 113,
+            "pdf_page": 123
+          },
+          {
+            "kind": "example",
+            "label": "例 4.13",
+            "title": "守矢的关键路径。守矢神社正在进行一项庞大的工程。审核",
+            "page": 115,
+            "pdf_page": 125
+          }
+        ],
+        "end_page": 124
+      },
+      {
+        "id": "advanced-05",
+        "book": "advanced",
+        "number": 5,
+        "title": "二分图及其应用",
+        "page": 125,
+        "sections": [
+          {
+            "id": "5.1",
+            "title": "二分图判定",
+            "page": 125
+          },
+          {
+            "id": "5.2",
+            "title": "匹配",
+            "page": 131
+          },
+          {
+            "id": "5.3",
+            "title": "最大匹配",
+            "page": 133
+          },
+          {
+            "id": "5.4",
+            "title": "最佳匹配",
+            "page": 136
+          },
+          {
+            "id": "5.5",
+            "title": "应用",
+            "page": 139
+          }
+        ],
+        "prerequisites": [
+          "advanced-04"
+        ],
+        "focus": "二分图：把每条边的两端分到两侧",
+        "steps": [
+          {
+            "question": "三角形能二染色吗？",
+            "options": [
+              "能",
+              "不能"
+            ],
+            "correct": 1,
+            "explanation": "沿三条边交替换色，回到起点时会要求它同时有两种颜色。奇环造成矛盾。",
+            "derive": "从任一点染色，用 BFS 或 DFS 给邻点相反颜色；遇到同色边立即冲突。不连通图要对每个分量启动检查。最大匹配还需增广路，染色通过不代表已求出匹配。"
+          },
+          {
+            "question": "只从节点 1 开始染色能判断任意图吗？",
+            "options": [
+              "能",
+              "不能，其他分量也要检查"
+            ],
+            "correct": 1,
+            "explanation": "另一个分量可能含奇环，不能被节点 1 的遍历覆盖。",
+            "derive": "补充不连通图与奇环反例，再理解交替路为什么能增加匹配。"
+          }
+        ],
+        "demo": "// color[v] = 1-color[u]，并核对已有颜色",
+        "demo_result": "每条边两端异色",
+        "advice": "补充不连通图与奇环反例，再理解交替路为什么能增加匹配。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 5.1",
+            "title": "二分图的判定。给定一张n个点没有边的无向图，要求支持",
+            "page": 125,
+            "pdf_page": 135
+          },
+          {
+            "kind": "example",
+            "label": "例 5.2",
+            "title": "双子树1）。方方找到了两棵奇怪的树，由于它们的形态十分相",
+            "page": 132,
+            "pdf_page": 142
+          },
+          {
+            "kind": "example",
+            "label": "例 5.3",
+            "title": "AirRaid1）。有n个城镇，有m条街道将城镇两两相连。现在",
+            "page": 134,
+            "pdf_page": 144
+          },
+          {
+            "kind": "example",
+            "label": "例 5.4",
+            "title": "花店橱窗布置1）。有F束花，V个花瓶，我们用美学值（一个",
+            "page": 135,
+            "pdf_page": 145
+          },
+          {
+            "kind": "example",
+            "label": "例 5.5",
+            "title": "矩阵游戏1）。小Q是一个非常聪明的孩子，除了国际象棋，他",
+            "page": 138,
+            "pdf_page": 148
+          },
+          {
+            "kind": "example",
+            "label": "例 5.6",
+            "title": "最强战队2）。有n个学生，第i个学生在俱乐部ci，并拥有一个",
+            "page": 138,
+            "pdf_page": 148
+          },
+          {
+            "kind": "example",
+            "label": "例 5.7",
+            "title": "二分点集覆盖1）。给出一张有n个点，m条边的无向图G。",
+            "page": 141,
+            "pdf_page": 151
+          }
+        ],
+        "end_page": 144
+      },
+      {
+        "id": "advanced-06",
+        "book": "advanced",
+        "number": 6,
+        "title": "哈希表及其应用",
+        "page": 145,
+        "sections": [
+          {
+            "id": "6.1",
+            "title": "数值哈希",
+            "page": 145
+          },
+          {
+            "id": "6.2",
+            "title": "冲突处理",
+            "page": 146
+          },
+          {
+            "id": "6.3",
+            "title": "字符串哈希",
+            "page": 154
+          },
+          {
+            "id": "6.4",
+            "title": "排列哈希",
+            "page": 159
+          },
+          {
+            "id": "6.5",
+            "title": "数据结构哈希",
+            "page": 161
+          }
+        ],
+        "prerequisites": [
+          "advanced-05"
+        ],
+        "focus": "哈希相同，不等于对象相同",
+        "steps": [
+          {
+            "question": "两个不同的键可能得到相同哈希值吗？",
+            "options": [
+              "可能",
+              "不可能"
+            ],
+            "correct": 0,
+            "explanation": "哈希把大空间映射到有限桶，必然可能碰撞。桶只缩小搜索范围，仍需核对完整键。",
+            "derive": "先算哈希确定桶，再用拉链或开放寻址解决冲突。字符串哈希也有碰撞风险；需要严格正确性时不能只比较单个哈希数。负数取模还要规范桶下标。"
+          },
+          {
+            "question": "统计不同整数，应把什么作为最终判等依据？",
+            "options": [
+              "完整整数值",
+              "单个桶编号"
+            ],
+            "correct": 0,
+            "explanation": "同桶的不同键必须并存，不能误删。",
+            "derive": "用重复键、负数以及刻意同桶的键测试去重。"
+          }
+        ],
+        "demo": "// unordered_set<int> 存完整键并处理冲突",
+        "demo_result": "碰撞不代表相等",
+        "advice": "用重复键、负数以及刻意同桶的键测试去重。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 6.1",
+            "title": "找整数。给出n个正整数，有m个询问，每个询问一个正整数，",
+            "page": 145,
+            "pdf_page": 155
+          },
+          {
+            "kind": "example",
+            "label": "例 6.2",
+            "title": "找矩形。给出平面上n个互不重合的点的坐标(x，y)，统计",
+            "page": 147,
+            "pdf_page": 157
+          },
+          {
+            "kind": "example",
+            "label": "例 6.3",
+            "title": "找集合。有一个大小为n的集合，里面的元素是正整数，如",
+            "page": 149,
+            "pdf_page": 159
+          },
+          {
+            "kind": "example",
+            "label": "例 6.4",
+            "title": "最短明文。有一个小写英文字母串加密而得的密文（同样由",
+            "page": 151,
+            "pdf_page": 161
+          },
+          {
+            "kind": "example",
+            "label": "例 6.5",
+            "title": "背单词。玲玲有n个想背的单词，每个单词长度不超过10，",
+            "page": 153,
+            "pdf_page": 163
+          },
+          {
+            "kind": "example",
+            "label": "例 6.6",
+            "title": "任意输入一个n个元素的排列，求它在全排列中的序号。",
+            "page": 157,
+            "pdf_page": 167
+          },
+          {
+            "kind": "example",
+            "label": "例 6.7",
+            "title": "树的同构1）。树是一种很常见的数据结构。",
+            "page": 158,
+            "pdf_page": 168
+          }
+        ],
+        "end_page": 164
+      },
+      {
+        "id": "advanced-07",
+        "book": "advanced",
+        "number": 7,
+        "title": "排序及其应用",
+        "page": 165,
+        "sections": [
+          {
+            "id": "7.1",
+            "title": "桶排序",
+            "page": 165
+          },
+          {
+            "id": "7.2",
+            "title": "插入排序",
+            "page": 166
+          },
+          {
+            "id": "7.3",
+            "title": "选择排序",
+            "page": 168
+          },
+          {
+            "id": "7.4",
+            "title": "分治思想与排序",
+            "page": 168
+          },
+          {
+            "id": "7.5",
+            "title": "基数排序",
+            "page": 176
+          },
+          {
+            "id": "7.6",
+            "title": "拓扑排序",
+            "page": 178
+          }
+        ],
+        "prerequisites": [
+          "advanced-06"
+        ],
+        "focus": "从两个有序段推导归并",
+        "steps": [
+          {
+            "question": "两个有序序列合并时，每次应该取？",
+            "options": [
+              "两段当前首元素中较小者",
+              "任意一段最后一个"
+            ],
+            "correct": 0,
+            "explanation": "每段当前首元素都是该段未处理部分的最小值，两者较小者也是所有剩余元素最小值。",
+            "derive": "把数组分成左右两半，递归排好，再线性合并。每层总合并量 O(n)，层数 O(log n)，总时间 O(n log n)。空区间或单元素直接返回。"
+          },
+          {
+            "question": "一段已经取完，另一段怎么办？",
+            "options": [
+              "丢弃",
+              "按原顺序接到末尾"
+            ],
+            "correct": 1,
+            "explanation": "剩余段本身有序且不小于已输出末尾，可以直接复制。",
+            "derive": "检查重复值、逆序、单元素和一侧先耗尽的情况。"
+          }
+        ],
+        "demo": "// 比较 a[i] 与 b[j]，取较小者并移动对应指针",
+        "demo_result": "有序前缀逐步增长",
+        "advice": "检查重复值、逆序、单元素和一侧先耗尽的情况。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 7.1",
+            "title": "瑞士轮1）。2n名编号为1~2n的选手共进行r轮比赛。每轮比赛",
+            "page": 168,
+            "pdf_page": 178
+          },
+          {
+            "kind": "example",
+            "label": "例 7.2",
+            "title": "求逆序对。给出一个长度为n的序列{a}，求满足ai＞aj，i＜j",
+            "page": 171,
+            "pdf_page": 181
+          },
+          {
+            "kind": "example",
+            "label": "例 7.3",
+            "title": "车站分级1）。一条单向的铁路线上，依次有编号为1，2，…，",
+            "page": 175,
+            "pdf_page": 185
+          },
+          {
+            "kind": "example",
+            "label": "例 8.1",
+            "title": "排队打水问题。有n个人排队到r个水龙头去打水，他们装满",
+            "page": 181,
+            "pdf_page": 191
+          },
+          {
+            "kind": "example",
+            "label": "例 8.2",
+            "title": "分割矩阵1）。有一个n×m的正整数矩阵。现在要把矩阵分成",
+            "page": 182,
+            "pdf_page": 192
+          }
+        ],
+        "end_page": 182
+      },
+      {
+        "id": "advanced-08",
+        "book": "advanced",
+        "number": 8,
+        "title": "基础算法及其应用",
+        "page": 183,
+        "sections": [
+          {
+            "id": "8.1",
+            "title": "贪心",
+            "page": 183
+          },
+          {
+            "id": "8.2",
+            "title": "递推",
+            "page": 189
+          },
+          {
+            "id": "8.3",
+            "title": "分治",
+            "page": 193
+          },
+          {
+            "id": "8.4",
+            "title": "深度优先搜索优化",
+            "page": 202
+          },
+          {
+            "id": "8.5",
+            "title": "广度优先搜索优化",
+            "page": 211
+          }
+        ],
+        "prerequisites": [
+          "advanced-07"
+        ],
+        "focus": "贪心需要交换论证",
+        "steps": [
+          {
+            "question": "选择最多互不冲突区间，优先哪个通常能证明正确？",
+            "options": [
+              "结束最早的",
+              "长度最大的"
+            ],
+            "correct": 0,
+            "explanation": "结束最早为后续留出最多时间。把最优解第一段换成它，不会减少后面可选区间数。",
+            "derive": "贪心不是每次选“看起来最好”。先证明局部选择能替换某个最优解中的选择，再递归看剩余问题；找不到交换理由时，尝试反例或换用动态规划。"
+          },
+          {
+            "question": "端点接触允许兼容时，条件是？",
+            "options": [
+              "start>lastEnd",
+              "start>=lastEnd"
+            ],
+            "correct": 1,
+            "explanation": "题目是否允许端点重合决定严格不等号还是非严格不等号。",
+            "derive": "先找反例检验策略，再核对区间端点约定。"
+          }
+        ],
+        "demo": "// 按结束时间排序，依次选 start >= lastEnd 的区间",
+        "demo_result": "每次保留最早结束位置",
+        "advice": "先找反例检验策略，再核对区间端点约定。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 8.3",
+            "title": "MoleTunnels。鼹鼠们在地下开凿了n个洞，由n-1条隧道",
+            "page": 184,
+            "pdf_page": 194
+          },
+          {
+            "kind": "example",
+            "label": "例 8.4",
+            "title": "错排问题。求有多少个n个数的排列，其中第i个数不是i。",
+            "page": 187,
+            "pdf_page": 197
+          },
+          {
+            "kind": "example",
+            "label": "例 8.5",
+            "title": "Hanoi。古代有一个梵塔，塔内有A、B、C三个座，A座上",
+            "page": 188,
+            "pdf_page": 198
+          },
+          {
+            "kind": "example",
+            "label": "例 8.6",
+            "title": "奖励关。你正在玩自己最喜欢的电子游戏，并且刚刚进入一",
+            "page": 189,
+            "pdf_page": 199
+          },
+          {
+            "kind": "example",
+            "label": "例 8.7",
+            "title": "地毯填补1）。相传在一个古老的阿拉伯国家里有一座宫殿。宫",
+            "page": 191,
+            "pdf_page": 201
+          },
+          {
+            "kind": "example",
+            "label": "例 8.8",
+            "title": "没有wifi。一座城市可以视为一个L×W的矩形，其安装了N",
+            "page": 193,
+            "pdf_page": 203
+          },
+          {
+            "kind": "example",
+            "label": "例 8.9",
+            "title": "DistanceonTriangulation。给定一个凸n边形，以及它的三",
+            "page": 196,
+            "pdf_page": 206
+          },
+          {
+            "kind": "example",
+            "label": "例 8.10",
+            "title": "n皇后问题1）。n皇后摆在n×n的棋盘上，但棋盘上有m个坏",
+            "page": 200,
+            "pdf_page": 210
+          },
+          {
+            "kind": "example",
+            "label": "例 8.11",
+            "title": "寻觅。有一个N×M的矩阵，矩阵中有一些障碍，我们可以",
+            "page": 201,
+            "pdf_page": 211
+          },
+          {
+            "kind": "example",
+            "label": "例 8.12",
+            "title": "靶形数独1）。小城和小华都是热爱数学的好学生，最近，他",
+            "page": 204,
+            "pdf_page": 214
+          },
+          {
+            "kind": "example",
+            "label": "例 8.13",
+            "title": "山峰和山谷1）。FGD小朋友特别喜欢爬山，在爬山的时候他",
+            "page": 209,
+            "pdf_page": 219
+          },
+          {
+            "kind": "example",
+            "label": "例 8.14",
+            "title": "魔板。在魔方风靡全球之后不久，Rubik先生发明了它的简",
+            "page": 211,
+            "pdf_page": 221
+          },
+          {
+            "kind": "example",
+            "label": "例 9.1",
+            "title": "数字三角形。给定一个由n(1≤n≤100)行数字组成的数字",
+            "page": 217,
+            "pdf_page": 227
+          },
+          {
+            "kind": "example",
+            "label": "例 9.2",
+            "title": "给出一个图，相邻两点之间有路径长度，求从起点到终点的路",
+            "page": 219,
+            "pdf_page": 229
+          },
+          {
+            "kind": "example",
+            "label": "例 9.3",
+            "title": "Chnlkw的工作。Chnlkw为了计算一天能干多少事，他将一",
+            "page": 220,
+            "pdf_page": 230
+          }
+        ],
+        "end_page": 220
+      },
+      {
+        "id": "advanced-09",
+        "book": "advanced",
+        "number": 9,
+        "title": "动态规划",
+        "page": 221,
+        "sections": [
+          {
+            "id": "9.1",
+            "title": "基本原理",
+            "page": 221
+          },
+          {
+            "id": "9.2",
+            "title": "线性动态规划",
+            "page": 224
+          },
+          {
+            "id": "9.3",
+            "title": "背包问题",
+            "page": 231
+          },
+          {
+            "id": "9.4",
+            "title": "区间动态规划",
+            "page": 238
+          },
+          {
+            "id": "9.5",
+            "title": "矩阵动态规划",
+            "page": 241
+          },
+          {
+            "id": "9.6",
+            "title": "状态压缩",
+            "page": 245
+          },
+          {
+            "id": "9.7",
+            "title": "树形动态规划",
+            "page": 250
+          },
+          {
+            "id": "9.8",
+            "title": "状态分析",
+            "page": 252
+          }
+        ],
+        "prerequisites": [
+          "advanced-08"
+        ],
+        "focus": "动态规划先定义状态，再写转移",
+        "steps": [
+          {
+            "question": "0/1 背包每个物品最多一次，一维容量应怎样遍历？",
+            "options": [
+              "从小到大",
+              "从大到小"
+            ],
+            "correct": 1,
+            "explanation": "逆序时 dp[j-w] 仍是加入本物品之前的结果，避免同一物品在本轮重复使用。",
+            "derive": "定义 dp[j] 为容量不超过 j 时的最大价值。不选保持 dp[j]，选则从 dp[j-w]+v 转移，取最大。初始化 0 适用于允许不装满的情况，恰好装满需要不可达标记。"
+          },
+          {
+            "question": "容量 4，只有一件重量 2 价值 3 的物品，答案为？",
+            "options": [
+              "3",
+              "6"
+            ],
+            "correct": 0,
+            "explanation": "只有一件，不能用两次。这个反例能揭露把 0/1 背包写成完全背包的错误。",
+            "derive": "用一件物品反查遍历方向，再区分不超过与恰好装满。"
+          }
+        ],
+        "demo": "// for(j=W;j>=w;--j) dp[j]=max(dp[j],dp[j-w]+v);",
+        "demo_result": "先定义含义，再决定顺序",
+        "advice": "用一件物品反查遍历方向，再区分不超过与恰好装满。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 9.4",
+            "title": "最长不下降子序列。给定一个长度为n的序列a，求出这个序",
+            "page": 221,
+            "pdf_page": 231
+          },
+          {
+            "kind": "example",
+            "label": "例 9.5",
+            "title": "花店橱窗。我们需要将F种花放置在按顺序排列的V个花瓶中。",
+            "page": 225,
+            "pdf_page": 235
+          },
+          {
+            "kind": "example",
+            "label": "例 9.6",
+            "title": "采药1）。辰辰是个天资聪颖的孩子，他的梦想是成为世界上最",
+            "page": 227,
+            "pdf_page": 237
+          },
+          {
+            "kind": "example",
+            "label": "例 9.7",
+            "title": "竞赛真理1）。TENSHI在经历了无数次学科竞赛的失败以后，",
+            "page": 228,
+            "pdf_page": 238
+          },
+          {
+            "kind": "example",
+            "label": "例 9.8",
+            "title": "混合背包。背包体积为V，给出N个物品，每个物品占用体",
+            "page": 230,
+            "pdf_page": 240
+          },
+          {
+            "kind": "example",
+            "label": "例 9.9",
+            "title": "金明的预算方案1）。金明今天很开心，家里购置的新房就要领",
+            "page": 231,
+            "pdf_page": 241
+          },
+          {
+            "kind": "example",
+            "label": "例 9.10",
+            "title": "合并石子。有n堆石子排成一排，其中第i堆的石子的重量",
+            "page": 234,
+            "pdf_page": 244
+          },
+          {
+            "kind": "example",
+            "label": "例 9.11",
+            "title": "凸包的路径1）。按顺时针给出一个凸包（凸多边形），任意两",
+            "page": 235,
+            "pdf_page": 245
+          },
+          {
+            "kind": "example",
+            "label": "例 9.12",
+            "title": "滑雪。Michael喜欢滑雪，这并不奇怪，因为滑雪的确很刺",
+            "page": 237,
+            "pdf_page": 247
+          },
+          {
+            "kind": "example",
+            "label": "例 9.13",
+            "title": "传纸条1）。小渊和小轩是好朋友也是同班同学，他们在一起",
+            "page": 239,
+            "pdf_page": 249
+          },
+          {
+            "kind": "example",
+            "label": "例 9.14",
+            "title": "最短路径。有一幢有n层的大厦，每层有m个房间。在一个",
+            "page": 241,
+            "pdf_page": 251
+          },
+          {
+            "kind": "example",
+            "label": "例 9.15",
+            "title": "吃豆子1）。游戏的规则非常简单，在一个N×M(N，",
+            "page": 241,
+            "pdf_page": 251
+          },
+          {
+            "kind": "example",
+            "label": "例 9.16",
+            "title": "哈密尔顿回路。给定一个n×m（1≤n，m≤11）的网格图，",
+            "page": 244,
+            "pdf_page": 254
+          },
+          {
+            "kind": "example",
+            "label": "例 9.17",
+            "title": "没有上司的舞会。某大学有N个职员，编号为1~N。他们之",
+            "page": 246,
+            "pdf_page": 256
+          },
+          {
+            "kind": "example",
+            "label": "例 9.18",
+            "title": "压缩01串1）。一个01串可以看成是一个正整数集合（Si==´1´",
+            "page": 248,
+            "pdf_page": 258
+          },
+          {
+            "kind": "example",
+            "label": "例 10.1",
+            "title": "求方程的根。输入m、n、p、a、b，求方程f(x)＝mx+nx-",
+            "page": 253,
+            "pdf_page": 263
+          }
+        ],
+        "end_page": 254
+      },
+      {
+        "id": "advanced-10",
+        "book": "advanced",
+        "number": 10,
+        "title": "数学在程序设计中的应用",
+        "page": 255,
+        "sections": [
+          {
+            "id": "10.1",
+            "title": "单调性",
+            "page": 255
+          },
+          {
+            "id": "10.2",
+            "title": "矩阵",
+            "page": 258
+          },
+          {
+            "id": "10.3",
+            "title": "线性方程组",
+            "page": 262
+          },
+          {
+            "id": "10.4",
+            "title": "矩阵快速幂",
+            "page": 268
+          },
+          {
+            "id": "10.5",
+            "title": "模线性方程",
+            "page": 271
+          },
+          {
+            "id": "10.6",
+            "title": "模线性方程组",
+            "page": 274
+          },
+          {
+            "id": "10.7",
+            "title": "概率与期望",
+            "page": 277
+          },
+          {
+            "id": "10.8",
+            "title": "排列与组合",
+            "page": 281
+          },
+          {
+            "id": "10.9",
+            "title": "容斥原理",
+            "page": 284
+          },
+          {
+            "id": "10.10",
+            "title": "鸽巢原理",
+            "page": 289
+          },
+          {
+            "id": "10.11",
+            "title": "矢量基础运算",
+            "page": 289
+          }
+        ],
+        "prerequisites": [
+          "advanced-09"
+        ],
+        "focus": "重复乘法如何变成平方递推",
+        "steps": [
+          {
+            "question": "求 a 的 100 次方，利用哪个关系能减半规模？",
+            "options": [
+              "a^100=(a^50)^2",
+              "a^100=a+100"
+            ],
+            "correct": 0,
+            "explanation": "指数为偶数时先算一半再平方，奇数时另乘一个 a。每次指数减半，只需 O(log n) 轮。",
+            "derive": "维护 result×base^exp 与原目标同余。exp 为奇数把一个 base 乘进 result，再把 base 平方、exp 除二。每一步取模；乘法中间值仍可能溢出，需要根据范围选类型。"
+          },
+          {
+            "question": "指数为 0 时，结果应初始化为？",
+            "options": [
+              "0",
+              "1 % mod"
+            ],
+            "correct": 1,
+            "explanation": "空乘积为 1，取模后还要处理 mod=1。初值决定零指数边界。",
+            "derive": "先检验零指数与模 1，再检查乘法中间值是否越界。"
+          }
+        ],
+        "demo": "// while(exp){ if(exp&1) res=res*base%mod; base=base*base%mod; exp>>=1; }",
+        "demo_result": "按指数二进制展开",
+        "advice": "先检验零指数与模 1，再检查乘法中间值是否越界。",
+        "sources": [
+          {
+            "kind": "example",
+            "label": "例 10.2",
+            "title": "Toxorornottoxor1）。给出n个非负整数A1，A2，…，An，",
+            "page": 261,
+            "pdf_page": 271
+          },
+          {
+            "kind": "example",
+            "label": "例 10.3",
+            "title": "斐波那契数列。输入n，求斐波那契数列第n项，n≤109，",
+            "page": 265,
+            "pdf_page": 275
+          },
+          {
+            "kind": "example",
+            "label": "例 10.4",
+            "title": "同余方程1）。求关于x的同余方程ax≡1(modb)的最小正整数解。",
+            "page": 269,
+            "pdf_page": 279
+          },
+          {
+            "kind": "example",
+            "label": "例 10.5",
+            "title": "LightOJ1306。求模线方程组的解。",
+            "page": 271,
+            "pdf_page": 281
+          },
+          {
+            "kind": "example",
+            "label": "例 10.6",
+            "title": "换教室1）。有n节课，第i节课可以选择在教室Ci上课，也可",
+            "page": 275,
+            "pdf_page": 285
+          },
+          {
+            "kind": "example",
+            "label": "例 10.7",
+            "title": "导弹拦截。每一枚导弹上都有一个大小为n的正整数的集",
+            "page": 280,
+            "pdf_page": 290
+          },
+          {
+            "kind": "example",
+            "label": "例 10.8",
+            "title": "求错排的个数。求长度为n的错位排列个数，对998244353取模",
+            "page": 282,
+            "pdf_page": 292
+          },
+          {
+            "kind": "example",
+            "label": "例 10.9",
+            "title": "Gap1）。这是一道交互题，在交互库中生成了一个长度为n的",
+            "page": 285,
+            "pdf_page": 295
+          },
+          {
+            "kind": "example",
+            "label": "例 10.10",
+            "title": "电路板1）。在电路板上，有许多电路路径。我们知道基本",
+            "page": 289,
+            "pdf_page": 299
+          }
+        ],
+        "end_page": 295
+      }
+    ]
+  }
+]

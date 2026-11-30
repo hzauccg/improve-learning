@@ -5,7 +5,7 @@ if(window.katex){
  const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  for(const node of nodes){
-  if(node.parentElement.closest('script,style,textarea,input,blockquote'))continue;
+  if(node.parentElement.closest('script,style,textarea,input,blockquote,pre,code'))continue;
   const text=node.textContent,pattern=/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g;
   if(!pattern.test(text))continue;pattern.lastIndex=0;
   const fragment=document.createDocumentFragment();let last=0,match;

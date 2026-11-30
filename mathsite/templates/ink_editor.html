@@ -22,5 +22,5 @@
 <input type="hidden" name="ink_version" id="ink-version" value="{{ ink_config.version }}" form="{{ ink_form_id }}">
 <script id="ink-config" type="application/json">{{ ink_config|tojson }}</script>
 <script defer src="{{ url_for('static',filename='ink-model.js') }}"></script>
-<script defer src="{{ url_for('static',filename='ink-input.js') }}"></script>
+<script defer src="{{ url_for('static',filename='ink-input.js',v='20261130-2') }}"></script>
 <script defer src="{{ url_for('static',filename='ink.js') }}"></script>

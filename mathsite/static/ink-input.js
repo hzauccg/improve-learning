@@ -32,8 +32,8 @@ function attach(options){
  function move(e){
   if(e.pointerType==='pen')lastPen=now();
   if(owner?.id===e.pointerId){
-   // A hover move reveals a missed pointerup, without connecting separate strokes.
-   if(e.buttons===0&&(e.pointerType==='mouse'||(e.pointerType==='pen'&&e.pressure===0))){end();return;}
+   // Contact ends on up/cancel, not on buttons/pressure samples. Some input
+   // paths report zero while dragging; treating that as a lift drops the stroke.
    prevent(e);options.move(e);return;
   }
   if(pan&&touches.has(e.pointerId)){

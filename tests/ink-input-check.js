@@ -72,11 +72,13 @@ for(const interruption of ['pointercancel','blur','pagehide','visibilitychange']
  s.canvas.dispatch('pointerdown');s.win.dispatch('pointerup',{buttons:0});
  assert(s.strokes.length===2,'writing resumes after '+interruption);
 }
-{
- const s=setup();s.canvas.dispatch('pointerdown');s.win.dispatch('pointermove',{buttons:0,pressure:.4});
- assert(s.active,'pen pressure keeps contact even when button information is absent');
- s.win.dispatch('pointermove',{buttons:0,pressure:0});
- assert(s.strokes.length===1,'hover ends a missed pen-up');
+for(const pointerType of ['pen','mouse']){
+ const s=setup();s.canvas.dispatch('pointerdown',{pointerType});
+ s.win.dispatch('pointermove',{pointerType,buttons:0,pressure:.4,clientX:30});
+ s.win.dispatch('pointermove',{pointerType,buttons:0,pressure:0,clientX:60});
+ assert(s.active&&s.active.length===3,'zero button/pressure samples must not end a contact');
+ s.win.dispatch('pointerup',{pointerType,buttons:0,clientX:80});
+ assert(s.strokes.length===1&&s.strokes[0].length===4,'whole stroke survives until explicit up');
  s.session.dispose();s.canvas.dispatch('pointerdown');assert(!s.active,'dispose removes listeners');
 }
 print('PASS: missing up, capture loss/failure, outside release, palm rejection, finger/pen handoff, gestures and interruption recovery');

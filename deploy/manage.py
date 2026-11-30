@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""macOS user service, additive database init, online backup, media verification."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import plistlib
+import sqlite3
+import subprocess
+import sys
+import time
+import urllib.request
+
+ROOT=Path(__file__).resolve().parents[1]
+DATA=Path(os.environ.get('MATH_DATA_DIR',str(Path.home()/'learning-data'))).expanduser()
+MEDIA=Path(os.environ.get('MATH_MEDIA_DIR',str(DATA/'media/pythagorean'))).expanduser()
+LABEL='local.improve-learning'
+PORT=int(os.environ.get('MATH_PORT','8088'))
+
+def media_check():
+    manifest=json.loads((ROOT/'docs/初中数学/lessons/pythagorean/data/video-manifest.json').read_text())
+    bad=[]
+    for id,clip in manifest['clips'].items():
+        path=MEDIA/Path(clip['file']).name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=clip['sha256']:
+            bad.append(id)
+    if bad: raise SystemExit('Missing or mismatched media: '+', '.join(bad))
+    print('Verified all 24 external videos')
+
+def backup():
+    path=DATA/'learning.sqlite3'
+    if not path.exists(): return
+    target=DATA/'backups'/('learning-'+time.strftime('%Y%m%d-%H%M%S')+'.sqlite3')
+    target.parent.mkdir(parents=True,exist_ok=True)
+    with sqlite3.connect(path) as source, sqlite3.connect(target) as dest:
+        source.backup(dest)
+    target.chmod(0o600)
+    print('Database backup:',target)
+
+def install():
+    media_check()
+    DATA.mkdir(parents=True,exist_ok=True);DATA.chmod(0o700)
+    (DATA/'logs').mkdir(exist_ok=True)
+    backup()
+    # Creating the application performs additive, versioned schema migrations.
+    sys.path.insert(0,str(ROOT))
+    os.environ['MATH_DATA_DIR']=str(DATA)
+    os.environ['MATH_MEDIA_DIR']=str(MEDIA)
+    from mathsite import create_app
+    create_app()
+    plist=Path.home()/'Library/LaunchAgents'/f'{LABEL}.plist'
+    plist.parent.mkdir(parents=True,exist_ok=True)
+    values={'Label':LABEL,'ProgramArguments':[sys.executable,'-m','mathsite.server'],
+        'WorkingDirectory':str(ROOT),'RunAtLoad':True,'KeepAlive':True,'ThrottleInterval':10,
+        'EnvironmentVariables':{'MATH_DATA_DIR':str(DATA),'MATH_MEDIA_DIR':str(MEDIA),'MATH_PORT':str(PORT),'MATH_HOST':'0.0.0.0','PYTHONUNBUFFERED':'1'},
+        'StandardOutPath':str(DATA/'logs/server.log'),'StandardErrorPath':str(DATA/'logs/error.log')}
+    if os.environ.get('MATH_HTTPS')=='1': values['EnvironmentVariables']['MATH_HTTPS']='1'
+    domain=f'gui/{os.getuid()}'
+    subprocess.run(['launchctl','print',domain],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)
+    plist.write_bytes(plistlib.dumps(values))
+    subprocess.run(['launchctl','bootout',f'{domain}/{LABEL}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    subprocess.run(['launchctl','bootstrap',domain,str(plist)],check=True)
+    for _ in range(30):
+        try:
+            with urllib.request.urlopen(f'http://127.0.0.1:{PORT}/healthz',timeout=2) as response:
+                if json.load(response)['status']=='ok':
+                    print(f'Ready: http://train.local:{PORT}');return
+        except Exception:
+            time.sleep(1)
+    raise SystemExit('Health check failed; inspect '+str(DATA/'logs/error.log'))
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('action',choices=['install','backup','check-media']);args=parser.parse_args()
+    {'install':install,'backup':backup,'check-media':media_check}[args.action]()

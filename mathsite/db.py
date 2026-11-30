@@ -1,0 +1,63 @@
+import sqlite3
+from pathlib import Path
+from flask import g, current_app
+
+SCHEMA = '''
+CREATE TABLE IF NOT EXISTS users (
+ id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+ password_hash TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS practice_sessions (
+ id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), chapter TEXT NOT NULL,
+ plan TEXT NOT NULL, mode TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ completed_at TEXT
+);
+CREATE TABLE IF NOT EXISTS answers (
+ id INTEGER PRIMARY KEY, session_id TEXT NOT NULL REFERENCES practice_sessions(id),
+ user_id INTEGER NOT NULL REFERENCES users(id), question_id TEXT NOT NULL,
+ question_snapshot TEXT NOT NULL, skill TEXT NOT NULL, response TEXT NOT NULL,
+ reasoning TEXT NOT NULL, confidence TEXT NOT NULL, help TEXT NOT NULL,
+ hint_used INTEGER NOT NULL DEFAULT 0, correct INTEGER NOT NULL,
+ points INTEGER NOT NULL, max_points INTEGER NOT NULL,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(session_id, question_id)
+);
+CREATE TABLE IF NOT EXISTS hints (
+ session_id TEXT NOT NULL REFERENCES practice_sessions(id), question_id TEXT NOT NULL,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(session_id,question_id)
+);
+CREATE TABLE IF NOT EXISTS lesson_answers (
+ id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), unit_id TEXT NOT NULL,
+ course_fingerprint TEXT NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL,
+ uncertain INTEGER NOT NULL, hint_used INTEGER NOT NULL,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS answers_user_skill ON answers(user_id,skill,id);
+CREATE INDEX IF NOT EXISTS lessons_user ON lesson_answers(user_id,course_fingerprint,unit_id);
+CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY, applied_at TEXT DEFAULT CURRENT_TIMESTAMP);
+INSERT OR IGNORE INTO schema_migrations(version) VALUES(1);
+'''
+
+def connect(path):
+    db = sqlite3.connect(str(path), timeout=15)
+    db.row_factory = sqlite3.Row
+    db.execute('PRAGMA foreign_keys=ON')
+    db.execute('PRAGMA busy_timeout=15000')
+    return db
+
+def init_db(path):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    db = connect(path)
+    db.execute('PRAGMA journal_mode=WAL')
+    db.executescript(SCHEMA)
+    db.close()
+
+def get_db():
+    if 'db' not in g:
+        g.db = connect(current_app.config['DATABASE'])
+    return g.db
+
+def close_db(_=None):
+    db = g.pop('db', None)
+    if db is not None:
+        db.close()

@@ -36,6 +36,11 @@ TASKS={row[0]:dict(id=row[0],version=VERSION,title=row[1],prompt=row[2],input=ro
 TEXTBOOK=json.loads((Path(__file__).parent/'data/cpp-textbook-intro01.json').read_text())
 _intro_path=Path(__file__).parent/'data/cpp-textbook-intro.json'
 TEXTBOOK_CHAPTERS=json.loads(_intro_path.read_text())['chapters'] if _intro_path.exists() else [TEXTBOOK]
+# Each published book brings its own audited exercises into the same learning flow.
+for _book in BOOKS:
+    if _book['id']=='intro':continue
+    _path=Path(__file__).parent/'data'/('cpp-textbook-'+_book['id']+'.json')
+    if _path.exists():TEXTBOOK_CHAPTERS+=json.loads(_path.read_text())['chapters']
 TEXTBOOKS={chapter['chapter']:chapter for chapter in TEXTBOOK_CHAPTERS}
 TEXTBOOK_TASKS={t['id']:t for chapter in TEXTBOOK_CHAPTERS for t in chapter['exercises']}
 ALL_TASKS={**TASKS,**TEXTBOOK_TASKS}

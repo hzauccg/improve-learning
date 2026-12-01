@@ -2,7 +2,7 @@
 import concurrent.futures,copy,hashlib,json,sys
 from rebuild_intro import *
 F=obj(dict(caption=S,listing=S,listing_label=S,active=arr(I),values=arr(S),console=S,narration=S))
-F['properties']['listing']={'type':'string','maxLength':700}
+F['properties']['listing']={'type':'array','items':{'type':'string','maxLength':70,'pattern':r'^[^\r\n]*$'},'minItems':1,'maxItems':10}
 F['properties']['narration']={'type':'string','minLength':60,'maxLength':200}
 F['properties']['values'].update(minItems=1,maxItems=4,items={'type':'string','maxLength':36})
 F['properties']['caption']={'type':'string','maxLength':60}
@@ -35,8 +35,11 @@ def task_ids(inventory):
  return ids
 
 def normalize(d,source,inventory):
+ for beat in d['beats']:
+  for frame in beat['frames']:
+   if isinstance(frame['listing'],list):frame['listing']='\n'.join(frame['listing'])
  d.update({k:v for k,v in source.items() if k!='text'})
- d.update(version='cpp-video-v1',presentation='code-walkthrough-v1',textbook_book='intro',textbook_chapter=source['chapter'],objectives=[k['title'] for k in inventory['knowledge']],examples=copy.deepcopy(inventory['examples']),coverage=dict(section=source['id'],title=source['number']+' '+source['title'],pages=str(source['page'])+' 起',knowledge=[k['title'] for k in inventory['knowledge']],examples=[e['id'] for e in inventory['examples']],exercises=task_ids(inventory)),edition_notes=inventory['edition_notes'])
+ d.update(version='cpp-video-v1',presentation='code-walkthrough-v1',textbook_book=source['book'],textbook_chapter=source['chapter'],objectives=[k['title'] for k in inventory['knowledge']],examples=copy.deepcopy(inventory['examples']),coverage=dict(section=source['id'],title=source['number']+' '+source['title'],pages=str(source['page'])+' 起',knowledge=[k['title'] for k in inventory['knowledge']],examples=[e['id'] for e in inventory['examples']],exercises=task_ids(inventory)),edition_notes=inventory['edition_notes'])
  for e in d['examples']:
   first=e['variants'][0] if e['variants'] else dict(code='',stdin='',stdout='',note='表达式推导题，按题意逐步转换与演算。')
   e.update(section=source['id'],code=first['code'],stdin=first['stdin'],stdout=first.get('stdout',first.get('expected_output','')),note=first['note'])
@@ -46,6 +49,7 @@ def normalize(d,source,inventory):
   beat['narration']=''.join(f['narration'] for f in beat['frames'])
   for i,f in enumerate(beat['frames']):f.update(nodes=[dict(id='step',label=f'状态{i+1}',x=(18,50,82,18)[i],y=50,tone='blue')],edges=[])
  safe=[v for e in inventory['examples'] for v in e['variants'] if v['mode']=='run' and v.get('verification',{}).get('status')=='ok']
+ if not safe and inventory.get('demonstration',{}).get('verification',{}).get('status')=='ok':safe=[inventory['demonstration']]
  if not safe:raise ValueError('No verified runnable example')
  d.update(code=safe[-1]['code'],stdin=safe[-1]['stdin'],stdout=safe[-1]['stdout'])
  return d
@@ -59,6 +63,9 @@ def coverage_check(d,inventory):
   if len({json.dumps({k:f[k] for k in ('listing','active','values','console')},sort_keys=True) for f in b['frames']})<2:raise ValueError('Static actual code/state in beat '+str(bi))
 
 def fix_highlights(beats):
+ for beat in beats:
+  for frame in beat['frames']:
+   if isinstance(frame['listing'],list):frame['listing']='\n'.join(frame['listing'])
  frames={f'b{bi}_f{fi}':f for bi,b in enumerate(beats) for fi,f in enumerate(b['frames']) if any(not 1<=a<=len(f['listing'].splitlines()) for a in f['active'])}
  if not frames:return
  fields={key:{'type':'array','items':{'type':'integer','enum':list(range(1,len(f['listing'].splitlines())+1))},'minItems':1} for key,f in frames.items()}
@@ -94,29 +101,34 @@ def author(source):
  p=INVENTORY/(source['id']+'.json');approval=p.with_suffix('.review.json')
  if not approval.exists() or json.loads(approval.read_text()).get('sha256')!=digest(p):return source['id']+' pending inventory approval'
  inv=json.loads(p.read_text());out=OUT/(source['id']+'.json');auth=WORK/(source['id']+'.author.json')
- if auth.exists() and out.exists() and json.loads(auth.read_text()).get('inventory_sha256')==digest(p) and json.loads(out.read_text()).get('textbook_book')=='intro':return source['id']+' authored cached'
+ if auth.exists() and out.exists() and json.loads(auth.read_text()).get('inventory_sha256')==digest(p) and json.loads(out.read_text()).get('textbook_book')==source['book'] and (BOOK!='basic' or json.loads(auth.read_text()).get('author_version')==2):return source['id']+' authored cached'
  assigned={e['id']:[] for e in inv['examples']};tail=[]
  for k in inv['knowledge']:
   target=next((e for e in inv['examples'] if e['page']>=k['page']),None)
   if target:assigned[target['id']].append(k)
   else:tail.append(k)
  units=[dict(example=e,knowledge=assigned[e['id']]) for e in public_inventory(inv)['examples']]
- if tail:units.append(dict(example=None,knowledge=tail))
+ if tail:
+  if BOOK=='basic' and units:units[-1]['knowledge']+=tail
+  else:units.append(dict(example=None,knowledge=tail))
  folder=WORK/'units'/source['id'];folder.mkdir(parents=True,exist_ok=True)
  def unit_author(pair):
   index,unit=pair;material=dict(format_version='plain-listing-v3',section=source['number']+' '+source['title'],unit=unit,earlier_examples=[e['id'] for e in inv['examples'][:index]],edition_notes=inv['edition_notes'])
+  if BOOK=='basic':material.update(format_version='grounded-basic-v4',demonstration=inv.get('demonstration') if unit['example'] is None else None)
   signature=hashlib.sha256(json.dumps(material,sort_keys=True,ensure_ascii=False).encode()).hexdigest();cache=folder/(str(index).zfill(2)+'.json')
   if cache.exists():
    previous=json.loads(cache.read_text())
    if previous.get('signature')==signature:return previous['beats']
-  schema=obj(dict(beats=arr(copy.deepcopy(B))));schema['properties']['beats'].update(minItems=2,maxItems=8)
+  schema=obj(dict(beats=arr(copy.deepcopy(B))));schema['properties']['beats'].update(minItems=5 if len(units)==1 else 2,maxItems=8)
   fields=schema['properties']['beats']['items']['properties'];ex=unit['example'];exids=[ex['id']] if ex else [];kids=[k['id'] for k in unit['knowledge']];vrefs=[ex['id']+'#'+str(i) for i,_ in enumerate(ex['variants'])] if ex else []
   for key,values in [('example_ids',exids),('knowledge_ids',kids),('variant_refs',vrefs)]:
    if values:fields[key]['items']=ENUM(*values)
    else:fields[key]['maxItems']=0
   errors=''
   for attempt in range(4):
-   prompt='''只编写这个教学单元的2–8个beats，不编写整节。所有给定knowledge和本例全部variants都要展开讲解。若只有知识没有例题，用具体安全的小例或类型表说明，标注补充演示。每个原例至少讲清题意、解法依据、关键代码、两步以上中间状态与真实输出，方法不同时逐一比较。使用已核验的stdout，不擅自改原数据。每beat的frames至少2最多4，旁白每帧60–120字，要真正解释当前演算与理由。同一beat的实际高亮或数值必须变化。listing不带行号，最多10行，每行≤70字符，长程序只展示标明核心节选的必要部分；active从当前listing的1起，不是原代码行号。未运行/输出节选/平台相关结果须明确标注。题意里的表格、数列、棋盘要用listing等宽表或状态具体演示。未定义/不终止的原代码只分析，不虚构固定输出；同时解释给定安全修正版。knowledge_ids/example_ids/variant_refs必须覆盖给定清单；不要引用没有提供的编号。所有语句必须准确：逐运算符判断类型，不把后面的浮点数说成能补回前面整数除法；整数溢出/越界不能据一次运行猜结果。不要用“详细见原书”。不要讲正式课后练习的答案。'''
+   prompt='''只编写这个教学单元的2–8个beats，不编写整节。所有给定knowledge和本例全部variants都要展开讲解。若只有知识没有例题，用具体安全的小例或类型表说明，标注补充演示。每个原例至少讲清题意、解法依据、关键代码、两步以上中间状态与真实输出，方法不同时逐一比较。使用已核验的stdout，不擅自改原数据。每beat的frames至少2最多4，旁白每帧60–120字，要真正解释当前演算与理由。同一beat的实际高亮或数值必须变化。listing为逐行字符串数组，不带行号，1至10项，每项是一行且不含内嵌换行，每行≤70字符，长程序只展示标明核心节选的必要部分；active从当前listing的1起，不是原代码行号。未运行/输出节选/平台相关结果须明确标注。题意里的表格、数列、棋盘要用listing等宽表或状态具体演示。未定义/不终止的原代码只分析，不虚构固定输出；同时解释给定安全修正版。knowledge_ids/example_ids/variant_refs必须覆盖给定清单；不要引用没有提供的编号。所有语句必须准确：逐运算符判断类型，不把后面的浮点数说成能补回前面整数除法；整数溢出/越界不能据一次运行猜结果。不要用“详细见原书”。不要讲正式课后练习的答案。'''
+   if BOOK=='basic':prompt+=' 知识清单提到的本例已有完整variants与stdout，必须按给定具体代码推演，不能声称未提供代码或用假设的规则替代。若单元没有原例，demonstration是已核验的补充演示，可明确标注后使用。'
+   if len(units)==1:prompt+=' 本节仅此单元，至少5个beats，分别展开背景、推理、演示与边界。'
    if errors:material.update(previous=generated,required_fixes=errors)
    generated=request(json.dumps(material,ensure_ascii=False),schema,prompt,reasoning_effort='low',max_output_tokens=18000,timeout=900)
    beats=generated['beats'];fix_highlights(beats);errors=[]
@@ -144,13 +156,13 @@ def author(source):
   try:coverage_check(d,inv);break
   except ValueError as e:error=str(e)
  else:raise ValueError(error)
- write(out,d);write(auth,dict(inventory_sha256=digest(p),script_sha256=digest(out),method='per-example-units'))
+ write(out,d);write(auth,dict(inventory_sha256=digest(p),script_sha256=digest(out),method='per-example-units',author_version=2 if BOOK=='basic' else 1))
  return source['id']+f" authored {len(beats)} steps, {len(meta['checkpoints'])} gates, {sum(len(b['narration']) for b in d['beats'])} spoken chars"
 
 if __name__=='__main__':
  import argparse
  parser=argparse.ArgumentParser();parser.add_argument('--ids',nargs='*');parser.add_argument('--workers',type=int,default=4);args=parser.parse_args()
- rows=[s for s in sources() if s['book']=='intro' and s['chapter']!='intro-01' and (not args.ids or s['id'] in args.ids)]
+ rows=[s for s in sources() if s['book']==BOOK and (BOOK!='intro' or s['chapter']!='intro-01') and (not args.ids or s['id'] in args.ids)]
  with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
   jobs={pool.submit(author,s):s['id'] for s in rows}
   failed=[]

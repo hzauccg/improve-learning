@@ -3,12 +3,15 @@
 Raw source, private reference solutions, audits, audio and videos remain in var/.
 Run inventory before authoring; never publish an unreviewed extraction.
 """
-import argparse,concurrent.futures,copy,hashlib,json,re,sys,time
+import argparse,concurrent.futures,copy,hashlib,json,re,sys,time,os
 from pathlib import Path
 from author_course import ROOT,OUT,request,obj,arr,S,I,GATE,validate
 from source_plan import sources
+from api_errors import CreditBalanceError
 from textbook_source import example_ids
-WORK=ROOT/'var/cpp-course/intro-rebuild';INVENTORY=WORK/'inventory';INVENTORY.mkdir(parents=True,exist_ok=True)
+BOOK=os.environ.get('CCF_TEXTBOOK_BOOK','intro')
+if BOOK not in ('intro','basic'):raise ValueError('Unsupported textbook')
+WORK=ROOT/('var/cpp-course/'+BOOK+'-rebuild');INVENTORY=WORK/'inventory';INVENTORY.mkdir(parents=True,exist_ok=True)
 ENUM=lambda *choices:{'type':'string','enum':list(choices)}
 KNOWLEDGE=obj(dict(id=S,title=S,explanation=S,anchor=S,page=I))
 CASE=obj(dict(input=S,output=S,label=S,numeric={'type':'boolean'}))
@@ -26,6 +29,17 @@ exercises收录全部章内/节末“练习”每个题号（子问保留在同�
 starter不给出解法，编程题提供必要头文件main骨架；观察修改题给完整原程序用于修改。阅读判断题可用空main并提示把解答写在思考栏，不能虚构必须写程序。tasks.skills引用knowledge.id，至少一个。
 保留原题全部条件、数据与次序，修正OCR需在edition_notes说明。不要用“详见原书”代替题目或知识。只返回JSON。'''
 
+if BOOK=='basic':
+ EXAMPLE['properties']['variants']['minItems']=0
+ INVENTORY_SCHEMA['properties']['demonstration']=VARIANT
+ INVENTORY_SCHEMA['required'].append('demonstration')
+ INVENTORY_INSTRUCTIONS=INVENTORY_INSTRUCTIONS.replace('CCF入门篇','CCF基础篇')+"""
+基础篇补充要求：只收录原文实际存在的练习；许多小节没有练习，允许exercises=[]，不要原创填充。章末总练习归在该章最后一节，skills应包含所涉及的本章知识，不误称都是末节知识。概念例题无原程序（如6.1–6.3数据结构举例）允许variants=[]，保持题意并讲清结构，不伪造原书程序。
+另给demonstration一个完整安全的可运行补充程序，明确note='补充演示，非教材原例'；用具体输入/输出展示本节思想，只标准输入输出、不依赖文件。它仅用于无可运行原例时的在线探索，不替代原例。
+文件章节原例可以在本次程序工作目录内自行创建原例输入文件后演示，保留原文件名/读写API，note注明为网站演示添加的文件准备；输出写进文件时可在末尾读取并打印该文件内容（明确展示的是文件内容）。不要读真实个人路径。文件题若网站不能收集所需文件，用observation并给出自行创建小型测试文件的方法与待核对步骤，不能偷偷把文件练习改成标准输入题。
+内存地址只讲关系不固定数值；无效指针/释放后访问/越界/读未活动union成员等未定义示例不运行，补安全版本并解释；缺输出的函数或模板片段必须用演示main调用并标注补全。浮点、随机、地址输出不应按一次运行结果定对错。
+"""
+
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def write(path,value):
  import tempfile,os
@@ -37,23 +51,24 @@ def inventories(source,force=False):
  if p.exists() and not force:return source['id']+' inventory cached'
  material=dict(source=source,expected_examples=example_ids(source['text']))
  schema=copy.deepcopy(INVENTORY_SCHEMA)
- schema['properties']['examples']['items']['properties']['id']=ENUM(*material['expected_examples'])
+ if material['expected_examples']:schema['properties']['examples']['items']['properties']['id']=ENUM(*material['expected_examples'])
  schema['properties']['examples'].update(minItems=len(material['expected_examples']),maxItems=len(material['expected_examples']))
  for attempt in range(3):
   try:
    d=request(json.dumps(material,ensure_ascii=False),schema,INVENTORY_INSTRUCTIONS,reasoning_effort='low',max_output_tokens=45000,timeout=900)
    expected=material['expected_examples'];actual=[e['id'] for e in d['examples']]
    if actual!=expected:raise ValueError('Example coverage mismatch: '+repr((actual,expected)))
-   if not d['knowledge'] or not d['exercises']:raise ValueError('Missing knowledge/exercises')
+   if not d['knowledge']:raise ValueError('Missing knowledge')
    d.update(section=source['id'],chapter=source['chapter'],number=source['number'],title=source['title'],source_sha256=source['source_sha256'],excerpt_sha256=source['excerpt_sha256'])
    write(p,d);return source['id']+f" inventory {len(d['knowledge'])} rules, {len(d['examples'])} examples, {len(d['exercises'])} tasks"
+  except CreditBalanceError:raise
   except Exception as e:
    print(source['id'],'inventory retry',attempt+1,type(e).__name__,str(e)[:200],flush=True)
  raise RuntimeError(source['id']+' extraction failed')
 
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('stage',choices=['inventory']);parser.add_argument('--ids',nargs='*');parser.add_argument('--workers',type=int,default=4);parser.add_argument('--force',action='store_true');args=parser.parse_args()
- rows=[s for s in sources() if s['book']=='intro' and s['chapter']!='intro-01' and (not args.ids or s['id'] in args.ids)]
+ rows=[s for s in sources() if s['book']==BOOK and (BOOK!='intro' or s['chapter']!='intro-01') and (not args.ids or s['id'] in args.ids)]
  with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
   jobs={pool.submit(inventories,s,args.force):s['id'] for s in rows}
   failed=[]

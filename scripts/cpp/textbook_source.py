@@ -50,3 +50,33 @@ def example_ids(text):
         m=re.fullmatch(r'[*★]?例(\d+\.\d+)',label)
         if m and m[1] not in found:found.append(m[1])
     return found
+
+
+BASIC_VISUAL_CORRECTIONS={
+ '4.1': 'PDF第95页表4.2已目视核对：指针变量p本身也占存储空间，p保存地址、&p是指针变量自身地址、*p是所指对象。原书“int *p;定义p没有空间”须澄清为没有为所指对象另外分配空间，不能说指针本身不占空间。未经初始化的局部指针不可解引用。',
+ '4.6': 'PDF第116页（教材108页）练习（11）图1为p指向m、q指向n；图2为p和q都指向n，m仍独立存在。题干必须完整呈现这两种连线，可用等宽图 p→m, q→n / p→n←q；不能只说如图而无图。第115页（107页）练习（7）原书cp=x+y、dp=x-y和void main确实有误，原题保留并说明先判断能否编译、提出修正，再分析修正版；不把错误程序硬判成有确定输出。',
+ '5.1': 'PDF第117–118页图5.1和图5.2已目视核对：121在指定单字节编码示例中为01111001，文本字符1、2、1分别为00110001、00110010、00110001；这不代表任意C++ int只有1字节。图5.2数据流为磁盘→输入文件缓冲区→程序数据、程序数据→输出文件缓冲区→磁盘；文件过程为定义文件类型变量/建立缓冲区→打开→读写→关闭/清理缓冲区。讲解要用具体数据逐步演示这两条路径。书中比赛文件规定是该版教材背景；本站输入框使用标准输入，文件示例在临时目录准备文件，不能要求读取学生真实磁盘文件。',
+}
+
+def basic_sources(book, pages):
+    """Exact heading boundaries preserve shared-page tails and chapter exercises."""
+    sections=[(ch,s,i) for ch in book['chapters'] for i,s in enumerate(ch['sections'])]
+    starts={}
+    for ch,s,i in sections:
+        pattern=r'(?m)^\s*\*?\s*'+r'\s*\.\s*'.join(s['id'].split('.'))+r'(?![\d.])\s+[^\n]+'
+        matches=list(re.finditer(pattern,pages[s['pdf_page']-1]))
+        if not matches:raise ValueError('Missing textbook heading '+s['id'])
+        starts[s['id']]=(s['pdf_page'],0 if i==0 else matches[-1].start())
+    for index,(ch,s,i) in enumerate(sections):
+        first,offset=starts[s['id']]
+        if index+1<len(sections):last,end=starts[sections[index+1][1]['id']]
+        else:
+            last=253
+            end=re.search(r'索\s+引',pages[last-1]).start()
+        chunks=[];selected=[]
+        for page in range(first,last+1):
+            text=pages[page-1][offset if page==first else 0:end if page==last else None]
+            if text.strip():chunks.append(f'\n[教材第{page-8}页 / PDF第{page}页]\n'+text);selected.append(page)
+        text='\n'.join(chunks)
+        if s['id'] in BASIC_VISUAL_CORRECTIONS:text+='\n[原PDF目视核对与教学澄清]\n'+BASIC_VISUAL_CORRECTIONS[s['id']]
+        yield dict(id=ch['id']+'-s'+str(i+1).zfill(2),chapter=ch['id'],book='basic',number=s['id'],title=s['title'],page=s['page'],source_sha256=book['sha256'],excerpt_sha256=hashlib.sha256(text.encode()).hexdigest(),pdf_pages=selected,text=text)

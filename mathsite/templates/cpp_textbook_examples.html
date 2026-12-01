@@ -10,6 +10,8 @@
   <pre class="cpp-example-code"><code>{{ variant.code }}</code></pre>
   <button type="button" class="button secondary" data-copy-code="{{ variant.code }}">复制这一份代码</button>
   {% if variant.stdin %}<p>演示输入：</p><pre class="cpp-example-code">{{ variant.stdin }}</pre>{% endif %}
+  {% if variant.input_files %}<p class="fine">文件演示先在临时目录准备以下输入文件；文件名须与程序一致。</p>{% for filename,content in variant.input_files.items() %}<h5>{{ filename }}</h5><pre class="cpp-example-code">{{ content }}</pre>{% endfor %}{% endif %}
+  {% if variant.files %}<details><summary>实际运行后的文件内容</summary>{% for filename,content in variant.files.items() %}<h5>{{ filename }}</h5><pre class="cpp-example-code">{{ content }}</pre>{% endfor %}</details>{% endif %}
   {% if variant.mode=='undefined_demo' %}<p class="notice">这份代码用于分析，未自动执行；具体限制见上方说明。{{ variant.expected_output }}</p>
   {% elif variant.mode=='compile_error' %}<p class="notice">这是用于观察编译诊断的示例，实际编译未通过。请结合上面的说明定位原因。</p>
   {% else %}<p>本站实际运行输出（平台相关或随机结果请结合上方说明）：</p><pre class="cpp-example-code">{{ variant.stdout }}</pre>{% endif %}

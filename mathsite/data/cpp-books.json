@@ -1640,85 +1640,85 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 1.1",
-            "title": "给出平面上两个点的坐标，求两点之间的曼哈顿距离。",
+            "label": "例1.1",
+            "title": "给出平面上两个点的坐标，求两点之间的曼哈顿距离",
             "page": 1,
             "pdf_page": 9
           },
           {
             "kind": "example",
-            "label": "例 1.2",
-            "title": "给定两个非负整数n和m，编写函数计算组合数Cn。",
+            "label": "例1.2",
+            "title": "给定两个非负整数 n 和 m，编写函数计算组合数 C_n^m",
             "page": 4,
             "pdf_page": 12
           },
           {
             "kind": "example",
-            "label": "例 1.3",
-            "title": "编写函数输出斐波那契数列的第n项。其中斐波那契数列",
+            "label": "例1.3",
+            "title": "编写函数输出斐波那契数列的第 n 项",
             "page": 5,
             "pdf_page": 13
           },
           {
             "kind": "example",
-            "label": "例 1.4",
-            "title": "编写程序利用函数交换两个变量的值。",
+            "label": "例1.4",
+            "title": "编写程序利用函数交换两个变量的值（传值参数，错误示例）",
             "page": 7,
             "pdf_page": 15
           },
           {
             "kind": "example",
-            "label": "例 1.5",
-            "title": "输入两个正整数，编程计算两个数的最小公倍数。",
+            "label": "例1.5",
+            "title": "输入两个正整数，编程计算两个数的最小公倍数",
             "page": 9,
             "pdf_page": 17
           },
           {
             "kind": "example",
-            "label": "例 1.6",
-            "title": "两个相差为2的素数称为素数对，如5和7，17和19等，本",
+            "label": "例1.6",
+            "title": "找出所有两个数均不大于 n 的素数对",
             "page": 11,
             "pdf_page": 19
           },
           {
             "kind": "example",
-            "label": "例 1.7",
-            "title": "给定一个m*n的矩阵A和r*s的矩阵B，其中0<r<=m,",
+            "label": "例1.7",
+            "title": "最匹配的矩阵",
             "page": 13,
             "pdf_page": 21
           },
           {
             "kind": "example",
-            "label": "例 1.8",
-            "title": "图像旋转翻转变换。给定m行、n列的图像各像素点灰度值，",
+            "label": "例1.8",
+            "title": "图像旋转翻转变换",
             "page": 15,
             "pdf_page": 23
           },
           {
             "kind": "example",
-            "label": "例 1.9",
-            "title": "给出正整数n，用递归法求斐波那契数列第n项模1000的值。",
+            "label": "例1.9",
+            "title": "用递归法求斐波那契数列第 n 项模 1000 的值",
             "page": 21,
             "pdf_page": 29
           },
           {
             "kind": "example",
-            "label": "例 1.10",
-            "title": "用递归方法求m和n两个数的最大公约数(m>0,n>0)。",
+            "label": "例1.10",
+            "title": "用递归方法求两个数的最大公约数",
             "page": 24,
             "pdf_page": 32
           },
           {
             "kind": "example",
-            "label": "例 1.11",
-            "title": "分解因数。给出一个正整数a,要求分解成若干个正整数的",
+            "label": "例1.11",
+            "title": "分解因数",
             "page": 25,
             "pdf_page": 33
           },
           {
             "kind": "example",
-            "label": "例 1.12",
-            "title": "汉诺塔游戏。汉诺塔由编号为1到n且大小不同的圆盘和3",
+            "label": "例1.12",
+            "title": "汉诺塔游戏",
             "page": 27,
             "pdf_page": 35
           },
@@ -1797,106 +1797,106 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 2.1",
-            "title": "在屏幕上输出：Helloworld!。",
+            "label": "例2.1",
+            "title": "在屏幕上输出：Hello world!。",
             "page": 33,
             "pdf_page": 41
           },
           {
             "kind": "example",
-            "label": "例 2.2",
-            "title": "屏幕提示输入姓名(inputname：)，键盘输入你的姓名",
+            "label": "例2.2",
+            "title": "输入姓名并输出“my name is：XXX”",
             "page": 33,
             "pdf_page": 41
           },
           {
             "kind": "example",
-            "label": "例 2.3",
-            "title": "过滤多余的空格（来源：NOI题库）。一个句子中也许有多",
+            "label": "例2.3",
+            "title": "过滤多余的空格",
             "page": 34,
             "pdf_page": 42
           },
           {
             "kind": "example",
-            "label": "例 2.4",
-            "title": "输入一个1到7的数字，表示星期一到星期日，屏幕输出相",
-            "page": 35,
-            "pdf_page": 43
-          },
-          {
-            "kind": "example",
-            "label": "例 2.5",
-            "title": "找第一个只出现一次的字符（来源：NOI题库）。给定一个",
+            "label": "例2.4",
+            "title": "输入数字输出星期英文缩写",
             "page": 36,
             "pdf_page": 44
           },
           {
             "kind": "example",
-            "label": "例 2.6",
-            "title": "统计数字字符个数（来源：NOI题库）。输入1行字符，统",
+            "label": "例2.5",
+            "title": "找第一个只出现一次的字符",
+            "page": 36,
+            "pdf_page": 44
+          },
+          {
+            "kind": "example",
+            "label": "例2.6",
+            "title": "统计数字字符个数",
             "page": 37,
             "pdf_page": 45
           },
           {
             "kind": "example",
-            "label": "例 2.7",
-            "title": "摘录文字。输入1行由字母和字符“#”组成的字符串，保",
+            "label": "例2.7",
+            "title": "摘录文字",
             "page": 39,
             "pdf_page": 47
           },
           {
             "kind": "example",
-            "label": "例 2.8",
-            "title": "选择你喜爱的水果（来源：NOI题库）。程序中保存了七种",
+            "label": "例2.8",
+            "title": "选择你喜爱的水果",
             "page": 40,
             "pdf_page": 48
           },
           {
             "kind": "example",
-            "label": "例 2.9",
-            "title": "提取整数。有1行由小写字母和数字组成的字符串，请求出",
-            "page": 41,
-            "pdf_page": 49
-          },
-          {
-            "kind": "example",
-            "label": "例 2.10",
-            "title": "读入1行由0和1字符组成的二进制数字符串，请转换成",
+            "label": "例2.9",
+            "title": "提取整数",
             "page": 42,
             "pdf_page": 50
           },
           {
             "kind": "example",
-            "label": "例 2.11",
-            "title": "数字加密。输入2个正整数A和B，计算出A除B的值，",
+            "label": "例2.10",
+            "title": "二进制字符串转十六进制",
+            "page": 43,
+            "pdf_page": 51
+          },
+          {
+            "kind": "example",
+            "label": "例2.11",
+            "title": "数字加密",
             "page": 44,
             "pdf_page": 52
           },
           {
             "kind": "example",
-            "label": "例 2.12",
-            "title": "有N个人的姓名，请把他们按姓名的字典序排序输出。",
+            "label": "例2.12",
+            "title": "姓名按字典序排序",
             "page": 46,
             "pdf_page": 54
           },
           {
             "kind": "example",
-            "label": "例 2.13",
-            "title": "车牌统计。小计喜欢研究数字，他收集了N块车牌，想研",
+            "label": "例2.13 车牌统计",
+            "title": "统计车牌中所有两位数字串的最大出现次数",
             "page": 48,
             "pdf_page": 56
           },
           {
             "kind": "example",
-            "label": "例 2.14",
-            "title": "单词替换（改自：NOI题库）。输入一个字符串，以回车",
+            "label": "例2.14 单词替换",
+            "title": "把句子中的某个独立单词替换成另一个单词",
             "page": 49,
             "pdf_page": 57
           },
           {
             "kind": "example",
-            "label": "例 2.15",
-            "title": "旋转操作。把字符串旋转一次操作等价于把字符串的最后",
+            "label": "例2.15 旋转操作",
+            "title": "对子串区间执行若干次循环右移",
             "page": 50,
             "pdf_page": 58
           },
@@ -1981,59 +1981,66 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 3.1",
-            "title": "窗口重叠。在Windows操作系统中，最主要的桌面元素",
+            "label": "例3.1",
+            "title": "窗口重叠",
             "page": 61,
             "pdf_page": 69
           },
           {
             "kind": "example",
-            "label": "例 3.2",
-            "title": "成绩统计。输入N个学生的姓名和语文、数学的得分，按总",
+            "label": "例3.2",
+            "title": "成绩统计",
             "page": 63,
             "pdf_page": 71
           },
           {
             "kind": "example",
-            "label": "例 3.3",
-            "title": "离散化基础。在以后要学习使用的离散化方法编程中，通常",
+            "label": "例3.3",
+            "title": "离散化基础：输出每个数的排名",
             "page": 66,
             "pdf_page": 74
           },
           {
             "kind": "example",
-            "label": "例 3.5",
-            "title": "生日相同（来源：NOI题库）。在一个有180人的大班级中，",
-            "page": 69,
-            "pdf_page": 77
+            "label": "例3.4",
+            "title": "模拟链表：数组实现邻接链表",
+            "page": 67,
+            "pdf_page": 75
           },
           {
             "kind": "example",
-            "label": "例 3.6",
-            "title": "时间运算。在某个上网计费系统中，用户使用时间通常格式",
+            "label": "例3.5",
+            "title": "生日相同：找出所有同生日学生",
+            "page": 70,
+            "pdf_page": 78
+          },
+          {
+            "kind": "example",
+            "label": "例3.6",
+            "title": "时间运算",
             "page": 72,
             "pdf_page": 80
           },
           {
             "kind": "example",
-            "label": "例 3.7",
-            "title": "集合运算。在数学上，2个集合A和B之间的运算通常有：并、",
+            "label": "例3.7",
+            "title": "集合运算",
             "page": 74,
             "pdf_page": 82
           },
           {
             "kind": "example",
-            "label": "例 3.8",
-            "title": "注册账号。某网站收集了N个人的注册账号，账号类型有2种：",
-            "page": 76,
-            "pdf_page": 84
+            "label": "例3.8",
+            "title": "注册账号",
+            "page": 77,
+            "pdf_page": 85
           },
           {
             "kind": "example",
             "label": "例 3.9",
-            "title": "取数。有一个N*N的二维网格，每格里面有1个整数。现在",
-            "page": 79,
-            "pdf_page": 87
+            "title": "取数",
+            "page": 80,
+            "pdf_page": 88
           },
           {
             "kind": "exercise",
@@ -2123,106 +2130,106 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 4.1",
-            "title": "输入两个不同的浮点数，通过指针把最大值+10，并输出。",
+            "label": "例4.1",
+            "title": "通过指针把最大值加10并输出",
             "page": 86,
             "pdf_page": 94
           },
           {
             "kind": "example",
-            "label": "例 4.2",
-            "title": "输入N个整数，使用指针变量访问输出。",
+            "label": "例4.2",
+            "title": "输入 N 个整数，使用指针变量访问输出",
             "page": 88,
             "pdf_page": 96
           },
           {
             "kind": "example",
-            "label": "例 4.3",
-            "title": "无类型指针使用样例。",
+            "label": "例4.3",
+            "title": "无类型指针使用样例",
             "page": 89,
             "pdf_page": 97
           },
           {
             "kind": "example",
-            "label": "例 4.4",
-            "title": "两重指针使用样例。",
+            "label": "例4.4",
+            "title": "两重指针使用样例",
             "page": 90,
             "pdf_page": 98
           },
           {
             "kind": "example",
-            "label": "例 4.5",
-            "title": "用数组名访问数组。",
+            "label": "例4.5",
+            "title": "用数组名访问数组",
             "page": 90,
             "pdf_page": 98
           },
           {
             "kind": "example",
-            "label": "例 4.6",
-            "title": "scanf使用数组名。",
+            "label": "例4.6",
+            "title": "scanf 使用数组名",
             "page": 91,
             "pdf_page": 99
           },
           {
             "kind": "example",
-            "label": "例 4.7",
-            "title": "动态数组，计算前缀和数组。b是数组a的前缀和的数组定义：",
+            "label": "例4.7",
+            "title": "动态数组，计算前缀和数组",
             "page": 92,
             "pdf_page": 100
           },
           {
             "kind": "example",
-            "label": "例 4.8",
-            "title": "行列转换。矩阵可以认为是N*M的二维数组。现在有一个",
-            "page": 92,
-            "pdf_page": 100
+            "label": "例4.8",
+            "title": "行列转换：稀疏矩阵按列优先输出",
+            "page": 93,
+            "pdf_page": 101
           },
           {
             "kind": "example",
-            "label": "例 4.9",
-            "title": "C语言的字符串编程示例。",
+            "label": "例4.9",
+            "title": "C语言的字符串编程示例",
             "page": 95,
             "pdf_page": 103
           },
           {
             "kind": "example",
-            "label": "例 4.10",
-            "title": "使用函数指针调用函数示例。",
+            "label": "例4.10",
+            "title": "使用函数指针调用函数示例",
             "page": 98,
             "pdf_page": 106
           },
           {
             "kind": "example",
-            "label": "例 4.11",
-            "title": "使用typedef定义函数指针示例。",
+            "label": "例4.11",
+            "title": "使用 typedef 定义函数指针示例",
             "page": 99,
             "pdf_page": 107
           },
           {
             "kind": "example",
-            "label": "例 4.12",
-            "title": "使用函数指针数组，模拟菜单功能实现方法示例。",
+            "label": "例4.12",
+            "title": "使用函数指针数组，模拟菜单功能实现方法示例",
             "page": 100,
             "pdf_page": 108
           },
           {
             "kind": "example",
             "label": "例 4.13",
-            "title": "使用指针变量和引用变量对比示例。",
+            "title": "使用指针变量和引用变量对比示例",
             "page": 101,
             "pdf_page": 109
           },
           {
             "kind": "example",
             "label": "例 4.14",
-            "title": "函数使用引用参数示例。",
+            "title": "函数使用引用参数示例",
             "page": 102,
             "pdf_page": 110
           },
           {
             "kind": "example",
             "label": "例 4.15",
-            "title": "使用指针变量访问结构体成员示例。",
+            "title": "使用指针变量访问结构体成员示例",
             "page": 103,
             "pdf_page": 111
           },
@@ -2295,36 +2302,36 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 5.1",
-            "title": "A+Bproblem。输入2个整数A和B，求它们的和A+B。",
-            "page": 110,
-            "pdf_page": 118
+            "label": "例5.1 A+Bproblem",
+            "title": "A+Bproblem",
+            "page": 111,
+            "pdf_page": 119
           },
           {
             "kind": "example",
-            "label": "例 5.2",
-            "title": "文件结束。已知文件中有不超过1000个的正整数，请计算",
+            "label": "例5.2 文件结束",
+            "title": "文件结束",
             "page": 112,
             "pdf_page": 120
           },
           {
             "kind": "example",
-            "label": "例 5.3",
-            "title": "数据生成。为了准备今年的NOIP，老师让大牛出个题目。",
+            "label": "例5.3 数据生成",
+            "title": "数据生成",
             "page": 113,
             "pdf_page": 121
           },
           {
             "kind": "example",
-            "label": "例 5.4",
-            "title": "排序sort。输入N个不超过1000000的正整数，请把他们递",
-            "page": 114,
-            "pdf_page": 122
+            "label": "例5.4 排序 sort",
+            "title": "排序 sort",
+            "page": 115,
+            "pdf_page": 123
           },
           {
             "kind": "example",
-            "label": "例 5.5",
-            "title": "反向输出reverse。输入N个不超过1000000的正整数，请",
+            "label": "例5.5",
+            "title": "反向输出 reverse",
             "page": 117,
             "pdf_page": 125
           },
@@ -2409,99 +2416,99 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 6.1",
-            "title": "食堂排队打饭，有人进来选择一个窗口排在队尾，每完成一",
+            "label": "例6.1",
+            "title": "食堂排队打饭：线性数据结构",
             "page": 125,
             "pdf_page": 133
           },
           {
             "kind": "example",
-            "label": "例 6.2",
-            "title": "计算机的目录结构，根目录是“计算机”，下面有“C盘”、",
+            "label": "例6.2",
+            "title": "计算机目录结构：树",
             "page": 125,
             "pdf_page": 133
           },
           {
             "kind": "example",
-            "label": "例 6.3",
-            "title": "五一放假，全家人外出自驾游，在手机导航软件中设置好出",
+            "label": "例6.3",
+            "title": "导航地图：图",
             "page": 126,
             "pdf_page": 134
           },
           {
             "kind": "example",
-            "label": "例 6.4",
-            "title": "维护序列。给定一个长度为n的整数序列。现在有m个操作，",
+            "label": "例6.4 维护序列",
+            "title": "维护序列",
             "page": 127,
             "pdf_page": 135
           },
           {
             "kind": "example",
-            "label": "例 6.5",
-            "title": "小A的烦恼。小A生活在一个神奇的国家，这个国家有N(N",
+            "label": "例6.5 小A的烦恼",
+            "title": "小A的烦恼",
             "page": 136,
             "pdf_page": 144
           },
           {
             "kind": "example",
             "label": "例 6.6",
-            "title": "Blah数集。大数学家高斯小时候偶然间发现一种有趣的自",
+            "title": "Blah 数集",
             "page": 141,
             "pdf_page": 149
           },
           {
             "kind": "example",
             "label": "例 6.7",
-            "title": "连通块。一个n*m的方格图，一些格子被涂成了黑色，在",
+            "title": "连通块",
             "page": 143,
             "pdf_page": 151
           },
           {
             "kind": "example",
-            "label": "例 6.8",
-            "title": "括号匹配。给定一个只包含左右括号的合法括号序列，按右",
+            "label": "例6.8",
+            "title": "括号匹配：输出每对括号的配对位置",
             "page": 147,
             "pdf_page": 155
           },
           {
             "kind": "example",
-            "label": "例 6.9",
-            "title": "铁轨。每辆火车都从A方向驶入车站C，再从B方向驶出车",
+            "label": "例6.9",
+            "title": "铁轨：判断车厢出站序列是否可由栈实现",
             "page": 149,
             "pdf_page": 157
           },
           {
             "kind": "example",
-            "label": "例 6.10",
-            "title": "找数。给一个长度为n的单调增的正整数序列，即序列中",
-            "page": 151,
-            "pdf_page": 159
+            "label": "例6.10 找数",
+            "title": "找数：查找序列中最后一个小于等于 x 的数",
+            "page": 152,
+            "pdf_page": 160
           },
           {
             "kind": "example",
-            "label": "例 6.11",
-            "title": "月度开销。农夫约翰是一个精明的会计师。他意识到",
+            "label": "例6.11 月度开销",
+            "title": "月度开销：二分答案 + 贪心判定",
             "page": 153,
             "pdf_page": 161
           },
           {
             "kind": "example",
-            "label": "例 6.12",
-            "title": "排序。给你一个长度为n的序列，让你给这个序列从小到",
+            "label": "例6.12 排序",
+            "title": "快速排序：把序列从小到大排序",
             "page": 155,
             "pdf_page": 163
           },
           {
             "kind": "example",
-            "label": "例 6.13",
-            "title": "合影效果。小云和朋友们去爬香山，为美丽的景色所陶醉，",
-            "page": 158,
-            "pdf_page": 166
+            "label": "例6.13 合影效果",
+            "title": "合影效果：按性别与身高规则重新排序",
+            "page": 159,
+            "pdf_page": 167
           },
           {
             "kind": "example",
-            "label": "例 6.14",
-            "title": "序列第k小。给定一个长度为n的序列，问第k小的元素是",
+            "label": "例6.14 序列第 k 小",
+            "title": "序列第 k 小：基于划分的选择算法",
             "page": 162,
             "pdf_page": 170
           },
@@ -2592,92 +2599,92 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 7.1",
-            "title": "高精度加法。现有两个10000位的正整数，要求你将它们加",
-            "page": 172,
-            "pdf_page": 180
+            "label": "例7.1",
+            "title": "高精度加法",
+            "page": 173,
+            "pdf_page": 181
           },
           {
             "kind": "example",
-            "label": "例 7.2",
-            "title": "高精度减法。现有两个10000位的正整数，要求你将它们做",
+            "label": "例7.2",
+            "title": "高精度减法",
             "page": 174,
             "pdf_page": 182
           },
           {
             "kind": "example",
-            "label": "例 7.3",
-            "title": "高精度乘法。给定两个1000位的正整数A、B，求出A*B的值。",
-            "page": 174,
-            "pdf_page": 182
+            "label": "例7.3",
+            "title": "高精度乘法",
+            "page": 175,
+            "pdf_page": 183
           },
           {
             "kind": "example",
-            "label": "例 7.4",
-            "title": "高精度除法。给定两个1000位的正整数A、B，求出A/B的",
-            "page": 176,
-            "pdf_page": 184
+            "label": "例7.4",
+            "title": "高精度除法",
+            "page": 177,
+            "pdf_page": 185
           },
           {
             "kind": "example",
-            "label": "例 7.5",
-            "title": "质数。定义质数为因数只有1和其本身的数，对于n组询问，",
+            "label": "例7.5",
+            "title": "质数",
             "page": 179,
             "pdf_page": 187
           },
           {
             "kind": "example",
-            "label": "例 7.6",
-            "title": "垃圾炸弹。2014年足球世界杯（2014FIFAWorldCup）",
-            "page": 180,
-            "pdf_page": 188
+            "label": "例7.6",
+            "title": "垃圾炸弹",
+            "page": 181,
+            "pdf_page": 189
           },
           {
             "kind": "example",
-            "label": "例 7.7",
-            "title": "神奇的幻方。幻方是一种很神奇的N*N矩阵：它由数字1，",
+            "label": "例7.7",
+            "title": "神奇的幻方",
             "page": 184,
             "pdf_page": 192
           },
           {
             "kind": "example",
-            "label": "例 7.8",
-            "title": "众数。对于一个长度为n的序列{an}来说，其众数被定义为",
+            "label": "例7.8",
+            "title": "众数",
             "page": 186,
             "pdf_page": 194
           },
           {
             "kind": "example",
-            "label": "例 7.9",
-            "title": "数字金字塔。观察下面的数字金字塔。写一个程序查找从最",
+            "label": "例7.9 数字金字塔",
+            "title": "数字金字塔：最大路径和",
             "page": 188,
             "pdf_page": 196
           },
           {
             "kind": "example",
-            "label": "例 7.10",
-            "title": "最长不下降子序列。给定一个n个数的序列A，问最长的",
+            "label": "例7.10 最长不下降子序列",
+            "title": "最长不下降子序列长度",
             "page": 194,
             "pdf_page": 202
           },
           {
             "kind": "example",
-            "label": "例 7.11",
-            "title": "最长公共子序列。给定两个字符串S,T，求S与T的最长公",
+            "label": "例7.11 最长公共子序列",
+            "title": "最长公共子序列长度",
             "page": 197,
             "pdf_page": 205
           },
           {
             "kind": "example",
-            "label": "例 7.12",
-            "title": "全排列。给定N（N<10），按照字典序输出所有的N排列。",
+            "label": "例7.12",
+            "title": "全排列",
             "page": 199,
             "pdf_page": 207
           },
           {
             "kind": "example",
-            "label": "例 7.13",
-            "title": "N皇后问题。在N*N(N<=10)的棋盘上放N个皇后，使得",
+            "label": "例7.13",
+            "title": "N 皇后问题",
             "page": 202,
             "pdf_page": 210
           },
@@ -2769,70 +2776,70 @@
           {
             "kind": "example",
             "label": "例 8.1",
-            "title": "计算器。我们需要模拟计算器实现对一个数开根或求其三",
-            "page": 207,
-            "pdf_page": 215
+            "title": "计算器",
+            "page": 208,
+            "pdf_page": 216
           },
           {
             "kind": "example",
-            "label": "例 8.2",
-            "title": "质因数分解。对于正整数N的质因数分解，指的是将其写成",
+            "label": "例8.2 质因数分解",
+            "title": "质因数分解",
             "page": 209,
             "pdf_page": 217
           },
           {
             "kind": "example",
-            "label": "例 8.3",
-            "title": "求出正整数a和b的最大公约数。",
+            "label": "例8.3",
+            "title": "求出正整数 a 和 b 的最大公约数",
             "page": 212,
             "pdf_page": 220
           },
           {
             "kind": "example",
-            "label": "例 8.4",
-            "title": "用《九章算术》中的“更相减损法”求正整数a和b的最大",
+            "label": "例8.4",
+            "title": "用《九章算术》中的“更相减损法”求正整数 a 和 b 的最大公约数",
             "page": 214,
             "pdf_page": 222
           },
           {
             "kind": "example",
-            "label": "例 8.5",
-            "title": "使用欧几里德算法求正整数a和b的最大公约数。",
+            "label": "例8.5",
+            "title": "使用欧几里德算法求正整数 a 和 b 的最大公约数",
             "page": 215,
             "pdf_page": 223
           },
           {
             "kind": "example",
             "label": "例 8.6",
-            "title": "方案数。有一个类似弹球的游戏，如图8.1所示，小球从上",
+            "title": "方案数",
             "page": 216,
             "pdf_page": 224
           },
           {
             "kind": "example",
             "label": "例 8.7",
-            "title": "单词数。Jet为了编写打字练习软件，要设计一个随机生成",
+            "title": "单词数",
             "page": 218,
             "pdf_page": 226
           },
           {
             "kind": "example",
-            "label": "例 8.8",
-            "title": "求组合数。有N个任务，每个任务是求一个组合数。",
+            "label": "例8.8",
+            "title": "求组合数",
             "page": 221,
             "pdf_page": 229
           },
           {
             "kind": "example",
-            "label": "例 8.9",
-            "title": "求最大路径。把数1到N排放成一周，每2个相邻的数的差",
+            "label": "例8.9",
+            "title": "求最大路径",
             "page": 223,
             "pdf_page": 231
           },
           {
             "kind": "example",
-            "label": "例 8.10",
-            "title": "某车站有N个入口，入口每次只能进一人，M个人进站的",
+            "label": "例8.10",
+            "title": "某车站有 N 个入口，M 个人进站的方案数",
             "page": 224,
             "pdf_page": 232
           },
@@ -2905,66 +2912,66 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 9.1",
-            "title": "括号匹配。输入一个由(、)、[、]4种符号构成的字符串，",
+            "label": "例9.1",
+            "title": "括号匹配",
             "page": 228,
             "pdf_page": 236
           },
           {
             "kind": "example",
-            "label": "例 9.2",
-            "title": "火星人（来源：NOIP2004普及组）。人类终于登上了火星",
-            "page": 229,
-            "pdf_page": 237
+            "label": "例9.2",
+            "title": "火星人",
+            "page": 230,
+            "pdf_page": 238
           },
           {
             "kind": "example",
-            "label": "例 9.3",
-            "title": "取扑克牌。有N(<100)张扑克牌放成一堆，每次从上面取一",
+            "label": "例 9.3 取扑克牌",
+            "title": "取扑克牌",
             "page": 233,
             "pdf_page": 241
           },
           {
             "kind": "example",
-            "label": "例 9.4",
-            "title": "马鞍数。在一个N*N的矩形方格里，其中的M格子里有数字。",
+            "label": "例 9.4 马鞍数",
+            "title": "马鞍数",
             "page": 235,
             "pdf_page": 243
           },
           {
             "kind": "example",
-            "label": "例 9.5",
-            "title": "坐标排序。输入N个不同的坐标，按从左到右、从上到下的",
+            "label": "例 9.5 坐标排序",
+            "title": "坐标排序",
             "page": 237,
             "pdf_page": 245
           },
           {
             "kind": "example",
-            "label": "例 9.6",
-            "title": "购物。T宝网进行优惠活动，每个商品当天第一个订单可以",
+            "label": "例 9.6 购物",
+            "title": "购物",
             "page": 239,
             "pdf_page": 247
           },
           {
             "kind": "example",
-            "label": "例 9.7",
-            "title": "数组线段和查找。对于有N（<1000000）个正整数的数组A，",
+            "label": "例9.7",
+            "title": "数组线段和查找",
             "page": 240,
             "pdf_page": 248
           },
           {
             "kind": "example",
-            "label": "例 9.8",
-            "title": "最接近的大数。对于有N（<1000000）个整数，有M",
+            "label": "例9.8",
+            "title": "最接近的大数",
             "page": 241,
             "pdf_page": 249
           },
           {
             "kind": "example",
-            "label": "例 9.9",
-            "title": "合并果子（来源NOIP）。在一个果园里，多多已经将所有",
-            "page": 242,
-            "pdf_page": 250
+            "label": "例9.9",
+            "title": "合并果子",
+            "page": 243,
+            "pdf_page": 251
           }
         ],
         "pdf_page": 235,

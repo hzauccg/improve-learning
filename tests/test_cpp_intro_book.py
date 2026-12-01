@@ -8,9 +8,10 @@ from test_site import app,register
 
 
 def test_entire_intro_book_has_original_examples_and_tasks():
-    assert len(TEXTBOOK_CHAPTERS)==5
+    chapters=[c for c in TEXTBOOK_CHAPTERS if c['chapter'].startswith('intro-')]
+    assert len(chapters)==5
     assert TEXTBOOK_CHAPTERS[0]==TEXTBOOK
-    for chapter,count in zip(TEXTBOOK_CHAPTERS,[8,32,29,39,32]):
+    for chapter,count in zip(chapters,[8,32,29,39,32]):
         number=int(chapter['chapter'].split('-')[1])
         assert [e['id'] for e in chapter['examples']]==[f'{number}.{n}' for n in range(1,count+1)]
         tasks={t['id']:t for t in chapter['exercises']}

@@ -229,6 +229,18 @@ conda run -n alpha1 python scripts/cpp/publish_course.py
 
 原文抽取保留跨页题目，目视校正记录在 `textbook_source.py`；逐例作者、逐项源文审核、隔离编译、逐帧讲解审核、选择题复算与媒体签名分别留存可恢复证据。审核未通过时停止该节发布，修订后重试；未经核验的参考解、原文及媒体都留在 Git 忽略的 `var/`。
 
+基础篇已按 **9 章、44 节、102 个编号例题** 对照教材重制，包含 **44 项教材练习、192 次暂停预测、约 346 分钟讲解**，复用入门篇的逐帧代码演算、反馈确认和报告记录。制作与审核证据保存在 Git 忽略的 `var/cpp-course/basic-rebuild/`，组装前校验来源、程序、讲解、选择题和媒体签名。教材例题完整实现与实际输出可在视频后查看，章末练习独立进入 `/cpp/exercises/basic-01` 至 `/cpp/exercises/basic-09`；没有原书练习的章节保留明确标注的本站拓展题，不虚构教材题。各书已发布的练习清单由 `cpp_content.py` 统一加载，基础篇发布清单由组装命令生成到 `mathsite/data/cpp-textbook-basic.json`。
+
+基础篇制作与核验（沿用已获得的三册教材外传授权）：
+
+```sh
+CCF_TEXTBOOK_BOOK=basic conda run -n alpha1 python scripts/cpp/textbook_pipeline.py
+CCF_TEXTBOOK_BOOK=basic conda run -n alpha1 python scripts/cpp/assemble_textbook.py
+conda run -n alpha1 python scripts/cpp/publish_course.py
+```
+
+`textbook_pipeline.py --ids basic-01-s01` 可按节恢复。清单、原文核对、隔离编译结果、讲解和思考题审核分别按内容签名缓存；完成事件会立即结束流式读取。基础篇源文按实际标题分界，保留章导言、同页上一节尾部及章末练习；图形的目视校正附在 `textbook_source.py`。旧版程序不兼容、未定义行为、文件准备和补充演示均应在课程里说明。字符柱状图题按行列位置核对，不能仅比较空白分割后的符号。媒体仍独立同步，不提交 Git。
+
 ### 编译运行环境与限制
 
 当前执行后端针对现有 **macOS train.local + Apple Command Line Tools**，使用系统 Seatbelt (`sandbox-exec`) 同时限制编译器和生成程序，**不支持无隔离回退**。只允许读取工具链/系统库/本次工作目录；运行阶段只允许写本次 scratch 目录，禁止联网、派生进程和读取账号目录/数据库/密钥。编译器使用固定参数和净化环境，不接受学生编译选项。限制编译 15 秒/768 MB、单次运行 3 秒/256 MB、CPU、输出 64 KB、文件大小/数量、并发两项、每学生一个任务与五分钟 20 次；任务完成清理临时目录。进程监视由 psutil 实现，内存限制为采样终止，不是 VM 的硬隔离。

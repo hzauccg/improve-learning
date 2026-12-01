@@ -3,7 +3,7 @@ import concurrent.futures,hashlib,json,os,subprocess,sys,time,traceback
 from pathlib import Path
 from author_intro import author,task_ids
 from review_intro_lessons import review
-from rebuild_intro import ROOT,OUT,WORK,INVENTORY,digest,write,sources
+from rebuild_intro import ROOT,OUT,WORK,INVENTORY,digest,write,sources,BOOK
 from build_media import speech,prepare,render,signature_for
 import threading
 MEDIA_LOCK=threading.Semaphore(2)
@@ -35,20 +35,20 @@ def media(source):
 def stage(id):
  p=OUT/(id+'.json');auth=WORK/(id+'.author.json');m=p.with_suffix('.review.json');q=p.with_suffix('.questions.json');clip=ROOT/'var/cpp-course/jobs'/(id+'.media.json')
  if not ready_inventory(id):return 'inventory'
- if not p.exists() or json.loads(p.read_text()).get('textbook_book')!='intro':return 'author'
+ if not p.exists() or json.loads(p.read_text()).get('textbook_book')!=BOOK:return 'author'
  if p.exists() and m.exists() and q.exists():
   try:
    if json.loads(m.read_text()).get('sha256')==digest(p) and json.loads(m.read_text()).get('inventory_sha256')==digest(INVENTORY/(id+'.json')) and json.loads(q.read_text()).get('sha256')==digest(p):
     if clip.exists() and json.loads(clip.read_text()).get('signature')==signature_for(p):return 'done'
     return 'media'
   except (OSError,ValueError):pass
- if auth.exists() and p.exists() and json.loads(p.read_text()).get('textbook_book')=='intro' and json.loads(auth.read_text()).get('inventory_sha256')==digest(INVENTORY/(id+'.json')):return 'review'
+ if auth.exists() and p.exists() and json.loads(p.read_text()).get('textbook_book')==BOOK and json.loads(auth.read_text()).get('inventory_sha256')==digest(INVENTORY/(id+'.json')):return 'review'
  return 'author'
 
 def main():
  import argparse
  parser=argparse.ArgumentParser();parser.add_argument('--exclude',nargs='*',default=[]);parser.add_argument('--once',action='store_true');args=parser.parse_args()
- rows={s['id']:s for s in sources() if s['book']=='intro' and s['chapter']!='intro-01' and s['id'] not in args.exclude};failed={};running={}
+ rows={s['id']:s for s in sources() if s['book']==BOOK and (BOOK!='intro' or s['chapter']!='intro-01') and s['id'] not in args.exclude};failed={};running={}
  pools={name:concurrent.futures.ThreadPoolExecutor(max_workers=count) for name,count in [('author',4),('review',4),('media',3)]}
  functions={'author':author,'review':review,'media':media};limits={'author':4,'review':4,'media':3}
  try:

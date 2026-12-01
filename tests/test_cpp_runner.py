@@ -42,3 +42,9 @@ std::ofstream local("local.txt");std::cout<<bool(local);
     r=evaluate(code);assert r['status']=='ok',r
     assert r['stdout'].split()==['0','0','0','0','1','1'],r
     assert not (tmp_path/'escaped.txt').exists()
+
+
+def test_reference_file_example_uses_real_files_not_empty_stdout():
+    result=evaluate('#include <fstream>\nstd::ifstream input("ab.in");\nstd::ofstream output("ab.out");\nint main(){int a=0,b=0;input>>a>>b;output<<a+b;}',input_files={'ab.in':'10 5\n'},capture_files=True)
+    assert result['status']=='ok' and result['stdout']==''
+    assert result['files']=={'ab.in':'10 5\n','ab.out':'15'}

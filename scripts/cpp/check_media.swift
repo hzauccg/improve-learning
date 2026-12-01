@@ -36,7 +36,7 @@ struct Course:Decodable {var clips:[String:Clip];var sections:[String:Lesson]}
     }
     guard Set(boards).count>1 else{fatalError("Static diagram in \(id) beat \(i)")}
 
-    if ["intro-01-s01","intro-04-s01","basic-01-s06","basic-04-s03","advanced-01-s03","advanced-04-s06","advanced-09-s03","advanced-10-s03"].contains(id) && i==clip.timings.count/2 {try bytes.write(to:shots.appendingPathComponent(id+".png"))}
+    if ["intro-01-s01","intro-04-s01","basic-01-s06","basic-04-s03","basic-06-s05","basic-07-s02","basic-07-s05","basic-09-s02","advanced-01-s03","advanced-04-s06","advanced-09-s03","advanced-10-s03"].contains(id) && i==clip.timings.count/2 {try bytes.write(to:shots.appendingPathComponent(id+".png"))}
    }
    guard hashes.count==clip.timings.count else{fatalError("Repeated static beat picture: "+id)}
    let reader=try AVAssetReader(asset:asset),out=AVAssetReaderTrackOutput(track:audio[0],outputSettings:[AVFormatIDKey:kAudioFormatLinearPCM,AVLinearPCMIsFloatKey:true,AVLinearPCMBitDepthKey:32,AVLinearPCMIsBigEndianKey:false,AVLinearPCMIsNonInterleaved:false]);reader.timeRange=CMTimeRange(start:.zero,duration:CMTime(seconds:4,preferredTimescale:600));reader.add(out);guard reader.startReading() else{throw reader.error!}

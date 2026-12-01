@@ -81,6 +81,11 @@ def bounded(command,folder,input_text='',wall=3,memory=256):
     return dict(status=status,stdout=bytes(output[0][:MAX_OUTPUT]).decode(errors='replace'),stderr=bytes(output[1][:MAX_OUTPUT]).decode(errors='replace'),exit_code=proc.returncode,ms=round((time.monotonic()-start)*1000))
 
 def output_matches(actual,case):
+    if case.get('layout'):
+        # ASCII diagrams encode meaning in column positions. Ignore only trailing
+        # padding/newlines, not leading spaces or the spaces between columns.
+        def lines(text):return [line.rstrip() for line in text.replace('\r\n','\n').rstrip('\n').split('\n')]
+        return lines(actual)==lines(case['output'])
     if not case.get('numeric'):return actual.split()==case['output'].split()
     import math
     try:
@@ -88,7 +93,7 @@ def output_matches(actual,case):
         return len(given)==len(expected) and all(math.isfinite(a) and math.isclose(a,b,rel_tol=1e-9,abs_tol=1e-6) for a,b in zip(given,expected))
     except (ValueError,OverflowError):return False
 
-def evaluate(code,stdin='',cases=None):
+def evaluate(code,stdin='',cases=None,*,input_files=None,capture_files=False):
     if not available():return {'status':'unavailable','message':'编译隔离环境不可用，请联系管理员。代码已保存。'}
     with tempfile.TemporaryDirectory(prefix='learning-cpp-',dir='/private/tmp') as raw:
         folder=Path(raw).resolve();(folder/'scratch').mkdir();(folder/'main.cpp').write_text(code)
@@ -99,7 +104,23 @@ def evaluate(code,stdin='',cases=None):
         if compile['status']!='ok':
             return dict(status='compile_error' if diagnostics else 'compile_failure',compile=compile,diagnostics=diagnostics)
         command=['/usr/bin/sandbox-exec','-f',str(folder/'run.sb'),str(folder/'program')]
-        if cases is None:return dict(bounded(command,folder/'scratch',stdin),compile=compile,diagnostics=diagnostics)
+        if cases is None:
+            for name,content in (input_files or {}).items():
+                if not name or Path(name).name!=name or name in ('.','..'):
+                    raise ValueError('Example input file must have a simple filename')
+                (folder/'scratch'/name).write_text(content)
+            result=dict(bounded(command,folder/'scratch',stdin),compile=compile,diagnostics=diagnostics)
+            if capture_files:
+                import stat
+                remaining=MAX_OUTPUT;files={}
+                for path in sorted((folder/'scratch').iterdir()):
+                    if not stat.S_ISREG(path.lstat().st_mode):continue
+                    if remaining<=0 or len(files)>=20:break
+                    with path.open('rb') as file:data=file.read(remaining)
+                    remaining-=len(data)
+                    files[path.name]=data.decode(errors='replace')
+                result['files']=files
+            return result
         results=[]
         for i,case in enumerate(cases):
             import shutil

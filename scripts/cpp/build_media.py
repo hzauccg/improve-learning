@@ -1,8 +1,9 @@
 """Cached OpenAI narration + deterministic animated MP4 production, outside Git."""
-import concurrent.futures,hashlib,json,os,subprocess,sys,tempfile,time,urllib.request,wave
+import concurrent.futures,hashlib,json,os,subprocess,sys,tempfile,time,urllib.request,urllib.error,wave
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
 from mathsite.openai_client import api_key
+from api_errors import CreditBalanceError,check_credit
 from mathsite.cpp_content import BOOKS
 WORK=ROOT/'var/cpp-course';OUT=WORK/'sections';AUDIO=WORK/'audio';JOBS=WORK/'jobs';MEDIA=ROOT/'var/media/cpp'
 for p in (AUDIO,JOBS,MEDIA):p.mkdir(parents=True,exist_ok=True)
@@ -39,6 +40,12 @@ def speech(text):
             tmp=path.with_suffix('.tmp');tmp.write_bytes(data)
             with wave.open(str(tmp)) as w:assert w.getnframes()>0
             tmp.replace(path);return path
+        except urllib.error.HTTPError as e:
+            try:error=json.load(e).get('error',{})
+            except (ValueError,AttributeError):error={}
+            check_credit(error)
+            if attempt==3 or e.code in (400,401,403):raise RuntimeError('Speech HTTP '+str(e.code)+' '+str(error.get('code','upstream'))) from None
+            time.sleep(2**attempt)
         except Exception as e:
             if attempt==3:raise RuntimeError('speech '+type(e).__name__) from None
             time.sleep(2**attempt)
@@ -78,7 +85,9 @@ def prepare(id):
 def render(info):
     if 'duration' in info:return info
     run=subprocess.run([str(CODE_RENDER if info.get('renderer')=='code' else RENDER),info['job']],capture_output=True,text=True,timeout=1800)
-    if run.returncode:raise RuntimeError(info['id']+' render failed '+run.stderr[-500:])
+    if run.returncode:
+        Path(info['job']).with_suffix('.render-error.log').write_text(run.stderr)
+        raise RuntimeError(info['id']+' render failed; see '+str(Path(info['job']).with_suffix('.render-error.log')))
     path=MEDIA/info['file'];info.update(duration=float(run.stdout.strip()),bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     (JOBS/(info['id']+'.media.json')).write_text(json.dumps(info,ensure_ascii=False,indent=2))
     (JOBS/(info['id']+'-silent.mp4')).unlink(missing_ok=True)

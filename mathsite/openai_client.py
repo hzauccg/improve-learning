@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import socket
 import urllib.error
 import urllib.request
@@ -31,6 +32,43 @@ def api_key(environ=None, path=None):
         if match:
             key = next((v for v in match.groups() if v is not None), '').strip()
     return key
+
+
+def transcribe_audio(audio, extension, model='gpt-transcribe', timeout=45):
+    """Transcribe an in-memory recording; never send lesson content or credentials as audio metadata."""
+    key = api_key()
+    if not key:
+        raise AIError('not_configured')
+    if extension not in ('webm', 'mp4', 'wav', 'mp3', 'ogg', 'flac'):
+        raise AIError('invalid_audio')
+    boundary = 'learning-audio-' + secrets.token_hex(24)
+    fields = {'model': model, 'prompt': '学生用中文提问，可能夹杂数学符号、英文字母和 C++ 编程术语。'}
+    parts = []
+    for name, value in fields.items():
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
+    parts.extend([
+        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="question.{extension}"\r\nContent-Type: application/octet-stream\r\n\r\n'.encode(),
+        audio, f'\r\n--{boundary}--\r\n'.encode()])
+    req = urllib.request.Request('https://api.openai.com/v1/audio/transcriptions', data=b''.join(parts),
+        headers={'Authorization': 'Bearer '+key, 'Content-Type': 'multipart/form-data; boundary='+boundary}, method='POST')
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            data = json.load(response)
+    except urllib.error.HTTPError as error:
+        raise AIError({400:'invalid_audio',401:'authentication',403:'authentication',429:'rate_limit'}.get(error.code,'upstream')) from None
+    except (urllib.error.URLError, TimeoutError, socket.timeout, OSError):
+        raise AIError('connection') from None
+    except (ValueError, TypeError):
+        raise AIError('invalid_response') from None
+    text = data.get('text') if isinstance(data, dict) else None
+    if not isinstance(text, str):
+        raise AIError('invalid_response')
+    text = text.strip()
+    if not text:
+        raise AIError('empty_audio')
+    if len(text) > 4000:
+        raise AIError('too_long')
+    return text
 
 
 def structured_response(model, instructions, messages, schema, name='math_tutor', timeout=35):

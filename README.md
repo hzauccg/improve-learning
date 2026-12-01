@@ -53,6 +53,23 @@ OpenAI 配置在服务器本机完成：默认从进程环境读取 `OPENAI_API_
 
 实现依据：[OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)、[结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses)、[图像输入](https://developers.openai.com/api/docs/guides/images-vision)。
 
+AI 助手支持语音输入：点击录音，结束后由 OpenAI `gpt-transcribe` 转成可编辑文字，学生核对公式、变量名后点击发送。每段最多 60 秒；也可上传不超过 4 MB 的 M4A/MP4、WAV、MP3、WebM、OGG、FLAC 录音。转写期间新增的文字会保留，切换讨论画面或关闭助手会取消当前语音输入，旧请求不会写入新题目的草稿。录音权限被拒绝时可以使用键盘听写或上传文件，转写失败可手动重试。
+
+转写接口只接收学生主动选择的音频与通用的中文数学/编程词汇提示，不发送题目答案、聊天历史或学生身份。原始音频不长期保存；未确认的转写文字只放在浏览器草稿中，点击发送后才进入原有聊天和报告流程，练习模式仍只给引导提示。SQLite 版本 8 增加 `ai_voice_attempts`，仅存账号、请求时间和完成标志用于限流，超过一天自动清理：每账号 5 分钟 10 次、每天 60 次，一次仅转写一段，全站同时最多两段。模型通过 `MATH_AI_TRANSCRIBE_MODEL` 配置，密钥沿用现有 OpenAI 配置。实现依据：[OpenAI 文件转写](https://developers.openai.com/api/docs/guides/speech-to-text)。
+
+### iPad 直接录音与 HTTPS
+
+HTTPS 入口：**https://train.local:8443**。iPad Safari 首次使用时，打开 **http://train.local:8088/https** 下载本站公开根证书，按页面指引安装，再在“设置 → 通用 → 关于本机 → 证书信任设置”中信任 `Learning Local CA`，之后打开 HTTPS 入口并重新登录、允许麦克风。HTTP 入口继续支持文字、系统键盘听写和上传录音。两种入口使用独立的登录 Cookie，HTTPS Cookie 带 Secure 标志，学习记录使用同一数据库。[Apple 证书信任说明](https://support.apple.com/zh-cn/102390)、[浏览器麦克风的安全上下文要求](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)。
+
+首次安装 HTTPS 代理（在 train.local 的仓库中执行）：
+
+```bash
+/Users/alpha/miniconda3/bin/conda run -n alpha1 python deploy/https.py
+bash deploy/update.sh
+```
+
+安装器校验官方 Caddy 2.11.9 Apple Silicon 压缩包的 SHA-512，创建用户级 `local.improve-learning.https` LaunchAgent，监听 8443 并反向代理至 127.0.0.1:8088。自动续签的本地 CA、私钥、代理二进制和 `site.json` 全部在仓库外 `~/learning-data/https/`，不会写入 Git；安装器不会修改任何设备的系统证书信任。Flask/Waitress 只信任回环代理的 HTTPS 协议头，局域网客户端不能通过伪造请求头切换安全会话。后续按原流程 `bash deploy/update.sh` 发布即可，代理独立运行。日志在 `~/learning-data/logs/https-error.log`。
+
 ## 本地开发
 
 项目约定使用 Conda 环境 `alpha1`（Python 3.11），见 `environment.yml`。已有环境时：
@@ -109,7 +126,7 @@ ssh alpha@train.local 'cd /Users/alpha/works/improve-learning && bash deploy/upd
 
 ### 视频单独发布，绝不进入 Git
 
-所有 MP4、WAV、AIFF、SQLite 数据库、密钥和本地完整离线包均已忽略。Git 中的 `index.html` **只引用视频路径，不内嵌 Base64 视频**。视频配音由作者本机预先生成；播放不调用 OpenAI。学生主动向 AI 助手求助时，才发送提问、相关课程/题目上下文及勾选的作答附件。
+所有 MP4、WAV、AIFF、SQLite 数据库、密钥和本地完整离线包均已忽略。Git 中的 `index.html` **只引用视频路径，不内嵌 Base64 视频**。视频配音由作者本机预先生成；播放不调用 OpenAI。学生主动使用语音输入时，音频交由 OpenAI 转写；点击发送求助时，才发送提问、相关课程/题目上下文及勾选的作答附件。
 
 新增或修改视频时，从制作机器单独上传：
 

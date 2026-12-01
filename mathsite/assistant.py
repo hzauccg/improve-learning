@@ -86,7 +86,8 @@ def widget(descriptor, title):
     return {'token':signer().dumps({'user_id':g.user['id'],**descriptor}), 'title':title,
             'draft_key':hashlib.sha256(json.dumps([g.user['id'],descriptor],sort_keys=True).encode()).hexdigest()[:24],
             'mode':'practice' if descriptor['kind'] in ('practice','real','cpp_practice') else 'teaching',
-            'open_url':url_for('assistant.open_conversation'), 'csrf':session['csrf']}
+            'open_url':url_for('assistant.open_conversation'),
+            'transcribe_url':url_for('assistant_voice.transcribe'), 'csrf':session['csrf']}
 
 
 def resolve_context(token):

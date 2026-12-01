@@ -30,6 +30,8 @@ def create_app(config=None):
         SESSION_COOKIE_SECURE=os.environ.get('MATH_HTTPS')=='1', PERMANENT_SESSION_LIFETIME=timedelta(days=7))
     if config:
         app.config.update(config)
+    from . import https
+    https.init_app(app, data)
     if not app.config['SECRET_KEY']:
         data.mkdir(parents=True, exist_ok=True)
         secret_file = data/'session-secret'
@@ -47,6 +49,8 @@ def create_app(config=None):
     manifest = json.loads((LESSON/'data/video-manifest.json').read_text())
     fingerprint = manifest['fingerprint']
     assistant.init_app(app,course,fingerprint)
+    from . import assistant_voice
+    assistant_voice.init_app(app)
     guided.init_app(app,course,manifest)
     real_exams.init_app(app)
     from . import cpp

@@ -13,11 +13,23 @@
       <label class="ai-attach"><input type="checkbox" id="ai-attach" checked>附上当前作答（代码、文字与手写，若有）</label>
       <label class="ai-input-label" for="ai-input">你的问题或思路</label>
       <textarea id="ai-input" rows="3" maxlength="4000" placeholder="我知道……，但不确定……" required></textarea>
+      <div class="ai-voice-actions" aria-label="语音输入">
+        <button type="button" id="ai-record" aria-pressed="false">语音输入</button>
+        <button type="button" id="ai-audio-upload">上传录音</button>
+        <button type="button" id="ai-voice-cancel" hidden>取消</button>
+        <button type="button" id="ai-voice-retry" hidden>重试转写</button>
+        <input id="ai-audio-file" type="file" accept="audio/*,.m4a,.mp4,.webm,.wav,.mp3,.ogg,.flac" hidden>
+      </div>
+      <p id="ai-voice-status" class="ai-voice-status" role="status" aria-live="polite"></p>
+      <div id="ai-voice-overflow" hidden><label for="ai-voice-text">转写结果（可精简后添加）</label><textarea id="ai-voice-text" rows="2"></textarea><button type="button" id="ai-voice-insert">添加到问题</button></div>
+      <small class="ai-voice-help" id="ai-voice-help">录音最多 60 秒，交由 OpenAI 转成文字。核对后再发送；本站不长期保存原始录音。</small>
+      {% if local_https and not request.is_secure %}<a class="ai-voice-help" href="{{ url_for('https_setup.setup') }}" target="_blank" rel="noopener">启用 HTTPS，在 iPad 上直接录音 ↗</a>{% endif %}
       <div class="ai-actions"><small>Enter 换行 · ⌘/Ctrl + Enter 发送</small><button type="submit" id="ai-send">发送 →</button></div>
     </form>
     <p class="ai-privacy">发送内容、关联课程/题目及勾选的作答交由 OpenAI 分析；对话保存在本站学习记录中。AI 的判断需结合后续作答核对。</p>
   </section>
 </div>
 <script type="application/json" id="ai-config">{{ assistant_config|tojson }}</script>
+<script defer src="{{ url_for('static',filename='assistant-voice.js') }}"></script>
 <script defer src="{{ url_for('static',filename='assistant.js') }}"></script>
 {% endif %}

@@ -3,9 +3,10 @@
 const configNode=document.getElementById('ai-config');if(!configNode)return;
 const initial=JSON.parse(configNode.textContent),el=id=>document.getElementById(id);
 const panel=el('ai-panel'),launcher=el('ai-launch'),input=el('ai-input'),form=el('ai-form'),log=el('ai-messages'),status=el('ai-status');
-let config=initial,chat=null,loading=false,sending=false,poll=null,generation=0,pending=null,lastSignature='';
+let config=initial,chat=null,loading=false,sending=false,poll=null,generation=0,pending=null,lastSignature='';let voice=null;
 const random=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');};
 const storageKey=()=>`math-ai-draft:${config.draft_key}`;
+function syncControls(){el('ai-send').disabled=sending||loading||Boolean(voice?.busy())||Boolean(chat?.messages.some(m=>m.status==='running'));}
 function message(text){status.textContent=text;}
 function cache(){try{localStorage.setItem(storageKey(),JSON.stringify({text:input.value,pending}));return true;}catch(_){return false;}}
 function restore(){pending=null;input.value='';try{const saved=JSON.parse(localStorage.getItem(storageKey()));if(saved){input.value=typeof saved.text==='string'?saved.text:'';pending=saved.pending||null;}}catch(_){} }
@@ -27,7 +28,7 @@ function textWithMath(target,text){
 }
 function render(data){
  chat=data;el('ai-history-link').href=data.history_url;el('ai-history-link').hidden=false;
- const running=data.messages.some(m=>m.status==='running');el('ai-send').disabled=running||sending;input.disabled=sending;
+ const running=data.messages.some(m=>m.status==='running');syncControls();input.disabled=sending;voice?.update();
  const signature=JSON.stringify(data.messages);if(signature!==lastSignature){
   const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<100;log.replaceChildren();
   if(!data.messages.length){const p=document.createElement('p');p.className='ai-empty';p.textContent='从一个具体问题开始：哪条条件不理解？哪一步不知道为什么？';log.append(p);}
@@ -54,16 +55,16 @@ async function open(){
  if(loading)return;if(chat){refresh();return;}loading=true;el('ai-send').disabled=true;message('正在恢复这页的对话…');const epoch=generation;
  try{const data=await request(config.open_url,{context:config.token});if(epoch===generation){render(data);schedule();}}
  catch(error){message(error.message||'暂时无法连接，请再次打开助手重试。');}
- finally{loading=false;el('ai-send').disabled=sending||Boolean(chat?.messages.some(m=>m.status==='running'));}
+ finally{loading=false;syncControls();voice?.update();}
 }
-function close(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');clearTimeout(poll);launcher.focus();}
+function close(){voice?.cancel('');panel.hidden=true;launcher.setAttribute('aria-expanded','false');clearTimeout(poll);launcher.focus();}
 launcher.onclick=()=>panel.hidden?open():close();el('ai-close').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();}});
 input.addEventListener('input',()=>cache());
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();form.requestSubmit();}});
 form.addEventListener('submit',async event=>{
- event.preventDefault();if(sending||!input.value.trim())return;
- if(!chat){await open();if(!chat)return;}sending=true;el('ai-send').disabled=true;input.disabled=true;
+ event.preventDefault();if(sending||voice?.busy()||!input.value.trim())return;
+ if(!chat){await open();if(!chat||voice?.busy()||sending)return;}sending=true;voice?.update();el('ai-send').disabled=true;input.disabled=true;
  const epoch=generation;
  try{
   if(!pending){const next={message:input.value.trim(),token:random(),attach:el('ai-attach').checked};if(next.attach&&window.CppLearning)Object.assign(next,window.CppLearning.capture());if(next.attach&&window.MathInk)Object.assign(next,window.MathInk.capture());pending=next;}
@@ -71,19 +72,20 @@ form.addEventListener('submit',async event=>{
   const data=await request(chat.messages_url,pending);
   if(epoch===generation){if(input.value.trim()===pending.message)input.value='';pending=null;cache();render(data);schedule();}
  }catch(error){cache();message(error.message||'暂时无法发送。再次点击发送会重试同一条消息，不重复保存。');}
- finally{sending=false;input.disabled=false;el('ai-send').disabled=Boolean(chat?.messages.some(m=>m.status==='running'));}
+ finally{sending=false;input.disabled=false;syncControls();voice?.update();}
 });
-function fit(){const viewport=window.visualViewport;panel.style.maxHeight=Math.max(230,(viewport?viewport.height:window.innerHeight)-110)+'px';panel.style.bottom=Math.max(76,window.innerHeight-(viewport?viewport.height+viewport.offsetTop:window.innerHeight)+16)+'px';}
+function fit(){const viewport=window.visualViewport;panel.classList.toggle('ai-compact',(viewport?viewport.height:window.innerHeight)<600);panel.style.maxHeight=Math.max(230,(viewport?viewport.height:window.innerHeight)-110)+'px';panel.style.bottom=Math.max(76,window.innerHeight-(viewport?viewport.height+viewport.offsetTop:window.innerHeight)+16)+'px';}
 window.visualViewport?.addEventListener('resize',fit);window.addEventListener('resize',fit);window.addEventListener('online',()=>{if(!panel.hidden)chat?refresh():open();});
 const sceneSelect=el('ai-scene');
 function switchScene(id){
  if(!initial.scenes?.[id]||config.token===initial.scenes[id].token)return;
  if(sending){message('正在发送，请稍后再切换讨论画面。');return;}
- cache();clearTimeout(poll);generation++;config=initial.scenes[id];chat=null;lastSignature='';loading=false;restore();
+ voice?.cancel('');cache();clearTimeout(poll);generation++;config=initial.scenes[id];chat=null;lastSignature='';loading=false;restore();
  sceneSelect.value=id;el('ai-context-title').textContent=config.title;el('ai-history-link').hidden=true;log.replaceChildren();if(!panel.hidden)open();
 }
 if(sceneSelect){sceneSelect.onchange=()=>switchScene(sceneSelect.value);window.addEventListener('hashchange',()=>switchScene(location.hash.slice(1)));switchScene(location.hash.slice(1)||'s01');}
 window.addEventListener('guided-checkpoint',event=>switchScene(event.detail));
 if(initial.scenes&&document.getElementById('guided-form')?.dataset.gate)switchScene(document.getElementById('guided-form').dataset.gate);
 restore();
+voice=window.AssistantVoice?.attach({getConfig:()=>config,input,onChange:cache,onBusy:syncControls,isBlocked:()=>sending||Boolean(pending)});
 })();

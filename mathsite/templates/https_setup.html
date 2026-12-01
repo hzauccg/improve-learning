@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}启用 iPad 语音输入 · 知行学习{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>在 iPad 上启用语音输入</h1>
+  <p>首次使用需要安装本站的局域网证书。完成后，用 HTTPS 地址打开网站，AI 助手就可以直接录音。</p>
+  <ol>
+    <li>在 Safari 中<a href="{{ url_for('https_setup.root_certificate') }}">下载「知行学习」根证书</a>，允许下载描述文件。</li>
+    <li>打开 iPad「设置 → 通用 → VPN 与设备管理」，安装刚下载的证书描述文件。</li>
+    <li>进入「设置 → 通用 → 关于本机 → 证书信任设置」，为 <strong>Learning Local CA</strong> 开启完全信任。只安装证书还不够，需要完成这一步。</li>
+    <li>回到 Safari，打开 <a href="{{ local_https.url }}">{{ local_https.url }}</a>，重新登录。在 AI 助手中点击「语音输入」，允许麦克风权限。</li>
+  </ol>
+  <p>说完点击「结束并转成文字」，核对公式与变量名后再发送。每段录音最长 60 秒。</p>
+  <p>原来的 HTTP 地址仍可用于文字、键盘听写和上传录音；之后请把 HTTPS 地址加入书签。两种地址分别登录，学习记录共用同一个账号。</p>
+  <details><summary>核对证书</summary><p>根证书代表对本站证书签发者的信任，请与管理员提供的 SHA-256 指纹核对。私钥仅保存在 train.local，下载文件只含公开证书。</p><code style="overflow-wrap:anywhere">{{ fingerprint }}</code></details>
+  <p><a href="https://support.apple.com/zh-cn/102390" target="_blank" rel="noopener">Apple 官方证书信任说明</a></p>
+</section>
+{% endblock %}

@@ -6,14 +6,15 @@ for(const id of ['cpp-thinking-question','cpp-thinking-verdict','cpp-thinking-ex
  if(previous.tagName!=='DIV'){const block=document.createElement('div');for(const attr of previous.attributes)block.setAttribute(attr.name,attr.value);block.replaceChildren(...previous.childNodes);previous.replaceWith(block);}
 }
 const cfg=JSON.parse(document.getElementById('cpp-video-config').textContent),el=id=>document.getElementById(id),video=el('cpp-video'),status=el('cpp-player-status');
-let state=cfg.state,beat=0,frame=0,textMode=false,working=false,lastSave=0,pending=null,finished=false,restored=false,lastGate=null;
+let state=cfg.state,beat=0,frame=0,textMode=false,working=false,lastSave=0,pending=null,finished=false,restored=false,lastGate=null,gateView=null;
 const storageKey='cpp-video-pending:'+cfg.user+':'+cfg.id+':'+cfg.fingerprint,ns='http://www.w3.org/2000/svg';
 const colors={blue:'#66cffa',gold:'#f5ce69',pink:'#f38db8',gray:'#8295aa'};
 const random=()=>{const b=new Uint8Array(16);crypto.getRandomValues(b);return Array.from(b,n=>n.toString(16).padStart(2,'0')).join('');};
 const gate=()=>state.gates.find(g=>!state.answers[String(g.index)]?.acknowledged);
 const clock=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
 function beatAt(time){let index=0;for(let i=0;i<cfg.timings.length;i++){if(cfg.timings[i].start>time+.025)break;index=i;}return index;}
-function say(s){status.textContent=s;}
+function say(s){status.textContent=s;el('cpp-thinking-status').textContent=el('cpp-thinking').hidden?'':s;}
+function hideGate(){el('cpp-play').disabled=false;el('cpp-thinking').hidden=true;el('cpp-thinking').closest('.cpp-stage').classList.remove('thinking-active');gateView=null;}
 async function api(url,data){const controller=new AbortController(),t=setTimeout(()=>controller.abort(),15000);try{const response=await fetch(url,{method:data?'POST':'GET',headers:data?{'Content-Type':'application/json','X-CSRF-Token':cfg.csrf}:{},body:data?JSON.stringify({...data,fingerprint:cfg.fingerprint}):undefined,signal:controller.signal});if(response.redirected||response.status===401)throw Error('登录过期，请重新登录；已提交的预测和进度会保留。');let body;try{body=await response.json();}catch(_){throw Error('请求未完成，请刷新页面重试。');}if(!response.ok)throw Error(body.error||'课程状态已变化，请刷新后继续。');return body;}finally{clearTimeout(t);}}
 function node(tag,attrs,text){const n=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n;}
 function draw(){const b=cfg.beats[beat],f=b.frames[frame],svg=el('cpp-board');svg.replaceChildren();
@@ -43,8 +44,28 @@ function draw(){const b=cfg.beats[beat],f=b.frames[frame],svg=el('cpp-board');sv
  el('cpp-beat-title').textContent=b.title;el('cpp-frame-caption').textContent=f.caption;el('cpp-screen').textContent=b.screen;el('cpp-frame-count').textContent=`${frame+1} / ${b.frames.length}`;el('cpp-frame-prev').disabled=frame===0;el('cpp-frame-next').disabled=frame===b.frames.length-1;
 }
 function render(){el('cpp-current-title').textContent=cfg.beats[beat].title;el('cpp-current-narration').textContent=cfg.beats[beat].narration;el('cpp-beat-list').replaceChildren();cfg.beats.forEach((b,i)=>{const button=document.createElement('button');button.type='button';button.textContent=`${String(i+1).padStart(2,'0')} · ${b.title}${i>=state.unlocked?' · 待思考':''}`;button.disabled=i>=state.unlocked;button.className=i===beat?'active':'';button.onclick=()=>jump(i);el('cpp-beat-list').append(button);});el('cpp-beat-prev').disabled=beat===0;el('cpp-understand').hidden=state.unlocked<cfg.beats.length;draw();}
-function jump(i){if(i<0)return;if(i>=cfg.beats.length){finish();return;}if(i>=state.unlocked){showGate();return;}beat=i;frame=0;video.currentTime=cfg.timings[i].start;el('cpp-thinking').hidden=true;render();save();}
-function showGate(){const g=gate();if(!g)return;video.pause();el('cpp-play').textContent='继续播放';el('cpp-thinking').hidden=false;CppQuestion.render(el('cpp-thinking-question'),g.question);const a=state.answers[String(g.index)];el('cpp-thinking-form').hidden=!!a;el('cpp-thinking-feedback').hidden=!a;if(a){CppQuestion.render(el('cpp-thinking-verdict'),(a.correct?'这次预测正确':'这次预测需要修正')+' · 你的选择：'+g.options[a.choice]);CppQuestion.render(el('cpp-thinking-explanation'),a.feedback);}else if(lastGate!==g.index){el('cpp-thinking-options').replaceChildren();g.options.forEach((o,i)=>{const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name='choice';input.value=i;input.required=true;const content=document.createElement('div');CppQuestion.render(content,o);label.append(input,content);el('cpp-thinking-options').append(label);});lastGate=g.index;}say('讲解已暂停。先提交自己的预测，再阅读反馈继续。');}
+function jump(i){if(i<0)return;if(i>=cfg.beats.length){finish();return;}if(i>=state.unlocked){showGate();return;}beat=i;frame=0;video.currentTime=cfg.timings[i].start;hideGate();render();save();}
+function showGate(){
+ const g=gate();if(!g)return;
+ video.pause();el('cpp-play').textContent='继续播放';
+ const panel=el('cpp-thinking'),a=state.answers[String(g.index)],view=g.index+':'+(a?.id||'question');
+ const changed=panel.hidden||gateView!==view;
+ panel.hidden=false;el('cpp-play').disabled=true;panel.closest('.cpp-stage').classList.add('thinking-active');
+ // timeupdate/seeking may repeat while paused. Keep focus, selection and scroll intact.
+ if(!changed)return;
+ gateView=view;CppQuestion.render(el('cpp-thinking-question'),g.question);
+ el('cpp-thinking-form').hidden=!!a;el('cpp-thinking-feedback').hidden=!a;
+ if(a){
+  CppQuestion.render(el('cpp-thinking-verdict'),(a.correct?'这次预测正确':'这次预测需要修正')+' · 你的选择：'+g.options[a.choice]);
+  CppQuestion.render(el('cpp-thinking-explanation'),a.feedback);
+ }else if(lastGate!==g.index){
+  el('cpp-thinking-options').replaceChildren();
+  g.options.forEach((o,i)=>{const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name='choice';input.value=i;input.required=true;const content=document.createElement('div');CppQuestion.render(content,o);label.append(input,content);el('cpp-thinking-options').append(label);});
+  lastGate=g.index;
+ }
+ panel.scrollTop=0;panel.focus({preventScroll:true});
+ say(a?'预测已保存。阅读反馈后，点击继续讲解。':'讲解已暂停。请先提交自己的预测。');
+}
 async function save(){if(!restored)return;lastSave=Date.now();try{await api(cfg.progress_url,{position:video.currentTime});}catch(e){say(e.message);}}
 async function finish(){if(gate()){showGate();return;}if(finished)return;try{state=await api(cfg.progress_url,{position:cfg.duration,complete:true});finished=state.complete;say('本节学习过程已保存。动画看完不等于已经掌握，请独立解释例子并完成练习。');el('cpp-understand').hidden=false;}catch(e){say(e.message);}}
 video.addEventListener('loadedmetadata',()=>{if(!restored){video.currentTime=Math.min(state.position,cfg.duration);restored=true;sync();}});
@@ -55,7 +76,7 @@ el('cpp-play').onclick=()=>video.paused?play():video.pause();el('cpp-speed').onc
 function setText(value){textMode=value;if(value){video.pause();restored=true;}el('cpp-visual').hidden=!value;video.hidden=value;el('cpp-play').hidden=value;el('cpp-text-mode').textContent=value?'切换视频讲解':'切换逐步图解';render();}
 el('cpp-text-mode').onclick=()=>setText(!textMode);el('cpp-frame-prev').onclick=()=>{frame=Math.max(0,frame-1);draw();};el('cpp-frame-next').onclick=()=>{frame=Math.min(cfg.beats[beat].frames.length-1,frame+1);draw();};el('cpp-beat-prev').onclick=()=>jump(beat-1);el('cpp-beat-next').onclick=()=>{const g=gate();if(g&&beat===g.after){video.currentTime=g.at;showGate();}else jump(beat+1);};
 el('cpp-thinking-form').onsubmit=async e=>{e.preventDefault();if(working)return;const g=gate(),selected=new FormData(e.target).get('choice');if(selected===null||!g)return;working=true;el('cpp-thinking-submit').disabled=true;try{pending=pending||{gate:g.index,choice:Number(selected),token:random()};try{sessionStorage.setItem(storageKey,JSON.stringify(pending));}catch(_){}state=await api(cfg.answer_url,pending);pending=null;try{sessionStorage.removeItem(storageKey);}catch(_){}showGate();}catch(error){say(error.message+' 再次提交会重试同一条作答。');}finally{working=false;el('cpp-thinking-submit').disabled=false;}};
-el('cpp-thinking-continue').onclick=async()=>{const g=gate(),a=g&&state.answers[String(g.index)];if(!a||working)return;working=true;el('cpp-thinking-continue').disabled=true;try{state=await api(cfg.continue_url,{answer_id:a.id});el('cpp-thinking').hidden=true;lastGate=null;jump(g.after+1);say('反馈已保存，继续推导。');if(!textMode)await play();}catch(e){say(e.message);}finally{working=false;el('cpp-thinking-continue').disabled=false;}};
+el('cpp-thinking-continue').onclick=async()=>{const g=gate(),a=g&&state.answers[String(g.index)];if(!a||working)return;working=true;el('cpp-thinking-continue').disabled=true;try{state=await api(cfg.continue_url,{answer_id:a.id});hideGate();lastGate=null;jump(g.after+1);say('反馈已保存，继续推导。');if(!textMode)await play();}catch(e){say(e.message);}finally{working=false;el('cpp-thinking-continue').disabled=false;}};
 async function copyCode(text){try{await navigator.clipboard.writeText(text);say('示例代码已复制。');}catch(_){const area=document.createElement('textarea');area.value=text;document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();say(ok?'示例代码已复制。':'请选中上方代码后手动复制。');}}
 el('cpp-copy-example').onclick=()=>copyCode(JSON.parse(el('cpp-example').textContent));
 for(const button of document.querySelectorAll('[data-copy-code]'))button.onclick=()=>copyCode(button.dataset.copyCode);

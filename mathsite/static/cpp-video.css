@@ -22,3 +22,16 @@
 #cpp-thinking-options .option>.cpp-question-content{flex:1;min-width:0}#cpp-thinking-options .cpp-question-code{margin:4px 0}
 @media(max-width:600px){#cpp-thinking-question{font-size:17px}.cpp-question-code{font-size:14px;padding:12px}}
 #cpp-thinking-verdict{margin:10px 0;font-weight:600}#cpp-thinking-explanation{margin:10px 0 18px}
+
+/* Keep each thinking checkpoint in the same visual space as the paused lesson. */
+.cpp-stage{position:relative;isolation:isolate}
+.cpp-stage.thinking-active{min-height:min(560px,75vh);min-height:min(560px,75svh)}
+#cpp-thinking.cpp-thinking-overlay{position:absolute;inset:0;z-index:2;box-sizing:border-box;margin:0;padding:24px 28px;border:0;border-radius:inherit;background:#f8fbff;color:#21384d;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+#cpp-thinking:focus{outline:none}
+#cpp-thinking:focus-visible{box-shadow:inset 0 0 0 3px #68cffa}
+#cpp-thinking-title{margin:0;color:#2366ae}
+#cpp-thinking-status{margin:10px 0;color:#43627d}
+#cpp-thinking-status:empty{display:none}
+#cpp-thinking-options .option{background:#fff}
+#cpp-thinking-submit,#cpp-thinking-continue{min-height:44px}
+@media(max-width:600px){#cpp-thinking.cpp-thinking-overlay{padding:18px 16px}#cpp-thinking-question{margin:12px 0 16px}#cpp-thinking-options .option{padding:12px}.cpp-stage.thinking-active{min-height:min(520px,80vh);min-height:min(520px,80svh)}}

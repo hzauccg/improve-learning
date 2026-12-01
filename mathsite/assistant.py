@@ -112,7 +112,7 @@ def resolve_context(token):
             task=TASKS.get(desc.get('task_id',c['id']))
             if task is None or task.get('chapter',task['id'])!=c['id']:abort(404)
             context['question']=public_task(task)
-            return kind+':'+task['version']+':'+task['id'],context,['cpp:'+task.get('section',c['id'])],None,None,task['id']
+            return kind+':'+task['version']+':'+task['id'],context,task.get('knowledge_ids') or ['cpp:'+task.get('section',c['id'])],None,None,task['id']
         else:context['lesson']=c
         return kind+':'+VERSION+':'+c['id'],context,['cpp:'+c['id']],None,None,c['id'] if kind=='cpp_practice' else None
     if kind=='real':

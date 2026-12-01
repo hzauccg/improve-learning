@@ -140,7 +140,23 @@ def test_complete_published_course_and_chapter_links(app,monkeypatch):
                 s=course['sections'][id];clip=course['clips'][id]
                 validate(s)
                 assert len(s['beats'])==len(clip['timings']) and clip['duration']>clip['timings'][-1]['end']
-                assert len(s['checkpoints'])==2
+                assert 2<=len(s['checkpoints'])<=6 if s.get('textbook_book') else len(s['checkpoints'])==2
                 for q in s['checkpoints']:
                     assert clip['timings'][q['after']]['end']+.25<clip['timings'][q['after']+1]['start']
                 assert c.get('/cpp/lessons/'+id).status_code==200
+
+
+def test_more_than_two_predictions_must_all_be_acknowledged(app,course):
+    section,clip=course
+    section['checkpoints']=[dict(section['checkpoints'][0],after=i) for i in (0,2,4)]
+    c=app.test_client();register(c,'several_predictions')
+    for gate,unlocked in [(0,3),(1,5),(2,6)]:
+        r=answer(c,gate)
+        assert r.status_code==200
+        row=r.json['answers'][str(gate)]
+        progress=post(c,'/cpp/lessons/intro-01-s01/progress',dict(fingerprint='test-course-v1',position=60,complete=True))
+        assert not progress.json['complete']
+        result=post(c,'/cpp/lessons/intro-01-s01/continue',dict(fingerprint='test-course-v1',answer_id=row['id']))
+        assert result.json['unlocked']==unlocked
+    assert post(c,'/cpp/lessons/intro-01-s01/progress',dict(fingerprint='test-course-v1',position=60,complete=True)).json['complete']
+    assert len(c.get('/cpp/export').json['video']['answers'])==3

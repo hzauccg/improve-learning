@@ -14,13 +14,15 @@ from test_assistant import provider, config, send
 
 def test_complete_textbook_inventory_and_all_exercise_links(app):
     assert [e['id'] for e in TEXTBOOK['examples']]==['1.'+str(i) for i in range(1,9)]
-    assert sum(t['category']=='练习' for t in TEXTBOOK_TASKS.values())==8
-    assert sum(t['category']=='实验与思考' for t in TEXTBOOK_TASKS.values())==6
+    tasks={id:t for id,t in TEXTBOOK_TASKS.items() if t['chapter']=='intro-01'}
+    assert sum(t['category']=='练习' for t in tasks.values())==8
+    assert sum(t['category']=='实验与思考' for t in tasks.values())==6
     c=app.test_client();register(c)
     chapter=c.get('/cpp/learn/intro-01').text
-    for id,task in TEXTBOOK_TASKS.items():
+    for id,task in tasks.items():
         url='/cpp/practice/'+id
-        assert url in chapter
+        assert '/cpp/exercises/intro-01' in chapter
+        assert url in c.get('/cpp/exercises/intro-01').text
         assert url in c.get('/cpp/lessons/'+task['section']).text
         page=c.get(url);assert page.status_code==200
         assert task['prompt'] in html.unescape(page.text)
@@ -51,6 +53,28 @@ def test_textbook_drafts_and_jobs_are_per_question(app,monkeypatch):
     assert body['reflection'] in c.get('/cpp/report/download').text
     saved=c.get('/cpp/export').json['runs'][0]
     assert saved['snapshot']['section']=='intro-01-s02' and saved['snapshot']['category']=='练习'
+
+
+def test_chapter_exercise_entry_and_private_progress(app,monkeypatch):
+    app.config['CPP_SYNC']=True;c=app.test_client();register(c)
+    first='intro-01-s02-exercise-01';second='intro-01-s02-exercise-02'
+    assert c.get('/cpp/exercises/unknown').status_code==404
+    page=c.get('/cpp/exercises/intro-01').text
+    assert '实验与思考' in page and '/cpp/practice/'+first in page
+    assert '/cpp/exercises/intro-01' in c.get('/cpp/').text
+    monkeypatch.setattr(cpp_runner,'evaluate',lambda *args:dict(status='passed',passed=1,total=1,tests=[]))
+    body=dict(code='int main(){}',stdin='',action='run',help='independent',reflection='先计算每台效率。',token=secrets.token_hex(16))
+    post(c,'/cpp/practice/'+first+'/jobs',body)
+    assert '/cpp/practice/'+first in c.get('/cpp/exercises/intro-01?filter=unanswered').text
+    assert '/cpp/practice/'+first not in c.get('/cpp/exercises/intro-01?filter=submitted').text
+    post(c,'/cpp/practice/'+first+'/jobs',{**body,'action':'submit','token':secrets.token_hex(16)})
+    submitted=c.get('/cpp/exercises/intro-01?filter=submitted').text
+    assert '/cpp/practice/'+first in submitted and '/cpp/practice/'+second not in submitted
+    assert '输出已通过' in submitted
+    other=app.test_client();register(other,'other_exercise_progress')
+    assert '/cpp/practice/'+first not in other.get('/cpp/exercises/intro-01?filter=submitted').text
+    assert '/cpp/practice/basic-01' in c.get('/cpp/exercises/basic-01').text
+    assert app.test_client().get('/cpp/exercises/intro-01').status_code==302
 
 
 def test_expected_compile_failure_is_observation_not_wrong_answer(app,monkeypatch):

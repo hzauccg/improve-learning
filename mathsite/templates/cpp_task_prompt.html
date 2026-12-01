@@ -1,0 +1,3 @@
+{% for block in task.prompt.split('```') %}
+{% if loop.index0 % 2 %}<pre class="cpp-task-code">{{ block.lstrip().removeprefix('cpp\n').removeprefix('c++\n').removeprefix('text\n').strip() }}</pre>{% else %}<div class="cpp-task-prompt">{{ block.strip() }}</div>{% endif %}
+{% endfor %}

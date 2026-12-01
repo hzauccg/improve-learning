@@ -6,7 +6,7 @@
   {% set items=textbook_exercises|selectattr('category','equalto',category)|list %}
   {% if items %}<h3>{{ category }} · {{ items|length }} 项</h3>
   {% for task in items %}<article class="cpp-textbook-task" id="{{ task.id }}">
-    <p class="fine">{{ task.origin }}</p><h4>{{ task.title }}</h4><p>{{ task.prompt }}</p>
+    <p class="fine">{{ task.origin }}</p><h4>{{ task.title }}</h4>{% include 'cpp_task_prompt.html' %}
     <p class="fine">{{ '输出可自动核验，数学步骤仍需结合解释检查。' if task.assessment=='automatic' else '开放题 / 观察实验：保存代码、现象和解释，不以运行成功代替掌握判断。' }}</p>
     <a class="button secondary" href="{{ url_for('cpp.practice',id=task.id) }}">{{ '写代码并提交' if task.assessment=='automatic' else '开始实验并记录观察' }} →</a>
   </article>{% endfor %}{% endif %}{% endfor %}

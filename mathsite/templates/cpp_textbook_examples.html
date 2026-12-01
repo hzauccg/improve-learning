@@ -1,0 +1,22 @@
+<h3>教材例题完整代码与讲解核对</h3>
+{% for example in lesson.examples %}
+<details class="cpp-experiment"{% if loop.first %} open{% endif %}>
+  <summary>{{ example.label }} · {{ example.title }} · 第 {{ example.page }} 页</summary>
+  {% with task=example %}{% include 'cpp_task_prompt.html' %}{% endwith %}
+  {% if example.reasoning %}<p>{{ example.reasoning }}</p>{% endif %}
+  {% if example.variants %}
+  {% for variant in example.variants %}
+  <h4>{{ variant.name }}</h4><p class="fine">{{ variant.note }}</p>
+  <pre class="cpp-example-code"><code>{{ variant.code }}</code></pre>
+  <button type="button" class="button secondary" data-copy-code="{{ variant.code }}">复制这一份代码</button>
+  {% if variant.stdin %}<p>演示输入：</p><pre class="cpp-example-code">{{ variant.stdin }}</pre>{% endif %}
+  {% if variant.mode=='undefined_demo' %}<p class="notice">这份代码用于分析，未自动执行；具体限制见上方说明。{{ variant.expected_output }}</p>
+  {% elif variant.mode=='compile_error' %}<p class="notice">这是用于观察编译诊断的示例，实际编译未通过。请结合上面的说明定位原因。</p>
+  {% else %}<p>本站实际运行输出（平台相关或随机结果请结合上方说明）：</p><pre class="cpp-example-code">{{ variant.stdout }}</pre>{% endif %}
+  {% endfor %}
+  {% elif example.code %}
+  <pre class="cpp-example-code"><code>{{ example.code }}</code></pre><p>实际运行输出：</p><pre class="cpp-example-code">{{ example.stdout }}</pre><p class="fine">{{ example.note }}</p>
+  {% endif %}
+</details>
+{% endfor %}
+<details><summary>教材旧版表述的使用说明</summary><ul>{% for note in lesson.edition_notes %}<li>{{ note }}</li>{% endfor %}</ul></details>

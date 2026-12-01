@@ -1,5 +1,5 @@
 """Source-grounded original courses. Run only with explicit textbook-transfer approval."""
-import concurrent.futures,json,sys,time,urllib.request
+import concurrent.futures,json,os,sys,time,urllib.request,urllib.error,http.client
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(Path(__file__).parent))
 from mathsite.openai_client import api_key
@@ -13,6 +13,9 @@ EDGE=obj(dict(source=S,target=S,label=S,directed={'type':'boolean'}))
 FRAME=obj(dict(caption=S,nodes=arr(NODE),edges=arr(EDGE)))
 BEAT=obj(dict(title=S,narration=S,screen=S,frames=arr(FRAME)))
 GATE=obj(dict(after=I,question=S,options=arr(S),correct=I,feedback=arr(S)))
+GATE['properties']['options'].update(minItems=3,maxItems=3)
+GATE['properties']['feedback'].update(minItems=3,maxItems=3)
+GATE['properties']['correct']={'type':'integer','enum':[0,1,2]}
 SCHEMA=obj(dict(title=S,objectives=arr(S),prerequisite=S,hook=S,beats=arr(BEAT),checkpoints=arr(GATE),code=S,stdin=S,stdout=S,takeaway=S,pitfalls=arr(S)))
 INSTRUCTIONS='''你是严谨的C++信息学教材作者。根据提供的教材小节写原创中文站内互动视频课程，学生不需要翻书就能学懂本节全部知识点。遵循：真实问题→旧知→预测→可核验推导/逐步执行→结论条件→边界→可运行代码应用。不可只概述标题，不用“详见教材”。教材有多项规则/方法必须覆盖。勿复制长段原文，旧版写法按C++17解释，区分标准保证与未定义行为。
 给6至9个beats，每段narration约100至180中文字，逐步解释实际操作与理由，总计至少700字。自然普通话旁白，不朗读大段代码、不加Markdown。每段title不超过18字，screen为重点公式/状态/短代码，最多90字符。objectives列本节所有规则与重要子主题。
@@ -20,18 +23,40 @@ INSTRUCTIONS='''你是严谨的C++信息学教材作者。根据提供的教材�
 恰好2个checkpoints。after为0基beat索引，根据知识推导的自然转折选择两个不同且递增的after，必须在目标结论揭示之前，且在最后一段之前。每题3选项、correct为0基，feedback逐项解释依据/首个偏差。题目可根据前面信息推导，目标结论在提交后才揭示；不能先公布答案再让猜。分别检查推导和边界，不能都只问输出。
 code是自包含可编译C++17例子，最多60行，只用标准头文件，禁bits/stdc++.h、外部文件、网络、交互提示。stdin/stdout必须与此程序真实输出一致；小数据、运行小于1秒；浮点用fixed明确精度，避免地址值等平台相关输出。例子实际体现本节知识，不只是打印标题。指针、递归、容器例子必须安全。takeaway概括规则与条件；pitfalls给2至4条有理由的常见误区。'''
 def request(material,schema=SCHEMA,instructions=INSTRUCTIONS,reasoning_effort='low',max_output_tokens=13000,timeout=240):
-    payload=dict(model='gpt-5.4-mini',instructions=instructions,input=[{'role':'user','content':material}],store=False,max_output_tokens=max_output_tokens,reasoning={'effort':reasoning_effort},text={'format':{'type':'json_schema','name':'cpp_lesson','strict':True,'schema':schema}})
+    payload=dict(model=os.environ.get('CPP_COURSE_MODEL','gpt-5.4-mini'),instructions=instructions,input=[{'role':'user','content':material}],store=False,stream=True,max_output_tokens=max_output_tokens,reasoning={'effort':reasoning_effort},text={'format':{'type':'json_schema','name':'cpp_lesson','strict':True,'schema':schema}})
     req=urllib.request.Request('https://api.openai.com/v1/responses',data=json.dumps(payload,ensure_ascii=False).encode(),headers={'Authorization':'Bearer '+api_key(path='~/.bash_profile'),'Content-Type':'application/json'})
-    with urllib.request.urlopen(req,timeout=timeout) as r:data=json.load(r)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=timeout) as r:
+                if 'text/event-stream' not in r.headers.get('Content-Type',''):data=json.load(r)
+                else:
+                    # https://developers.openai.com/api/docs/guides/streaming-responses
+                    data=None
+                    for line in r:
+                        if not line.startswith(b'data:'):continue
+                        raw=line[5:].strip()
+                        if not raw or raw==b'[DONE]':continue
+                        event=json.loads(raw)
+                        if event.get('type') in ('response.completed','response.incomplete','response.failed'):data=event['response']
+                        elif event.get('type')=='error':raise RuntimeError('OpenAI stream: '+event.get('message','generation failed'))
+                    if data is None:raise http.client.RemoteDisconnected('Stream ended before response.completed')
+            break
+        except urllib.error.HTTPError as error:
+            try:detail=json.loads(error.read()).get('error',{}).get('message','')
+            except (ValueError,AttributeError):detail=''
+            raise RuntimeError(f'OpenAI HTTP {error.code}: {detail[:1800]}') from None
+        except (http.client.RemoteDisconnected,urllib.error.URLError,TimeoutError,ConnectionResetError):
+            if attempt==2:raise
+            time.sleep(2**attempt)
     if data.get('status')!='completed':raise ValueError('Incomplete generation')
     return json.loads(''.join(p.get('text','') for o in data['output'] if o['type']=='message' for p in o['content'] if p['type']=='output_text'))
 def validate(d):
     def require(ok,message):
         if not ok:raise ValueError(message)
-    require(5<=len(d['beats'])<=10,'需要5至10个完整讲解步骤')
+    require(5<=len(d['beats'])<=(80 if d.get('textbook_book') else 10),'讲解步骤数量超出课程范围')
     require(sum(len(b['narration']) for b in d['beats'])>=500,'旁白过短，需要补足具体推导与知识点')
     positions=[g['after'] for g in d['checkpoints']]
-    require(len(positions)==2 and positions==sorted(set(positions)) and all(0<=i<len(d['beats'])-1 for i in positions),'两题after必须递增、位于结论前且在最后一段之前')
+    require((2<=len(positions)<=6 if d.get('textbook_book') else len(positions)==2) and positions==sorted(set(positions)) and all(0<=i<len(d['beats'])-1 for i in positions),'思考题after必须递增、位于结论前且在最后一段之前')
     for g in d['checkpoints']:require(len(g['options'])==len(g['feedback'])==3 and 0<=g['correct']<3,'需要三个选项与逐项反馈')
     for b in d['beats']:
         if d.get('presentation')=='code-walkthrough-v1':

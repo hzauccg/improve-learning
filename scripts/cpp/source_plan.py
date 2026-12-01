@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from mathsite.cpp_content import BOOKS
 from page_map import printed_page
+from textbook_source import intro_sources
 
 def sources():
     for book in BOOKS:
@@ -16,8 +17,13 @@ def sources():
             if hashlib.sha256(source.read_bytes()).hexdigest()!=book['sha256']:raise ValueError('Textbook checksum mismatch')
             subprocess.run(['pdftotext','-layout',str(source),str(text_path)],check=True)
         pages=text_path.read_text().split('\f')
+        complete_intro={s['id']:s for s in intro_sources(book,pages)} if book['id']=='intro' else {}
         for ch in book['chapters']:
             for i,s in enumerate(ch['sections']):
+                section_id=ch['id']+'-s'+str(i+1).zfill(2)
+                if section_id in complete_intro:
+                    yield complete_intro[section_id]
+                    continue
                 end=max(s['page']+1,ch['sections'][i+1]['page'] if i+1<len(ch['sections']) else ch['end_page']+1)
                 selected=[(p,t) for p,t in enumerate(pages,1) if printed_page(book['id'],p) is not None and s['page']<=printed_page(book['id'],p)<end]
                 text='\n'.join(t for _,t in selected)[:28000]

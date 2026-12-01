@@ -66,14 +66,14 @@
           {
             "kind": "example",
             "label": "例 1.1",
-            "title": "用记事本编写一个程序，让计算机告诉大家我爱编程，即“I",
+            "title": "我爱编程",
             "page": 1,
             "pdf_page": 9
           },
           {
             "kind": "example",
             "label": "例 1.2",
-            "title": "把20张画平均分给7个同学，每人分得几张，还剩几张？",
+            "title": "20 张画分给 7 个同学",
             "page": 4,
             "pdf_page": 12
           },
@@ -87,28 +87,28 @@
           {
             "kind": "example",
             "label": "例 1.3",
-            "title": "阅读下列程序和运行结果，学习表达式的书写格式，了解程序",
+            "title": "表达式的运算顺序",
             "page": 6,
             "pdf_page": 14
           },
           {
             "kind": "example",
             "label": "例 1.4",
-            "title": "在例1.3中3个表达式的运行结果紧挨在一起，希望改变输出",
+            "title": "空格与表达式提示",
             "page": 6,
             "pdf_page": 14
           },
           {
             "kind": "example",
             "label": "例 1.5",
-            "title": "将8000秒表示成小时分钟秒的形式。",
+            "title": "8000 秒换算时分秒",
             "page": 7,
             "pdf_page": 15
           },
           {
             "kind": "example",
             "label": "例 1.6",
-            "title": "4个工人3天铺了90m²地板砖，照这样计算，5个工人6天能",
+            "title": "工人铺地板砖",
             "page": 8,
             "pdf_page": 16
           },
@@ -122,14 +122,14 @@
           {
             "kind": "example",
             "label": "例 1.7",
-            "title": "分析下面的程序运行结果。",
+            "title": "整数除法与实数除法",
             "page": 9,
             "pdf_page": 17
           },
           {
             "kind": "example",
             "label": "★ 例 1.8",
-            "title": "整数与实数运算、fixed 与 setprecision(8)",
+            "title": "带星号：输出小数位数",
             "page": 10,
             "pdf_page": 18
           },
@@ -221,50 +221,50 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 2.1",
-            "title": "将整数65存储到计算机内存中，并且输出。",
+            "label": "例2.1",
+            "title": "将整数 65 存储到计算机内存中，并且输出",
             "page": 17,
             "pdf_page": 25
           },
           {
             "kind": "example",
-            "label": "例 2.2",
-            "title": "阅读下列程序的运行结果，说一说变量a的作用。",
+            "label": "例2.2",
+            "title": "观察变量 a 的作用：重新赋值后值会改变",
             "page": 18,
             "pdf_page": 26
           },
           {
             "kind": "example",
-            "label": "例 2.3",
-            "title": "以下合法的变量名是：",
+            "label": "例2.3",
+            "title": "判断合法的变量名",
             "page": 19,
             "pdf_page": 27
           },
           {
             "kind": "example",
-            "label": "例 2.4",
-            "title": "将实数65.5存储到计算机内存变量a中，并且输出。",
-            "page": 19,
-            "pdf_page": 27
-          },
-          {
-            "kind": "example",
-            "label": "例 2.5",
-            "title": "将字符“A”存储到计算机内存变量a中，并且输出。",
+            "label": "例2.4",
+            "title": "将实数 65.5 存储到变量 a 中，并且输出",
             "page": 20,
             "pdf_page": 28
           },
           {
             "kind": "example",
-            "label": "例 2.6",
-            "title": "求长为7.5cm、宽为10.6cm的矩形面积，要求先将矩形长和宽",
+            "label": "例2.5",
+            "title": "将字符 A 存储到变量 a 中，并且输出",
             "page": 20,
             "pdf_page": 28
           },
           {
             "kind": "example",
-            "label": "例 2.7",
-            "title": "求半径为7cm的圆面积。",
+            "label": "例2.6",
+            "title": "求长为 7.5cm、宽为 10.6cm 的矩形面积",
+            "page": 21,
+            "pdf_page": 29
+          },
+          {
+            "kind": "example",
+            "label": "例2.7",
+            "title": "求半径为7cm的圆面积",
             "page": 21,
             "pdf_page": 29
           },
@@ -277,45 +277,52 @@
           },
           {
             "kind": "example",
-            "label": "例 2.8",
-            "title": "阅读下列程序，理解赋值语句。",
+            "label": "例2.8",
+            "title": "理解赋值语句中变量值的连续变化",
             "page": 22,
             "pdf_page": 30
           },
           {
             "kind": "example",
-            "label": "例 2.9",
-            "title": "阅读下列程序，说一说复合算术赋值的功能。",
+            "label": "例2.9",
+            "title": "复合算术赋值的功能",
             "page": 23,
             "pdf_page": 31
           },
           {
             "kind": "example",
-            "label": "例 2.10",
-            "title": "编程实现两个变量x、y之间值的交换。",
+            "label": "例2.10",
+            "title": "编程实现两个变量x、y之间值的交换",
             "page": 24,
             "pdf_page": 32
           },
           {
             "kind": "example",
-            "label": "例 2.11",
-            "title": "阅读程序和程序运行结果，说一说变量自增两种用法的共同",
+            "label": "例2.11",
+            "title": "变量自增两种用法的共同点和区别",
             "page": 25,
             "pdf_page": 33
           },
           {
             "kind": "example",
-            "label": "例 2.12",
-            "title": "已知a=5.5、b=6.7、c=9.3，编程求式子的值。",
+            "label": "例2.12",
+            "title": "按给定公式求值",
             "page": 26,
             "pdf_page": 34
           },
           {
             "kind": "example",
-            "label": "例 2.13",
-            "title": "为了激励员工稳定工作，小计所在的公司每年都在元月一次",
+            "label": "例2.13",
+            "title": "平均增长率与2015年月工资",
             "page": 27,
             "pdf_page": 35
+          },
+          {
+            "kind": "example",
+            "label": "例2.14",
+            "title": "火车匀加速运动求速度和路程",
+            "page": 28,
+            "pdf_page": 36
           },
           {
             "kind": "exercise",
@@ -326,29 +333,29 @@
           },
           {
             "kind": "example",
-            "label": "例 2.15",
-            "title": "已知三角形的底为23，高为51，求三角形的面积。",
+            "label": "例2.15",
+            "title": "三角形面积的类型转换",
             "page": 32,
             "pdf_page": 40
           },
           {
             "kind": "example",
-            "label": "例 2.16",
-            "title": "求三个整数的和。",
-            "page": 33,
-            "pdf_page": 41
+            "label": "例2.16",
+            "title": "三个整数求和中的溢出与类型转换",
+            "page": 34,
+            "pdf_page": 42
           },
           {
             "kind": "example",
-            "label": "例 2.17",
-            "title": "将字符赋给整型变量。",
+            "label": "例2.17",
+            "title": "将字符赋给整型变量",
             "page": 36,
             "pdf_page": 44
           },
           {
             "kind": "example",
-            "label": "例 2.18",
-            "title": "通过字符数据与整数进行算术运算将小写字母转换为大写",
+            "label": "例2.18",
+            "title": "通过字符与整数运算将小写字母转换为大写字母",
             "page": 36,
             "pdf_page": 44
           },
@@ -361,22 +368,22 @@
           },
           {
             "kind": "example",
-            "label": "例 2.19",
-            "title": "从键盘上输入一个三位数，然后将它反向输出。例如输入",
+            "label": "例2.19",
+            "title": "输入三位数并反向输出",
             "page": 38,
             "pdf_page": 46
           },
           {
             "kind": "example",
-            "label": "例 2.20",
-            "title": "依据五组输入数据和运行结果分析cin数据读入方式。",
+            "label": "例2.20",
+            "title": "依据五组输入分析 cin 读入方式",
             "page": 40,
             "pdf_page": 48
           },
           {
             "kind": "example",
-            "label": "例 2.21",
-            "title": "某两城市间公路用A~Z单字符来标识路段，输入某路段的路",
+            "label": "例2.21",
+            "title": "路段时间与费用计算",
             "page": 41,
             "pdf_page": 49
           },
@@ -389,43 +396,43 @@
           },
           {
             "kind": "example",
-            "label": "例 2.22",
-            "title": "阅读下列程序和程序运行结果，说一说“%d”格式控制字符",
+            "label": "example",
+            "title": "例 2.22",
             "page": 44,
             "pdf_page": 52
           },
           {
             "kind": "example",
-            "label": "例 2.23",
-            "title": "阅读下列程序和程序运行结果，说一说“%f”格式控制字符",
+            "label": "example",
+            "title": "例 2.23",
             "page": 45,
             "pdf_page": 53
           },
           {
             "kind": "example",
-            "label": "例 2.24",
-            "title": "阅读下列程序和程序运行结果，理解“%c”格式控制字符串",
-            "page": 45,
-            "pdf_page": 53
+            "label": "example",
+            "title": "例 2.24",
+            "page": 46,
+            "pdf_page": 54
           },
           {
             "kind": "example",
-            "label": "例 2.25",
-            "title": "阅读下列程序和程序运行结果，理解“%d”格式控制字符串",
+            "label": "example",
+            "title": "例 2.25",
             "page": 47,
             "pdf_page": 55
           },
           {
             "kind": "example",
-            "label": "例 2.26",
-            "title": "阅读下列程序和程序运行结果，理解不同“格式控制字符串”、",
+            "label": "example",
+            "title": "例 2.26",
             "page": 48,
             "pdf_page": 56
           },
           {
             "kind": "example",
-            "label": "例 2.27",
-            "title": "阅读下列程序和程序运行结果，分析“*”格式符的作用。",
+            "label": "example",
+            "title": "例 2.27",
             "page": 49,
             "pdf_page": 57
           },
@@ -439,23 +446,37 @@
           {
             "kind": "example",
             "label": "例 2.28",
-            "title": "鸡兔同笼，共有35个头，94条脚，求鸡和兔子各有多少只。",
+            "title": "鸡兔同笼",
             "page": 51,
             "pdf_page": 59
           },
           {
             "kind": "example",
             "label": "例 2.29",
-            "title": "公交车公司要统计公交车从始发站到末站所花费的时间。",
-            "page": 51,
-            "pdf_page": 59
+            "title": "公交车行驶时间统计",
+            "page": 52,
+            "pdf_page": 60
           },
           {
             "kind": "example",
             "label": "例 2.30",
-            "title": "计算机随机生成一道加减混合运算题，输出题目和运算结果。",
-            "page": 52,
-            "pdf_page": 60
+            "title": "随机生成加减混合运算题",
+            "page": 53,
+            "pdf_page": 61
+          },
+          {
+            "kind": "example",
+            "label": "* 例 2.31",
+            "title": "求 a^n+b^n+c^n",
+            "page": 54,
+            "pdf_page": 62
+          },
+          {
+            "kind": "example",
+            "label": "* 例 2.32",
+            "title": "等差数列求和",
+            "page": 55,
+            "pdf_page": 63
           },
           {
             "kind": "exercise",
@@ -544,49 +565,49 @@
           {
             "kind": "example",
             "label": "例 3.1",
-            "title": "星星公司致力于信件快递业务，收费标准为：500克以内6元，",
+            "title": "星星公司信件快递收费",
             "page": 59,
             "pdf_page": 67
           },
           {
             "kind": "example",
             "label": "例 3.2",
-            "title": "读入一个整数，输出该数，如果该数是负数，在输出该数前",
+            "title": "读入整数，负数先提示再输出",
             "page": 60,
             "pdf_page": 68
           },
           {
             "kind": "example",
             "label": "例 3.3",
-            "title": "读入一个整数，判定其是偶数还是奇数。",
+            "title": "判定奇数还是偶数",
             "page": 61,
             "pdf_page": 69
           },
           {
             "kind": "example",
             "label": "例 3.4",
-            "title": "星星音乐社团招收社员，依据音乐成绩发放不同的广告，音乐",
+            "title": "按音乐成绩发放不同广告词的两种写法",
             "page": 62,
             "pdf_page": 70
           },
           {
             "kind": "example",
             "label": "例 3.5",
-            "title": "设a=5,b=6,c=7。写出下面关系表达式的值。",
+            "title": "关系表达式求值",
             "page": 64,
             "pdf_page": 72
           },
           {
             "kind": "example",
             "label": "例 3.6",
-            "title": "为了学生的卫生安全，学校给每个住宿生配一个水杯，每只水",
+            "title": "比较两家商场买水杯哪家更合算",
             "page": 64,
             "pdf_page": 72
           },
           {
             "kind": "example",
             "label": "例 3.7",
-            "title": "学校开发了一片区域准备种果树，依据校友捐款选择树种，如",
+            "title": "按捐款金额选择树种并计算棵数",
             "page": 65,
             "pdf_page": 73
           },
@@ -599,45 +620,52 @@
           },
           {
             "kind": "example",
-            "label": "例 3.8",
-            "title": "班级评选先进个人，其中一个条件是语文成绩不低于75分",
+            "label": "例3.8",
+            "title": "班级评选先进个人的资格判断",
             "page": 68,
             "pdf_page": 76
           },
           {
             "kind": "example",
-            "label": "例 3.9",
-            "title": "根据问题写出条件表达式。",
+            "label": "例3.9",
+            "title": "根据问题写出条件表达式",
             "page": 70,
             "pdf_page": 78
           },
           {
             "kind": "example",
-            "label": "例 3.10",
-            "title": "输入年份year，输出该年是否为闰年。",
+            "label": "例3.10",
+            "title": "输入年份判断闰年",
             "page": 70,
             "pdf_page": 78
           },
           {
             "kind": "example",
-            "label": "例 3.12",
-            "title": "阅读下列程序和运行结果，说一说逻辑变量的特点。",
+            "label": "例3.11",
+            "title": "判断三角形并求面积",
+            "page": 71,
+            "pdf_page": 79
+          },
+          {
+            "kind": "example",
+            "label": "例3.12",
+            "title": "阅读程序理解逻辑变量特点",
             "page": 72,
             "pdf_page": 80
           },
           {
             "kind": "example",
-            "label": "例 3.13",
-            "title": "解释下列条件表达式的作用。",
+            "label": "例3.13",
+            "title": "解释条件表达式的作用",
             "page": 73,
             "pdf_page": 81
           },
           {
             "kind": "example",
-            "label": "例 3.14",
-            "title": "输入一个字符，判别它是否为大写字母，如果是，将它转换",
-            "page": 73,
-            "pdf_page": 81
+            "label": "例3.14",
+            "title": "输入字符，若为大写字母则转成小写",
+            "page": 74,
+            "pdf_page": 82
           },
           {
             "kind": "exercise",
@@ -648,36 +676,36 @@
           },
           {
             "kind": "example",
-            "label": "例 3.15",
-            "title": "输入年份year，输出该年是否为闰年。",
+            "label": "例3.15",
+            "title": "输入年份，判断是否为闰年",
             "page": 75,
             "pdf_page": 83
           },
           {
             "kind": "example",
-            "label": "例 3.16",
-            "title": "分析下面两个程序的区别？",
+            "label": "例3.16",
+            "title": "分析下面两个程序的区别",
             "page": 76,
             "pdf_page": 84
           },
           {
             "kind": "example",
-            "label": "例 3.17",
-            "title": "某商场优惠活动规定，某商品一次购买5件以上（包含5件）",
+            "label": "例3.17",
+            "title": "按购买数量计算折扣和总价",
             "page": 78,
             "pdf_page": 86
           },
           {
             "kind": "example",
-            "label": "例 3.18",
-            "title": "输入三个数，输出其中最大的数。",
+            "label": "例3.18",
+            "title": "输入三个数，输出其中最大的数",
             "page": 79,
             "pdf_page": 87
           },
           {
             "kind": "example",
-            "label": "例 3.19",
-            "title": "输入三个数，按从大到小的顺序输出。",
+            "label": "例3.19",
+            "title": "输入三个数，按从大到小顺序输出",
             "page": 80,
             "pdf_page": 88
           },
@@ -690,36 +718,43 @@
           },
           {
             "kind": "example",
-            "label": "例 3.20",
-            "title": "一个最简单的计算器支持+,-,*,/四种运算。输入只有一行：",
+            "label": "example",
+            "title": "最简单的计算器：用switch实现加减乘除",
             "page": 83,
             "pdf_page": 91
           },
           {
             "kind": "example",
-            "label": "例 3.21",
-            "title": "阅读下面两个程序和运行结果，说明两个程序的区别。",
+            "label": "example",
+            "title": "比较两个switch程序中有无break的区别",
             "page": 85,
             "pdf_page": 93
           },
           {
             "kind": "example",
-            "label": "例 3.22",
-            "title": "阅读下面程序和运行结果。",
+            "label": "example",
+            "title": "多个case共用同一语句组",
             "page": 87,
             "pdf_page": 95
           },
           {
             "kind": "example",
-            "label": "例 3.23",
-            "title": "恩格尔系数是德国统计学家恩格尔在19世纪提出的反映一个",
+            "label": "example",
+            "title": "恩格尔系数分类：if与switch两种方法",
             "page": 88,
             "pdf_page": 96
           },
           {
             "kind": "example",
-            "label": "例 3.25",
-            "title": "在劳动技术课上，老师拿来了不同长度铁丝，给每个同学发",
+            "label": "example",
+            "title": "用switch求余数组合买书数量",
+            "page": 90,
+            "pdf_page": 98
+          },
+          {
+            "kind": "example",
+            "label": "例3.25",
+            "title": "用固定长度铁丝制作固定面积矩形框",
             "page": 92,
             "pdf_page": 100
           },
@@ -732,29 +767,29 @@
           },
           {
             "kind": "example",
-            "label": "例 3.26",
-            "title": "小计买了一箱苹果共有n个，很不幸的是买完时箱子里混进",
+            "label": "例3.26",
+            "title": "虫子吃苹果后的剩余个数",
             "page": 94,
             "pdf_page": 102
           },
           {
             "kind": "example",
-            "label": "例 3.27",
-            "title": "在大学校园里，由于校区很大，没有自行车上课办事会很不",
+            "label": "例3.27",
+            "title": "骑车快还是走路快",
             "page": 95,
             "pdf_page": 103
           },
           {
             "kind": "example",
-            "label": "例 3.28",
-            "title": "运输公司对所运货物实行分段计费。对于重量为w的货物，",
+            "label": "例3.28",
+            "title": "运输公司分段计费",
             "page": 97,
             "pdf_page": 105
           },
           {
             "kind": "example",
-            "label": "例 3.29",
-            "title": "小计知道一个“先有鸡还是先有蛋的答案”，他和n个人说",
+            "label": "例3.29",
+            "title": "推测鸡还是蛋",
             "page": 100,
             "pdf_page": 108
           },
@@ -846,43 +881,57 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 4.1",
-            "title": "对于给定的任意正整数n，输出1~n的平方数。",
+            "label": "例4.1",
+            "title": "输出 1~n 的平方数",
             "page": 105,
             "pdf_page": 113
           },
           {
             "kind": "example",
-            "label": "例 4.2",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.2",
+            "title": "for 循环输出 1 到 5",
             "page": 107,
             "pdf_page": 115
           },
           {
             "kind": "example",
-            "label": "例 4.5",
-            "title": "输出100以内的所有偶数。",
+            "label": "例4.3",
+            "title": "双循环变量的 for",
+            "page": 108,
+            "pdf_page": 116
+          },
+          {
+            "kind": "example",
+            "label": "例4.4",
+            "title": "省略初始化与增量的 for",
             "page": 109,
             "pdf_page": 117
           },
           {
             "kind": "example",
-            "label": "例 4.6",
-            "title": "分别计算1~100中偶数和奇数之和。",
+            "label": "例4.5",
+            "title": "输出 100 以内的所有偶数",
+            "page": 110,
+            "pdf_page": 118
+          },
+          {
+            "kind": "example",
+            "label": "例4.6",
+            "title": "分别计算 1~100 中偶数和奇数之和",
             "page": 111,
             "pdf_page": 119
           },
           {
             "kind": "example",
-            "label": "例 4.7",
-            "title": "已知n个人的身高值，求出其中的最大值。",
+            "label": "例4.7",
+            "title": "求 n 个身高值中的最大值",
             "page": 113,
             "pdf_page": 121
           },
           {
             "kind": "example",
-            "label": "例 4.8",
-            "title": "Fibonacci数列是一个特殊的数列：数列的第一项和第二项分",
+            "label": "例4.8",
+            "title": "输出 Fibonacci 数列前 40 项",
             "page": 114,
             "pdf_page": 122
           },
@@ -895,52 +944,52 @@
           },
           {
             "kind": "example",
-            "label": "例 4.9",
-            "title": "考试结束后，老师想计算全体学生的平均分，你能帮助老师",
+            "label": "例4.9",
+            "title": "考试成绩平均分（以 0 为结束标志）",
             "page": 119,
             "pdf_page": 127
           },
           {
             "kind": "example",
-            "label": "例 4.10",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.10",
+            "title": "while 输出 1 到 5",
             "page": 121,
             "pdf_page": 129
           },
           {
             "kind": "example",
-            "label": "例 4.11",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.11",
+            "title": "while 的死循环示例",
             "page": 122,
             "pdf_page": 130
           },
           {
             "kind": "example",
-            "label": "例 4.12",
-            "title": "在银行取款时，我们需要输入密码（由六位数字组成）。",
+            "label": "例4.12",
+            "title": "密码输入三次控制",
             "page": 123,
             "pdf_page": 131
           },
           {
             "kind": "example",
-            "label": "例 4.13",
-            "title": "判断给定正整数n（保证在正整数范围内）是否为质数，是，",
+            "label": "例4.13",
+            "title": "判断给定正整数是否为质数",
             "page": 124,
             "pdf_page": 132
           },
           {
             "kind": "example",
-            "label": "例 4.14",
-            "title": "输入一个正整数，输出其位数。",
+            "label": "例4.14",
+            "title": "统计正整数位数",
             "page": 126,
             "pdf_page": 134
           },
           {
             "kind": "example",
-            "label": "例 4.15",
-            "title": "输入任意两个自然数，求它们的最大公约数。",
-            "page": 126,
-            "pdf_page": 134
+            "label": "例4.15",
+            "title": "求两个自然数的最大公约数",
+            "page": 127,
+            "pdf_page": 135
           },
           {
             "kind": "exercise",
@@ -951,50 +1000,50 @@
           },
           {
             "kind": "example",
-            "label": "例 4.16",
-            "title": "对于给定的自然数n，求使1+2+3+4+5+……+i≥n成立的最",
+            "label": "例4.16",
+            "title": "求使1+2+3+…+i≥n成立的最小i",
             "page": 131,
             "pdf_page": 139
           },
           {
             "kind": "example",
-            "label": "例 4.17",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.17",
+            "title": "do-while与while的运行结果对比",
             "page": 133,
             "pdf_page": 141
           },
           {
             "kind": "example",
-            "label": "例 4.18",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.18",
+            "title": "循环体中语句顺序对结果的影响",
             "page": 134,
             "pdf_page": 142
           },
           {
             "kind": "example",
-            "label": "例 4.19",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.19",
+            "title": "循环体未改变条件变量导致死循环",
             "page": 135,
             "pdf_page": 143
           },
           {
             "kind": "example",
-            "label": "例 4.20",
-            "title": "针对计算机随机产生的两个三位数字，用户计算并输入其和，",
+            "label": "例4.20",
+            "title": "随机生成两个三位数并反复答题直到正确",
             "page": 136,
             "pdf_page": 144
           },
           {
             "kind": "example",
-            "label": "例 4.21",
-            "title": "对于给定的任意正整数，将其各个数位上的数字分离出来，",
+            "label": "例4.21",
+            "title": "将正整数各数位逆序输出",
             "page": 137,
             "pdf_page": 145
           },
           {
             "kind": "example",
-            "label": "例 4.22",
-            "title": "计算与任意输入的十进制正整数等值的二进制数共有几位数字。",
+            "label": "例4.22",
+            "title": "统计十进制正整数对应二进制数的位数",
             "page": 138,
             "pdf_page": 146
           },
@@ -1007,50 +1056,50 @@
           },
           {
             "kind": "example",
-            "label": "例 4.23",
-            "title": "对于给定的自然数n，输出1~n之间的全部质数。",
+            "label": "例4.23",
+            "title": "输出1~n之间的全部质数",
             "page": 142,
             "pdf_page": 150
           },
           {
             "kind": "example",
-            "label": "例 4.24",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.24",
+            "title": "写出程序运行结果",
             "page": 144,
             "pdf_page": 152
           },
           {
             "kind": "example",
-            "label": "例 4.25",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.25",
+            "title": "写出程序运行结果，判断是否能运行",
             "page": 145,
             "pdf_page": 153
           },
           {
             "kind": "example",
-            "label": "例 4.26",
-            "title": "对于给定的自然数n（n<20），在屏幕上输出仅由“*”构成",
+            "label": "例4.26",
+            "title": "输出仅由“*”构成的 n 行直角三角形",
             "page": 146,
             "pdf_page": 154
           },
           {
             "kind": "example",
-            "label": "例 4.27",
-            "title": "百钱买百鸡问题。鸡翁一，值钱五，鸡母一，值钱三，鸡雏三，",
+            "label": "例4.27",
+            "title": "百钱买百鸡问题",
             "page": 147,
             "pdf_page": 155
           },
           {
             "kind": "example",
-            "label": "例 4.28",
-            "title": "编程求出所有的水仙花数。",
+            "label": "例4.28",
+            "title": "编程求出所有的水仙花数",
             "page": 149,
             "pdf_page": 157
           },
           {
             "kind": "example",
-            "label": "例 4.29",
-            "title": "把一个合数分解成若干个质因数乘积的形式（即求质因数的",
+            "label": "例4.29",
+            "title": "分解质因数",
             "page": 151,
             "pdf_page": 159
           },
@@ -1063,43 +1112,43 @@
           },
           {
             "kind": "example",
-            "label": "例 4.30",
-            "title": "还记得“宰相的麦子”吗？在8*8的棋盘里，第一个格子放",
+            "label": "例4.30",
+            "title": "判断一个整数是否是2的整数幂",
             "page": 156,
             "pdf_page": 164
           },
           {
             "kind": "example",
-            "label": "例 4.31",
-            "title": "对于n取得十进制1~10之间的每一个数，分别写出表达式",
+            "label": "例4.31",
+            "title": "写出n&(n-1)在1~10的取值",
             "page": 158,
             "pdf_page": 166
           },
           {
             "kind": "example",
-            "label": "例 4.32",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.32",
+            "title": "写出交换变量程序的运行结果",
             "page": 159,
             "pdf_page": 167
           },
           {
             "kind": "example",
-            "label": "例 4.33",
-            "title": "写出下面程序的运行结果。",
+            "label": "例4.33",
+            "title": "写出表达式(x&y)+((x^y)>>1)的运行结果",
             "page": 160,
             "pdf_page": 168
           },
           {
             "kind": "example",
-            "label": "例 4.34",
-            "title": "学习了一段C++程序设计后，老师组织了验收考核。考核分",
+            "label": "例4.34",
+            "title": "统计两项成绩中只有一个不及格的人数",
             "page": 161,
             "pdf_page": 169
           },
           {
             "kind": "example",
-            "label": "例 4.35",
-            "title": "在一条笔直的街道上，有无数的街灯，每盏街灯有自己的独",
+            "label": "例4.35",
+            "title": "求正整数的二进制位数",
             "page": 162,
             "pdf_page": 170
           },
@@ -1112,10 +1161,31 @@
           },
           {
             "kind": "example",
-            "label": "例 4.38",
-            "title": "一个寝室有两张上下铺的床位，第一张床上下铺分别编号为",
+            "label": "例4.36",
+            "title": "津津的不高兴日",
+            "page": 167,
+            "pdf_page": 175
+          },
+          {
+            "kind": "example",
+            "label": "例4.37",
+            "title": "统计1到n中数字x出现的次数",
+            "page": 168,
+            "pdf_page": 176
+          },
+          {
+            "kind": "example",
+            "label": "例4.38",
+            "title": "四个人的床位推理",
             "page": 170,
             "pdf_page": 178
+          },
+          {
+            "kind": "example",
+            "label": "例4.39",
+            "title": "积木大厦的最少操作次数",
+            "page": 171,
+            "pdf_page": 179
           },
           {
             "kind": "exercise",
@@ -1205,52 +1275,52 @@
         "sources": [
           {
             "kind": "example",
-            "label": "例 5.1",
-            "title": "读入n个整数将其反向输出（n≤10000）。",
+            "label": "例5.1",
+            "title": "读入n个整数将其反向输出",
             "page": 183,
             "pdf_page": 191
           },
           {
             "kind": "example",
-            "label": "例 5.2",
-            "title": "斐波那契数列指的是这样一个数列：0、1、1、2、3、5、8、",
+            "label": "例5.2",
+            "title": "斐波那契数列前20项按从大到小输出",
             "page": 185,
             "pdf_page": 193
           },
           {
             "kind": "example",
-            "label": "例 5.3",
-            "title": "陶陶家的院子里有一棵苹果树，每到秋天树上就会结出10个",
+            "label": "例5.3",
+            "title": "陶陶摘苹果",
             "page": 186,
             "pdf_page": 194
           },
           {
             "kind": "example",
-            "label": "例 5.4",
-            "title": "输入年、月、日，输出该天是这一年的第几天。",
+            "label": "例5.4",
+            "title": "输入年、月、日，输出该天是这一年的第几天",
             "page": 187,
             "pdf_page": 195
           },
           {
             "kind": "example",
-            "label": "例 5.5",
-            "title": "下面两程序没有初始化数组，观察程序默认的数组变量初值。",
+            "label": "例5.5",
+            "title": "观察未初始化数组的默认初值",
             "page": 188,
             "pdf_page": 196
           },
           {
             "kind": "example",
-            "label": "例 5.6",
-            "title": "写出下面程序的运行结果。",
+            "label": "例5.6",
+            "title": "部分初始化数组与memset清零",
             "page": 189,
             "pdf_page": 197
           },
           {
             "kind": "example",
-            "label": "例 5.7",
-            "title": "编译运行下面程序，说出下面程序的错误。",
-            "page": 191,
-            "pdf_page": 199
+            "label": "例5.7",
+            "title": "数组越界与无限循环输出",
+            "page": 190,
+            "pdf_page": 198
           },
           {
             "kind": "exercise",
@@ -1261,31 +1331,45 @@
           },
           {
             "kind": "example",
-            "label": "例 5.8",
-            "title": "输入n个整数，存放在数组a[1]至a[n]中，输出最大数所在位",
-            "page": 192,
-            "pdf_page": 200
+            "label": "例5.8",
+            "title": "输入 n 个整数，输出最大数所在的位置",
+            "page": 193,
+            "pdf_page": 201
           },
           {
             "kind": "example",
-            "label": "例 5.9",
-            "title": "有n个人，编号为1~n。开始时，所有人都站着，接着第2个",
+            "label": "例5.9",
+            "title": "模拟站/坐操作后输出仍站着的人",
             "page": 194,
             "pdf_page": 202
           },
           {
             "kind": "example",
-            "label": "例 5.10",
-            "title": "学校推出了10名歌手，校学生会想知道这10名歌手受欢迎",
+            "label": "例5.10",
+            "title": "统计10名歌手的得票数",
             "page": 195,
             "pdf_page": 203
           },
           {
             "kind": "example",
-            "label": "例 5.11",
-            "title": "输入n个数，存入数组a中，每一个数都是介于0到k之间的",
+            "label": "例5.11",
+            "title": "按从小到大输出 0~k 之间的数据",
             "page": 196,
             "pdf_page": 204
+          },
+          {
+            "kind": "example",
+            "label": "例5.12",
+            "title": "火柴棍拼 A+B=C 的等式数目",
+            "page": 197,
+            "pdf_page": 205
+          },
+          {
+            "kind": "example",
+            "label": "例5.13",
+            "title": "最大连续段和",
+            "page": 200,
+            "pdf_page": 208
           },
           {
             "kind": "exercise",
@@ -1297,28 +1381,28 @@
           {
             "kind": "example",
             "label": "例 5.14",
-            "title": "输入n个数，将n个数按从小到大的顺序输出（n<=100000）。",
+            "title": "输入 n 个数，将 n 个数按从小到大的顺序输出（n<=100000）",
             "page": 205,
             "pdf_page": 213
           },
           {
             "kind": "example",
             "label": "例 5.15",
-            "title": "在输入的n个数中，查找输入的数，输出数据存放在数组中",
+            "title": "在输入的 n 个数中查找输入的数，输出位置，找不到则输出 fail!",
             "page": 209,
             "pdf_page": 217
           },
           {
             "kind": "example",
             "label": "例 5.16",
-            "title": "这是一个猜数游戏，已知一个8000以内的正整数，让你去猜",
+            "title": "8000 以内猜数游戏，尽量少次猜中",
             "page": 210,
             "pdf_page": 218
           },
           {
             "kind": "example",
             "label": "例 5.17",
-            "title": "中考成绩出来了，许多考生想知道自己成绩排名情况，于是",
+            "title": "在有序成绩表中查找成绩，并输出名次、同分人数、高分人数",
             "page": 212,
             "pdf_page": 220
           },
@@ -1331,45 +1415,45 @@
           },
           {
             "kind": "example",
-            "label": "例 5.18",
-            "title": "一串字符如果从左读和从右读完全相同，我们称之为回文。",
+            "label": "例5.18",
+            "title": "判断输入的一串字符是否为回文",
             "page": 220,
             "pdf_page": 228
           },
           {
             "kind": "example",
-            "label": "例 5.19",
-            "title": "写出下面程序的运行结果。",
-            "page": 221,
-            "pdf_page": 229
+            "label": "例5.19",
+            "title": "字符数组逐元素赋值与输出",
+            "page": 222,
+            "pdf_page": 230
           },
           {
             "kind": "example",
-            "label": "例 5.20",
-            "title": "写出下面程序的运行结果。",
+            "label": "例5.20",
+            "title": "字符串初始化与字符数组结束标志",
             "page": 223,
             "pdf_page": 231
           },
           {
             "kind": "example",
-            "label": "例 5.21",
-            "title": "在应用计算机编辑文档的时候，我们经常遇到替换任务。例",
-            "page": 223,
-            "pdf_page": 231
+            "label": "例5.21",
+            "title": "把原文中所有字符A替换成字符B",
+            "page": 224,
+            "pdf_page": 232
           },
           {
             "kind": "example",
-            "label": "例 5.22",
-            "title": "对于输入的一个英文语句（单词以空格分隔），输出其中最",
+            "label": "例5.22",
+            "title": "输出英文语句中最长的单词及其长度",
             "page": 225,
             "pdf_page": 233
           },
           {
             "kind": "example",
-            "label": "例 5.23",
-            "title": "从键盘输入任意两个整数的加法表达式（表达式长度不超过",
-            "page": 226,
-            "pdf_page": 234
+            "label": "例5.23",
+            "title": "计算两个整数加法表达式的值",
+            "page": 227,
+            "pdf_page": 235
           },
           {
             "kind": "exercise",
@@ -1381,28 +1465,28 @@
           {
             "kind": "example",
             "label": "例 5.24",
-            "title": "某班级有n人（n<80），期末考试的六门学科分别是语文、",
+            "title": "班级成绩统计：每人总分与各科平均分",
             "page": 233,
             "pdf_page": 241
           },
           {
             "kind": "example",
             "label": "例 5.25",
-            "title": "杨辉三角是一个由数字排列成的三角形数表，一般形式如下：",
-            "page": 236,
-            "pdf_page": 244
+            "title": "输出 n 行杨辉三角",
+            "page": 237,
+            "pdf_page": 245
           },
           {
             "kind": "example",
             "label": "例 5.26",
-            "title": "在n*n的方阵中填入1,2,3,……,n*n（n<25），要求填成如下",
+            "title": "蛇形方阵",
             "page": 238,
             "pdf_page": 246
           },
           {
             "kind": "example",
             "label": "例 5.27",
-            "title": "给定一个具有N层的数字三角形如图5.2所示，从顶至底有多",
+            "title": "数字三角形最小路径得分",
             "page": 239,
             "pdf_page": 247
           },
@@ -1415,29 +1499,36 @@
           },
           {
             "kind": "example",
-            "label": "例 5.28",
-            "title": "约瑟夫问题：有n只猴子，按顺序时针方向围成一圈选大王（编",
+            "label": "【例5.28】",
+            "title": "约瑟夫问题：猴王编号",
             "page": 245,
             "pdf_page": 253
           },
           {
             "kind": "example",
-            "label": "例 5.29",
-            "title": "求1到N间的素数。",
+            "label": "【例5.29】",
+            "title": "求1到N间的素数：筛法与线性筛法",
             "page": 246,
             "pdf_page": 254
           },
           {
             "kind": "example",
-            "label": "例 5.30",
-            "title": "给出一个正整数a，求出a(1<=a<=10^12)的因子中最大的",
+            "label": "【例5.30】",
+            "title": "因子中最大的无平方因子数",
             "page": 249,
             "pdf_page": 257
           },
           {
             "kind": "example",
-            "label": "例 5.32",
-            "title": "恶魔猎手尤迪安野心勃勃，他背叛了暗夜精灵，率深藏在海",
+            "label": "【例5.31】",
+            "title": "过河卒路径条数",
+            "page": 251,
+            "pdf_page": 259
+          },
+          {
+            "kind": "example",
+            "label": "【例5.32】",
+            "title": "守望者逃离荒岛",
             "page": 253,
             "pdf_page": 261
           },

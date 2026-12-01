@@ -34,15 +34,19 @@ SPECS=[
 ]
 TASKS={row[0]:dict(id=row[0],version=VERSION,title=row[1],prompt=row[2],input=row[3],output=row[4],starter=STARTER,origin='本站原创配套题 · 对标本章核心概念',cases=[dict(input=i,output=o,label=l) for i,o,l in row[5]]) for row in SPECS}
 TEXTBOOK=json.loads((Path(__file__).parent/'data/cpp-textbook-intro01.json').read_text())
-TEXTBOOK_TASKS={t['id']:t for t in TEXTBOOK['exercises']}
+_intro_path=Path(__file__).parent/'data/cpp-textbook-intro.json'
+TEXTBOOK_CHAPTERS=json.loads(_intro_path.read_text())['chapters'] if _intro_path.exists() else [TEXTBOOK]
+TEXTBOOKS={chapter['chapter']:chapter for chapter in TEXTBOOK_CHAPTERS}
+TEXTBOOK_TASKS={t['id']:t for chapter in TEXTBOOK_CHAPTERS for t in chapter['exercises']}
 ALL_TASKS={**TASKS,**TEXTBOOK_TASKS}
 
 def textbook_tasks(chapter=None,section=None):
     return [public_task(t) for t in TEXTBOOK_TASKS.values() if (chapter is None or t['chapter']==chapter) and (section is None or t['section']==section)]
 
 def public_task(task):
-    return {**{k:v for k,v in task.items() if k!='cases'},'sample':None if task.get('hide_sample') else task['cases'][0]}
+    return {**{k:v for k,v in task.items() if k not in ('cases','reference_code')},'numeric':any(c.get('numeric') for c in task['cases']),'sample':None if task.get('hide_sample') or not task['cases'] else task['cases'][0]}
 
 def skill_catalog():
     from .cpp_lessons import COURSE
-    return {**{'cpp:'+c['id']:(c['title'],c['id'],c['advice']) for c in CHAPTERS.values()},**{'cpp:'+s['id']:(s['title'],s['id'],s['takeaway']) for s in COURSE['sections'].values()}}
+    rules={k['id']:(k['title'],c['chapter'],k['explanation']) for c in TEXTBOOK_CHAPTERS for k in c.get('knowledge',[])}
+    return {**{'cpp:'+c['id']:(c['title'],c['id'],c['advice']) for c in CHAPTERS.values()},**{'cpp:'+s['id']:(s['title'],s['id'],s['takeaway']) for s in COURSE['sections'].values()},**rules}

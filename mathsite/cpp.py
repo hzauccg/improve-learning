@@ -9,7 +9,7 @@ import secrets
 import time
 from flask import Blueprint,abort,current_app,g,jsonify,redirect,render_template,request,send_file,session,url_for
 from .db import get_db
-from .cpp_content import BOOKS,CHAPTERS,ALL_TASKS as TASKS,TEXTBOOK,VERSION,public_task,textbook_tasks
+from .cpp_content import BOOKS,CHAPTERS,ALL_TASKS as TASKS,TEXTBOOKS,VERSION,public_task,textbook_tasks
 from . import assistant,cpp_runner,cpp_lessons
 bp=Blueprint('cpp',__name__,url_prefix='/cpp')
 SCHEMA='''
@@ -68,13 +68,41 @@ def catalog():
     states={r['chapter_id']:r['n'] for r in get_db().execute('SELECT chapter_id,COUNT(DISTINCT step) n FROM cpp_checkpoints WHERE user_id=? AND version=? GROUP BY chapter_id',(g.user['id'],VERSION))}
     progress=cpp_lessons.coverage(g.user['id'])
     video_states={id:sum(bool(progress.get(s['id'])) for s in cpp_lessons.chapter_sections(id)) for id in CHAPTERS}
-    return render_template('cpp_catalog.html',books=BOOKS,states=states,available={b['id']:book_available(b['id']) for b in BOOKS},video_sections=cpp_lessons.COURSE['sections'],video_states=video_states)
+    return render_template('cpp_catalog.html',books=BOOKS,states=states,available={b['id']:book_available(b['id']) for b in BOOKS},video_sections=cpp_lessons.COURSE['sections'],video_states=video_states,
+        prediction_count=sum(len(s['checkpoints']) for s in cpp_lessons.COURSE['sections'].values()),task_count=len(TASKS))
 
 @bp.get('/books/<id>')
 def book(id):
     if id not in {b['id'] for b in BOOKS}:abort(404)
     if not book_available(id):abort(503,description='教材文件尚未安装，请联系管理员。')
     return send_file(Path(current_app.config['CPP_BOOK_DIR'])/(id+'.pdf'),mimetype='application/pdf',conditional=True)
+
+@bp.get('/exercises/<id>')
+def exercises(id):
+    chapter=chapter_or_404(id);tasks=textbook_tasks(chapter=id);db=get_db();expire(db)
+    # Show the latest submission for the current task edition; a custom run is
+    # not evidence that the exercise has been completed.
+    rows=db.execute("SELECT task_id,version,status,action FROM cpp_runs WHERE user_id=? ORDER BY started_at,id",(g.user['id'],)).fetchall()
+    states={};valid={t['id']:t['version'] for t in tasks}
+    for row in rows:
+        tid=row['task_id']
+        if valid.get(tid)!=row['version']:continue
+        if row['action']=='run':
+            states.setdefault(tid,'已有试运行');continue
+        if row['status'] in ('unavailable','interrupted','compile_failure','running'):continue
+        states[tid]=('输出已通过' if row['status']=='passed' else '观察记录待核对' if row['status']=='recorded' else '需要复习')
+    selected=request.args.get('filter','all')
+    if selected not in ('all','unanswered','review','submitted'):selected='all'
+    def visible(task):
+        state=states.get(task['id'],'尚未作答')
+        if selected=='unanswered':return state in ('尚未作答','已有试运行')
+        if selected=='review':return state in ('需要复习','观察记录待核对')
+        if selected=='submitted':return state not in ('尚未作答','已有试运行')
+        return True
+    groups=[dict(section=s,tasks=[t for t in tasks if t['section']==s['id'] and visible(t)]) for s in cpp_lessons.chapter_sections(id)]
+    return render_template('cpp_exercises.html',chapter=chapter,groups=groups,states=states,selected=selected,
+        total=len(tasks),submitted=sum(v not in ('尚未作答','已有试运行') for v in states.values()),
+        passed=sum(v=='输出已通过' for v in states.values()),supplement=public_task(TASKS[id]))
 
 @bp.route('/learn/<id>',methods=['GET','POST'])
 def learn(id):
@@ -97,7 +125,7 @@ def learn(id):
         shown.append(dict(index=i,question=q['question'],options=q['options'],answer=row,explanation=q['explanation'] if row else None,derive=q['derive'] if row else None))
         if feedback==i:break
     return render_template('cpp_learn.html',chapter=c,steps=shown,done=done,feedback=feedback,available=book_available(c['book']),chapters=CHAPTERS,
-        textbook=TEXTBOOK if id==TEXTBOOK['chapter'] else None, textbook_exercises=textbook_tasks(chapter=id),
+        textbook=TEXTBOOKS.get(id), textbook_exercises=textbook_tasks(chapter=id),
         video_sections=cpp_lessons.chapter_sections(id),video_progress=cpp_lessons.coverage(g.user['id']),assistant_config=assistant.widget({'kind':'cpp_lesson','chapter_id':id},c['title']+' · C++ 讲解'))
 
 @bp.get('/practice/<id>')
@@ -222,7 +250,7 @@ def report_data():
             elif last['status']=='compile_error':label='语法待核对';advice='从第一条编译诊断开始检查。'+advice
             else:label='计算或表达步骤待核对'
         elif attempts:label='已有试运行，尚未提交'
-        textbook.append(dict(task=task,attempts=len(attempts),last=last,status=label,advice=advice))
+        textbook.append(dict(task=task,chapter=CHAPTERS[task['chapter']],attempts=len(attempts),last=last,status=label,advice=advice))
     tested={r['chapter']['id'] for r in result if r['last']}
     tested.update(t['task']['chapter'] for t in textbook if t['last'])
     return dict(video=cpp_lessons.report(g.user['id']),chapters=result,textbook=textbook,total_runs=len(rows),tested=len(tested),

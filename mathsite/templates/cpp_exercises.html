@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ chapter.title }} · 课后练习{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static',filename='cpp-video.css') }}">
+<p class="eyebrow"><a href="{{ url_for('cpp.catalog') }}">C++ 编程</a> / {{ chapter.book_name }}篇 · 第 {{ chapter.number }} 章</p>
+<div class="page-heading"><div><h1>{{ chapter.title }} · 课后练习</h1><p class="muted">先独立尝试，再运行核对；把思路和卡点一起保存。</p></div><a class="button secondary" href="{{ url_for('cpp.learn',id=chapter.id) }}">本章视频讲解 →</a></div>
+{% if total %}
+<div class="stats"><article><span class="stat-label">教材练习与实验</span><strong>{{ total }}</strong></article><article><span class="stat-label">已提交</span><strong>{{ submitted }}</strong></article><article><span class="stat-label">输出已通过</span><strong>{{ passed }}</strong></article></div>
+<p class="fine">输出通过只表示本题测试通过；实验观察与解题过程还需要核对。<a href="{{ url_for('cpp.report') }}">查看编程报告 →</a></p>
+<nav class="cpp-exercise-filters" aria-label="按练习进度筛选">
+{% for key,label in [('all','全部'),('unanswered','尚未提交'),('review','需要复习 / 核对'),('submitted','已提交')] %}<a class="button {{ 'secondary' if selected!=key else '' }}" {% if selected==key %}aria-current="page"{% endif %} href="{{ url_for('cpp.exercises',id=chapter.id,filter=key) }}">{{ label }}</a>{% endfor %}
+</nav>
+{% set count=namespace(visible=0) %}
+{% for group in groups %}{% if group.tasks %}{% set count.visible=count.visible+group.tasks|length %}
+<section class="card cpp-exercise-group" id="{{ group.section.id }}">
+<div class="section-heading"><h2>{{ group.section.number }} {{ group.section.title }}</h2><a href="{{ url_for('cpp_lessons.lesson',id=group.section.id) }}">复习本节讲解 →</a></div>
+{% for category in ['练习','实验与思考'] %}{% set items=group.tasks|selectattr('category','equalto',category)|list %}
+{% if items %}<h3>{{ category }} · {{ items|length }} 项</h3>
+{% for task in items %}<article class="cpp-textbook-task" id="{{ task.id }}"><p class="fine">{{ task.origin }} · <strong>{{ states.get(task.id,'尚未作答') }}</strong></p><h4>{{ task.title }}</h4><details><summary>展开题目</summary>{% include 'cpp_task_prompt.html' %}</details><p><a class="button secondary" href="{{ url_for('cpp.practice',id=task.id) }}">{{ '继续作答' if task.id in states else '开始练习' }} →</a></p></article>{% endfor %}
+{% endif %}{% endfor %}</section>
+{% endif %}{% endfor %}
+{% if not count.visible %}<p class="notice">当前筛选下没有题目。可以切换到“全部”选择新的练习。</p>{% endif %}
+{% endif %}
+<section class="card cpp-exercise-group"><p class="eyebrow">拓展 · 本站配套题</p><h2>{{ supplement.title }}</h2><p>{{ supplement.prompt }}</p><a class="button secondary" href="{{ url_for('cpp.practice',id=chapter.id) }}">开始拓展练习 →</a></section>
+{% endblock %}

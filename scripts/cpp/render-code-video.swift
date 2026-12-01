@@ -21,6 +21,17 @@ func mono(_ s:String,_ x:Double,_ y:Double,_ w:Double,_ h:Double,_ size:Double,_
  let p=NSMutableParagraphStyle();p.lineBreakMode = .byWordWrapping;p.lineSpacing=4
  (s as NSString).draw(in:NSRect(x:x,y:y,width:w,height:h),withAttributes:[.font:NSFont.monospacedSystemFont(ofSize:size,weight:.medium),.foregroundColor:col,.paragraphStyle:p])
 }
+func fitted(_ s:String,_ x:Double,_ y:Double,_ w:Double,_ h:Double,_ initial:Double,_ col:NSColor=white,_ monospaced:Bool=false){
+ let p=NSMutableParagraphStyle();p.lineBreakMode = .byWordWrapping;p.lineSpacing=3
+ var size=initial
+ while size>12 {
+  let font=monospaced ? NSFont.monospacedSystemFont(ofSize:size,weight:.medium):NSFont.systemFont(ofSize:size,weight:.medium)
+  let rect=(s as NSString).boundingRect(with:NSSize(width:w,height:10000),options:[.usesLineFragmentOrigin,.usesFontLeading],attributes:[.font:font,.paragraphStyle:p])
+  if rect.height<=h {break};size-=1
+ }
+ let font=monospaced ? NSFont.monospacedSystemFont(ofSize:size,weight:.medium):NSFont.systemFont(ofSize:size,weight:.medium)
+ (s as NSString).draw(in:NSRect(x:x,y:y,width:w,height:h),withAttributes:[.font:font,.foregroundColor:col,.paragraphStyle:p])
+}
 func panel(_ c:CGContext,_ x:Double,_ y:Double,_ w:Double,_ h:Double){
  c.setFillColor(NSColor(calibratedRed:0.055,green:0.105,blue:0.17,alpha:1).cgColor)
  c.addPath(CGPath(roundedRect:CGRect(x:x,y:y,width:w,height:h),cornerWidth:12,cornerHeight:12,transform:nil));c.fillPath()
@@ -36,13 +47,15 @@ func draw(_ c:CGContext,_ job:Job,_ index:Int,_ amount:Double){
   let y=212+Double(i)*34,active=frame.active.contains(i+1)
   if active {c.setFillColor(NSColor(calibratedRed:0.25,green:0.23,blue:0.13,alpha:1).cgColor);c.fill(CGRect(x:48,y:y-2,width:774,height:33))}
   mono(String(i+1),55,y,35,33,21,active ? gold:gray)
-  mono(code,100,y,720,34,23,active ? gold:white)
+  let measured=(code as NSString).size(withAttributes:[.font:NSFont.monospacedSystemFont(ofSize:23,weight:.medium)]).width
+  let codeSize=max(16,min(23,23*720/max(1,measured)))
+  mono(code,100,y,720,34,codeSize,active ? gold:white)
  }
  text("执行状态",870,158,355,35,21,blue)
  panel(c,855,198,385,170)
- for (i,value) in frame.values.enumerated(){text(value,874,211+Double(i)*37,350,38,21,i==0 ? gold:white)}
+ for (i,value) in frame.values.enumerated(){fitted(value,874,211+Double(i)*37,350,36,21,i==0 ? gold:white)}
  text("输出 / 构建反馈",870,386,355,35,21,blue)
- panel(c,855,426,385,142);mono(frame.console,874,442,350,116,22,white)
+ panel(c,855,426,385,142);fitted(frame.console,874,442,350,116,22,white,true)
  text(frame.caption,42,580,1190,44,23,gold)
  // Use the active frame's speech, not equally divided paragraphs.
  let parts=beat.frames.count

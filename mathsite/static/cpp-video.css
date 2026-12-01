@@ -12,3 +12,13 @@
 .cpp-exercise-filters a[aria-current="page"]{color:#fff}
 
 .cpp-example-overview{white-space:pre-wrap;line-height:1.8;max-height:250px;overflow:auto}.cpp-opening-code{min-width:0}.cpp-opening-code summary{cursor:pointer;font-weight:600;padding:12px 0}.cpp-opening-code pre{max-height:360px;overflow:auto}
+
+/* Preserve code structure in THINK questions, options and feedback. */
+.cpp-question-content{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:16px;font-weight:400}
+#cpp-thinking-question{margin:14px 0 22px;font-size:18px}
+.cpp-question-inline{font:0.94em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#edf3f8;color:#174d72;border-radius:4px;padding:2px 5px;white-space:pre-wrap}
+.cpp-question-code{box-sizing:border-box;max-width:100%;margin:14px 0;padding:16px 18px;border:1px solid #26435e;border-radius:10px;background:#102033;color:#e5f1ff;white-space:pre;overflow:auto;overflow-wrap:normal;tab-size:4;font:15px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-align:left}
+.cpp-question-code code{font:inherit;color:inherit;white-space:inherit}.cpp-question-code:focus-visible{outline:3px solid #68cffa;outline-offset:2px}
+#cpp-thinking-options .option>.cpp-question-content{flex:1;min-width:0}#cpp-thinking-options .cpp-question-code{margin:4px 0}
+@media(max-width:600px){#cpp-thinking-question{font-size:17px}.cpp-question-code{font-size:14px;padding:12px}}
+#cpp-thinking-verdict{margin:10px 0;font-weight:600}#cpp-thinking-explanation{margin:10px 0 18px}

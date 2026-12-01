@@ -1,4 +1,10 @@
-(()=>{'use strict';
+(async()=>{'use strict';
+// Existing server-rendered pages can outlive a static-asset deployment.
+if(!window.CppQuestion)await import(new URL('cpp-question.js',document.currentScript.src).href);
+for(const id of ['cpp-thinking-question','cpp-thinking-verdict','cpp-thinking-explanation']){
+ const previous=document.getElementById(id);
+ if(previous.tagName!=='DIV'){const block=document.createElement('div');for(const attr of previous.attributes)block.setAttribute(attr.name,attr.value);block.replaceChildren(...previous.childNodes);previous.replaceWith(block);}
+}
 const cfg=JSON.parse(document.getElementById('cpp-video-config').textContent),el=id=>document.getElementById(id),video=el('cpp-video'),status=el('cpp-player-status');
 let state=cfg.state,beat=0,frame=0,textMode=false,working=false,lastSave=0,pending=null,finished=false,restored=false,lastGate=null;
 const storageKey='cpp-video-pending:'+cfg.user+':'+cfg.id+':'+cfg.fingerprint,ns='http://www.w3.org/2000/svg';

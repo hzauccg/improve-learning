@@ -112,6 +112,21 @@ def filters_from(values):
     if result['type'] not in ('','选择题','填空题','解答题'):abort(400)
     return result
 
+def catalog_page(values):
+    try:return max(1,int(values.get('page',1)))
+    except (TypeError,ValueError):abort(400)
+
+
+def catalog_return_url(row):
+    saved=json.loads(row['filters'])
+    # Build a local URL from this round's snapshot, never a shared last-visited
+    # URL: separate tabs and older rounds must keep their own selection.
+    values={key:saved[key] for key in filters_from({}) if saved.get(key)}
+    page=catalog_page(saved)
+    if page>1:values['page']=page
+    return url_for('real.catalog',**values)
+
+
 def candidates(filters):
     where=['q.missing=0'];args=[]
     for key,column in (('chapter','chapter_id'),('paper','paper_id'),('type','type')):
@@ -152,8 +167,7 @@ def auth():
 @bp.get('/')
 def catalog():
     filters=filters_from(request.args);rows=candidates(filters);db=get_db()
-    try:page=max(1,int(request.args.get('page',1)))
-    except ValueError:abort(400)
+    page=catalog_page(request.args)
     page=min(page,max(1,(len(rows)+19)//20))
     attempts={r['question_id']:r['n'] for r in db.execute('SELECT question_id,count(*) n FROM exam_attempts WHERE user_id=? GROUP BY question_id',(g.user['id'],))}
     chapters=db.execute("SELECT * FROM exam_knowledge WHERE scope='chapter' AND chapter>0 ORDER BY sort_order").fetchall()
@@ -171,6 +185,7 @@ def start():
     if not rows:abort(400,description='当前筛选没有可练习的完整题目。')
     counts={r['question_id']:r['n'] for r in get_db().execute('SELECT question_id,count(*) n FROM exam_attempts WHERE user_id=? GROUP BY question_id',(g.user['id'],))}
     rows=sorted(rows,key=lambda r:(counts.get(r['id'],0),{'选择题':0,'填空题':1,'解答题':2}[r['type']],r['paper_id'],r['number']))[:6]
+    filters['page']=catalog_page(request.form)
     sid=secrets.token_urlsafe(16)
     with get_db() as db:db.execute('INSERT INTO exam_sessions(id,user_id,plan,filters) VALUES(?,?,?,?)',(sid,g.user['id'],dump([question(r) for r in rows]),dump(filters)))
     return redirect(url_for('real.solve',sid=sid))
@@ -204,11 +219,11 @@ def solve(sid):
                     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',(sid,g.user['id'],q['id'],dump(q),response,reasoning,confidence,help_,int(hint),'graded' if correct is not None else 'pending',correct,q['score']*correct if correct is not None and q['score'] is not None else None,q['score'],iid))
                 if len(answers)+1==len(plan):db.execute('UPDATE exam_sessions SET completed_at=CURRENT_TIMESTAMP WHERE id=?',(sid,))
         return redirect(url_for('real.feedback',sid=sid,qid=q['id']))
-    return render_template('real_question.html',q=public_question(q),links=associations(q),choice=bool(q['correct']),stem=rendered(q['stemHtml']),sid=sid,index=len(answers),count=len(plan),ink_config=ink_config(ws),assistant_config=ai_config(sid,q))
+    return render_template('real_question.html',q=public_question(q),links=associations(q),choice=bool(q['correct']),stem=rendered(q['stemHtml']),sid=sid,index=len(answers),count=len(plan),ink_config=ink_config(ws),assistant_config=ai_config(sid,q),return_catalog_url=catalog_return_url(row))
 
 @bp.route('/session/<sid>/feedback/<qid>',methods=['GET','POST'])
 def feedback(sid,qid):
-    owned(sid);db=get_db();answer=db.execute('SELECT * FROM exam_attempts WHERE session_id=? AND question_id=? AND user_id=?',(sid,qid,g.user['id'])).fetchone()
+    row=owned(sid);db=get_db();answer=db.execute('SELECT * FROM exam_attempts WHERE session_id=? AND question_id=? AND user_id=?',(sid,qid,g.user['id'])).fetchone()
     if answer is None:abort(404)
     if request.method=='POST':
         value=request.form.get('self_review')
@@ -218,13 +233,13 @@ def feedback(sid,qid):
     q=json.loads(answer['question_snapshot'])
     versions=db.execute('''WITH RECURSIVE versions AS (SELECT * FROM ink_submissions WHERE id=? AND user_id=?
         UNION ALL SELECT s.* FROM ink_submissions s JOIN versions v ON s.parent_id=v.id WHERE s.user_id=?) SELECT * FROM versions ORDER BY id''',(answer['ink_submission_id'],g.user['id'],g.user['id'])).fetchall()
-    return render_template('real_feedback.html',q=q,links=associations(q),stem=rendered(q['stemHtml']),solution=rendered(q['answerHtml']),answer=answer,sid=sid,
+    return render_template('real_feedback.html',q=q,links=associations(q),stem=rendered(q['stemHtml']),solution=rendered(q['answerHtml']),answer=answer,sid=sid,return_catalog_url=catalog_return_url(row),
         ink_versions=[dict(v,has_ink=bool(json.loads(v['document'])['strokes'])) for v in versions],assistant_config=ai_config(sid,q))
 
 @bp.get('/session/<sid>/result')
 def result(sid):
     row=owned(sid);plan,answers,todo=progress(row)
-    return render_template('real_result.html',sid=sid,plan=plan,answers=answers,todo=todo)
+    return render_template('real_result.html',sid=sid,plan=plan,answers=answers,todo=todo,return_catalog_url=catalog_return_url(row))
 
 @bp.get('/media/<path:name>')
 def image(name):

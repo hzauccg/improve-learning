@@ -96,6 +96,30 @@ def test_printed_pages_account_for_omitted_blanks():
     assert CHAPTERS['advanced-09']['pdf_page']==227
     assert CHAPTERS['advanced-10']['sections'][2]['pdf_page']==268
 
+def test_code_video_timeline_uses_each_spoken_frame(tmp_path,monkeypatch):
+    import hashlib,importlib.util,wave
+    from pathlib import Path
+    spec=importlib.util.spec_from_file_location('code_media_builder',Path(__file__).parents[1]/'scripts/cpp/build_media.py')
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    for name in ('OUT','JOBS','MEDIA'):
+        folder=tmp_path/name;folder.mkdir();monkeypatch.setattr(module,name,folder)
+    lesson=dict(number='1.1',title='代码追踪',presentation='code-walkthrough-v1',beats=[dict(narration='一二',frames=[dict(narration='一'),dict(narration='二')]),dict(narration='三四',frames=[dict(narration='三'),dict(narration='四')])])
+    path=module.OUT/'test.json';path.write_text(json.dumps(lesson))
+    path.with_suffix('.review.json').write_text(json.dumps(dict(approved=True,sha256=hashlib.sha256(path.read_bytes()).hexdigest())))
+    def speech(text):
+        file=tmp_path/(text+'.wav');duration={'一':.1,'二':.2,'三':.3,'四':.4}[text]
+        with wave.open(str(file),'wb') as w:
+            w.setnchannels(1);w.setsampwidth(2);w.setframerate(1000);w.writeframes(b'\0'*round(duration*2000))
+        return file
+    monkeypatch.setattr(module,'speech',speech)
+    clip=module.prepare('test')
+    assert clip['renderer']=='code'
+    assert clip['timings'][0]['frames']==pytest.approx([0,.35])
+    assert clip['timings'][0]['end']==pytest.approx(.55)
+    assert clip['timings'][1]['frames']==pytest.approx([1.25,1.8])
+    assert clip['timings'][1]['end']==pytest.approx(2.2)
+    assert module.read_audio(module.JOBS/'test.wav')[2]==pytest.approx(2.9)
+
 def test_complete_published_course_and_chapter_links(app,monkeypatch):
     from mathsite.cpp_content import BOOKS
     from pathlib import Path

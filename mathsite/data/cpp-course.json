@@ -8,864 +8,864 @@
   },
   "sections": {
     "intro-01-s01": {
-      "title": "程序设计概念",
+      "title": "程序设计概念：让一段代码真正跑起来",
       "objectives": [
-        "理解程序是为实现特定目标而用计算机语言编写的指令序列",
-        "区分编辑、翻译、编译、解释和运行的关系",
-        "知道C++程序的基本结构由头文件、名字空间和主函数组成",
-        "理解#include的作用，以及#include <...>和#include \"...\"的常见搜索差别",
-        "理解名字空间用于避免命名冲突，并知道std表示标准名字空间",
-        "掌握在未写using namespace std;时，相关名字需显式带上std::前缀",
-        "理解IDE把编辑、编译、调试集成起来的意义",
-        "能用最小C++程序输出“I love programming.”并核验结果"
+        "把具体目标拆成有先后顺序的步骤，并写成简单 C++ 程序",
+        "读懂 int 变量、赋值、cout、换行与分号，区分变量值和屏幕输出",
+        "说明 main、花括号和 return 0 的作用",
+        "用删改代码实验理解 #include <iostream> 与 std 命名空间各自的用途",
+        "区分源文件、编译链接产物和运行结果，理解修改后要重新构建",
+        "通过真实 ARM64 汇编节选理解 C++、汇编、机器码与翻译工具的关系",
+        "知道 IDE 集成编辑、构建和调试，编译成功仍需核验运行结果"
       ],
-      "prerequisite": "会读基本C++语句，知道字符串、分号、花括号的外观即可。",
-      "hook": "你写下的一行文字，为什么有时只是文件，有时却能让电脑真的开口说话？关键在于程序、规则和翻译。",
+      "prerequisite": "会做小整数加法即可；变量、赋值、输出和程序结构都从本例说明。",
+      "hook": "先记下 3，再加 2，最后显示结果。跟着同一段完整代码，看每句做了什么，以及屏幕为什么这样输出。",
       "beats": [
         {
-          "title": "真实任务先行",
-          "narration": "先别急着记语法，先看一个真实任务：让计算机说出“I love programming.”。人脑里先有目标，屏幕上先有文本，这两件事并不等价。程序设计的起点不是神秘技巧，而是把目标拆成计算机能顺序处理的指令。此时我们只需要记住：写下来的内容是程序文本，它还只是待处理材料，后面能否变成结果，要看它是否符合语言规则并进入后续处理流程。",
-          "screen": "目标先明确；文本只是待处理材料",
+          "title": "从一个具体任务开始",
+          "screen": "人的想法：记下 3 → 再加 2 → 把结果写出来",
+          "narration": "假设你先有三张卡片，又得到两张，想让电脑显示最后的数量。人的想法很短：先记下三，再加二，最后显示结果。左边就是完成这个任务的整段程序，不需要先背一串术语。请找第四、第五和第六行。它们分别对应记下数量、增加数量和显示数量。英语名字 total 是我们取的变量名，意思是总数。先把它想成一个有名字的格子，用来保存当前数量。这次运行的业务步骤从 main 的花括号里开始。上面的 include 和 using 暂时保留，稍后会用删改实验解释它们的用途。现在先追踪这三句，看电脑如何按我们安排的先后次序做事。",
           "frames": [
             {
-              "caption": "真实需求出现",
+              "caption": "先看目标，再看完整程序",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [],
+              "values": [
+                "任务：先记下 3",
+                "然后加 2",
+                "最后显示结果"
+              ],
+              "console": "还未运行",
+              "narration": "假设你先有三张卡片，又得到两张，想让电脑显示最后的数量。人的想法很短：先记下三，再加二，最后显示结果。左边就是完成这个任务的整段程序，不需要先背一串术语。",
               "nodes": [
                 {
-                  "id": "human",
-                  "label": "程序员",
-                  "x": 18,
+                  "id": "state",
+                  "label": "任务：先记下 3",
+                  "x": 50,
                   "y": 50,
                   "tone": "blue"
-                },
-                {
-                  "id": "goal",
-                  "label": "说出句子",
-                  "x": 50,
-                  "y": 20,
-                  "tone": "gold"
-                },
-                {
-                  "id": "pc",
-                  "label": "计算机",
-                  "x": 82,
-                  "y": 50,
-                  "tone": "gray"
                 }
               ],
-              "edges": [
-                {
-                  "source": "human",
-                  "target": "goal",
-                  "label": "想要"
-                },
-                {
-                  "source": "goal",
-                  "target": "pc",
-                  "label": "指挥"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "目标写成文本",
+              "caption": "三步想法，分别写成三句 C++",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                4,
+                5,
+                6
+              ],
+              "values": [
+                "第 4 行：记下数量",
+                "第 5 行：修改数量",
+                "第 6 行：显示数量"
+              ],
+              "console": "还未运行",
+              "narration": "请找第四、第五和第六行。它们分别对应记下数量、增加数量和显示数量。英语名字 total 是我们取的变量名，意思是总数。先把它想成一个有名字的格子，用来保存当前数量。",
               "nodes": [
                 {
-                  "id": "goal",
-                  "label": "说出句子",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "gold"
-                },
-                {
-                  "id": "draft",
-                  "label": "程序文本",
+                  "id": "state",
+                  "label": "第 4 行：记下数量",
                   "x": 50,
                   "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "pc",
-                  "label": "计算机",
-                  "x": 82,
-                  "y": 50,
-                  "tone": "gray"
+                  "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "goal",
-                  "target": "draft",
-                  "label": "写成"
-                },
-                {
-                  "source": "draft",
-                  "target": "pc",
-                  "label": "待处理"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "还只是材料",
+              "caption": "从 main 进入；其余行随后逐个解释",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                3
+              ],
+              "values": [
+                "入口：main",
+                "准备进入花括号",
+                "当前还没有输出"
+              ],
+              "console": "还未运行",
+              "narration": "这次运行的业务步骤从 main 的花括号里开始。上面的 include 和 using 暂时保留，稍后会用删改实验解释它们的用途。现在先追踪这三句，看电脑如何按我们安排的先后次序做事。",
               "nodes": [
                 {
-                  "id": "draft",
-                  "label": "程序文本",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "check",
-                  "label": "规则检查",
+                  "id": "state",
+                  "label": "入口：main",
                   "x": 50,
-                  "y": 20,
-                  "tone": "blue"
-                },
-                {
-                  "id": "out",
-                  "label": "输出句子",
-                  "x": 82,
                   "y": 50,
                   "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "draft",
-                  "target": "check",
-                  "label": "先过"
-                },
-                {
-                  "source": "check",
-                  "target": "out",
-                  "label": "再到"
-                }
-              ]
+              "edges": []
             }
           ]
         },
         {
-          "title": "编辑和翻译",
-          "narration": "写程序这一步叫编辑，意思是在某种语言环境里把代码写出来、改出来。但编辑完不等于结果已经出来，文本还得先交给“翻译”处理。翻译不是人脑理解，而是按语言规则把代码解析成计算机能进一步处理的形式。这里先抓住顺序：编辑是写，翻译是检查并转换，至于最后能不能继续往下走，要看翻译有没有顺利通过。",
-          "screen": "编辑后再翻译；通过后才进入后续处理",
+          "title": "读懂三句，再预测顺序",
+          "screen": "int：整数变量   =：把右边的值存入左边   cout：输出当前值",
+          "narration": "int total 等于三，表示建立一个名叫 total 的整数变量，并把三存进去。这里的等号表示赋值，不是在写数学方程。一个分号通常结束一条这样的语句。此时变量里有三，屏幕还没有显示它。下一句先读取 total 现在的值，加上二，再把结果存回同一个变量。不要把 total 等于 total 加二当成不可能成立的数学等式：它说的是先计算，再更新。cout 后面的两个小于号，在这里表示把右侧内容送到标准输出，通常显示在屏幕上。引号里的反斜杠 n 表示换行。现在先别运行：如果只交换第五和第六行，先输出，再加二，屏幕会显示什么？",
           "frames": [
             {
-              "caption": "写完仍是文本",
-              "nodes": [
-                {
-                  "id": "src",
-                  "label": "源代码",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "cmp",
-                  "label": "翻译器",
-                  "x": 50,
-                  "y": 20,
-                  "tone": "blue"
-                },
-                {
-                  "id": "run",
-                  "label": "运行结果",
-                  "x": 82,
-                  "y": 50,
-                  "tone": "gray"
-                }
+              "caption": "第一句建立整数变量，并保存 3",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                4
               ],
-              "edges": [
-                {
-                  "source": "src",
-                  "target": "cmp",
-                  "label": "送去"
-                },
-                {
-                  "source": "cmp",
-                  "target": "run",
-                  "label": "未到"
-                }
-              ]
-            },
-            {
-              "caption": "先做整份检查",
+              "values": [
+                "total = 3",
+                "正在执行第 4 行"
+              ],
+              "console": "尚未输出",
+              "narration": "int total 等于三，表示建立一个名叫 total 的整数变量，并把三存进去。这里的等号表示赋值，不是在写数学方程。一个分号通常结束一条这样的语句。此时变量里有三，屏幕还没有显示它。",
               "nodes": [
                 {
-                  "id": "src",
-                  "label": "源代码",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "cmp",
-                  "label": "翻译器",
+                  "id": "state",
+                  "label": "total = 3",
                   "x": 50,
                   "y": 50,
-                  "tone": "blue"
-                },
-                {
-                  "id": "err",
-                  "label": "错误",
-                  "x": 82,
-                  "y": 20,
                   "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "src",
-                  "target": "cmp",
-                  "label": "输入"
-                },
-                {
-                  "source": "cmp",
-                  "target": "err",
-                  "label": "发现"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "顺利后再前进",
+              "caption": "第二句先算右边，再更新左边",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                5
+              ],
+              "values": [
+                "读取 total 的当前值",
+                "计算：当前值 + 2",
+                "把结果存回 total"
+              ],
+              "console": "尚未输出",
+              "narration": "下一句先读取 total 现在的值，加上二，再把结果存回同一个变量。不要把 total 等于 total 加二当成不可能成立的数学等式：它说的是先计算，再更新。",
               "nodes": [
                 {
-                  "id": "src",
-                  "label": "源代码",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "mid",
-                  "label": "中间结果",
+                  "id": "state",
+                  "label": "读取 total 的当前值",
                   "x": 50,
                   "y": 50,
-                  "tone": "blue"
-                },
-                {
-                  "id": "out",
-                  "label": "输出",
-                  "x": 82,
-                  "y": 80,
                   "tone": "gold"
                 }
               ],
-              "edges": [
+              "edges": []
+            },
+            {
+              "caption": "输出用的是执行到这里时的值",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                6
+              ],
+              "values": [
+                "cout：把当前值送到输出",
+                "\\n：换行",
+                "先预测交换顺序的结果"
+              ],
+              "console": "等待你的预测",
+              "narration": "cout 后面的两个小于号，在这里表示把右侧内容送到标准输出，通常显示在屏幕上。引号里的反斜杠 n 表示换行。现在先别运行：如果只交换第五和第六行，先输出，再加二，屏幕会显示什么？",
+              "nodes": [
                 {
-                  "source": "src",
-                  "target": "mid",
-                  "label": "生成"
-                },
-                {
-                  "source": "mid",
-                  "target": "out",
-                  "label": "继续"
+                  "id": "state",
+                  "label": "cout：把当前值送到输出",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
                 }
-              ]
+              ],
+              "edges": []
             }
           ]
         },
         {
-          "title": "语言与工具",
-          "narration": "同样是写程序，不同语言有不同规则，同一语言的不同版本也可能有细节差别。这里我们只站在C++规则上看问题，不把别的语言混进来。编辑器负责输入和修改文本，编译器负责按规则处理程序；IDE则把编辑、编译、调试尽量放到一个环境里，减少来回切换的麻烦。它提升的是效率，不改变“先写、再处理、后运行”的基本流程。",
-          "screen": "编辑器写文本；编译器处理；IDE整合流程",
+          "title": "跟着程序一行一行走",
+          "screen": "变量发生改变，不代表屏幕会自动更新",
+          "narration": "回到原程序，从第四行开始，变量 total 保存三。此时没有执行输出语句，所以屏幕是空的。下一步才会读取这个三并做加法。第五行算出三加二等于五，再把五存回 total。注意右边的变量面板变了，但输出区仍然没有数字。计算和显示是两件不同的事。第六行读取现在的 total，也就是五，把五输出，再换行。我们终于看到了结果。不是电脑猜中了你的目的，而是你把操作和顺序写清楚，它按这些语句的含义执行。再看刚才的变式。先输出时，total 还是三，所以显示三。后来变量变成五，但程序没有再输出一次，屏幕上的三不会自己变成五。顺序真的会改变我们看到的结果。",
           "frames": [
             {
-              "caption": "工具各司其职",
+              "caption": "原程序：先保存 3，再执行加法",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                4
+              ],
+              "values": [
+                "total = 3",
+                "下一步：加 2"
+              ],
+              "console": "尚未输出",
+              "narration": "回到原程序，从第四行开始，变量 total 保存三。此时没有执行输出语句，所以屏幕是空的。下一步才会读取这个三并做加法。",
               "nodes": [
                 {
-                  "id": "edit",
-                  "label": "编辑器",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "comp",
-                  "label": "编译器",
+                  "id": "state",
+                  "label": "total = 3",
                   "x": 50,
-                  "y": 50,
-                  "tone": "blue"
-                },
-                {
-                  "id": "ide",
-                  "label": "IDE",
-                  "x": 82,
                   "y": 50,
                   "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "edit",
-                  "target": "comp",
-                  "label": "送去"
-                },
-                {
-                  "source": "comp",
-                  "target": "ide",
-                  "label": "可集成"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "IDE把步骤合并",
+              "caption": "执行第 5 行后，total 从 3 变成 5",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                5
+              ],
+              "values": [
+                "total：3 → 5",
+                "屏幕仍未收到输出"
+              ],
+              "console": "尚未输出",
+              "narration": "第五行算出三加二等于五，再把五存回 total。注意右边的变量面板变了，但输出区仍然没有数字。计算和显示是两件不同的事。",
               "nodes": [
                 {
-                  "id": "edit",
-                  "label": "编辑器",
-                  "x": 18,
-                  "y": 80,
-                  "tone": "pink"
-                },
-                {
-                  "id": "comp",
-                  "label": "编译器",
+                  "id": "state",
+                  "label": "total：3 → 5",
                   "x": 50,
                   "y": 50,
-                  "tone": "blue"
-                },
-                {
-                  "id": "dbg",
-                  "label": "调试",
-                  "x": 82,
-                  "y": 20,
                   "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "edit",
-                  "target": "comp",
-                  "label": "一键"
-                },
-                {
-                  "source": "comp",
-                  "target": "dbg",
-                  "label": "出错后"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "规则仍是C++",
+              "caption": "执行第 6 行：输出 5，然后换行",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                6
+              ],
+              "values": [
+                "total = 5",
+                "已经执行输出语句"
+              ],
+              "console": "5\n",
+              "narration": "第六行读取现在的 total，也就是五，把五输出，再换行。我们终于看到了结果。不是电脑猜中了你的目的，而是你把操作和顺序写清楚，它按这些语句的含义执行。",
               "nodes": [
                 {
-                  "id": "cpp",
-                  "label": "C++规则",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "blue"
-                },
-                {
-                  "id": "edit",
-                  "label": "编辑器",
+                  "id": "state",
+                  "label": "total = 5",
                   "x": 50,
-                  "y": 20,
-                  "tone": "pink"
-                },
-                {
-                  "id": "comp",
-                  "label": "编译器",
-                  "x": 82,
                   "y": 50,
                   "tone": "gold"
                 }
               ],
-              "edges": [
+              "edges": []
+            },
+            {
+              "caption": "交换两句：先输出 3，随后变量才变成 5",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    cout << total << '\\n';\n    total = total + 2;\n    return 0;\n}",
+              "listing_label": "main.cpp · 交换第 5、6 行",
+              "active": [
+                5,
+                6
+              ],
+              "values": [
+                "先输出时 total = 3",
+                "之后 total 才变成 5",
+                "没有第二次输出"
+              ],
+              "console": "3\n",
+              "narration": "再看刚才的变式。先输出时，total 还是三，所以显示三。后来变量变成五，但程序没有再输出一次，屏幕上的三不会自己变成五。顺序真的会改变我们看到的结果。",
+              "nodes": [
                 {
-                  "source": "cpp",
-                  "target": "edit",
-                  "label": "约束"
-                },
-                {
-                  "source": "cpp",
-                  "target": "comp",
-                  "label": "约束"
+                  "id": "state",
+                  "label": "先输出时 total = 3",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
                 }
-              ]
+              ],
+              "edges": []
             }
           ]
         },
         {
-          "title": "程序的骨架",
-          "narration": "一个最小的C++程序通常能看出三块骨架：头文件、名字空间、主函数。头文件像引用清单，让当前程序知道哪些声明可以使用；名字空间给名字加上归属，避免同名对象混在一起；主函数main是入口，程序从这里开始执行。先把这三块分清，后面看到任何完整程序，都能先找骨架再看细节。",
-          "screen": "头文件 + 名字空间 + main",
+          "title": "main、花括号和返回值",
+          "screen": "return 0 是结束状态；不是向屏幕输出数字 0",
+          "narration": "现在补上包围这三句的外壳。main 是这个程序的主函数，也就是我们编写的业务步骤的入口。左右花括号把函数体包起来；括号不能只写一边。main 前面的 int 说明它返回一个整数状态。显示五以后，还会走到 return 零。它结束 main，并把整数零作为正常结束的状态交还给运行环境。这个零没有经过 cout，所以屏幕不会多出一个零。显示内容与程序结束状态必须分开看。这段程序里的计算和输出是顺序语句，可以一步一步追踪；但不要因此认为文件每一行都是运行时的动作。include 和 using 不是先执行的两条输出指令。以后遇到分支、循环，控制流程还会变化。",
           "frames": [
             {
-              "caption": "程序骨架展开",
+              "caption": "main 是这个程序的入口，花括号围住函数体",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                3,
+                8
+              ],
+              "values": [
+                "main：从这里开始",
+                "{ 与 }：包住这些步骤"
+              ],
+              "console": "尚未运行",
+              "narration": "现在补上包围这三句的外壳。main 是这个程序的主函数，也就是我们编写的业务步骤的入口。左右花括号把函数体包起来；括号不能只写一边。main 前面的 int 说明它返回一个整数状态。",
               "nodes": [
                 {
-                  "id": "hdr",
-                  "label": "头文件",
-                  "x": 18,
-                  "y": 20,
-                  "tone": "blue"
-                },
-                {
-                  "id": "ns",
-                  "label": "名字空间",
+                  "id": "state",
+                  "label": "main：从这里开始",
                   "x": 50,
                   "y": 50,
                   "tone": "gold"
-                },
-                {
-                  "id": "main",
-                  "label": "main",
-                  "x": 82,
-                  "y": 80,
-                  "tone": "pink"
                 }
               ],
-              "edges": [
-                {
-                  "source": "hdr",
-                  "target": "ns",
-                  "label": "接着"
-                },
-                {
-                  "source": "ns",
-                  "target": "main",
-                  "label": "进入"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "main是入口",
+              "caption": "输出结束后，继续执行 return 0",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                7
+              ],
+              "values": [
+                "屏幕输出：5",
+                "结束状态：0",
+                "0 表示正常结束"
+              ],
+              "console": "5\n",
+              "narration": "显示五以后，还会走到 return 零。它结束 main，并把整数零作为正常结束的状态交还给运行环境。这个零没有经过 cout，所以屏幕不会多出一个零。显示内容与程序结束状态必须分开看。",
               "nodes": [
                 {
-                  "id": "hdr",
-                  "label": "头文件",
-                  "x": 18,
-                  "y": 20,
-                  "tone": "blue"
-                },
-                {
-                  "id": "main",
-                  "label": "main",
+                  "id": "state",
+                  "label": "屏幕输出：5",
                   "x": 50,
                   "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "body",
-                  "label": "函数体",
-                  "x": 82,
-                  "y": 80,
                   "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "main",
-                  "target": "body",
-                  "label": "包含"
-                },
-                {
-                  "source": "hdr",
-                  "target": "main",
-                  "label": "支持"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "少一块都不全",
+              "caption": "按语句的含义追踪，不是从文件第一行逐字运行",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                1,
+                2,
+                3
+              ],
+              "values": [
+                "include：编译前处理",
+                "using：名字查找规则",
+                "main 内：本例运行步骤"
+              ],
+              "console": "运行结果仍是 5",
+              "narration": "这段程序里的计算和输出是顺序语句，可以一步一步追踪；但不要因此认为文件每一行都是运行时的动作。include 和 using 不是先执行的两条输出指令。以后遇到分支、循环，控制流程还会变化。",
               "nodes": [
                 {
-                  "id": "hdr",
-                  "label": "头文件",
-                  "x": 18,
-                  "y": 20,
-                  "tone": "blue"
-                },
-                {
-                  "id": "ns",
-                  "label": "名字空间",
+                  "id": "state",
+                  "label": "include：编译前处理",
                   "x": 50,
                   "y": 50,
                   "tone": "gold"
-                },
-                {
-                  "id": "main",
-                  "label": "main",
-                  "x": 82,
-                  "y": 80,
-                  "tone": "pink"
                 }
               ],
-              "edges": [
-                {
-                  "source": "hdr",
-                  "target": "main",
-                  "label": "声明"
-                },
-                {
-                  "source": "ns",
-                  "target": "main",
-                  "label": "命名"
-                }
-              ]
+              "edges": []
             }
           ]
         },
         {
-          "title": "引入头文件",
-          "narration": "#include的意思是“包括”，它把某个头文件中的声明引入当前程序可见范围。头文件常装着函数接口、数据声明等内容。两种写法都在引入头文件，但查找起点不同：一种通常先从编译器预设的标准位置找，另一种通常先从当前工程或当前目录附近找，再去别处查找。把这个差别记住，以后遇到“找不到头文件”时，就能先判断该检查哪一层。",
-          "screen": "#include负责引入；尖括号和双引号起点不同",
+          "title": "include 到底带来了什么",
+          "screen": "#include <iostream>：让编译器看到标准输入输出的声明",
+          "narration": "我们的代码用了 cout，但没有自己定义这个输出对象。第一行 include iostream 在预处理阶段引入标准输入输出头文件，让编译器看到 std 命名空间中 cout 等对象的声明，知道它们的名字和用法。现在真的删掉第一行，再编译。这个独立示例报错，找不到 cout 的声明。错误发生在生成新程序之前，还没开始执行加法。把头文件补回去才能继续。仅写 using 不能代替头文件。尖括号通常用于标准库头文件；自己项目中的头文件常写成双引号包住的 helper 点 h，工具通常先在当前文件附近查找。具体搜索路径由工具链决定。include 是引入声明等源码内容，不是现在就运行一份库程序。",
           "frames": [
             {
-              "caption": "头文件被引入",
+              "caption": "cout 的声明来自标准头文件 iostream",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                1,
+                6
+              ],
+              "values": [
+                "使用对象：std::cout",
+                "声明来源：iostream",
+                "声明告诉编译器名字与用法"
+              ],
+              "console": "暂不运行，只检查代码",
+              "narration": "我们的代码用了 cout，但没有自己定义这个输出对象。第一行 include iostream 在预处理阶段引入标准输入输出头文件，让编译器看到 std 命名空间中 cout 等对象的声明，知道它们的名字和用法。",
               "nodes": [
                 {
-                  "id": "inc",
-                  "label": "#include",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "blue"
-                },
-                {
-                  "id": "io",
-                  "label": "iostream",
+                  "id": "state",
+                  "label": "使用对象：std::cout",
                   "x": 50,
                   "y": 50,
                   "tone": "gold"
-                },
-                {
-                  "id": "decl",
-                  "label": "声明",
-                  "x": 82,
-                  "y": 50,
-                  "tone": "gray"
                 }
               ],
-              "edges": [
-                {
-                  "source": "inc",
-                  "target": "io",
-                  "label": "引入"
-                },
-                {
-                  "source": "io",
-                  "target": "decl",
-                  "label": "提供"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "查找起点不同",
+              "caption": "实验：删掉头文件，程序编译失败",
+              "listing": "using namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 缺少头文件",
+              "active": [
+                5
+              ],
+              "values": [
+                "删掉 #include 后",
+                "编译失败：找不到 cout",
+                "没有生成这份新程序"
+              ],
+              "console": "编译错误：\nuse of undeclared identifier 'cout'",
+              "narration": "现在真的删掉第一行，再编译。这个独立示例报错，找不到 cout 的声明。错误发生在生成新程序之前，还没开始执行加法。把头文件补回去才能继续。仅写 using 不能代替头文件。",
               "nodes": [
                 {
-                  "id": "stdp",
-                  "label": "标准库",
-                  "x": 18,
-                  "y": 20,
-                  "tone": "blue"
-                },
-                {
-                  "id": "local",
-                  "label": "当前目录",
+                  "id": "state",
+                  "label": "删掉 #include 后",
                   "x": 50,
-                  "y": 80,
-                  "tone": "pink"
-                },
-                {
-                  "id": "head",
-                  "label": "头文件",
-                  "x": 82,
                   "y": 50,
                   "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "stdp",
-                  "target": "head",
-                  "label": "<...>"
-                },
-                {
-                  "source": "local",
-                  "target": "head",
-                  "label": "\"...\""
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "同是引用，路径不同",
+              "caption": "标准头文件与自己写的头文件",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                1
+              ],
+              "values": [
+                "<iostream>：标准库头文件",
+                "\"helper.h\"：常见项目写法",
+                "搜索路径由工具链配置"
+              ],
+              "console": "补回头文件后编译成功",
+              "narration": "尖括号通常用于标准库头文件；自己项目中的头文件常写成双引号包住的 helper 点 h，工具通常先在当前文件附近查找。具体搜索路径由工具链决定。include 是引入声明等源码内容，不是现在就运行一份库程序。",
               "nodes": [
                 {
-                  "id": "find1",
-                  "label": "先标准位",
-                  "x": 18,
-                  "y": 20,
-                  "tone": "blue"
-                },
-                {
-                  "id": "find2",
-                  "label": "先本地位",
+                  "id": "state",
+                  "label": "<iostream>：标准库头文件",
                   "x": 50,
-                  "y": 80,
-                  "tone": "pink"
-                },
-                {
-                  "id": "ok",
-                  "label": "可见声明",
-                  "x": 82,
                   "y": 50,
                   "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "find1",
-                  "target": "ok",
-                  "label": "尖括号"
-                },
-                {
-                  "source": "find2",
-                  "target": "ok",
-                  "label": "双引号"
-                }
-              ]
+              "edges": []
             }
           ]
         },
         {
-          "title": "名字空间归属",
-          "narration": "名字空间的作用，是给同名事物加上“出处”，避免冲突。std表示标准名字空间，这一点先记住。现在先做一个判断练习：如果程序里没有把标准名字空间中的名字带进来，而你又直接写某些标准对象名，编译器会不会自动替你猜出处？别急着下结论，先把“归属”这件事想清楚，后面我们会用例子来核验，而不是只靠感觉。",
-          "screen": "名字空间解决归属问题；先想清，再验证",
+          "title": "namespace 给名字标明归属",
+          "screen": "两种写法可以等价：using namespace std; + cout   或   std::cout",
+          "narration": "名字空间可以理解为名字的归属。标准库的 cout 属于 std，完整写法是 std 双冒号 cout。像两个班都有人叫小明，指明班级就知道在说谁。这里的 std 是命名空间名，不是下载命令。using namespace std 让后面的未限定名字查找也考虑 std 中的名字。因此这个小程序能直接写 cout。它不会把所有库功能复制进来，也不保证大型程序永远没有重名冲突。我们把 using 这一行删掉，同时把 cout 改成 std 双冒号 cout，实际编译运行仍然显示五。反过来，只删 using、还写 cout，这个例子会编译失败。头文件解决声明从哪里来，命名空间解决名字属于谁，它们各有作用。",
           "frames": [
             {
-              "caption": "同名先分出处",
+              "caption": "cout 在 std 命名空间里",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                2,
+                6
+              ],
+              "values": [
+                "完整名字：std::cout",
+                "std：标准库的命名空间",
+                "cout：其中的输出对象"
+              ],
+              "console": "原程序输出 5",
+              "narration": "名字空间可以理解为名字的归属。标准库的 cout 属于 std，完整写法是 std 双冒号 cout。像两个班都有人叫小明，指明班级就知道在说谁。这里的 std 是命名空间名，不是下载命令。",
               "nodes": [
                 {
-                  "id": "a",
-                  "label": "A班张三",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "blue"
-                },
-                {
-                  "id": "b",
-                  "label": "B班张三",
+                  "id": "state",
+                  "label": "完整名字：std::cout",
                   "x": 50,
-                  "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "who",
-                  "label": "先指明",
-                  "x": 82,
                   "y": 50,
                   "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "who",
-                  "target": "a",
-                  "label": "选中"
-                },
-                {
-                  "source": "who",
-                  "target": "b",
-                  "label": "排除"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "std表示标准处",
+              "caption": "using 允许本例直接写 cout",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                2,
+                6
+              ],
+              "values": [
+                "本例写了 using 指令",
+                "名字查找可找到 std::cout",
+                "不是导入库，也不是运行指令"
+              ],
+              "console": "原程序输出 5",
+              "narration": "using namespace std 让后面的未限定名字查找也考虑 std 中的名字。因此这个小程序能直接写 cout。它不会把所有库功能复制进来，也不保证大型程序永远没有重名冲突。",
               "nodes": [
                 {
-                  "id": "std",
-                  "label": "std",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "gold"
-                },
-                {
-                  "id": "cout",
-                  "label": "cout",
+                  "id": "state",
+                  "label": "本例写了 using 指令",
                   "x": 50,
                   "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "endl",
-                  "label": "endl",
-                  "x": 82,
-                  "y": 50,
-                  "tone": "blue"
+                  "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "std",
-                  "target": "cout",
-                  "label": "归属"
-                },
-                {
-                  "source": "std",
-                  "target": "endl",
-                  "label": "归属"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "先留到题目验证",
+              "caption": "删掉 using，明确写 std::cout，仍然输出 5",
+              "listing": "#include <iostream>\nint main() {\n    int total = 3;\n    total = total + 2;\n    std::cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 显式写 std::cout",
+              "active": [
+                5
+              ],
+              "values": [
+                "没有 using 指令",
+                "明确写 std::cout",
+                "实际编译成功"
+              ],
+              "console": "5\n",
+              "narration": "我们把 using 这一行删掉，同时把 cout 改成 std 双冒号 cout，实际编译运行仍然显示五。反过来，只删 using、还写 cout，这个例子会编译失败。头文件解决声明从哪里来，命名空间解决名字属于谁，它们各有作用。",
               "nodes": [
                 {
-                  "id": "hint",
-                  "label": "归属规则",
-                  "x": 18,
-                  "y": 20,
-                  "tone": "blue"
-                },
-                {
-                  "id": "q",
-                  "label": "题目验证",
+                  "id": "state",
+                  "label": "没有 using 指令",
                   "x": 50,
                   "y": 50,
                   "tone": "gold"
-                },
-                {
-                  "id": "ans",
-                  "label": "结论后看",
-                  "x": 82,
-                  "y": 80,
-                  "tone": "pink"
                 }
               ],
-              "edges": [
-                {
-                  "source": "hint",
-                  "target": "q",
-                  "label": "影响"
-                },
-                {
-                  "source": "q",
-                  "target": "ans",
-                  "label": "揭示"
-                }
-              ]
+              "edges": []
             }
           ]
         },
         {
-          "title": "输出与核验",
-          "narration": "真正把结果送到屏幕上的，是输出语句。这里的关键不只是“打印”，还要看对象和结束标记如何一起把信息送出去。到这一步，你应该能把前面的流程串成一条线：先有正确结构，再经过正确处理，最后得到固定输出。最小程序的作用，就是把这条线变成能亲眼验证的结果；当屏幕上出现教材要求的那句话时，就完成了核验。",
-          "screen": "输出语句把结果送到屏幕；流程最终可核验",
+          "title": "编译成功，为什么还没显示 5",
+          "screen": "编辑 main.cpp → 构建 program → 运行 program → 看到输出",
+          "narration": "把左边的文本保存成 main 点 cpp，这叫编辑源代码。接着输入画面里的编译命令，工具链会处理头文件，检查并翻译 C 加加，生成目标代码，再链接需要的库，得到可执行文件 program。这里为了显示完整流程，命令写成 clang 加加，减 std 等于 c 加加十七，main 点 cpp，减 o program。实际命令在下方可以查看。成功构建通常没有屏幕输出；得到的是可执行文件，不是运算答案五。再运行点斜杠 program，才会看到五。如果后来只把源文件里的三改成八，保存了，却没有重新编译，还运行原来的 program，它会显示什么？先区分两个文件，再做预测。",
           "frames": [
             {
-              "caption": "输出语句形成",
+              "caption": "先保存源代码文件 main.cpp",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [],
+              "values": [
+                "main.cpp：C++ 源代码",
+                "此时只是文本文件",
+                "还未运行程序"
+              ],
+              "console": "没有屏幕输出",
+              "narration": "把左边的文本保存成 main 点 cpp，这叫编辑源代码。接着输入画面里的编译命令，工具链会处理头文件，检查并翻译 C 加加，生成目标代码，再链接需要的库，得到可执行文件 program。",
               "nodes": [
                 {
-                  "id": "s",
-                  "label": "输出对象",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "blue"
-                },
-                {
-                  "id": "msg",
-                  "label": "字符串",
+                  "id": "state",
+                  "label": "main.cpp：C++ 源代码",
                   "x": 50,
                   "y": 50,
-                  "tone": "pink"
-                },
-                {
-                  "id": "e",
-                  "label": "结束标记",
-                  "x": 82,
-                  "y": 50,
-                  "tone": "gold"
+                  "tone": "blue"
                 }
               ],
-              "edges": [
-                {
-                  "source": "s",
-                  "target": "msg",
-                  "label": "输出"
-                },
-                {
-                  "source": "msg",
-                  "target": "e",
-                  "label": "接尾"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "执行后写到屏幕",
+              "caption": "构建产生的是可执行文件，不是屏幕上的 5",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [],
+              "values": [
+                "clang++ -std=c++17",
+                "main.cpp -o program",
+                "结果：生成 program"
+              ],
+              "console": "编译成功\n这一步没有输出 5",
+              "narration": "这里为了显示完整流程，命令写成 clang 加加，减 std 等于 c 加加十七，main 点 cpp，减 o program。实际命令在下方可以查看。成功构建通常没有屏幕输出；得到的是可执行文件，不是运算答案五。",
               "nodes": [
                 {
-                  "id": "s",
-                  "label": "输出对象",
-                  "x": 18,
+                  "id": "state",
+                  "label": "clang++ -std=c++17",
+                  "x": 50,
                   "y": 50,
                   "tone": "blue"
-                },
-                {
-                  "id": "msg",
-                  "label": "字符串",
-                  "x": 50,
-                  "y": 20,
-                  "tone": "pink"
-                },
-                {
-                  "id": "out",
-                  "label": "屏幕输出",
-                  "x": 82,
-                  "y": 50,
-                  "tone": "gold"
                 }
               ],
-              "edges": [
-                {
-                  "source": "s",
-                  "target": "out",
-                  "label": "写出"
-                },
-                {
-                  "source": "msg",
-                  "target": "out",
-                  "label": "内容"
-                }
-              ]
+              "edges": []
             },
             {
-              "caption": "结果可以核验",
+              "caption": "再运行生成的 program，才会看到结果",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                6
+              ],
+              "values": [
+                "运行命令：./program",
+                "执行编译好的程序",
+                "输出来自 cout"
+              ],
+              "console": "5\n",
+              "narration": "再运行点斜杠 program，才会看到五。如果后来只把源文件里的三改成八，保存了，却没有重新编译，还运行原来的 program，它会显示什么？先区分两个文件，再做预测。",
               "nodes": [
                 {
-                  "id": "exe",
-                  "label": "可执行",
-                  "x": 18,
-                  "y": 50,
-                  "tone": "blue"
-                },
-                {
-                  "id": "out1",
-                  "label": "I love",
+                  "id": "state",
+                  "label": "运行命令：./program",
                   "x": 50,
                   "y": 50,
                   "tone": "gold"
-                },
-                {
-                  "id": "nl",
-                  "label": "换行",
-                  "x": 82,
-                  "y": 80,
-                  "tone": "pink"
                 }
               ],
-              "edges": [
+              "edges": []
+            }
+          ]
+        },
+        {
+          "title": "源文件与可执行文件是两份东西",
+          "screen": "保存新想法，不会自动改写已经生成的旧程序",
+          "narration": "刚才的问题中，保存修改只改变了 main 点 cpp。旧 program 没有被重新生成，它保留的仍是原来的行为，所以仍然显示五。不要把源文件和可执行文件当成同一份东西。重新编译并链接成功以后，再运行新 program，计算的才是八加二，输出十。许多开发环境的运行按钮会自动完成构建，所以看起来像一步，其实仍然包含两个阶段。同样要注意：编译成功不等于思路正确。刚才先输出再加二的程序能正常编译，但如果目标是显示最终总数，它的输出三就不符合目标。运行和核对结果，是检验想法不可省的一步。",
+          "frames": [
+            {
+              "caption": "把源文件中的 3 改成 8，但先不重新编译",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 8;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 初值改为 8",
+              "active": [
+                4
+              ],
+              "values": [
+                "新 main.cpp：初值 8",
+                "旧 program：仍来自初值 3",
+                "保存 ≠ 重新构建"
+              ],
+              "console": "旧 program 仍输出 5",
+              "narration": "刚才的问题中，保存修改只改变了 main 点 cpp。旧 program 没有被重新生成，它保留的仍是原来的行为，所以仍然显示五。不要把源文件和可执行文件当成同一份东西。",
+              "nodes": [
                 {
-                  "source": "exe",
-                  "target": "out1",
-                  "label": "运行"
-                },
-                {
-                  "source": "out1",
-                  "target": "nl",
-                  "label": "结束"
+                  "id": "state",
+                  "label": "新 main.cpp：初值 8",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
                 }
-              ]
+              ],
+              "edges": []
+            },
+            {
+              "caption": "重新编译后，运行新的 program",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 8;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 已重新构建",
+              "active": [
+                4,
+                5,
+                6
+              ],
+              "values": [
+                "重新构建 program",
+                "这次计算：8 + 2",
+                "新程序输出 10"
+              ],
+              "console": "10\n",
+              "narration": "重新编译并链接成功以后，再运行新 program，计算的才是八加二，输出十。许多开发环境的运行按钮会自动完成构建，所以看起来像一步，其实仍然包含两个阶段。",
+              "nodes": [
+                {
+                  "id": "state",
+                  "label": "重新构建 program",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
+                }
+              ],
+              "edges": []
+            },
+            {
+              "caption": "编译器检查写法，不会替你修正所有想法",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    cout << total << '\\n';\n    total = total + 2;\n    return 0;\n}",
+              "listing_label": "main.cpp · 合法但顺序不合目标",
+              "active": [
+                5,
+                6
+              ],
+              "values": [
+                "交换顺序的代码合法",
+                "能编译成功",
+                "却会显示 3 而不是 5"
+              ],
+              "console": "3\n",
+              "narration": "同样要注意：编译成功不等于思路正确。刚才先输出再加二的程序能正常编译，但如果目标是显示最终总数，它的输出三就不符合目标。运行和核对结果，是检验想法不可省的一步。",
+              "nodes": [
+                {
+                  "id": "state",
+                  "label": "交换顺序的代码合法",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
+                }
+              ],
+              "edges": []
+            }
+          ]
+        },
+        {
+          "title": "把 C++ 翻译成机器能执行的形式",
+          "screen": "汇编是机器指令的文字表示；CPU 直接执行机器码",
+          "narration": "为什么不能让机器直接读这句 C 加加？因为 CPU 直接执行机器码。编译器把我们写的 C 加加翻译为面向目标机器的操作。为了看懂翻译过程，我们可以让编译器输出汇编文本。下面是本例在 ARM 六十四平台、关闭优化时的真实片段。第一条 l d r 把保存的值读到临时寄存器 w 八，第二条 add 加上二，第三条 s t r 写回原来的位置。寄存器是 CPU 中临时存放数据的位置。你不必背这些写法，只要看出，一句容易读懂的 C 加加，可以对应几条更细的机器操作。汇编还不是 CPU 直接读的文字语言，它是机器指令便于人看的表示，汇编器会把它编码成机器码。链接器再把目标文件和所需库组合起来。有些工具链直接生成目标文件，不一定留下汇编文件。C 加加更接近人的表达，但仍要精确；不同机器和优化设置也可能生成不同指令。",
+          "frames": [
+            {
+              "caption": "C++ 的一句加法，对应更细的操作",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                5
+              ],
+              "values": [
+                "C++：total = total + 2;",
+                "下面看一次真实编译的片段",
+                "目标平台：ARM64，未优化"
+              ],
+              "console": "这句本身不负责输出",
+              "narration": "为什么不能让机器直接读这句 C 加加？因为 CPU 直接执行机器码。编译器把我们写的 C 加加翻译为面向目标机器的操作。为了看懂翻译过程，我们可以让编译器输出汇编文本。下面是本例在 ARM 六十四平台、关闭优化时的真实片段。",
+              "nodes": [
+                {
+                  "id": "state",
+                  "label": "C++：total = total ",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
+                }
+              ],
+              "edges": []
+            },
+            {
+              "caption": "读出旧值、加 2、写回去：三条汇编指令",
+              "listing": "ldr w8, [sp, #8]\nadd w8, w8, #2\nstr w8, [sp, #8]",
+              "listing_label": "main.s · 真实 ARM64 汇编节选",
+              "active": [
+                1,
+                2,
+                3
+              ],
+              "values": [
+                "ldr：把 total 读到 w8",
+                "add：把 w8 的值加 2",
+                "str：把新值写回 total"
+              ],
+              "console": "这三条指令没有屏幕输出",
+              "narration": "第一条 l d r 把保存的值读到临时寄存器 w 八，第二条 add 加上二，第三条 s t r 写回原来的位置。寄存器是 CPU 中临时存放数据的位置。你不必背这些写法，只要看出，一句容易读懂的 C 加加，可以对应几条更细的机器操作。",
+              "nodes": [
+                {
+                  "id": "state",
+                  "label": "ldr：把 total 读到 w8",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
+                }
+              ],
+              "edges": []
+            },
+            {
+              "caption": "可读汇编与二进制机器码，不是一回事",
+              "listing": "clang++ -std=c++17 -O0 -S main.cpp\n# 得到 main.s：汇编文本\nclang++ -std=c++17 -c main.cpp\n# 得到 main.o：目标文件\nclang++ main.o -o program\n./program",
+              "listing_label": "终端 · 可以查看的构建步骤",
+              "active": [],
+              "values": [
+                "main.s：汇编文字",
+                "main.o：包含机器码的目标文件",
+                "program：链接后的可执行文件"
+              ],
+              "console": "运行 program 才输出 5",
+              "narration": "汇编还不是 CPU 直接读的文字语言，它是机器指令便于人看的表示，汇编器会把它编码成机器码。链接器再把目标文件和所需库组合起来。有些工具链直接生成目标文件，不一定留下汇编文件。C 加加更接近人的表达，但仍要精确；不同机器和优化设置也可能生成不同指令。",
+              "nodes": [
+                {
+                  "id": "state",
+                  "label": "main.s：汇编文字",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "blue"
+                }
+              ],
+              "edges": []
+            }
+          ]
+        },
+        {
+          "title": "再换一个目标，自己重建过程",
+          "screen": "先写清目标与顺序，再编辑、构建、运行并核对",
+          "narration": "现在换成教材里的目标：显示我爱编程这句话。保留头文件和 main，把函数体改成输出引号中的英文句子，就得到了左边的完整程序。这里用 endl 表示换行并刷新输出，它也属于 std，因此写成 std 双冒号 endl。如果漏掉语句末尾的分号，构建会报错，要先修正，才能生成新程序。编辑器帮助你修改文本，编译器负责检查和翻译，调试工具帮助追踪执行；把这些功能放在一起的软件叫集成开发环境，也就是 I D E。本节采用常见的先编译再运行方式。也有由解释器执行或结合即时编译的实现，不能仅凭语言名字一刀切。现在请用自己的话解释：顺序为什么影响输出，头文件与名字空间各做什么，编译得到什么。再换一个初值，先预测，重新编译运行核对。",
+          "frames": [
+            {
+              "caption": "把计算任务换成输出一句话",
+              "listing": "#include <iostream>\nint main() {\n    std::cout << \"I love programming.\"\n              << std::endl;\n    return 0;\n}",
+              "listing_label": "main.cpp · 换成输出文字",
+              "active": [
+                4
+              ],
+              "values": [
+                "新目标：显示一句话",
+                "cout 输出引号里的文字",
+                "endl：换行，并刷新输出"
+              ],
+              "console": "I love programming.\n",
+              "narration": "现在换成教材里的目标：显示我爱编程这句话。保留头文件和 main，把函数体改成输出引号中的英文句子，就得到了左边的完整程序。这里用 endl 表示换行并刷新输出，它也属于 std，因此写成 std 双冒号 endl。",
+              "nodes": [
+                {
+                  "id": "state",
+                  "label": "新目标：显示一句话",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
+                }
+              ],
+              "edges": []
+            },
+            {
+              "caption": "漏一个分号时，先修正编译错误",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 漏掉分号",
+              "active": [
+                5
+              ],
+              "values": [
+                "加法语句漏了分号",
+                "新程序构建失败",
+                "修正后再构建、运行"
+              ],
+              "console": "编译错误：\nexpected ';' after expression",
+              "narration": "如果漏掉语句末尾的分号，构建会报错，要先修正，才能生成新程序。编辑器帮助你修改文本，编译器负责检查和翻译，调试工具帮助追踪执行；把这些功能放在一起的软件叫集成开发环境，也就是 I D E。",
+              "nodes": [
+                {
+                  "id": "state",
+                  "label": "加法语句漏了分号",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
+                }
+              ],
+              "edges": []
+            },
+            {
+              "caption": "用运行结果检验自己的想法",
+              "listing": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+              "listing_label": "main.cpp · 完整 C++ 程序",
+              "active": [
+                4,
+                5,
+                6
+              ],
+              "values": [
+                "解释：为什么先输出会不同？",
+                "核对：编译产物与运行输出",
+                "动手：改初值，再重新运行"
+              ],
+              "console": "原程序：5\n初值改为 8：10",
+              "narration": "本节采用常见的先编译再运行方式。也有由解释器执行或结合即时编译的实现，不能仅凭语言名字一刀切。现在请用自己的话解释：顺序为什么影响输出，头文件与名字空间各做什么，编译得到什么。再换一个初值，先预测，重新编译运行核对。",
+              "nodes": [
+                {
+                  "id": "state",
+                  "label": "解释：为什么先输出会不同？",
+                  "x": 50,
+                  "y": 50,
+                  "tone": "gold"
+                }
+              ],
+              "edges": []
             }
           ]
         }
@@ -873,44 +873,45 @@
       "checkpoints": [
         {
           "after": 1,
-          "question": "如果一份C++源代码已经写好，但还没有经过编译，下面哪种判断最符合本节对“编辑和翻译”的说明？",
+          "question": "保持初值 total = 3，只交换第 5、6 行：先执行 cout << total << '\\n';，再执行 total = total + 2;，且没有别的输出语句。屏幕最后显示哪个数字？",
           "options": [
-            "它只是程序文本，还不能直接作为计算机真正执行的程序",
-            "它已经等同于可执行结果，只差显示出来",
-            "它一定会像解释型语言那样逐句边翻译边运行"
+            "5",
+            "3",
+            "2"
           ],
-          "correct": 0,
+          "correct": 1,
           "feedback": [
-            "对：源代码首先是文本，必须经过翻译处理后才可能进入执行阶段。",
-            "错：写好不等于可执行，文本和结果不是一回事。",
-            "错：本节说明C++属于编译型语言，不是逐句解释执行。"
+            "输出执行时加法还没有发生。后面变量虽会变成 5，但屏幕不会自动改写先前的输出。",
+            "对。输出时 total 还是 3；随后加法改变变量，但没有第二次输出，所以屏幕保留 3。",
+            "2 是增加的数量，不是输出时 total 保存的值。先沿执行顺序标出变量当时的值。"
           ]
         },
         {
-          "after": 5,
-          "question": "如果程序中去掉using namespace std;，下面哪种写法仍然符合本节对名字空间的规则？",
+          "after": 6,
+          "question": "原来的 program 会输出 5。现在只把 main.cpp 中的初值 3 改成 8 并保存，没有重新编译，也没有自动构建。再次运行原来的 program，会显示什么？",
           "options": [
-            "std::cout<<\"I love programming.\"<<std::endl;",
-            "cout<<\"I love programming.\"<<endl;",
-            "using namespace std; cout<<\"I love programming.\"<<endl;"
+            "10，因为源代码已经保存",
+            "8，因为读取到了新的初值",
+            "5，因为运行的仍是旧的可执行程序"
           ],
-          "correct": 0,
+          "correct": 2,
           "feedback": [
-            "对：不使用using时，必须把cout和endl写成std::cout、std::endl。",
-            "错：少了std::前缀，编译器无法判断cout和endl属于哪个名字空间。",
-            "错：这已经把using加回来了，不符合题目“去掉using后”的边界条件。"
+            "10 是新源代码重新构建成功后的运行结果。这次明确没有重新编译，旧 program 没有改变。",
+            "旧 program 不会在运行时读取 main.cpp 中的新初值。源文件与可执行文件不是同一份东西。",
+            "对。保存只改变 main.cpp，原 program 仍保留先前生成的行为，所以还是 5。"
           ]
         }
       ],
-      "code": "#include <iostream>\nint main() {\n    std::cout << \"I love programming.\" << std::endl;\n    return 0;\n}",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
       "stdin": "",
-      "stdout": "I love programming.\n",
-      "takeaway": "本节要记住四件事：程序是为特定目标编写的指令序列；C++属于先编译后运行的编译型语言；最小程序通常由头文件、名字空间和main组成；#include <...>和#include \"...\"都用于引入头文件，但搜索起点不同；若不用using namespace std，就要把cout、endl写成std::cout、std::endl。",
+      "stdout": "5\n",
+      "takeaway": "先把人的目标写成明确的步骤，再用 C++ 表达。对于本例的顺序语句，total 先是 3，再变成 5，cout 执行时才显示当前值。头文件提供声明，命名空间标明名字归属；编译与链接生成可执行程序，运行它才产生输出。CPU 直接执行机器码，汇编是机器指令的可读表示，不能与机器码混为一谈。",
       "pitfalls": [
-        "把“编辑好了”误当成“已经能运行”。实际上还要经过编译器翻译，错误也常在这一步暴露。",
-        "以为cout、endl天然可见。若没有using namespace std;，它们需要写成std::cout和std::endl。",
-        "把IDE当成语言本身。IDE只是把编辑、编译、调试整合起来，不能替代C++规则。",
-        "忽略头文件引用方式的差别。尖括号通常先找标准库位置，双引号通常先找当前工程或当前目录。"
+        "变量改变不会自动刷新已经输出的数字；必须再次执行输出语句。",
+        "return 0 表示正常结束，不会打印 0。#include 与 using 不是 main 前先执行的两条动作。",
+        "using namespace std; 不是必需的程序骨架，也不代替头文件；明确写 std::cout 通常更清楚。",
+        "保存源文件不等于重新生成可执行程序；编译成功也不保证操作顺序符合目标。",
+        "一行 C++ 不一定对应一条机器指令；本例按单线程顺序语句的可观察行为追踪，不能概括所有控制流程或硬件细节。"
       ],
       "id": "intro-01-s01",
       "chapter": "intro-01",
@@ -919,7 +920,69 @@
       "page": 1,
       "source_sha256": "0f488cf75ec3f4d0106ee356acd5d4acf011916e667905c58043986a52fdefb6",
       "version": "cpp-video-v1",
-      "fingerprint": "effa75ebddba69c14c1ff710"
+      "presentation": "code-walkthrough-v1",
+      "experiments": [
+        {
+          "id": "original",
+          "title": "原程序：先加再输出",
+          "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+          "compiled": true,
+          "diagnostics": "",
+          "stdout": "5\n",
+          "exit_code": 0
+        },
+        {
+          "id": "swapped",
+          "title": "交换加法与输出的顺序",
+          "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    cout << total << '\\n';\n    total = total + 2;\n    return 0;\n}",
+          "compiled": true,
+          "diagnostics": "",
+          "stdout": "3\n",
+          "exit_code": 0
+        },
+        {
+          "id": "qualified",
+          "title": "不用 using，明确写 std::cout",
+          "code": "#include <iostream>\nint main() {\n    int total = 3;\n    total = total + 2;\n    std::cout << total << '\\n';\n    return 0;\n}",
+          "compiled": true,
+          "diagnostics": "",
+          "stdout": "5\n",
+          "exit_code": 0
+        },
+        {
+          "id": "missing_header",
+          "title": "删掉头文件引用",
+          "code": "using namespace std;\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+          "compiled": false,
+          "diagnostics": "use of undeclared identifier 'cout'"
+        },
+        {
+          "id": "missing_namespace",
+          "title": "删掉 using，却仍写 cout",
+          "code": "#include <iostream>\nint main() {\n    int total = 3;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+          "compiled": false,
+          "diagnostics": "use of undeclared identifier 'cout'; did you mean 'std::cout'?"
+        },
+        {
+          "id": "changed",
+          "title": "把初值改成 8，再重新编译",
+          "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 8;\n    total = total + 2;\n    cout << total << '\\n';\n    return 0;\n}",
+          "compiled": true,
+          "diagnostics": "",
+          "stdout": "10\n",
+          "exit_code": 0
+        },
+        {
+          "id": "missing_semicolon",
+          "title": "漏掉加法语句的分号",
+          "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int total = 3;\n    total = total + 2\n    cout << total << '\\n';\n    return 0;\n}",
+          "compiled": false,
+          "diagnostics": "expected ';' after expression"
+        }
+      ],
+      "build_commands": "clang++ -std=c++17 main.cpp -o program\n./program",
+      "assembly_note": "实际用 Apple Clang、ARM64、-O0 生成，节选 main 中 total = total + 2 对应的三条指令；不代表所有平台或优化后的代码。",
+      "fingerprint": "0b48a1e5b576a0df48ec858d"
     },
     "intro-01-s02": {
       "title": "整数算术运算",
@@ -137993,41 +138056,104 @@
   },
   "clips": {
     "intro-01-s01": {
-      "file": "intro-01-s01-cd5df22192a9.mp4",
-      "duration": 251.15,
-      "bytes": 8812956,
-      "sha256": "71392c8bd0fd9c572e37707abc0c5de17778c7e85c6b27c787e13a05ce8ee7e5",
+      "file": "intro-01-s01-8e386f204532.mp4",
+      "duration": 641.95,
+      "bytes": 33440890,
+      "sha256": "3cda82122830a9d9fe598beb8ee412f2f720e7e8fef3a53d1a7822c62f4a2a0d",
       "timings": [
         {
           "start": 0,
-          "end": 39.6
+          "end": 59.349999999999994,
+          "frames": [
+            0,
+            19.95,
+            39.4
+          ]
         },
         {
-          "start": 40.300000000000004,
-          "end": 74.45
+          "start": 60.05,
+          "end": 119.24999999999999,
+          "frames": [
+            60.05,
+            79.69999999999999,
+            97.79999999999998
+          ]
         },
         {
-          "start": 75.15,
-          "end": 107.85000000000001
+          "start": 119.94999999999999,
+          "end": 183.54999999999998,
+          "frames": [
+            119.94999999999999,
+            135.45,
+            150.0,
+            166.95
+          ]
         },
         {
-          "start": 108.55000000000001,
-          "end": 146.4
+          "start": 184.24999999999997,
+          "end": 241.14999999999995,
+          "frames": [
+            184.24999999999997,
+            202.94999999999996,
+            221.94999999999996
+          ]
         },
         {
-          "start": 147.10000000000002,
-          "end": 182.60000000000002
+          "start": 241.84999999999994,
+          "end": 307.15,
+          "frames": [
+            241.84999999999994,
+            264.04999999999995,
+            285.15
+          ]
         },
         {
-          "start": 183.3,
-          "end": 214.55
+          "start": 307.84999999999997,
+          "end": 371.5,
+          "frames": [
+            307.84999999999997,
+            327.95,
+            345.65
+          ]
         },
         {
-          "start": 215.25,
-          "end": 249.85
+          "start": 372.2,
+          "end": 433.25,
+          "frames": [
+            372.2,
+            394.5,
+            417.1
+          ]
+        },
+        {
+          "start": 433.95,
+          "end": 487.65,
+          "frames": [
+            433.95,
+            452.7,
+            470.4
+          ]
+        },
+        {
+          "start": 488.34999999999997,
+          "end": 567.8,
+          "frames": [
+            488.34999999999997,
+            512.8,
+            539.9499999999999
+          ]
+        },
+        {
+          "start": 568.5,
+          "end": 640.65,
+          "frames": [
+            568.5,
+            592.55,
+            614.9499999999999
+          ]
         }
       ],
-      "script_sha256": "a3f9ffedb8db44fa933f24995f3e20c7b9a154991daa4b6e1da3a1d3d2d422ad"
+      "script_sha256": "d1ad328088997ee2f34b5fa6471886d53d1c1c2a2b0ffb51a7ec14b1f30297c1"
     },
     "intro-01-s02": {
       "file": "intro-01-s02-83b0aab87085.mp4",

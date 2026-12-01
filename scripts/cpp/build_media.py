@@ -8,9 +8,14 @@ WORK=ROOT/'var/cpp-course';OUT=WORK/'sections';AUDIO=WORK/'audio';JOBS=WORK/'job
 for p in (AUDIO,JOBS,MEDIA):p.mkdir(parents=True,exist_ok=True)
 SETTINGS=dict(model='gpt-4o-mini-tts',voice='marin',response_format='wav',instructions='请用自然清晰的标准普通话，作为耐心的C++编程老师，准确逐字朗读，不增加开场、不改写、不回答问题。语速适中，关键条件略放慢。代码中的标识符读清楚，C++读作C加加。不要背景音乐。')
 RENDER=Path('/private/tmp/cpp-video-render')
+CODE_RENDER=Path('/private/tmp/cpp-code-video-render')
 TIMELINE_VERSION='actual-pcm-frames-v2'
 def signature_for(path,raw=None):
-    return hashlib.sha256((path.read_bytes() if raw is None else raw)+(ROOT/'scripts/cpp/render-video.swift').read_bytes()+json.dumps(SETTINGS).encode()+TIMELINE_VERSION.encode()).hexdigest()
+    raw=path.read_bytes() if raw is None else raw
+    code_mode=json.loads(raw).get('presentation')=='code-walkthrough-v1'
+    renderer='render-code-video.swift' if code_mode else 'render-video.swift'
+    version='spoken-code-frames-v1' if code_mode else TIMELINE_VERSION
+    return hashlib.sha256(raw+(ROOT/'scripts/cpp'/renderer).read_bytes()+json.dumps(SETTINGS).encode()+version.encode()).hexdigest()
 def read_audio(path):
     with wave.open(str(path)) as w:
         shape=(w.getnchannels(),w.getsampwidth(),w.getframerate())
@@ -51,18 +56,28 @@ def prepare(id):
         old=json.loads(cache.read_text())
         if old.get('signature')==signature and (MEDIA/filename).exists():return old
     timings=[];chunks=[];params=None;position=0
+    code_mode=lesson.get('presentation')=='code-walkthrough-v1'
     for beat in lesson['beats']:
-        audio=speech(beat['narration'])
-        shape,data,duration=read_audio(audio);assert params is None or params==shape;params=shape
-        timings.append(dict(start=position,end=position+duration));chunks.extend([data,b'\0'*round(params[0]*params[1]*params[2]*.7)]);position+=duration+.7
+        start=position;frame_starts=[]
+        segments=[f['narration'] for f in beat['frames']] if code_mode else [beat['narration']]
+        for segment_index,segment in enumerate(segments):
+            frame_starts.append(position)
+            audio=speech(segment)
+            shape,data,duration=read_audio(audio);assert params is None or params==shape;params=shape
+            chunks.append(data);position+=duration
+            if segment_index<len(segments)-1:
+                chunks.append(b'\0'*round(params[0]*params[1]*params[2]*.25));position+=.25
+        timing=dict(start=start,end=position)
+        if code_mode:timing['frames']=frame_starts
+        timings.append(timing);chunks.append(b'\0'*round(params[0]*params[1]*params[2]*.7));position+=.7
     joined=JOBS/(id+'.wav')
     with wave.open(str(joined),'wb') as w:w.setnchannels(params[0]);w.setsampwidth(params[1]);w.setframerate(params[2]);w.writeframes(b''.join(chunks))
     job=dict(title=lesson['number']+' '+lesson['title'],beats=lesson['beats'],timings=timings,audio=str(joined),output=str(MEDIA/filename),silent=str(JOBS/(id+'-silent.mp4')))
     jobpath=JOBS/(id+'.json');jobpath.write_text(json.dumps(job,ensure_ascii=False))
-    return dict(id=id,signature=signature,file=filename,job=str(jobpath),timings=timings,script_sha256=digest)
+    return dict(id=id,signature=signature,file=filename,job=str(jobpath),timings=timings,script_sha256=digest,**({'renderer':'code'} if code_mode else {}))
 def render(info):
     if 'duration' in info:return info
-    run=subprocess.run([str(RENDER),info['job']],capture_output=True,text=True,timeout=1800)
+    run=subprocess.run([str(CODE_RENDER if info.get('renderer')=='code' else RENDER),info['job']],capture_output=True,text=True,timeout=1800)
     if run.returncode:raise RuntimeError(info['id']+' render failed '+run.stderr[-500:])
     path=MEDIA/info['file'];info.update(duration=float(run.stdout.strip()),bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     (JOBS/(info['id']+'.media.json')).write_text(json.dumps(info,ensure_ascii=False,indent=2))

@@ -205,12 +205,15 @@ conda run -n alpha1 python scripts/install_cpp_books.py --source ~/Downloads/CCF
 
 ```sh
 swiftc -parse-as-library scripts/cpp/render-video.swift -o /private/tmp/cpp-video-render
+swiftc -parse-as-library scripts/cpp/render-code-video.swift -o /private/tmp/cpp-code-video-render
 # 课程审核通过后制作；可以在命令后追加小节 ID，只重做指定小节。
 conda run -n alpha1 python scripts/cpp/build_media.py
 conda run -n alpha1 python scripts/cpp/publish_course.py
 ```
 
 WAV 时长按实际 PCM 数据计算，避免流式音频头的占位长度使动画时间轴失真。`check_media.swift` 核验真实 MP4 的音轨、画面尺寸、时长和每段画面变化。生成内容虽经复核，仍应结合学生实际反馈持续校订。
+
+入门第 1.1 节采用 `code-walkthrough-v1`：从完整的“记下 3、加 2、输出”程序入手，逐行高亮代码，同步显示变量、屏幕输出和实际编译反馈。每帧旁白单独计时，视频和逐步图解共用帧时间点；两处暂停分别预测交换语句顺序的结果、只修改源代码而不重新构建的结果。课末列出七个实测对照实验，并展示 ARM64 / Apple Clang / `-O0` 的真实汇编节选，明确区分汇编文字与 CPU 执行的机器码。代码演示使用单独渲染器和签名，不会使其他 132 节视频失效；修订后的课程指纹会保留旧作答记录，并为新版单独记录学习进度。
 
 ### 编译运行环境与限制
 

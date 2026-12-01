@@ -34,6 +34,13 @@ def validate(d):
     require(len(positions)==2 and positions==sorted(set(positions)) and all(0<=i<len(d['beats'])-1 for i in positions),'两题after必须递增、位于结论前且在最后一段之前')
     for g in d['checkpoints']:require(len(g['options'])==len(g['feedback'])==3 and 0<=g['correct']<3,'需要三个选项与逐项反馈')
     for b in d['beats']:
+        if d.get('presentation')=='code-walkthrough-v1':
+            require(b['narration']==''.join(f['narration'] for f in b['frames']),'逐帧旁白必须完整对应本段讲解')
+            for f in b['frames']:
+                lines=f['listing'].splitlines()
+                require(1<=len(lines)<=10 and all(len(line)<=70 for line in lines),'代码画面须保持可读，最多10行、每行70字符')
+                require(all(type(n) is int and 1<=n<=len(lines) for n in f['active']),'代码高亮行号超出范围')
+                require(1<=len(f['values'])<=4 and all(len(value)<=36 for value in f['values']),'运行状态文字过长')
         require(2<=len(b['frames'])<=4,'每段需要2至4帧实际演算')
         require(len(b['screen'])<=150,'屏幕重点文字过长')
         for f in b['frames']:

@@ -1,7 +1,7 @@
 import AppKit
 import AVFoundation
 import Foundation
-struct Timing:Decodable {var start:Double;var end:Double}
+struct Timing:Decodable {var start:Double;var end:Double;var frames:[Double]?}
 struct Clip:Decodable {var file:String;var duration:Double;var timings:[Timing]}
 struct Frame:Decodable {}
 struct Beat:Decodable {var frames:[Frame]}
@@ -27,7 +27,10 @@ struct Course:Decodable {var clips:[String:Clip];var sections:[String:Lesson]}
     let frameCount=course.sections[id]!.beats[i].frames.count
     for state in 0..<frameCount {
      let amount=(Double(state)+0.7)/Double(frameCount)
-     let sample=try await gen.image(at:CMTime(seconds:t.start+(t.end-t.start)*amount,preferredTimescale:600))
+     let from=t.frames?[state] ?? t.start
+     let to=(state+1<frameCount ? t.frames?[state+1]:nil) ?? t.end
+     let seconds=t.frames == nil ? t.start+(t.end-t.start)*amount : from+(to-from)*0.6
+     let sample=try await gen.image(at:CMTime(seconds:seconds,preferredTimescale:600))
      guard let crop=sample.image.cropping(to:CGRect(x:40,y:105,width:850,height:440)) else{fatalError("Diagram crop")}
      boards.append(NSBitmapImageRep(cgImage:crop).representation(using:.png,properties:[:])!)
     }

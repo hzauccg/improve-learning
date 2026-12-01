@@ -9,7 +9,7 @@ import secrets
 import time
 from flask import Blueprint,abort,current_app,g,jsonify,redirect,render_template,request,send_file,session,url_for
 from .db import get_db
-from .cpp_content import BOOKS,CHAPTERS,TASKS,VERSION,public_task
+from .cpp_content import BOOKS,CHAPTERS,ALL_TASKS as TASKS,TEXTBOOK,VERSION,public_task,textbook_tasks
 from . import assistant,cpp_runner,cpp_lessons
 bp=Blueprint('cpp',__name__,url_prefix='/cpp')
 SCHEMA='''
@@ -33,6 +33,7 @@ CREATE INDEX IF NOT EXISTS cpp_runs_owner ON cpp_runs(user_id,task_id,created_at
 CREATE INDEX IF NOT EXISTS cpp_checks_owner ON cpp_checkpoints(user_id,chapter_id,version);
 '''
 LABELS={'ok':'运行完成','passed':'全部测试通过','failed':'仍有测试未通过','compile_error':'编译错误','compile_failure':'编译未完成','runtime_error':'运行异常','timeout':'超过运行时间','memory_limit':'超过内存限制','output_limit':'输出过多','file_limit':'临时文件超限','unavailable':'执行环境不可用','interrupted':'执行中断','wrong_answer':'输出不符合要求','running':'正在编译 / 运行'}
+LABELS['recorded']='实验记录已保存 · 待核对解释'
 
 def init_app(app):
     app.config.setdefault('CPP_BOOK_DIR',os.environ.get('CPP_BOOK_DIR',str(Path(app.config['DATABASE']).parent/'books/cpp')))
@@ -49,6 +50,11 @@ def require_login():
 def chapter_or_404(id):
     if id not in CHAPTERS:abort(404)
     return CHAPTERS[id]
+
+def task_or_404(id):
+    task=TASKS.get(id)
+    if task is None:abort(404)
+    return task,chapter_or_404(task.get('chapter',id))
 
 def dumps(value):return json.dumps(value,ensure_ascii=False)
 
@@ -91,16 +97,17 @@ def learn(id):
         shown.append(dict(index=i,question=q['question'],options=q['options'],answer=row,explanation=q['explanation'] if row else None,derive=q['derive'] if row else None))
         if feedback==i:break
     return render_template('cpp_learn.html',chapter=c,steps=shown,done=done,feedback=feedback,available=book_available(c['book']),chapters=CHAPTERS,
+        textbook=TEXTBOOK if id==TEXTBOOK['chapter'] else None, textbook_exercises=textbook_tasks(chapter=id),
         video_sections=cpp_lessons.chapter_sections(id),video_progress=cpp_lessons.coverage(g.user['id']),assistant_config=assistant.widget({'kind':'cpp_lesson','chapter_id':id},c['title']+' · C++ 讲解'))
 
 @bp.get('/practice/<id>')
 def practice(id):
-    c=chapter_or_404(id);db=get_db();draft=db.execute('SELECT * FROM cpp_drafts WHERE user_id=? AND task_id=?',(g.user['id'],id)).fetchone()
+    task,c=task_or_404(id);db=get_db();draft=db.execute('SELECT * FROM cpp_drafts WHERE user_id=? AND task_id=?',(g.user['id'],id)).fetchone()
     expire(db)
     runs=db.execute('SELECT * FROM cpp_runs WHERE user_id=? AND task_id=? ORDER BY started_at DESC LIMIT 12',(g.user['id'],id)).fetchall()
     return render_template('cpp_practice.html',chapter=c,task=public_task(TASKS[id]),draft=draft,runs=runs,labels=LABELS,
-        config={'task':id,'user':g.user['id'],'csrf':session['csrf'],'version':draft['version'] if draft else 0,'draft_url':url_for('cpp.draft',id=id),'jobs_url':url_for('cpp.run',id=id),'active':next((r['id'] for r in runs if r['status']=='running'),None)},
-        assistant_config=assistant.widget({'kind':'cpp_practice','chapter_id':id},TASKS[id]['title']+' · C++ 练习'))
+        config={'task':id,'user':g.user['id'],'csrf':session['csrf'],'reflection_required':bool(task.get('reflection_required')),'version':draft['version'] if draft else 0,'draft_url':url_for('cpp.draft',id=id),'jobs_url':url_for('cpp.run',id=id),'active':next((r['id'] for r in runs if r['status']=='running'),None)},
+        assistant_config=assistant.widget({'kind':'cpp_practice','chapter_id':c['id'],'task_id':id},task['title']+' · C++ 练习'))
 
 def text_fields(data):
     if not isinstance(data,dict):abort(400)
@@ -111,7 +118,7 @@ def text_fields(data):
 
 @bp.post('/draft/<id>')
 def draft(id):
-    chapter_or_404(id);data=request.get_json();code,stdin=text_fields(data)
+    task_or_404(id);data=request.get_json();code,stdin=text_fields(data)
     if type(data.get('version')) is not int:abort(400)
     with get_db() as db:
         db.execute('BEGIN IMMEDIATE')
@@ -125,14 +132,16 @@ def expire(db):
     with db:db.execute("UPDATE cpp_runs SET status='interrupted',result=?,finished_at=CURRENT_TIMESTAMP WHERE status='running' AND started_at<?",(dumps({'status':'interrupted','message':'服务重启或执行超时。代码与记录已保存，可以重新运行。'}),time.time()-90))
 
 def help_used(db,uid,id):
-    return bool(db.execute("SELECT 1 FROM ai_conversations c JOIN ai_messages m ON m.conversation_id=c.id WHERE c.user_id=? AND c.context_key=? AND m.role='assistant'",(uid,'cpp_practice:'+VERSION+':'+id)).fetchone())
+    return bool(db.execute("SELECT 1 FROM ai_conversations c JOIN ai_messages m ON m.conversation_id=c.id WHERE c.user_id=? AND c.context_key=? AND m.role='assistant'",(uid,'cpp_practice:'+TASKS[id]['version']+':'+id)).fetchone())
 
 @bp.post('/practice/<id>/jobs')
 def run(id):
-    chapter_or_404(id);data=request.get_json();code,stdin=text_fields(data);action=data.get('action');token=data.get('token')
+    task,_=task_or_404(id);data=request.get_json();code,stdin=text_fields(data);action=data.get('action');token=data.get('token')
     if action not in ('run','submit') or not isinstance(token,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{16,80}',token):abort(400)
     help=data.get('help','unknown');reflection=data.get('reflection','')
     if help not in ('independent','hint','unknown') or not isinstance(reflection,str) or len(reflection)>2000:abort(400)
+    if action=='submit' and task.get('reflection_required') and not reflection.strip():
+        return jsonify(error='请先写下数学步骤、预测或实验观察，再提交保存。'),400
     db=get_db();expire(db)
     with db:
         db.execute('BEGIN IMMEDIATE')
@@ -146,7 +155,7 @@ def run(id):
         if help_used(db,g.user['id'],id):help='hint'
         jid=secrets.token_urlsafe(18)
         db.execute('INSERT INTO cpp_runs(id,user_id,task_id,version,token,action,code,stdin,help,reflection,snapshot,status,started_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',
-            (jid,g.user['id'],id,VERSION,token,action,code,stdin,help,reflection,dumps(public_task(TASKS[id])),'running',time.time()))
+            (jid,g.user['id'],id,task['version'],token,action,code,stdin,help,reflection,dumps(public_task(task)),'running',time.time()))
     app=current_app._get_current_object()
     if app.config['CPP_SYNC']:execute(app,jid)
     else:app.extensions['cpp_executor'].submit(execute,app,jid)
@@ -156,7 +165,11 @@ def execute(app,id):
     with app.app_context():
         db=get_db();row=db.execute('SELECT * FROM cpp_runs WHERE id=?',(id,)).fetchone()
         if not row or row['status']!='running':return
-        try:result=cpp_runner.evaluate(row['code'],row['stdin'],TASKS[row['task_id']]['cases'] if row['action']=='submit' else None)
+        try:
+            task=TASKS[row['task_id']];observe=task.get('assessment')=='observation' and row['action']=='submit'
+            result=cpp_runner.evaluate(row['code'],row['stdin'],task['cases'] if row['action']=='submit' and not observe else None)
+            if observe and result['status'] not in ('unavailable','interrupted','compile_failure'):
+                result.update(observed_status=result['status'],status='recorded',message='代码、运行或编译现象及你的解释已保存。开放题与实验需要核对过程，不自动判定已经掌握。')
         except Exception:
             app.logger.exception('C++ job failed: %s',id)
             result={'status':'unavailable','message':'执行环境异常。代码已保存，请稍后重试或联系管理员。'}
@@ -197,7 +210,23 @@ def report_data():
         elif runs:status='已有试运行，尚未提交评测';advice='试运行只验证你提供的输入；请提交后检查其他边界。'
         gaps=[dict(question=json.loads(r['snapshot'])['question'],selected=json.loads(r['snapshot'])['options'][r['choice']],explanation=json.loads(r['snapshot'])['explanation']) for r in gates if not r['correct']]
         result.append(dict(prediction_gaps=gaps,compile_errors=sum(r['status']=='compile_error' for r in runs),chapter=c,status=status,advice=advice,last=last,result=data,attempts=len(runs),submissions=len(submitted),checks=len(gates),first_correct=sum(r['correct'] for r in gates)))
-    return dict(video=cpp_lessons.report(g.user['id']),chapters=result,total_runs=len(rows),tested=sum(bool(r['last']) for r in result),passed=sum(r['last'] is not None and r['last']['status']=='passed' for r in result))
+    textbook=[]
+    for task in textbook_tasks():
+        attempts=[r for r in rows if r['task_id']==task['id']]
+        submissions=[r for r in attempts if r['action']=='submit' and r['version']==task['version'] and r['status'] not in ('running','unavailable','interrupted','compile_failure')]
+        last=submissions[-1] if submissions else None
+        label='尚未作答';advice=task['review_guide']
+        if last:
+            if task['assessment']=='observation':label='观察记录待核对';advice='对照原题目标核对代码、现象与解释。'+advice
+            elif last['status']=='passed':label='独立通过输出核验' if last['help']=='independent' else '输出已通过，需核对独立性';advice='输出正确仍需说明数学步骤。'+advice
+            elif last['status']=='compile_error':label='语法待核对';advice='从第一条编译诊断开始检查。'+advice
+            else:label='计算或表达步骤待核对'
+        elif attempts:label='已有试运行，尚未提交'
+        textbook.append(dict(task=task,attempts=len(attempts),last=last,status=label,advice=advice))
+    tested={r['chapter']['id'] for r in result if r['last']}
+    tested.update(t['task']['chapter'] for t in textbook if t['last'])
+    return dict(video=cpp_lessons.report(g.user['id']),chapters=result,textbook=textbook,total_runs=len(rows),tested=len(tested),
+        passed=sum(r['last'] is not None and r['last']['status']=='passed' for r in result)+sum(t['last'] is not None and t['last']['status']=='passed' for t in textbook))
 
 def cpp_ai_report():
     result=assistant.report_data(get_db(),g.user['id'])

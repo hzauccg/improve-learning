@@ -104,11 +104,15 @@ def resolve_context(token):
         context=dict(descriptor=desc,title=section['title'],mode='teaching',chapter='cpp:'+section['chapter'],subject='C++ 编程',lesson=section,background=ink.board())
         return 'cpp_video:'+section['fingerprint']+':'+section['id'],context,['cpp:'+section['id']],None,None,None
     if kind in ('cpp_lesson','cpp_practice'):
-        from .cpp_content import CHAPTERS,TASKS,VERSION,public_task
+        from .cpp_content import CHAPTERS,ALL_TASKS as TASKS,VERSION,public_task
         c=CHAPTERS.get(desc.get('chapter_id'))
         if not c:abort(404)
         context=dict(descriptor=desc,title=c['title'],mode='practice' if kind=='cpp_practice' else 'teaching',chapter='cpp:'+c['id'],subject='C++ 编程',background=ink.board())
-        if kind=='cpp_practice':context['question']=public_task(TASKS[c['id']])
+        if kind=='cpp_practice':
+            task=TASKS.get(desc.get('task_id',c['id']))
+            if task is None or task.get('chapter',task['id'])!=c['id']:abort(404)
+            context['question']=public_task(task)
+            return kind+':'+task['version']+':'+task['id'],context,['cpp:'+task.get('section',c['id'])],None,None,task['id']
         else:context['lesson']=c
         return kind+':'+VERSION+':'+c['id'],context,['cpp:'+c['id']],None,None,c['id'] if kind=='cpp_practice' else None
     if kind=='real':
@@ -218,7 +222,7 @@ def evidence_for(conversation,data):
         code=data.get('code','');stdin=data.get('stdin','')
         if not isinstance(code,str) or len(code.encode())>32768 or not isinstance(stdin,str) or len(stdin.encode())>16384:abort(400)
         fields={'code':code,'stdin':stdin}
-        latest=get_db().execute('SELECT id,result FROM cpp_runs WHERE user_id=? AND task_id=? ORDER BY started_at DESC LIMIT 1',(g.user['id'],context['descriptor']['chapter_id'])).fetchone()
+        latest=get_db().execute('SELECT id,result FROM cpp_runs WHERE user_id=? AND task_id=? ORDER BY started_at DESC LIMIT 1',(g.user['id'],context['descriptor'].get('task_id',context['descriptor']['chapter_id']))).fetchone()
         if latest and latest['result']:fields['latest_run_feedback']=latest['result']
         return {'source':'current_code','fields':fields},None
     if 'document' in data:

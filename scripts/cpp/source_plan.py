@@ -1,5 +1,5 @@
 """Local-only preview of proposed source material; never makes network requests."""
-import hashlib,json,sys,os,subprocess
+import hashlib,json,sys,os,subprocess,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from mathsite.cpp_content import BOOKS
@@ -21,6 +21,15 @@ def sources():
                 end=max(s['page']+1,ch['sections'][i+1]['page'] if i+1<len(ch['sections']) else ch['end_page']+1)
                 selected=[(p,t) for p,t in enumerate(pages,1) if printed_page(book['id'],p) is not None and s['page']<=printed_page(book['id'],p)<end]
                 text='\n'.join(t for _,t in selected)[:28000]
+                if ch['id']=='intro-01':
+                    # This chapter's section boundaries share pages with the next
+                    # section. Include the complete preceding exercise block.
+                    full='\n'.join(pages[8:23])
+                    starts=[re.search(pattern,full).start() for pattern in (r'\n\s*1\s*\.\s*2\s+整数算术运算',r'\n\s*1\s*\.\s*3\s+实数算术运算',r'\n附录 A')]
+                    if i==0:text=full[:starts[0]]+'\n'+full[starts[2]:]
+                    elif i==1:text=full[starts[0]:starts[1]]
+                    else:text=full[starts[1]:starts[2]]
+                    selected=[(p,pages[p-1]) for p in ([9,10,11,12,19,20,21,22,23] if i==0 else list(range(12,17)) if i==1 else list(range(16,20)))]
                 yield dict(id=ch['id']+'-s'+str(i+1).zfill(2),chapter=ch['id'],book=book['id'],number=s['id'],title=s['title'],page=s['page'],source_sha256=book['sha256'],excerpt_sha256=hashlib.sha256(text.encode()).hexdigest(),pdf_pages=[p for p,_ in selected],text=text)
 if __name__=='__main__':
     rows=list(sources());out=ROOT/'var/cpp-course/source-transfer-preview.json'

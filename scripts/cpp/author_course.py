@@ -19,10 +19,10 @@ INSTRUCTIONS='''你是严谨的C++信息学教材作者。根据提供的教材�
 每个beat给2至3个frames显示实际例子执行前、中、后状态。每帧最多6个nodes；必须画具体数据、内存位置、树或图、数组格、栈/队列、递归/DP状态，不画“定义→方法→总结”空泛框图。节点label不超过12字符，同一对象在相邻帧id保持一致；位置百分比x仅18,50,82，y仅20,50,80，不得重叠；边引用真实节点id，表示真实关系，label不超过8字。无向图的边directed=false，指针、依赖、有向图或执行方向directed=true；不得把无向边画成单向箭头。每帧caption最多36字，解释操作。至少两帧的具体值/颜色/连线/位置变化，禁止所有图静止。数值准确，图示能承担推理，旁白与图同步，不说反边方向。
 恰好2个checkpoints。after为0基beat索引，根据知识推导的自然转折选择两个不同且递增的after，必须在目标结论揭示之前，且在最后一段之前。每题3选项、correct为0基，feedback逐项解释依据/首个偏差。题目可根据前面信息推导，目标结论在提交后才揭示；不能先公布答案再让猜。分别检查推导和边界，不能都只问输出。
 code是自包含可编译C++17例子，最多60行，只用标准头文件，禁bits/stdc++.h、外部文件、网络、交互提示。stdin/stdout必须与此程序真实输出一致；小数据、运行小于1秒；浮点用fixed明确精度，避免地址值等平台相关输出。例子实际体现本节知识，不只是打印标题。指针、递归、容器例子必须安全。takeaway概括规则与条件；pitfalls给2至4条有理由的常见误区。'''
-def request(material,schema=SCHEMA,instructions=INSTRUCTIONS,reasoning_effort='low'):
-    payload=dict(model='gpt-5.4-mini',instructions=instructions,input=[{'role':'user','content':material}],store=False,max_output_tokens=13000,reasoning={'effort':reasoning_effort},text={'format':{'type':'json_schema','name':'cpp_lesson','strict':True,'schema':schema}})
+def request(material,schema=SCHEMA,instructions=INSTRUCTIONS,reasoning_effort='low',max_output_tokens=13000,timeout=240):
+    payload=dict(model='gpt-5.4-mini',instructions=instructions,input=[{'role':'user','content':material}],store=False,max_output_tokens=max_output_tokens,reasoning={'effort':reasoning_effort},text={'format':{'type':'json_schema','name':'cpp_lesson','strict':True,'schema':schema}})
     req=urllib.request.Request('https://api.openai.com/v1/responses',data=json.dumps(payload,ensure_ascii=False).encode(),headers={'Authorization':'Bearer '+api_key(path='~/.bash_profile'),'Content-Type':'application/json'})
-    with urllib.request.urlopen(req,timeout=240) as r:data=json.load(r)
+    with urllib.request.urlopen(req,timeout=timeout) as r:data=json.load(r)
     if data.get('status')!='completed':raise ValueError('Incomplete generation')
     return json.loads(''.join(p.get('text','') for o in data['output'] if o['type']=='message' for p in o['content'] if p['type']=='output_text'))
 def validate(d):

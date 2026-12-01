@@ -54,9 +54,10 @@ def coverage(user_id):
     return {r['section_id']:bool(r['completed_at']) for r in rows if COURSE['sections'].get(r['section_id'],{}).get('fingerprint')==r['fingerprint']}
 @bp.get('/<id>')
 def lesson(id):
+    from .cpp_content import textbook_tasks
     s=section_for(id);clip=COURSE['clips'][id];ids=list(COURSE['sections']);index=ids.index(id)
     public=dict(id=id,user=g.user['id'],title=s['title'],beats=s['beats'],timings=clip['timings'],duration=clip['duration'],fingerprint=s['fingerprint'],state=state(id),csrf=session['csrf'],state_url=url_for('cpp_lessons.get_state',id=id),answer_url=url_for('cpp_lessons.answer',id=id),continue_url=url_for('cpp_lessons.acknowledge',id=id),progress_url=url_for('cpp_lessons.progress',id=id))
-    return render_template('cpp_video.html',lesson=s,clip=clip,config=public,next_id=ids[index+1] if index+1<len(ids) else None,
+    return render_template('cpp_video.html',lesson=s,clip=clip,config=public,textbook_exercises=textbook_tasks(section=id),next_id=ids[index+1] if index+1<len(ids) else None,
         assistant_config=assistant.widget({'kind':'cpp_video','section_id':id},s['title']+' · 动画讲解'))
 @bp.get('/media/<filename>')
 def media(filename):

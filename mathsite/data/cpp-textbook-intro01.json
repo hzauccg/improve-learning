@@ -1,0 +1,519 @@
+{
+  "chapter": "intro-01",
+  "title": "编程如此简单",
+  "version": "textbook-intro01-v1",
+  "book_sha256": "0f488cf75ec3f4d0106ee356acd5d4acf011916e667905c58043986a52fdefb6",
+  "coverage": [
+    {
+      "section": "intro-01-s01",
+      "title": "1.1 程序设计概念",
+      "pages": "1–4；附录 A：11–15",
+      "knowledge": [
+        "程序与计算机语言",
+        "编辑、翻译、编译与解释",
+        "集成开发环境",
+        "头文件的两种引用格式",
+        "std 命名空间与限定名",
+        "主函数、花括号、return",
+        "附录 A：文件操作、编译运行、断点与观察变量、界面设置、设计调试建议"
+      ],
+      "examples": [
+        "1.1"
+      ],
+      "exercises": [
+        "intro-01-s01-exercise-01",
+        "intro-01-s01-exercise-02"
+      ]
+    },
+    {
+      "section": "intro-01-s02",
+      "title": "1.2 整数算术运算",
+      "pages": "4–8",
+      "knowledge": [
+        "cout 输出流、缓冲区、输出表达式或字符串",
+        "endl 与换行",
+        "+、-、*、/、% 运算符",
+        "整数商、余数及符号",
+        "优先级、括号与同级左结合",
+        "空格、表达式提示与连续输出",
+        "用商和余数转换时分秒"
+      ],
+      "examples": [
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5"
+      ],
+      "exercises": [
+        "intro-01-s02-exercise-01",
+        "intro-01-s02-exercise-02",
+        "intro-01-s02-exercise-03",
+        "intro-01-s02-activity-01",
+        "intro-01-s02-activity-02"
+      ]
+    },
+    {
+      "section": "intro-01-s03",
+      "title": "1.3 实数算术运算",
+      "pages": "8–11",
+      "knowledge": [
+        "整数和浮点数的区别",
+        "实数参与除法的时机",
+        "逐步计算与整数截断",
+        "默认浮点输出",
+        "带星号例题：fixed、setprecision 与 iomanip",
+        "小数位数和有效数字的区别"
+      ],
+      "examples": [
+        "1.6",
+        "1.7",
+        "1.8"
+      ],
+      "exercises": [
+        "intro-01-s03-exercise-01",
+        "intro-01-s03-exercise-02",
+        "intro-01-s03-exercise-03",
+        "intro-01-s03-activity-01",
+        "intro-01-s03-activity-02",
+        "intro-01-s03-activity-03",
+        "intro-01-s03-activity-04"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "1.1",
+      "label": "例 1.1",
+      "section": "intro-01-s01",
+      "page": 1,
+      "title": "我爱编程",
+      "prompt": "用记事本编写一个程序，让计算机告诉大家我爱编程，即“I love programming.”。",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << \"I love programming.\" << endl;\n    return 0;\n}\n",
+      "stdout": "I love programming.\n",
+      "exit_code": 0,
+      "note": "保留教材的表达式、数据与输出内容；仅统一代码排版。"
+    },
+    {
+      "id": "1.2",
+      "label": "例 1.2",
+      "section": "intro-01-s02",
+      "page": 4,
+      "title": "20 张画分给 7 个同学",
+      "prompt": "把 20 张画平均分给 7 个同学，每人分得几张，还剩几张？",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << 20/7 << endl;\n    cout << 20%7 << endl;\n    return 0;\n}\n",
+      "stdout": "2\n6\n",
+      "exit_code": 0,
+      "note": "保留教材的表达式、数据与输出内容；仅统一代码排版。"
+    },
+    {
+      "id": "1.3",
+      "label": "例 1.3",
+      "section": "intro-01-s02",
+      "page": 6,
+      "title": "表达式的运算顺序",
+      "prompt": "阅读程序和运行结果，学习表达式的书写格式，了解表达式运算先后顺序。",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << 9/8 << 4*(6+3)%5\n         << (4*6+3)%5 << endl;\n    return 0;\n}\n",
+      "stdout": "112\n",
+      "exit_code": 0,
+      "note": "保留教材的表达式、数据与输出内容；仅统一代码排版。"
+    },
+    {
+      "id": "1.4",
+      "label": "例 1.4",
+      "section": "intro-01-s02",
+      "page": 6,
+      "title": "空格与表达式提示",
+      "prompt": "在例 1.3 中 3 个表达式的运行结果紧挨在一起，改变输出方式：（1）每个表达式值隔开一个空格；（2）在结果前提示表达式。",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << 9/8 << 4*(6+3)%5\n         << (4*6+3)%5 << endl;\n    cout << 9/8 << \" \" << 4*(6+3)%5\n         << \" \" << (4*6+3)%5 << endl;\n    cout << \"9/8=\" << 9/8\n         << \"4*(6+3)%5=\" << 4*(6+3)%5\n         << \"(4*6+3)%5=\" << (4*6+3)%5 << endl;\n    return 0;\n}\n",
+      "stdout": "112\n1 1 2\n9/8=14*(6+3)%5=1(4*6+3)%5=2\n",
+      "exit_code": 0,
+      "note": "保留教材的表达式、数据与输出项；仅统一缩进和换行。代码中没有加入分隔空格的输出项，以实际运行结果为准。"
+    },
+    {
+      "id": "1.5",
+      "label": "例 1.5",
+      "section": "intro-01-s02",
+      "page": 7,
+      "title": "8000 秒换算时分秒",
+      "prompt": "将 8000 秒表示成小时、分钟、秒的形式。",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << \"8000 秒 =\";\n    cout << 8000/3600 << \" 小时 \";\n    cout << (8000%3600)/60 << \" 分钟 \";\n    cout << 8000%3600%60 << \" 秒 \" << endl;\n    return 0;\n}\n",
+      "stdout": "8000 秒 =2 小时 13 分钟 20 秒 \n",
+      "exit_code": 0,
+      "note": "保留教材的表达式、数据与输出内容；仅统一代码排版。"
+    },
+    {
+      "id": "1.6",
+      "label": "例 1.6",
+      "section": "intro-01-s03",
+      "page": 8,
+      "title": "工人铺地板砖",
+      "prompt": "4 个工人 3 天铺了 90 m² 地板砖，照这样计算，5 个工人 6 天能铺多少平方米地板砖？",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << \"5 个工人 6 天能铺 \";\n    cout << 90.0/3/4*5*6\n         << \" 平方米地板砖。\" << endl;\n    return 0;\n}\n",
+      "stdout": "5 个工人 6 天能铺 225 平方米地板砖。\n",
+      "exit_code": 0,
+      "note": "保留教材的表达式、数据与输出内容；仅统一代码排版。"
+    },
+    {
+      "id": "1.7",
+      "label": "例 1.7",
+      "section": "intro-01-s03",
+      "page": 9,
+      "title": "整数除法与实数除法",
+      "prompt": "分析程序中 15*3/2 与 15*3/2.0 的运行结果。",
+      "code": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << 15*3/2 << endl;\n    cout << 15*3/2.0 << endl;\n    return 0;\n}\n",
+      "stdout": "22\n22.5\n",
+      "exit_code": 0,
+      "note": "保留教材的表达式、数据与输出内容；仅统一代码排版。"
+    },
+    {
+      "id": "1.8",
+      "label": "★ 例 1.8",
+      "section": "intro-01-s03",
+      "page": 10,
+      "title": "带星号：输出小数位数",
+      "prompt": "阅读程序和运行结果，理解实数运算和整数运算的区别，理解 fixed << setprecision(8) 的作用。",
+      "code": "#include <iostream>\n#include <iomanip>\nusing namespace std;\nint main() {\n    cout << \"9/8=\" << 9/8\n         << \"9.0/8=\" << 9.0/8\n         << \"9/8.0=\" << 9/8.0\n         << \"9.0/8.0=\" << 9.0/8.0 << endl;\n    cout << \"10.0/6.0=\" << 10.0/6.0 << endl;\n    cout << \"10.0/6.0=\" << fixed\n         << setprecision(8) << 10.0/6.0 << endl;\n    return 0;\n}\n",
+      "stdout": "9/8=19.0/8=1.1259/8.0=1.1259.0/8.0=1.125\n10.0/6.0=1.66667\n10.0/6.0=1.66666667\n",
+      "exit_code": 0,
+      "note": "保留教材的表达式、数据与输出项；仅统一缩进和换行。代码中没有加入分隔空格的输出项，以实际运行结果为准。"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "intro-01-s01-exercise-01",
+      "chapter": "intro-01",
+      "section": "intro-01-s01",
+      "version": "textbook-intro01-v1",
+      "category": "练习",
+      "number": 1,
+      "page": 4,
+      "title": "运行教材的第一个程序",
+      "prompt": "阅读附录 A 中的 Dev-C++ 集成开发环境，尝试运行图 1.1 的程序。",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "按原题要求输出，并在思路与观察中解释你做了什么。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << \"I love programming.\" << endl;\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.1 · 第 4 页 · 练习（1）",
+      "assessment": "automatic",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "记录保存、编译、运行的操作顺序，核对屏幕输出；网页版可完成同样的代码运行实验，Dev-C++ 的操作步骤见视频与附录说明。",
+      "cases": [
+        {
+          "input": "",
+          "output": "I love programming.",
+          "label": "运行教材的第一个程序",
+          "numeric": false
+        }
+      ]
+    },
+    {
+      "id": "intro-01-s01-exercise-02",
+      "chapter": "intro-01",
+      "section": "intro-01-s01",
+      "version": "textbook-intro01-v1",
+      "category": "练习",
+      "number": 2,
+      "page": 4,
+      "title": "输出你想说的句子",
+      "prompt": "熟悉 C++ 程序的基本结构，尝试改变程序，输出你想说的句子。",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "按原题要求输出，并在思路与观察中解释你做了什么。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << \"I love programming.\" << endl;\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.1 · 第 4 页 · 练习（2）",
+      "assessment": "observation",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "先写下想输出的原句，再对照屏幕逐字检查；运行成功不等于句子与目标一致。",
+      "cases": []
+    },
+    {
+      "id": "intro-01-s02-exercise-01",
+      "chapter": "intro-01",
+      "section": "intro-01-s02",
+      "version": "textbook-intro01-v1",
+      "category": "练习",
+      "number": 1,
+      "page": 8,
+      "title": "拖拉机耕地",
+      "prompt": "有 3 台拖拉机 3 天耕地 90 公顷，照这样计算，5 台拖拉机 6 天耕地多少公顷？",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "仅输出题目所求的数字，多个结果按题目顺序用空格或换行分隔，不输出单位。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    // 在这里写出解决问题的代码\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.2 · 第 8 页 · 练习（1）",
+      "assessment": "automatic",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "先核对“每台、每天”的工作量，再说明如何还原题目要求。",
+      "cases": [
+        {
+          "input": "",
+          "output": "300",
+          "label": "拖拉机耕地",
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "intro-01-s02-exercise-02",
+      "chapter": "intro-01",
+      "section": "intro-01-s02",
+      "version": "textbook-intro01-v1",
+      "category": "练习",
+      "number": 2,
+      "page": 8,
+      "title": "汽车运钢材",
+      "prompt": "有 5 辆汽车 4 次可以运送 100 吨钢材，如果用同样的 7 辆汽车运送 105 吨钢材，需要运几次？",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "仅输出题目所求的数字，多个结果按题目顺序用空格或换行分隔，不输出单位。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    // 在这里写出解决问题的代码\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.2 · 第 8 页 · 练习（2）",
+      "assessment": "automatic",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "区分每辆每次的载重量、七辆一次的总量和需要的次数。",
+      "cases": [
+        {
+          "input": "",
+          "output": "3",
+          "label": "汽车运钢材",
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "intro-01-s02-exercise-03",
+      "chapter": "intro-01",
+      "section": "intro-01-s02",
+      "version": "textbook-intro01-v1",
+      "category": "练习",
+      "number": 3,
+      "page": 8,
+      "title": "平均分跳绳",
+      "prompt": "体育室里有 58 根跳绳，如果要平均分给 8 个班且无剩余，最少要去掉几根跳绳？每个班分到几根跳绳？",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "仅输出题目所求的数字，多个结果按题目顺序用空格或换行分隔，不输出单位。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    // 在这里写出解决问题的代码\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.2 · 第 8 页 · 练习（3）",
+      "assessment": "automatic",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "先说明题目哪个量对应余数、哪个量对应整数商；核对输出次序。",
+      "cases": [
+        {
+          "input": "",
+          "output": "2 7",
+          "label": "平均分跳绳",
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "intro-01-s03-exercise-01",
+      "chapter": "intro-01",
+      "section": "intro-01-s03",
+      "version": "textbook-intro01-v1",
+      "category": "练习",
+      "number": 1,
+      "page": 11,
+      "title": "购买铅笔",
+      "prompt": "买 5 支铅笔要 0.6 元钱，买同样的铅笔 16 支，需要多少钱？",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "仅输出题目所求的数字，多个结果按题目顺序用空格或换行分隔，不输出单位。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    // 在这里写出解决问题的代码\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.3 · 第 11 页 · 练习（1）",
+      "assessment": "automatic",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "检查单价计算是否使用了实数运算，写出每一步的单位。",
+      "cases": [
+        {
+          "input": "",
+          "output": "1.92",
+          "label": "购买铅笔",
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "intro-01-s03-exercise-02",
+      "chapter": "intro-01",
+      "section": "intro-01-s03",
+      "version": "textbook-intro01-v1",
+      "category": "练习",
+      "number": 2,
+      "page": 11,
+      "title": "改进裁剪方法",
+      "prompt": "服装厂原来做一套衣服用布 3.2 m，改进裁剪方法后，每套衣服用布 2.8 m。原来做 791 套衣服的布，现在可以做多少套？",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "仅输出题目所求的数字，多个结果按题目顺序用空格或换行分隔，不输出单位。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    // 在这里写出解决问题的代码\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.3 · 第 11 页 · 练习（2）",
+      "assessment": "automatic",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "先求不变的总布料，再除以每套的新用量；核对是否能做整套衣服。",
+      "cases": [
+        {
+          "input": "",
+          "output": "904",
+          "label": "改进裁剪方法",
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "intro-01-s03-exercise-03",
+      "chapter": "intro-01",
+      "section": "intro-01-s03",
+      "version": "textbook-intro01-v1",
+      "category": "练习",
+      "number": 3,
+      "page": 11,
+      "title": "正方形瓷砖的边长",
+      "prompt": "两块瓷砖，一个长方形，长 10 cm，宽 8 cm，另一个是正方形，长方形瓷砖面积大于正方形瓷砖面积 16 cm²，正方形瓷砖边长为多少厘米？",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "仅输出题目所求的数字，多个结果按题目顺序用空格或换行分隔，不输出单位。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    // 在这里写出解决问题的代码\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.3 · 第 11 页 · 练习（3）",
+      "assessment": "automatic",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "先求正方形面积，再找边长；面积与边长的单位不同。可以先用已学数学找到边长，再用程序验证其平方，不强制使用尚未讲解的库函数。",
+      "cases": [
+        {
+          "input": "",
+          "output": "8",
+          "label": "正方形瓷砖的边长",
+          "numeric": true
+        }
+      ]
+    },
+    {
+      "id": "intro-01-s02-activity-01",
+      "chapter": "intro-01",
+      "section": "intro-01-s02",
+      "version": "textbook-intro01-v1",
+      "category": "实验与思考",
+      "number": 1,
+      "page": 7,
+      "title": "例 1.4：删除 endl",
+      "prompt": "如果将例 1.4 程序中的 endl 删除，运行结果会怎样？",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "按原题要求输出，并在思路与观察中解释你做了什么。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << 9/8 << 4*(6+3)%5\n         << (4*6+3)%5 << endl;\n    cout << 9/8 << \" \" << 4*(6+3)%5\n         << \" \" << (4*6+3)%5 << endl;\n    cout << \"9/8=\" << 9/8\n         << \"4*(6+3)%5=\" << 4*(6+3)%5\n         << \"(4*6+3)%5=\" << (4*6+3)%5 << endl;\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.2 · 第 7 页 · 实验与思考（1）",
+      "assessment": "observation",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "删除 << endl 这一整段，保留语句分号。先预测换行如何变化，再保存实际输出；不要把编译错误和换行变化混淆。",
+      "cases": []
+    },
+    {
+      "id": "intro-01-s02-activity-02",
+      "chapter": "intro-01",
+      "section": "intro-01-s02",
+      "version": "textbook-intro01-v1",
+      "category": "实验与思考",
+      "number": 2,
+      "page": 8,
+      "title": "例 1.5：换一种时分秒表达式",
+      "prompt": "例 1.5 用 / 和 % 将秒转换为小时、分钟、秒，是否还有其他运算表达方式？请修改程序并实现。",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "按原题要求输出，并在思路与观察中解释你做了什么。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << \"8000 秒 =\";\n    cout << 8000/3600 << \" 小时 \";\n    cout << (8000%3600)/60 << \" 分钟 \";\n    cout << 8000%3600%60 << \" 秒 \" << endl;\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.2 · 第 8 页 · 实验与思考（2）",
+      "assessment": "observation",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "解释新表达式为什么仍表示同一个小时、分钟或秒数，并对照原程序的结果。",
+      "cases": []
+    },
+    {
+      "id": "intro-01-s03-activity-01",
+      "chapter": "intro-01",
+      "section": "intro-01-s03",
+      "version": "textbook-intro01-v1",
+      "category": "实验与思考",
+      "number": 1,
+      "page": 10,
+      "title": "例 1.6：90.0 改成 90",
+      "prompt": "将例 1.6 程序中的 90.0 改为 90 后运行程序，结果是多少？为什么？",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "按原题要求输出，并在思路与观察中解释你做了什么。",
+      "starter": "#include <iostream>\nusing namespace std;\nint main() {\n    cout << \"5 个工人 6 天能铺 \";\n    cout << 90.0/3/4*5*6\n         << \" 平方米地板砖。\" << endl;\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.3 · 第 10 页 · 实验与思考（1）",
+      "assessment": "observation",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "保留改动前后的现象；指出最早发生整数截断的除法，而不只是记录最后结果。",
+      "cases": []
+    },
+    {
+      "id": "intro-01-s03-activity-02",
+      "chapter": "intro-01",
+      "section": "intro-01-s03",
+      "version": "textbook-intro01-v1",
+      "category": "实验与思考",
+      "number": 2,
+      "page": 10,
+      "title": "例 1.8：删除 iomanip",
+      "prompt": "删除例 1.8 程序中 #include <iomanip> 头文件，编译运行程序，说明其作用。",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "按原题要求输出，并在思路与观察中解释你做了什么。",
+      "starter": "#include <iostream>\n#include <iomanip>\nusing namespace std;\nint main() {\n    cout << \"9/8=\" << 9/8\n         << \"9.0/8=\" << 9.0/8\n         << \"9/8.0=\" << 9/8.0\n         << \"9.0/8.0=\" << 9.0/8.0 << endl;\n    cout << \"10.0/6.0=\" << 10.0/6.0 << endl;\n    cout << \"10.0/6.0=\" << fixed\n         << setprecision(8) << 10.0/6.0 << endl;\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.3 · 第 10 页 · 实验与思考（2）",
+      "assessment": "observation",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "本实验有意观察编译失败。记录第一条相关诊断和恢复头文件后的变化；不会把预期的报错自动判成知识错误。",
+      "cases": []
+    },
+    {
+      "id": "intro-01-s03-activity-03",
+      "chapter": "intro-01",
+      "section": "intro-01-s03",
+      "version": "textbook-intro01-v1",
+      "category": "实验与思考",
+      "number": 3,
+      "page": 10,
+      "title": "例 1.8：改变被除数",
+      "prompt": "尝试改变表达式，如把 10.0/6.0 改为 100.0/6.0，运行程序，观察结果的保留位数。",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "按原题要求输出，并在思路与观察中解释你做了什么。",
+      "starter": "#include <iostream>\n#include <iomanip>\nusing namespace std;\nint main() {\n    cout << \"9/8=\" << 9/8\n         << \"9.0/8=\" << 9.0/8\n         << \"9/8.0=\" << 9/8.0\n         << \"9.0/8.0=\" << 9.0/8.0 << endl;\n    cout << \"10.0/6.0=\" << 10.0/6.0 << endl;\n    cout << \"10.0/6.0=\" << fixed\n         << setprecision(8) << 10.0/6.0 << endl;\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.3 · 第 10 页 · 实验与思考（3）",
+      "assessment": "observation",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "分别观察默认输出与 fixed 模式；区分有效数字和小数点后的位数。",
+      "cases": []
+    },
+    {
+      "id": "intro-01-s03-activity-04",
+      "chapter": "intro-01",
+      "section": "intro-01-s03",
+      "version": "textbook-intro01-v1",
+      "category": "实验与思考",
+      "number": 4,
+      "page": 10,
+      "title": "例 1.8：改变精度参数",
+      "prompt": "尝试改变 fixed << setprecision(8) 中括号里的数字，运行程序，体验其作用。",
+      "input": "本题使用教材给定的数据，无需输入。",
+      "output": "按原题要求输出，并在思路与观察中解释你做了什么。",
+      "starter": "#include <iostream>\n#include <iomanip>\nusing namespace std;\nint main() {\n    cout << \"9/8=\" << 9/8\n         << \"9.0/8=\" << 9.0/8\n         << \"9/8.0=\" << 9/8.0\n         << \"9.0/8.0=\" << 9.0/8.0 << endl;\n    cout << \"10.0/6.0=\" << 10.0/6.0 << endl;\n    cout << \"10.0/6.0=\" << fixed\n         << setprecision(8) << 10.0/6.0 << endl;\n    return 0;\n}\n",
+      "origin": "CCF《入门篇》第 1 章 · 1.3 · 第 10 页 · 实验与思考（4）",
+      "assessment": "observation",
+      "reflection_required": true,
+      "hide_sample": true,
+      "review_guide": "记录自己使用的参数与输出小数位数；格式改变不等于修改计算值本身。",
+      "cases": []
+    }
+  ],
+  "edition_notes": [
+    "按教材的例题数据、表达式和顺序讲解；程序仅调整缩进与折行。",
+    "教材关于 \\n 必定刷新缓冲区的表述需校正：endl 换行并刷新，\\n 只插入换行，是否刷新取决于环境。",
+    "实数运算需逐个运算符判断，后出现浮点数不会恢复之前整数除法截掉的部分。",
+    "Dev-C++ 是 IDE，不是 C++ 的语言版本；Java 等实现可能结合字节码和即时编译，不能一概称为逐句解释。",
+    "using namespace std 不是每个程序必需；函数可以有不同返回类型，不能把所有程序简单等同于只有一个函数。"
+  ]
+}

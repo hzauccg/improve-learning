@@ -127,6 +127,13 @@
             "pdf_page": 17
           },
           {
+            "kind": "example",
+            "label": "★ 例 1.8",
+            "title": "整数与实数运算、fixed 与 setprecision(8)",
+            "page": 10,
+            "pdf_page": 18
+          },
+          {
             "kind": "exercise",
             "label": "教材练习",
             "title": "本章练习起始页（完整题干、公式与配图请阅读原页）",

@@ -33,9 +33,15 @@ SPECS=[
 ('advanced-10','快速幂取模','计算 a 的 n 次方对 m 取余。n=0 时按空乘积 1 计算。','a n m；0≤a≤1000000000，0≤n≤1000000000000000000，1≤m≤1000000000。','一个整数。',[('2 10 1000','24','普通幂'),('3 0 7','1','零指数'),('7 0 1','0','模 1'),('1000000000 2 999999937',str(pow(1000000000,2,999999937)),'中间乘法范围'),('2 1000000000000000000 1000000000',str(pow(2,10**18,10**9)),'大指数')]),
 ]
 TASKS={row[0]:dict(id=row[0],version=VERSION,title=row[1],prompt=row[2],input=row[3],output=row[4],starter=STARTER,origin='本站原创配套题 · 对标本章核心概念',cases=[dict(input=i,output=o,label=l) for i,o,l in row[5]]) for row in SPECS}
+TEXTBOOK=json.loads((Path(__file__).parent/'data/cpp-textbook-intro01.json').read_text())
+TEXTBOOK_TASKS={t['id']:t for t in TEXTBOOK['exercises']}
+ALL_TASKS={**TASKS,**TEXTBOOK_TASKS}
+
+def textbook_tasks(chapter=None,section=None):
+    return [public_task(t) for t in TEXTBOOK_TASKS.values() if (chapter is None or t['chapter']==chapter) and (section is None or t['section']==section)]
 
 def public_task(task):
-    return {**{k:v for k,v in task.items() if k!='cases'},'sample':task['cases'][0]}
+    return {**{k:v for k,v in task.items() if k!='cases'},'sample':None if task.get('hide_sample') else task['cases'][0]}
 
 def skill_catalog():
     from .cpp_lessons import COURSE

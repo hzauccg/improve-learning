@@ -80,6 +80,14 @@ def bounded(command,folder,input_text='',wall=3,memory=256):
     if status=='ok' and proc.returncode:status='timeout' if proc.returncode==-signal.SIGXCPU else 'runtime_error'
     return dict(status=status,stdout=bytes(output[0][:MAX_OUTPUT]).decode(errors='replace'),stderr=bytes(output[1][:MAX_OUTPUT]).decode(errors='replace'),exit_code=proc.returncode,ms=round((time.monotonic()-start)*1000))
 
+def output_matches(actual,case):
+    if not case.get('numeric'):return actual.split()==case['output'].split()
+    import math
+    try:
+        given=[float(n) for n in actual.split()];expected=[float(n) for n in case['output'].split()]
+        return len(given)==len(expected) and all(math.isfinite(a) and math.isclose(a,b,rel_tol=1e-9,abs_tol=1e-6) for a,b in zip(given,expected))
+    except (ValueError,OverflowError):return False
+
 def evaluate(code,stdin='',cases=None):
     if not available():return {'status':'unavailable','message':'编译隔离环境不可用，请联系管理员。代码已保存。'}
     with tempfile.TemporaryDirectory(prefix='learning-cpp-',dir='/private/tmp') as raw:
@@ -97,6 +105,6 @@ def evaluate(code,stdin='',cases=None):
             import shutil
             shutil.rmtree(folder/'scratch');(folder/'scratch').mkdir()
             result=bounded(command,folder/'scratch',case['input'])
-            passed=result['status']=='ok' and result['stdout'].split()==case['output'].split()
+            passed=result['status']=='ok' and output_matches(result['stdout'],case)
             results.append(dict(index=i+1,label=case['label'],passed=passed,status=result['status'] if result['status']!='ok' else ('passed' if passed else 'wrong_answer'),ms=result['ms']))
         return dict(status='passed' if all(r['passed'] for r in results) else 'failed',tests=results,passed=sum(r['passed'] for r in results),total=len(results),compile=compile,diagnostics=diagnostics)

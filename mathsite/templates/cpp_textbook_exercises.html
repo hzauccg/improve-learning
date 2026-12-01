@@ -1,0 +1,14 @@
+{% if textbook_exercises %}
+<section class="card cpp-textbook-exercises" id="textbook-exercises" style="margin-top:24px">
+  <p class="eyebrow">TRY · 教材原题</p><h2>视频后的全部练习与实验</h2>
+  <p>保留原题条件与要求。先写数学步骤、预测或观察，再编写和运行代码；代码与提交的解释都会保存到学习记录。</p>
+  {% for category in ['练习','实验与思考'] %}
+  {% set items=textbook_exercises|selectattr('category','equalto',category)|list %}
+  {% if items %}<h3>{{ category }} · {{ items|length }} 项</h3>
+  {% for task in items %}<article class="cpp-textbook-task" id="{{ task.id }}">
+    <p class="fine">{{ task.origin }}</p><h4>{{ task.title }}</h4><p>{{ task.prompt }}</p>
+    <p class="fine">{{ '输出可自动核验，数学步骤仍需结合解释检查。' if task.assessment=='automatic' else '开放题 / 观察实验：保存代码、现象和解释，不以运行成功代替掌握判断。' }}</p>
+    <a class="button secondary" href="{{ url_for('cpp.practice',id=task.id) }}">{{ '写代码并提交' if task.assessment=='automatic' else '开始实验并记录观察' }} →</a>
+  </article>{% endfor %}{% endif %}{% endfor %}
+</section>
+{% endif %}

@@ -1,6 +1,6 @@
-# 知行数学 · 初中数学学习网站
+# 知行学习 · 数学与 C++ 学习网站
 
-Python / Flask + SQLite，当前开放 **勾股定理** 一章。复用仓库中 12 幕几何讲义与 24 段 OpenAI 配音视频，提供 26 道客观练习、3 道递进手写题、13 个知识点的证据汇总和学习报告。网站入口：**http://train.local:8088**（能访问 train.local 的局域网设备）。
+Python / Flask + SQLite，提供数学和 C++ 两个学科入口。数学当前开放 **勾股定理** 一章。复用仓库中 12 幕几何讲义与 24 段 OpenAI 配音视频，提供 26 道客观练习、3 道递进手写题、13 个知识点的证据汇总和学习报告。网站入口：**http://train.local:8088**（能访问 train.local 的局域网设备）。
 
 另外开放 **实盘 · 中考真题**（`/real/`）：按原课本 34 章、细知识点、试卷和题型选择练习。32 份“26年精选全国中考真题卷”共 795 个题号入库，793 题可练习；南京卷 2 道原文“略”的题保留缺失记录并排除出题。年份沿用资料文件标注。
 
@@ -162,7 +162,11 @@ ruby docs/初中数学/lessons/pythagorean/tools/build.rb
 
 网站现在以“知行学习”为学科入口。数学原有章节、视频、手写、实盘和学生记录保持兼容；C++ 通过独立 Blueprint 和增量数据库表加入。入口 `/cpp/`，编程报告 `/cpp/report`，数学空间 `/subjects/math`，原有数学 URL 继续有效。
 
-CCF 三册教材整理为 **24 章、133 个小节、361 个例题/练习页入口**。原书 PDF 保留完整题干、公式、代码和配图，页码链接区分书页与 PDF 页。每章当前配一个核心概念的 Think → Understand 引导（共 48 次选择预测），以及一道本站原创 Try 代码题（共 24 题）。这是一套覆盖各章入口的首批练习，不宣称已经逐题转录全部教材练习，也不把一题通过等同于全章掌握。
+CCF 三册教材整理为 **24 章、133 个小节**。每个小节直接提供站内视频、OpenAI 旁白、随讲解变化的演算图、完整文字推导和经过实际编译运行的 C++17 示例，无需学生先翻教材。每节两次选择预测，共 **266 个思考点**：关键结论前暂停，提交后显示逐项反馈，确认阅读后继续。视频与逐步图解共用时间轴；支持倍速、回看已解锁步骤、刷新恢复。视频不可用时仍可使用完整的逐步图解。
+
+SQLite 版本 7 增加 `cpp_video_answers` 和 `cpp_video_progress`，按学生、知识点和课程版本保存首次预测、题目快照、反馈确认和学习位置。报告按小节列出真实预测中的卡点；视频完成仅表示完成学习流程，不当作独立掌握。旧版 48 次章节预测及全部代码记录继续保留。小节 AI 助手关联具体课程上下文，对话继续存入 SQLite。
+
+每章另有一道本站原创 Try 代码题（共 24 题）。这仍是覆盖各章入口的首批独立练习，不宣称已经逐题转录全部教材练习，也不把一题通过等同于全章掌握。原书 PDF 和 361 个例题/练习页入口作为可选参考；扫描版省略空白页造成的页码偏移已分段校准。
 
 学生可编辑 C++17、输入 stdin、编译运行或提交服务端测试。编译诊断显示行列，可点击定位。草稿使用本地缓存与 SQLite 版本冲突检查；代码、输入、运行输出、测试结果、求助情况和反思分别保留不可变尝试记录。请求 token 防止网络重试重复执行，重启后过期任务标为中断，可重新运行。报告使用最近一次有效提交，排除系统故障；区分首次预测、试运行、独立通过与提示后通过。HTML 报告可下载，JSON 包含完整尝试及关联 AI 对话。
 
@@ -175,6 +179,21 @@ conda run -n alpha1 python scripts/install_cpp_books.py --source ~/Downloads/CCF
 ```
 
 服务器将三个已校验文件放入 `/Users/alpha/learning-data/books/cpp/{intro,basic,advanced}.pdf`，默认与数据库同属 learning-data 目录。也可设置 `CPP_BOOK_DIR`。教材仅登录后可访问，更新脚本会核验 SHA-256。`scripts/build_cpp_catalog.py --source ~/Downloads/CCF` 可从源文件重新构建版本化目录与引导内容，需要 Poppler 的 `pdftotext`。教材及视频独立同步，日常仍在服务器执行 `bash deploy/update.sh` 拉取并发布代码。
+
+### C++ 视频制作与发布
+
+课程脚本及媒体校验清单为 `mathsite/data/cpp-course.json`。MP4、WAV、教材原文和生成中间文件仅存于 Git 忽略的 `var/`；服务器 MP4 位于 `/Users/alpha/learning-data/media/cpp/`，可通过 `CPP_MEDIA_DIR` 覆盖。发布前独立同步清单中的媒体，`deploy/update.sh` 会检查 133 个视频的 SHA-256，缺失时中止发布。
+
+制作工具在 `scripts/cpp/`：`source_plan.py` 提取小节来源，`author_course.py` 编写原创讲解，`review_course.py` 核对来源覆盖、推导、动画、选择题并实际编译运行示例；`review_questions.py` 独立复算选择题及逐项反馈；`build_media.py` 缓存 OpenAI 配音并调用 macOS AVFoundation 渲染；`publish_course.py` 仅收录来源审核和媒体签名均匹配的课程。教材片段交给 OpenAI 前需要明确授权；制作请求设置 `store=false`，不发送学生记录。首次编译本地渲染器：
+
+```sh
+swiftc -parse-as-library scripts/cpp/render-video.swift -o /private/tmp/cpp-video-render
+# 课程审核通过后制作；可以在命令后追加小节 ID，只重做指定小节。
+conda run -n alpha1 python scripts/cpp/build_media.py
+conda run -n alpha1 python scripts/cpp/publish_course.py
+```
+
+WAV 时长按实际 PCM 数据计算，避免流式音频头的占位长度使动画时间轴失真。`check_media.swift` 核验真实 MP4 的音轨、画面尺寸、时长和每段画面变化。生成内容虽经复核，仍应结合学生实际反馈持续校订。
 
 ### 编译运行环境与限制
 

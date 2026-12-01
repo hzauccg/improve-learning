@@ -10,7 +10,7 @@ import time
 from flask import Blueprint,abort,current_app,g,jsonify,redirect,render_template,request,send_file,session,url_for
 from .db import get_db
 from .cpp_content import BOOKS,CHAPTERS,TASKS,VERSION,public_task
-from . import assistant,cpp_runner
+from . import assistant,cpp_runner,cpp_lessons
 bp=Blueprint('cpp',__name__,url_prefix='/cpp')
 SCHEMA='''
 CREATE TABLE IF NOT EXISTS cpp_checkpoints (
@@ -60,7 +60,9 @@ def book_available(id):return (Path(current_app.config['CPP_BOOK_DIR'])/(id+'.pd
 @bp.get('/')
 def catalog():
     states={r['chapter_id']:r['n'] for r in get_db().execute('SELECT chapter_id,COUNT(DISTINCT step) n FROM cpp_checkpoints WHERE user_id=? AND version=? GROUP BY chapter_id',(g.user['id'],VERSION))}
-    return render_template('cpp_catalog.html',books=BOOKS,states=states,available={b['id']:book_available(b['id']) for b in BOOKS})
+    progress=cpp_lessons.coverage(g.user['id'])
+    video_states={id:sum(bool(progress.get(s['id'])) for s in cpp_lessons.chapter_sections(id)) for id in CHAPTERS}
+    return render_template('cpp_catalog.html',books=BOOKS,states=states,available={b['id']:book_available(b['id']) for b in BOOKS},video_sections=cpp_lessons.COURSE['sections'],video_states=video_states)
 
 @bp.get('/books/<id>')
 def book(id):
@@ -89,7 +91,7 @@ def learn(id):
         shown.append(dict(index=i,question=q['question'],options=q['options'],answer=row,explanation=q['explanation'] if row else None,derive=q['derive'] if row else None))
         if feedback==i:break
     return render_template('cpp_learn.html',chapter=c,steps=shown,done=done,feedback=feedback,available=book_available(c['book']),chapters=CHAPTERS,
-        assistant_config=assistant.widget({'kind':'cpp_lesson','chapter_id':id},c['title']+' · C++ 讲解'))
+        video_sections=cpp_lessons.chapter_sections(id),video_progress=cpp_lessons.coverage(g.user['id']),assistant_config=assistant.widget({'kind':'cpp_lesson','chapter_id':id},c['title']+' · C++ 讲解'))
 
 @bp.get('/practice/<id>')
 def practice(id):
@@ -195,7 +197,7 @@ def report_data():
         elif runs:status='已有试运行，尚未提交评测';advice='试运行只验证你提供的输入；请提交后检查其他边界。'
         gaps=[dict(question=json.loads(r['snapshot'])['question'],selected=json.loads(r['snapshot'])['options'][r['choice']],explanation=json.loads(r['snapshot'])['explanation']) for r in gates if not r['correct']]
         result.append(dict(prediction_gaps=gaps,compile_errors=sum(r['status']=='compile_error' for r in runs),chapter=c,status=status,advice=advice,last=last,result=data,attempts=len(runs),submissions=len(submitted),checks=len(gates),first_correct=sum(r['correct'] for r in gates)))
-    return dict(chapters=result,total_runs=len(rows),tested=sum(bool(r['last']) for r in result),passed=sum(r['last'] is not None and r['last']['status']=='passed' for r in result))
+    return dict(video=cpp_lessons.report(g.user['id']),chapters=result,total_runs=len(rows),tested=sum(bool(r['last']) for r in result),passed=sum(r['last'] is not None and r['last']['status']=='passed' for r in result))
 
 def cpp_ai_report():
     result=assistant.report_data(get_db(),g.user['id'])
@@ -219,4 +221,4 @@ def export():
     rows=[dict(r) for r in get_db().execute('SELECT * FROM cpp_runs WHERE user_id=? ORDER BY started_at',(g.user['id'],))]
     for r in rows:
         for key in ('snapshot','result'):r[key]=json.loads(r[key]) if r[key] else None
-    return jsonify(subject='cpp',user=g.user['username'],version=VERSION,runs=rows,ai_conversations=[c for c in assistant.export_data(get_db(),g.user['id']) if c['chapter'].startswith('cpp:')],checkpoints=[dict(r) for r in get_db().execute('SELECT * FROM cpp_checkpoints WHERE user_id=?',(g.user['id'],))])
+    return jsonify(subject='cpp',user=g.user['username'],version=VERSION,video=cpp_lessons.export(g.user['id']),runs=rows,ai_conversations=[c for c in assistant.export_data(get_db(),g.user['id']) if c['chapter'].startswith('cpp:')],checkpoints=[dict(r) for r in get_db().execute('SELECT * FROM cpp_checkpoints WHERE user_id=?',(g.user['id'],))])

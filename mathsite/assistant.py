@@ -97,6 +97,11 @@ def resolve_context(token):
     if desc.get('user_id')!=g.user['id']: abort(404)
     course=current_app.extensions['ai_course'];fingerprint=current_app.extensions['ai_fingerprint']
     kind=desc.get('kind');db=get_db()
+    if kind=='cpp_video':
+        from .cpp_lessons import section_for
+        section=section_for(desc.get('section_id'))
+        context=dict(descriptor=desc,title=section['title'],mode='teaching',chapter='cpp:'+section['chapter'],subject='C++ 编程',lesson=section,background=ink.board())
+        return 'cpp_video:'+section['fingerprint']+':'+section['id'],context,['cpp:'+section['id']],None,None,None
     if kind in ('cpp_lesson','cpp_practice'):
         from .cpp_content import CHAPTERS,TASKS,VERSION,public_task
         c=CHAPTERS.get(desc.get('chapter_id'))
@@ -207,6 +212,7 @@ def get_conversation(id):
 def evidence_for(conversation,data):
     context=json.loads(conversation['context_snapshot']);evidence={};image=None
     if data.get('attach') is not True: return evidence,image
+    if context['descriptor']['kind']=='cpp_video':return {},None
     if context['descriptor']['kind'] in ('cpp_lesson','cpp_practice'):
         code=data.get('code','');stdin=data.get('stdin','')
         if not isinstance(code,str) or len(code.encode())>32768 or not isinstance(stdin,str) or len(stdin.encode())>16384:abort(400)

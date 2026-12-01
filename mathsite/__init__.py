@@ -51,6 +51,8 @@ def create_app(config=None):
     real_exams.init_app(app)
     from . import cpp
     cpp.init_app(app)
+    from . import cpp_lessons
+    cpp_lessons.init_app(app)
 
     @app.before_request
     def prepare():

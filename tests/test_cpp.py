@@ -10,7 +10,10 @@ def job(c,**kw):
     data=dict(code='int main(){}',stdin='',action='submit',help='independent',token=secrets.token_hex(16));data.update(kw)
     return post(c,'/cpp/practice/intro-01/jobs',data)
 
-def test_subjects_catalog_lessons_and_source_index(app):
+def test_subjects_catalog_lessons_and_source_index(app,monkeypatch):
+    # Preserve the legacy chapter prediction flow for historical deployments.
+    from mathsite import cpp_lessons
+    monkeypatch.setattr(cpp_lessons,'COURSE',dict(sections={},clips={}))
     c=app.test_client();assert c.get('/cpp/').status_code==302
     assert post(c,'/cpp/draft/intro-01',{}).status_code==401
     register(c);assert '数学' in c.get('/').text and 'C++ 编程' in c.get('/').text

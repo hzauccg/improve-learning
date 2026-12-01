@@ -125,6 +125,10 @@ def init_db(path):
     db.executescript(CPP_SCHEMA)
     with db:
         db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(6)')
+    from .cpp_lessons import SCHEMA as CPP_VIDEO_SCHEMA
+    db.executescript(CPP_VIDEO_SCHEMA)
+    with db:
+        db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(7)')
     db.close()
 
 def get_db():

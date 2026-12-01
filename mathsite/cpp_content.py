@@ -38,4 +38,5 @@ def public_task(task):
     return {**{k:v for k,v in task.items() if k!='cases'},'sample':task['cases'][0]}
 
 def skill_catalog():
-    return {'cpp:'+c['id']:(c['title'],c['id'],c['advice']) for c in CHAPTERS.values()}
+    from .cpp_lessons import COURSE
+    return {**{'cpp:'+c['id']:(c['title'],c['id'],c['advice']) for c in CHAPTERS.values()},**{'cpp:'+s['id']:(s['title'],s['id'],s['takeaway']) for s in COURSE['sections'].values()}}

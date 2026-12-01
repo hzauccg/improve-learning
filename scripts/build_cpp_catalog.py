@@ -1,5 +1,6 @@
 import json,re,argparse,hashlib,subprocess,tempfile
 from pathlib import Path
+from cpp.page_map import OFFSETS, printed_page, pdf_page
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description='Rebuild CCF textbook index and guided introductions from supplied PDFs')
 parser.add_argument('--source',type=Path,default=Path.home()/'Downloads/CCF')
@@ -67,21 +68,26 @@ result=[];k=0;previous=None
 for bid,name,offset,pages,toc in books:
     book=dict(id=bid,name=name,title='CCF中学生计算机程序设计教材'+name+'篇',offset=offset,pages=pages,file=bid+'.pdf',sha256=manifest[name]['sha256'],chapters=[])
     text=(review/(name+'.txt')).read_text().split('\f')
+    book['page_offsets']=[dict(pdf_start=p,offset=o) for p,o in OFFSETS[bid]]
     for num,line in enumerate(toc.splitlines(),1):
         title,parts=line.split('|');sections=[dict(id=f'{num}.{i}',title=t.rsplit(':',1)[0],page=int(t.rsplit(':',1)[1])) for i,t in enumerate(parts.split(';'),1)]
+        for section in sections:section['pdf_page']=pdf_page(bid,section['page'],pages)
         cid=f'{bid}-{num:02}';l=lessons[k];k+=1
         chapter=dict(id=cid,book=bid,number=num,title=title,page=sections[0]['page'],sections=sections,prerequisites=[previous] if previous else [],focus=l[0],steps=[dict(question=l[1],options=l[2].split('|'),correct=l[3],explanation=l[4],derive=l[5]),dict(question=l[8],options=l[9].split('|'),correct=l[10],explanation=l[11],derive=l[12])],demo=l[6],demo_result=l[7],advice=l[12],sources=[])
+        chapter['pdf_page']=pdf_page(bid,chapter['page'],pages)
         book['chapters'].append(chapter);previous=cid
     for i,ch in enumerate(book['chapters']):
-        end=book['chapters'][i+1]['page'] if i+1<len(book['chapters']) else pages-offset+1
+        end=book['chapters'][i+1]['page'] if i+1<len(book['chapters']) else printed_page(bid,pages)+1
         ch['end_page']=end-1
         for p in range(ch['page'],end):
-            page=text[p+offset-1] if p+offset-1<len(text) else ''
+            physical=pdf_page(bid,p,pages)
+            if physical is None:continue  # An omitted blank page has no source text.
+            page=text[physical-1]
             # Page references retain original exercise statements/formulas/figures in PDF; OCR is not used as an authoritative statement.
             for m in re.finditer(r'【\s*例\s*([\d\s]+\.[\d\s]+)\s*】([^\n]{0,90})',page):
                 label='例 '+re.sub(r'\s','',m[1]);snippet=re.sub(r'\s+','',m[2]).strip()
-                ch['sources'].append(dict(kind='example',label=label,title=snippet[:65],page=p,pdf_page=p+offset))
-            if re.search(r'^\s*练\s*习\s*$',page,re.M):ch['sources'].append(dict(kind='exercise',label='教材练习',title='本章练习起始页（完整题干、公式与配图请阅读原页）',page=p,pdf_page=p+offset))
+                ch['sources'].append(dict(kind='example',label=label,title=snippet[:65],page=p,pdf_page=physical))
+            if re.search(r'^\s*练\s*习\s*$',page,re.M):ch['sources'].append(dict(kind='exercise',label='教材练习',title='本章练习起始页（完整题干、公式与配图请阅读原页）',page=p,pdf_page=physical))
         # Deduplicate repeated page headers or example references.
         ch['sources']=list({(s['label'],s['page']):s for s in ch['sources']}.values())
     result.append(book)

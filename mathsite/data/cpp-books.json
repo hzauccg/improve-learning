@@ -18,17 +18,20 @@
           {
             "id": "1.1",
             "title": "程序设计概念",
-            "page": 1
+            "page": 1,
+            "pdf_page": 9
           },
           {
             "id": "1.2",
             "title": "整数算术运算",
-            "page": 4
+            "page": 4,
+            "pdf_page": 12
           },
           {
             "id": "1.3",
             "title": "实数算术运算",
-            "page": 8
+            "page": 8,
+            "pdf_page": 16
           }
         ],
         "prerequisites": [],
@@ -131,6 +134,7 @@
             "pdf_page": 19
           }
         ],
+        "pdf_page": 9,
         "end_page": 16
       },
       {
@@ -143,32 +147,38 @@
           {
             "id": "2.1",
             "title": "变量和变量的类型",
-            "page": 17
+            "page": 17,
+            "pdf_page": 25
           },
           {
             "id": "2.2",
             "title": "赋值语句和数学表达式",
-            "page": 21
+            "page": 21,
+            "pdf_page": 29
           },
           {
             "id": "2.3",
             "title": "数据类型转换",
-            "page": 32
+            "page": 32,
+            "pdf_page": 40
           },
           {
             "id": "2.4",
             "title": "变量的读入",
-            "page": 38
+            "page": 38,
+            "pdf_page": 46
           },
           {
             "id": "2.5",
             "title": "scanf与printf",
-            "page": 43
+            "page": 43,
+            "pdf_page": 51
           },
           {
             "id": "2.6",
             "title": "顺序结构程序设计实例",
-            "page": 51
+            "page": 51,
+            "pdf_page": 59
           }
         ],
         "prerequisites": [
@@ -448,6 +458,7 @@
             "pdf_page": 64
           }
         ],
+        "pdf_page": 25,
         "end_page": 58
       },
       {
@@ -460,27 +471,32 @@
           {
             "id": "3.1",
             "title": "if语句和关系表达式",
-            "page": 59
+            "page": 59,
+            "pdf_page": 67
           },
           {
             "id": "3.2",
             "title": "逻辑表达式和条件表达式",
-            "page": 68
+            "page": 68,
+            "pdf_page": 76
           },
           {
             "id": "3.3",
             "title": "嵌套if语句",
-            "page": 75
+            "page": 75,
+            "pdf_page": 83
           },
           {
             "id": "3.4",
             "title": "switch语句",
-            "page": 83
+            "page": 83,
+            "pdf_page": 91
           },
           {
             "id": "3.5",
             "title": "分支结构实例",
-            "page": 92
+            "page": 92,
+            "pdf_page": 100
           }
         ],
         "prerequisites": [
@@ -743,6 +759,7 @@
             "pdf_page": 111
           }
         ],
+        "pdf_page": 67,
         "end_page": 104
       },
       {
@@ -755,32 +772,38 @@
           {
             "id": "4.1",
             "title": "for语句",
-            "page": 105
+            "page": 105,
+            "pdf_page": 113
           },
           {
             "id": "4.2",
             "title": "while语句",
-            "page": 119
+            "page": 119,
+            "pdf_page": 127
           },
           {
             "id": "4.3",
             "title": "do-while语句",
-            "page": 131
+            "page": 131,
+            "pdf_page": 139
           },
           {
             "id": "4.4",
             "title": "多重循环",
-            "page": 142
+            "page": 142,
+            "pdf_page": 150
           },
           {
             "id": "4.5",
             "title": "循环中的位运算",
-            "page": 156
+            "page": 156,
+            "pdf_page": 164
           },
           {
             "id": "4.6",
             "title": "循环结构实例",
-            "page": 167
+            "page": 167,
+            "pdf_page": 175
           }
         ],
         "prerequisites": [
@@ -1095,6 +1118,7 @@
             "pdf_page": 182
           }
         ],
+        "pdf_page": 113,
         "end_page": 182
       },
       {
@@ -1107,32 +1131,38 @@
           {
             "id": "5.1",
             "title": "一维数组",
-            "page": 183
+            "page": 183,
+            "pdf_page": 191
           },
           {
             "id": "5.2",
             "title": "活用数组下标",
-            "page": 192
+            "page": 192,
+            "pdf_page": 200
           },
           {
             "id": "5.3",
             "title": "数值排序和查找",
-            "page": 204
+            "page": 204,
+            "pdf_page": 212
           },
           {
             "id": "5.4",
             "title": "字符数组",
-            "page": 220
+            "page": 220,
+            "pdf_page": 228
           },
           {
             "id": "5.5",
             "title": "二维数组",
-            "page": 233
+            "page": 233,
+            "pdf_page": 241
           },
           {
             "id": "5.6",
             "title": "数组综合应用",
-            "page": 245
+            "page": 245,
+            "pdf_page": 253
           }
         ],
         "prerequisites": [
@@ -1412,7 +1442,18 @@
             "pdf_page": 264
           }
         ],
-        "end_page": 264
+        "pdf_page": 191,
+        "end_page": 265
+      }
+    ],
+    "page_offsets": [
+      {
+        "pdf_start": 9,
+        "offset": 8
+      },
+      {
+        "pdf_start": 270,
+        "offset": 7
       }
     ]
   },
@@ -1435,32 +1476,38 @@
           {
             "id": "1.1",
             "title": "自定义函数引入",
-            "page": 1
+            "page": 1,
+            "pdf_page": 9
           },
           {
             "id": "1.2",
             "title": "函数定义",
-            "page": 3
+            "page": 3,
+            "pdf_page": 11
           },
           {
             "id": "1.3",
             "title": "调用与参数传递",
-            "page": 5
+            "page": 5,
+            "pdf_page": 13
           },
           {
             "id": "1.4",
             "title": "变量作用域",
-            "page": 9
+            "page": 9,
+            "pdf_page": 17
           },
           {
             "id": "1.5",
             "title": "函数应用",
-            "page": 11
+            "page": 11,
+            "pdf_page": 19
           },
           {
             "id": "1.6",
             "title": "递归函数",
-            "page": 20
+            "page": 20,
+            "pdf_page": 28
           }
         ],
         "prerequisites": [
@@ -1585,6 +1632,7 @@
             "pdf_page": 37
           }
         ],
+        "pdf_page": 9,
         "end_page": 32
       },
       {
@@ -1597,22 +1645,26 @@
           {
             "id": "2.1",
             "title": "string类型引入",
-            "page": 33
+            "page": 33,
+            "pdf_page": 41
           },
           {
             "id": "2.2",
             "title": "基本操作",
-            "page": 36
+            "page": 36,
+            "pdf_page": 44
           },
           {
             "id": "2.3",
             "title": "字母与数字关系",
-            "page": 41
+            "page": 41,
+            "pdf_page": 49
           },
           {
             "id": "2.4",
             "title": "应用",
-            "page": 48
+            "page": 48,
+            "pdf_page": 56
           }
         ],
         "prerequisites": [
@@ -1758,6 +1810,7 @@
             "pdf_page": 62
           }
         ],
+        "pdf_page": 41,
         "end_page": 60
       },
       {
@@ -1770,27 +1823,32 @@
           {
             "id": "3.1",
             "title": "结构类型引入",
-            "page": 61
+            "page": 61,
+            "pdf_page": 69
           },
           {
             "id": "3.2",
             "title": "结构类型使用",
-            "page": 66
+            "page": 66,
+            "pdf_page": 74
           },
           {
             "id": "3.3",
             "title": "结构类型扩展",
-            "page": 72
+            "page": 72,
+            "pdf_page": 80
           },
           {
             "id": "3.4",
             "title": "联合的定义和使用",
-            "page": 76
+            "page": 76,
+            "pdf_page": 84
           },
           {
             "id": "3.5",
             "title": "枚举的定义和使用",
-            "page": 79
+            "page": 79,
+            "pdf_page": 87
           }
         ],
         "prerequisites": [
@@ -1887,6 +1945,7 @@
             "pdf_page": 90
           }
         ],
+        "pdf_page": 69,
         "end_page": 84
       },
       {
@@ -1899,32 +1958,38 @@
           {
             "id": "4.1",
             "title": "指针概念定义与内存分配",
-            "page": 85
+            "page": 85,
+            "pdf_page": 93
           },
           {
             "id": "4.2",
             "title": "指针引用运算",
-            "page": 87
+            "page": 87,
+            "pdf_page": 95
           },
           {
             "id": "4.3",
             "title": "指针和数组",
-            "page": 90
+            "page": 90,
+            "pdf_page": 98
           },
           {
             "id": "4.4",
             "title": "指针和字符串",
-            "page": 95
+            "page": 95,
+            "pdf_page": 103
           },
           {
             "id": "4.5",
             "title": "函数指针数组",
-            "page": 97
+            "page": 97,
+            "pdf_page": 105
           },
           {
             "id": "4.6",
             "title": "指针扩展",
-            "page": 100
+            "page": 100,
+            "pdf_page": 108
           }
         ],
         "prerequisites": [
@@ -2071,6 +2136,7 @@
             "pdf_page": 114
           }
         ],
+        "pdf_page": 93,
         "end_page": 108
       },
       {
@@ -2083,17 +2149,20 @@
           {
             "id": "5.1",
             "title": "数据存储分类",
-            "page": 109
+            "page": 109,
+            "pdf_page": 117
           },
           {
             "id": "5.2",
             "title": "文件变量的定义与引用",
-            "page": 110
+            "page": 110,
+            "pdf_page": 118
           },
           {
             "id": "5.3",
             "title": "文件重定向",
-            "page": 116
+            "page": 116,
+            "pdf_page": 124
           }
         ],
         "prerequisites": [
@@ -2169,6 +2238,7 @@
             "pdf_page": 127
           }
         ],
+        "pdf_page": 117,
         "end_page": 124
       },
       {
@@ -2181,27 +2251,32 @@
           {
             "id": "6.1",
             "title": "什么是数据结构",
-            "page": 125
+            "page": 125,
+            "pdf_page": 133
           },
           {
             "id": "6.2",
             "title": "线性表存储结构与应用",
-            "page": 126
+            "page": 126,
+            "pdf_page": 134
           },
           {
             "id": "6.3",
             "title": "队列",
-            "page": 138
+            "page": 138,
+            "pdf_page": 146
           },
           {
             "id": "6.4",
             "title": "栈",
-            "page": 145
+            "page": 145,
+            "pdf_page": 153
           },
           {
             "id": "6.5",
             "title": "二分及快速排序",
-            "page": 151
+            "page": 151,
+            "pdf_page": 159
           }
         ],
         "prerequisites": [
@@ -2340,6 +2415,7 @@
             "pdf_page": 172
           }
         ],
+        "pdf_page": 133,
         "end_page": 168
       },
       {
@@ -2352,32 +2428,38 @@
           {
             "id": "7.1",
             "title": "什么是算法",
-            "page": 169
+            "page": 169,
+            "pdf_page": 177
           },
           {
             "id": "7.2",
             "title": "高精度处理",
-            "page": 171
+            "page": 171,
+            "pdf_page": 179
           },
           {
             "id": "7.3",
             "title": "简单枚举",
-            "page": 178
+            "page": 178,
+            "pdf_page": 186
           },
           {
             "id": "7.4",
             "title": "模拟",
-            "page": 184
+            "page": 184,
+            "pdf_page": 192
           },
           {
             "id": "7.5",
             "title": "简单动态规划",
-            "page": 187
+            "page": 187,
+            "pdf_page": 195
           },
           {
             "id": "7.6",
             "title": "递归与回溯",
-            "page": 199
+            "page": 199,
+            "pdf_page": 207
           }
         ],
         "prerequisites": [
@@ -2509,6 +2591,7 @@
             "pdf_page": 212
           }
         ],
+        "pdf_page": 177,
         "end_page": 206
       },
       {
@@ -2521,32 +2604,38 @@
           {
             "id": "8.1",
             "title": "常用数学函数",
-            "page": 207
+            "page": 207,
+            "pdf_page": 215
           },
           {
             "id": "8.2",
             "title": "质因数分解",
-            "page": 209
+            "page": 209,
+            "pdf_page": 217
           },
           {
             "id": "8.3",
             "title": "欧几里德算法",
-            "page": 212
+            "page": 212,
+            "pdf_page": 220
           },
           {
             "id": "8.4",
             "title": "加法原理与乘法原理",
-            "page": 216
+            "page": 216,
+            "pdf_page": 224
           },
           {
             "id": "8.5",
             "title": "排列与组合",
-            "page": 219
+            "page": 219,
+            "pdf_page": 227
           },
           {
             "id": "8.6",
             "title": "圆排列与可重集排列",
-            "page": 222
+            "page": 222,
+            "pdf_page": 230
           }
         ],
         "prerequisites": [
@@ -2657,6 +2746,7 @@
             "pdf_page": 233
           }
         ],
+        "pdf_page": 215,
         "end_page": 226
       },
       {
@@ -2669,17 +2759,20 @@
           {
             "id": "9.1",
             "title": "新概念",
-            "page": 227
+            "page": 227,
+            "pdf_page": 235
           },
           {
             "id": "9.2",
             "title": "常见容器",
-            "page": 232
+            "page": 232,
+            "pdf_page": 240
           },
           {
             "id": "9.3",
             "title": "常见算法函数",
-            "page": 240
+            "page": 240,
+            "pdf_page": 248
           }
         ],
         "prerequisites": [
@@ -2776,7 +2869,14 @@
             "pdf_page": 250
           }
         ],
+        "pdf_page": 235,
         "end_page": 247
+      }
+    ],
+    "page_offsets": [
+      {
+        "pdf_start": 9,
+        "offset": 8
       }
     ]
   },
@@ -2799,32 +2899,38 @@
           {
             "id": "1.1",
             "title": "树的概念和性质",
-            "page": 1
+            "page": 1,
+            "pdf_page": 11
           },
           {
             "id": "1.2",
             "title": "树的存储和遍历",
-            "page": 3
+            "page": 3,
+            "pdf_page": 13
           },
           {
             "id": "1.3",
             "title": "最近公共祖先",
-            "page": 9
+            "page": 9,
+            "pdf_page": 19
           },
           {
             "id": "1.4",
             "title": "简单应用",
-            "page": 14
+            "page": 14,
+            "pdf_page": 24
           },
           {
             "id": "1.5",
             "title": "树的统计",
-            "page": 21
+            "page": 21,
+            "pdf_page": 31
           },
           {
             "id": "1.6",
             "title": "应用实例",
-            "page": 24
+            "page": 24,
+            "pdf_page": 34
           }
         ],
         "prerequisites": [
@@ -2963,6 +3069,7 @@
             "pdf_page": 40
           }
         ],
+        "pdf_page": 11,
         "end_page": 32
       },
       {
@@ -2975,37 +3082,44 @@
           {
             "id": "2.1",
             "title": "概念和性质",
-            "page": 33
+            "page": 33,
+            "pdf_page": 43
           },
           {
             "id": "2.2",
             "title": "存储",
-            "page": 35
+            "page": 35,
+            "pdf_page": 45
           },
           {
             "id": "2.3",
             "title": "遍历",
-            "page": 35
+            "page": 35,
+            "pdf_page": 45
           },
           {
             "id": "2.4",
             "title": "树森林与二叉树转换",
-            "page": 39
+            "page": 39,
+            "pdf_page": 49
           },
           {
             "id": "2.5",
             "title": "哈夫曼树",
-            "page": 41
+            "page": 41,
+            "pdf_page": 51
           },
           {
             "id": "2.6",
             "title": "二叉堆",
-            "page": 45
+            "page": 45,
+            "pdf_page": 55
           },
           {
             "id": "2.7",
             "title": "二叉排序树",
-            "page": 52
+            "page": 52,
+            "pdf_page": 62
           }
         ],
         "prerequisites": [
@@ -3102,6 +3216,7 @@
             "pdf_page": 65
           }
         ],
+        "pdf_page": 43,
         "end_page": 58
       },
       {
@@ -3114,17 +3229,20 @@
           {
             "id": "3.1",
             "title": "集合与并查集",
-            "page": 59
+            "page": 59,
+            "pdf_page": 68
           },
           {
             "id": "3.2",
             "title": "基本操作",
-            "page": 61
+            "page": 61,
+            "pdf_page": 70
           },
           {
             "id": "3.3",
             "title": "应用",
-            "page": 62
+            "page": 62,
+            "pdf_page": 71
           }
         ],
         "prerequisites": [
@@ -3161,31 +3279,32 @@
             "kind": "example",
             "label": "例 3.1",
             "title": "亲戚。或许你并不知道，你的某个朋友是你的亲戚。但如果",
-            "page": 61,
+            "page": 62,
             "pdf_page": 71
           },
           {
             "kind": "example",
             "label": "例 3.2",
             "title": "银河英雄传说1）。宇宙历七九九年，银河系的两大军事集团在",
-            "page": 63,
+            "page": 64,
             "pdf_page": 73
           },
           {
             "kind": "example",
             "label": "例 3.3",
             "title": "关押罪犯1）。S城现有两座监狱，一共关押着n（1≤n≤2×104）",
-            "page": 65,
+            "page": 66,
             "pdf_page": 75
           },
           {
             "kind": "example",
             "label": "例 3.4",
             "title": "食物链1）。动物王国中有三类动物A、B、C，这三类动物的食",
-            "page": 67,
+            "page": 68,
             "pdf_page": 77
           }
         ],
+        "pdf_page": 68,
         "end_page": 72
       },
       {
@@ -3198,37 +3317,44 @@
           {
             "id": "4.1",
             "title": "概念",
-            "page": 73
+            "page": 73,
+            "pdf_page": 81
           },
           {
             "id": "4.2",
             "title": "存储",
-            "page": 75
+            "page": 75,
+            "pdf_page": 83
           },
           {
             "id": "4.3",
             "title": "遍历",
-            "page": 78
+            "page": 78,
+            "pdf_page": 86
           },
           {
             "id": "4.4",
             "title": "图的连通性问题",
-            "page": 86
+            "page": 86,
+            "pdf_page": 94
           },
           {
             "id": "4.5",
             "title": "无向图生成树",
-            "page": 96
+            "page": 96,
+            "pdf_page": 104
           },
           {
             "id": "4.6",
             "title": "最短路径",
-            "page": 102
+            "page": 102,
+            "pdf_page": 110
           },
           {
             "id": "4.7",
             "title": "有向图基本应用",
-            "page": 114
+            "page": 114,
+            "pdf_page": 122
           }
         ],
         "prerequisites": [
@@ -3265,94 +3391,95 @@
             "kind": "example",
             "label": "例 4.1",
             "title": "读入无向图的m条边，用邻接矩阵G存储顶点间是否有边的信息。",
-            "page": 74,
+            "page": 76,
             "pdf_page": 84
           },
           {
             "kind": "example",
             "label": "例 4.2",
             "title": "素数环1）。输入n（2≤n≤20），把1到n这n个数摆成一个环，",
-            "page": 78,
+            "page": 80,
             "pdf_page": 88
           },
           {
             "kind": "example",
             "label": "例 4.3",
             "title": "连通块1）。一个n×m的方格图，一些格子被涂成了黑色，在",
-            "page": 82,
+            "page": 84,
             "pdf_page": 92
           },
           {
             "kind": "example",
             "label": "例 4.4",
             "title": "无向图的连通分量1）。给出一个无向图，求图的连通分量（连",
-            "page": 85,
+            "page": 87,
             "pdf_page": 95
           },
           {
             "kind": "example",
             "label": "例 4.5",
             "title": "国家宝藏1）。某宝藏区域是个N×N（1≤N≤1000）的矩形方块。",
-            "page": 86,
+            "page": 88,
             "pdf_page": 96
           },
           {
             "kind": "example",
             "label": "例 4.6",
             "title": "受欢迎的牛1）。每一头牛的愿望就是变成一头最受欢迎的牛。",
-            "page": 90,
+            "page": 92,
             "pdf_page": 100
           },
           {
             "kind": "example",
             "label": "例 4.7",
             "title": "货车运输1）。A国有n座城市，编号从1到n，城市之间有m条",
-            "page": 97,
+            "page": 99,
             "pdf_page": 107
           },
           {
             "kind": "example",
             "label": "例 4.8",
             "title": "小明的网吧1）。小明的网吧里呈星点式地分布有n（1≤n≤150）",
-            "page": 101,
+            "page": 103,
             "pdf_page": 111
           },
           {
             "kind": "example",
             "label": "例 4.9",
             "title": "Frogger1）。一个池塘中分布着n块可供青蛙跳跃的石头，坐标",
-            "page": 107,
+            "page": 109,
             "pdf_page": 117
           },
           {
             "kind": "example",
             "label": "例 4.10",
             "title": "SpellCard。在这个大陆上有n个城市，m条双向的道路。城",
-            "page": 108,
+            "page": 110,
             "pdf_page": 118
           },
           {
             "kind": "example",
             "label": "例 4.11",
             "title": "判断负环。给出一张n(n≤100）个点m（m≤500）条边的",
-            "page": 110,
+            "page": 112,
             "pdf_page": 120
           },
           {
             "kind": "example",
             "label": "例 4.12",
             "title": "杂务1）。John的农场在给奶牛挤奶前有很多杂务要完成，每",
-            "page": 113,
+            "page": 115,
             "pdf_page": 123
           },
           {
             "kind": "example",
             "label": "例 4.13",
             "title": "守矢的关键路径。守矢神社正在进行一项庞大的工程。审核",
-            "page": 115,
+            "page": 117,
             "pdf_page": 125
           }
         ],
+        "pdf_page": 81,
         "end_page": 124
       },
       {
@@ -3365,27 +3492,32 @@
           {
             "id": "5.1",
             "title": "二分图判定",
-            "page": 125
+            "page": 125,
+            "pdf_page": 133
           },
           {
             "id": "5.2",
             "title": "匹配",
-            "page": 131
+            "page": 131,
+            "pdf_page": 139
           },
           {
             "id": "5.3",
             "title": "最大匹配",
-            "page": 133
+            "page": 133,
+            "pdf_page": 141
           },
           {
             "id": "5.4",
             "title": "最佳匹配",
-            "page": 136
+            "page": 136,
+            "pdf_page": 144
           },
           {
             "id": "5.5",
             "title": "应用",
-            "page": 139
+            "page": 139,
+            "pdf_page": 147
           }
         ],
         "prerequisites": [
@@ -3422,52 +3554,53 @@
             "kind": "example",
             "label": "例 5.1",
             "title": "二分图的判定。给定一张n个点没有边的无向图，要求支持",
-            "page": 125,
+            "page": 127,
             "pdf_page": 135
           },
           {
             "kind": "example",
             "label": "例 5.2",
             "title": "双子树1）。方方找到了两棵奇怪的树，由于它们的形态十分相",
-            "page": 132,
+            "page": 134,
             "pdf_page": 142
           },
           {
             "kind": "example",
             "label": "例 5.3",
             "title": "AirRaid1）。有n个城镇，有m条街道将城镇两两相连。现在",
-            "page": 134,
+            "page": 136,
             "pdf_page": 144
           },
           {
             "kind": "example",
             "label": "例 5.4",
             "title": "花店橱窗布置1）。有F束花，V个花瓶，我们用美学值（一个",
-            "page": 135,
+            "page": 137,
             "pdf_page": 145
           },
           {
             "kind": "example",
             "label": "例 5.5",
             "title": "矩阵游戏1）。小Q是一个非常聪明的孩子，除了国际象棋，他",
-            "page": 138,
+            "page": 140,
             "pdf_page": 148
           },
           {
             "kind": "example",
             "label": "例 5.6",
             "title": "最强战队2）。有n个学生，第i个学生在俱乐部ci，并拥有一个",
-            "page": 138,
+            "page": 140,
             "pdf_page": 148
           },
           {
             "kind": "example",
             "label": "例 5.7",
             "title": "二分点集覆盖1）。给出一张有n个点，m条边的无向图G。",
-            "page": 141,
+            "page": 143,
             "pdf_page": 151
           }
         ],
+        "pdf_page": 133,
         "end_page": 144
       },
       {
@@ -3480,27 +3613,32 @@
           {
             "id": "6.1",
             "title": "数值哈希",
-            "page": 145
+            "page": 145,
+            "pdf_page": 152
           },
           {
             "id": "6.2",
             "title": "冲突处理",
-            "page": 146
+            "page": 146,
+            "pdf_page": 153
           },
           {
             "id": "6.3",
             "title": "字符串哈希",
-            "page": 154
+            "page": 154,
+            "pdf_page": 161
           },
           {
             "id": "6.4",
             "title": "排列哈希",
-            "page": 159
+            "page": 159,
+            "pdf_page": 166
           },
           {
             "id": "6.5",
             "title": "数据结构哈希",
-            "page": 161
+            "page": 161,
+            "pdf_page": 168
           }
         ],
         "prerequisites": [
@@ -3537,52 +3675,53 @@
             "kind": "example",
             "label": "例 6.1",
             "title": "找整数。给出n个正整数，有m个询问，每个询问一个正整数，",
-            "page": 145,
+            "page": 148,
             "pdf_page": 155
           },
           {
             "kind": "example",
             "label": "例 6.2",
             "title": "找矩形。给出平面上n个互不重合的点的坐标(x，y)，统计",
-            "page": 147,
+            "page": 150,
             "pdf_page": 157
           },
           {
             "kind": "example",
             "label": "例 6.3",
             "title": "找集合。有一个大小为n的集合，里面的元素是正整数，如",
-            "page": 149,
+            "page": 152,
             "pdf_page": 159
           },
           {
             "kind": "example",
             "label": "例 6.4",
             "title": "最短明文。有一个小写英文字母串加密而得的密文（同样由",
-            "page": 151,
+            "page": 154,
             "pdf_page": 161
           },
           {
             "kind": "example",
             "label": "例 6.5",
             "title": "背单词。玲玲有n个想背的单词，每个单词长度不超过10，",
-            "page": 153,
+            "page": 156,
             "pdf_page": 163
           },
           {
             "kind": "example",
             "label": "例 6.6",
             "title": "任意输入一个n个元素的排列，求它在全排列中的序号。",
-            "page": 157,
+            "page": 160,
             "pdf_page": 167
           },
           {
             "kind": "example",
             "label": "例 6.7",
             "title": "树的同构1）。树是一种很常见的数据结构。",
-            "page": 158,
+            "page": 161,
             "pdf_page": 168
           }
         ],
+        "pdf_page": 152,
         "end_page": 164
       },
       {
@@ -3595,32 +3734,38 @@
           {
             "id": "7.1",
             "title": "桶排序",
-            "page": 165
+            "page": 165,
+            "pdf_page": 172
           },
           {
             "id": "7.2",
             "title": "插入排序",
-            "page": 166
+            "page": 166,
+            "pdf_page": 173
           },
           {
             "id": "7.3",
             "title": "选择排序",
-            "page": 168
+            "page": 168,
+            "pdf_page": 175
           },
           {
             "id": "7.4",
             "title": "分治思想与排序",
-            "page": 168
+            "page": 168,
+            "pdf_page": 175
           },
           {
             "id": "7.5",
             "title": "基数排序",
-            "page": 176
+            "page": 176,
+            "pdf_page": 183
           },
           {
             "id": "7.6",
             "title": "拓扑排序",
-            "page": 178
+            "page": 178,
+            "pdf_page": 185
           }
         ],
         "prerequisites": [
@@ -3657,38 +3802,25 @@
             "kind": "example",
             "label": "例 7.1",
             "title": "瑞士轮1）。2n名编号为1~2n的选手共进行r轮比赛。每轮比赛",
-            "page": 168,
+            "page": 171,
             "pdf_page": 178
           },
           {
             "kind": "example",
             "label": "例 7.2",
             "title": "求逆序对。给出一个长度为n的序列{a}，求满足ai＞aj，i＜j",
-            "page": 171,
+            "page": 174,
             "pdf_page": 181
           },
           {
             "kind": "example",
             "label": "例 7.3",
             "title": "车站分级1）。一条单向的铁路线上，依次有编号为1，2，…，",
-            "page": 175,
+            "page": 178,
             "pdf_page": 185
-          },
-          {
-            "kind": "example",
-            "label": "例 8.1",
-            "title": "排队打水问题。有n个人排队到r个水龙头去打水，他们装满",
-            "page": 181,
-            "pdf_page": 191
-          },
-          {
-            "kind": "example",
-            "label": "例 8.2",
-            "title": "分割矩阵1）。有一个n×m的正整数矩阵。现在要把矩阵分成",
-            "page": 182,
-            "pdf_page": 192
           }
         ],
+        "pdf_page": 172,
         "end_page": 182
       },
       {
@@ -3701,27 +3833,32 @@
           {
             "id": "8.1",
             "title": "贪心",
-            "page": 183
+            "page": 183,
+            "pdf_page": 190
           },
           {
             "id": "8.2",
             "title": "递推",
-            "page": 189
+            "page": 189,
+            "pdf_page": 196
           },
           {
             "id": "8.3",
             "title": "分治",
-            "page": 193
+            "page": 193,
+            "pdf_page": 200
           },
           {
             "id": "8.4",
             "title": "深度优先搜索优化",
-            "page": 202
+            "page": 202,
+            "pdf_page": 209
           },
           {
             "id": "8.5",
             "title": "广度优先搜索优化",
-            "page": 211
+            "page": 211,
+            "pdf_page": 218
           }
         ],
         "prerequisites": [
@@ -3756,110 +3893,104 @@
         "sources": [
           {
             "kind": "example",
+            "label": "例 8.1",
+            "title": "排队打水问题。有n个人排队到r个水龙头去打水，他们装满",
+            "page": 184,
+            "pdf_page": 191
+          },
+          {
+            "kind": "example",
+            "label": "例 8.2",
+            "title": "分割矩阵1）。有一个n×m的正整数矩阵。现在要把矩阵分成",
+            "page": 185,
+            "pdf_page": 192
+          },
+          {
+            "kind": "example",
             "label": "例 8.3",
             "title": "MoleTunnels。鼹鼠们在地下开凿了n个洞，由n-1条隧道",
-            "page": 184,
+            "page": 187,
             "pdf_page": 194
           },
           {
             "kind": "example",
             "label": "例 8.4",
             "title": "错排问题。求有多少个n个数的排列，其中第i个数不是i。",
-            "page": 187,
+            "page": 190,
             "pdf_page": 197
           },
           {
             "kind": "example",
             "label": "例 8.5",
             "title": "Hanoi。古代有一个梵塔，塔内有A、B、C三个座，A座上",
-            "page": 188,
+            "page": 191,
             "pdf_page": 198
           },
           {
             "kind": "example",
             "label": "例 8.6",
             "title": "奖励关。你正在玩自己最喜欢的电子游戏，并且刚刚进入一",
-            "page": 189,
+            "page": 192,
             "pdf_page": 199
           },
           {
             "kind": "example",
             "label": "例 8.7",
             "title": "地毯填补1）。相传在一个古老的阿拉伯国家里有一座宫殿。宫",
-            "page": 191,
+            "page": 194,
             "pdf_page": 201
           },
           {
             "kind": "example",
             "label": "例 8.8",
             "title": "没有wifi。一座城市可以视为一个L×W的矩形，其安装了N",
-            "page": 193,
+            "page": 196,
             "pdf_page": 203
           },
           {
             "kind": "example",
             "label": "例 8.9",
             "title": "DistanceonTriangulation。给定一个凸n边形，以及它的三",
-            "page": 196,
+            "page": 199,
             "pdf_page": 206
           },
           {
             "kind": "example",
             "label": "例 8.10",
             "title": "n皇后问题1）。n皇后摆在n×n的棋盘上，但棋盘上有m个坏",
-            "page": 200,
+            "page": 203,
             "pdf_page": 210
           },
           {
             "kind": "example",
             "label": "例 8.11",
             "title": "寻觅。有一个N×M的矩阵，矩阵中有一些障碍，我们可以",
-            "page": 201,
+            "page": 204,
             "pdf_page": 211
           },
           {
             "kind": "example",
             "label": "例 8.12",
             "title": "靶形数独1）。小城和小华都是热爱数学的好学生，最近，他",
-            "page": 204,
+            "page": 207,
             "pdf_page": 214
           },
           {
             "kind": "example",
             "label": "例 8.13",
             "title": "山峰和山谷1）。FGD小朋友特别喜欢爬山，在爬山的时候他",
-            "page": 209,
+            "page": 212,
             "pdf_page": 219
           },
           {
             "kind": "example",
             "label": "例 8.14",
             "title": "魔板。在魔方风靡全球之后不久，Rubik先生发明了它的简",
-            "page": 211,
+            "page": 214,
             "pdf_page": 221
-          },
-          {
-            "kind": "example",
-            "label": "例 9.1",
-            "title": "数字三角形。给定一个由n(1≤n≤100)行数字组成的数字",
-            "page": 217,
-            "pdf_page": 227
-          },
-          {
-            "kind": "example",
-            "label": "例 9.2",
-            "title": "给出一个图，相邻两点之间有路径长度，求从起点到终点的路",
-            "page": 219,
-            "pdf_page": 229
-          },
-          {
-            "kind": "example",
-            "label": "例 9.3",
-            "title": "Chnlkw的工作。Chnlkw为了计算一天能干多少事，他将一",
-            "page": 220,
-            "pdf_page": 230
           }
         ],
+        "pdf_page": 190,
         "end_page": 220
       },
       {
@@ -3872,42 +4003,50 @@
           {
             "id": "9.1",
             "title": "基本原理",
-            "page": 221
+            "page": 221,
+            "pdf_page": 227
           },
           {
             "id": "9.2",
             "title": "线性动态规划",
-            "page": 224
+            "page": 224,
+            "pdf_page": 230
           },
           {
             "id": "9.3",
             "title": "背包问题",
-            "page": 231
+            "page": 231,
+            "pdf_page": 237
           },
           {
             "id": "9.4",
             "title": "区间动态规划",
-            "page": 238
+            "page": 238,
+            "pdf_page": 244
           },
           {
             "id": "9.5",
             "title": "矩阵动态规划",
-            "page": 241
+            "page": 241,
+            "pdf_page": 247
           },
           {
             "id": "9.6",
             "title": "状态压缩",
-            "page": 245
+            "page": 245,
+            "pdf_page": 251
           },
           {
             "id": "9.7",
             "title": "树形动态规划",
-            "page": 250
+            "page": 250,
+            "pdf_page": 256
           },
           {
             "id": "9.8",
             "title": "状态分析",
-            "page": 252
+            "page": 252,
+            "pdf_page": 258
           }
         ],
         "prerequisites": [
@@ -3942,117 +4081,132 @@
         "sources": [
           {
             "kind": "example",
+            "label": "例 9.1",
+            "title": "数字三角形。给定一个由n(1≤n≤100)行数字组成的数字",
+            "page": 221,
+            "pdf_page": 227
+          },
+          {
+            "kind": "example",
+            "label": "例 9.2",
+            "title": "给出一个图，相邻两点之间有路径长度，求从起点到终点的路",
+            "page": 223,
+            "pdf_page": 229
+          },
+          {
+            "kind": "example",
+            "label": "例 9.3",
+            "title": "Chnlkw的工作。Chnlkw为了计算一天能干多少事，他将一",
+            "page": 224,
+            "pdf_page": 230
+          },
+          {
+            "kind": "example",
             "label": "例 9.4",
             "title": "最长不下降子序列。给定一个长度为n的序列a，求出这个序",
-            "page": 221,
+            "page": 225,
             "pdf_page": 231
           },
           {
             "kind": "example",
             "label": "例 9.5",
             "title": "花店橱窗。我们需要将F种花放置在按顺序排列的V个花瓶中。",
-            "page": 225,
+            "page": 229,
             "pdf_page": 235
           },
           {
             "kind": "example",
             "label": "例 9.6",
             "title": "采药1）。辰辰是个天资聪颖的孩子，他的梦想是成为世界上最",
-            "page": 227,
+            "page": 231,
             "pdf_page": 237
           },
           {
             "kind": "example",
             "label": "例 9.7",
             "title": "竞赛真理1）。TENSHI在经历了无数次学科竞赛的失败以后，",
-            "page": 228,
+            "page": 232,
             "pdf_page": 238
           },
           {
             "kind": "example",
             "label": "例 9.8",
             "title": "混合背包。背包体积为V，给出N个物品，每个物品占用体",
-            "page": 230,
+            "page": 234,
             "pdf_page": 240
           },
           {
             "kind": "example",
             "label": "例 9.9",
             "title": "金明的预算方案1）。金明今天很开心，家里购置的新房就要领",
-            "page": 231,
+            "page": 235,
             "pdf_page": 241
           },
           {
             "kind": "example",
             "label": "例 9.10",
             "title": "合并石子。有n堆石子排成一排，其中第i堆的石子的重量",
-            "page": 234,
+            "page": 238,
             "pdf_page": 244
           },
           {
             "kind": "example",
             "label": "例 9.11",
             "title": "凸包的路径1）。按顺时针给出一个凸包（凸多边形），任意两",
-            "page": 235,
+            "page": 239,
             "pdf_page": 245
           },
           {
             "kind": "example",
             "label": "例 9.12",
             "title": "滑雪。Michael喜欢滑雪，这并不奇怪，因为滑雪的确很刺",
-            "page": 237,
+            "page": 241,
             "pdf_page": 247
           },
           {
             "kind": "example",
             "label": "例 9.13",
             "title": "传纸条1）。小渊和小轩是好朋友也是同班同学，他们在一起",
-            "page": 239,
+            "page": 243,
             "pdf_page": 249
           },
           {
             "kind": "example",
             "label": "例 9.14",
             "title": "最短路径。有一幢有n层的大厦，每层有m个房间。在一个",
-            "page": 241,
+            "page": 245,
             "pdf_page": 251
           },
           {
             "kind": "example",
             "label": "例 9.15",
             "title": "吃豆子1）。游戏的规则非常简单，在一个N×M(N，",
-            "page": 241,
+            "page": 245,
             "pdf_page": 251
           },
           {
             "kind": "example",
             "label": "例 9.16",
             "title": "哈密尔顿回路。给定一个n×m（1≤n，m≤11）的网格图，",
-            "page": 244,
+            "page": 248,
             "pdf_page": 254
           },
           {
             "kind": "example",
             "label": "例 9.17",
             "title": "没有上司的舞会。某大学有N个职员，编号为1~N。他们之",
-            "page": 246,
+            "page": 250,
             "pdf_page": 256
           },
           {
             "kind": "example",
             "label": "例 9.18",
             "title": "压缩01串1）。一个01串可以看成是一个正整数集合（Si==´1´",
-            "page": 248,
+            "page": 252,
             "pdf_page": 258
-          },
-          {
-            "kind": "example",
-            "label": "例 10.1",
-            "title": "求方程的根。输入m、n、p、a、b，求方程f(x)＝mx+nx-",
-            "page": 253,
-            "pdf_page": 263
           }
         ],
+        "pdf_page": 227,
         "end_page": 254
       },
       {
@@ -4065,57 +4219,68 @@
           {
             "id": "10.1",
             "title": "单调性",
-            "page": 255
+            "page": 255,
+            "pdf_page": 261
           },
           {
             "id": "10.2",
             "title": "矩阵",
-            "page": 258
+            "page": 258,
+            "pdf_page": 264
           },
           {
             "id": "10.3",
             "title": "线性方程组",
-            "page": 262
+            "page": 262,
+            "pdf_page": 268
           },
           {
             "id": "10.4",
             "title": "矩阵快速幂",
-            "page": 268
+            "page": 268,
+            "pdf_page": 274
           },
           {
             "id": "10.5",
             "title": "模线性方程",
-            "page": 271
+            "page": 271,
+            "pdf_page": 277
           },
           {
             "id": "10.6",
             "title": "模线性方程组",
-            "page": 274
+            "page": 274,
+            "pdf_page": 280
           },
           {
             "id": "10.7",
             "title": "概率与期望",
-            "page": 277
+            "page": 277,
+            "pdf_page": 283
           },
           {
             "id": "10.8",
             "title": "排列与组合",
-            "page": 281
+            "page": 281,
+            "pdf_page": 287
           },
           {
             "id": "10.9",
             "title": "容斥原理",
-            "page": 284
+            "page": 284,
+            "pdf_page": 290
           },
           {
             "id": "10.10",
             "title": "鸽巢原理",
-            "page": 289
+            "page": 289,
+            "pdf_page": 295
           },
           {
             "id": "10.11",
             "title": "矢量基础运算",
-            "page": 289
+            "page": 289,
+            "pdf_page": 295
           }
         ],
         "prerequisites": [
@@ -4150,69 +4315,99 @@
         "sources": [
           {
             "kind": "example",
+            "label": "例 10.1",
+            "title": "求方程的根。输入m、n、p、a、b，求方程f(x)＝mx+nx-",
+            "page": 257,
+            "pdf_page": 263
+          },
+          {
+            "kind": "example",
             "label": "例 10.2",
             "title": "Toxorornottoxor1）。给出n个非负整数A1，A2，…，An，",
-            "page": 261,
+            "page": 265,
             "pdf_page": 271
           },
           {
             "kind": "example",
             "label": "例 10.3",
             "title": "斐波那契数列。输入n，求斐波那契数列第n项，n≤109，",
-            "page": 265,
+            "page": 269,
             "pdf_page": 275
           },
           {
             "kind": "example",
             "label": "例 10.4",
             "title": "同余方程1）。求关于x的同余方程ax≡1(modb)的最小正整数解。",
-            "page": 269,
+            "page": 273,
             "pdf_page": 279
           },
           {
             "kind": "example",
             "label": "例 10.5",
             "title": "LightOJ1306。求模线方程组的解。",
-            "page": 271,
+            "page": 275,
             "pdf_page": 281
           },
           {
             "kind": "example",
             "label": "例 10.6",
             "title": "换教室1）。有n节课，第i节课可以选择在教室Ci上课，也可",
-            "page": 275,
+            "page": 279,
             "pdf_page": 285
           },
           {
             "kind": "example",
             "label": "例 10.7",
             "title": "导弹拦截。每一枚导弹上都有一个大小为n的正整数的集",
-            "page": 280,
+            "page": 284,
             "pdf_page": 290
           },
           {
             "kind": "example",
             "label": "例 10.8",
             "title": "求错排的个数。求长度为n的错位排列个数，对998244353取模",
-            "page": 282,
+            "page": 286,
             "pdf_page": 292
           },
           {
             "kind": "example",
             "label": "例 10.9",
             "title": "Gap1）。这是一道交互题，在交互库中生成了一个长度为n的",
-            "page": 285,
+            "page": 289,
             "pdf_page": 295
           },
           {
             "kind": "example",
             "label": "例 10.10",
             "title": "电路板1）。在电路板上，有许多电路路径。我们知道基本",
-            "page": 289,
+            "page": 293,
             "pdf_page": 299
           }
         ],
-        "end_page": 295
+        "pdf_page": 261,
+        "end_page": 299
+      }
+    ],
+    "page_offsets": [
+      {
+        "pdf_start": 11,
+        "offset": 10
+      },
+      {
+        "pdf_start": 68,
+        "offset": 9
+      },
+      {
+        "pdf_start": 81,
+        "offset": 8
+      },
+      {
+        "pdf_start": 152,
+        "offset": 7
+      },
+      {
+        "pdf_start": 227,
+        "offset": 6
       }
     ]
   }

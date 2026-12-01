@@ -41,6 +41,16 @@ def cpp_check():
     if result.get('status')!='ok' or result.get('stdout')!='42':
         raise SystemExit('C++ sandbox preflight failed: '+json.dumps(result))
     print('Verified 3 external CCF textbooks and sandboxed C++17 compilation/run')
+    from mathsite.cpp_lessons import COURSE
+    if len(COURSE['sections'])!=133 or len(COURSE['clips'])!=133:
+        raise SystemExit('Expected complete 133-section C++ video course')
+    media=Path(os.environ.get('CPP_MEDIA_DIR',str(DATA/'media/cpp')))
+    for id,clip in COURSE['clips'].items():
+        path=media/clip['file']
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=clip['sha256']:
+            raise SystemExit('Missing or mismatched C++ video: '+id)
+    print('Verified all 133 external C++ videos')
+
 
 def backup():
     path=DATA/'learning.sqlite3'
@@ -71,7 +81,7 @@ def install():
         'EnvironmentVariables':{'MATH_DATA_DIR':str(DATA),'MATH_MEDIA_DIR':str(MEDIA),'MATH_PORT':str(PORT),'MATH_HOST':'0.0.0.0','PYTHONUNBUFFERED':'1'},
         'StandardOutPath':str(DATA/'logs/server.log'),'StandardErrorPath':str(DATA/'logs/error.log')}
     if os.environ.get('MATH_HTTPS')=='1': values['EnvironmentVariables']['MATH_HTTPS']='1'
-    for name in ('MATH_AI_MODEL','MATH_OPENAI_KEY_FILE','CPP_BOOK_DIR'):
+    for name in ('MATH_AI_MODEL','MATH_OPENAI_KEY_FILE','CPP_BOOK_DIR','CPP_MEDIA_DIR'):
         if os.environ.get(name): values['EnvironmentVariables'][name]=os.environ[name]
     domain=f'gui/{os.getuid()}'
     subprocess.run(['launchctl','print',domain],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)

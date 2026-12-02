@@ -137,6 +137,10 @@ def init_db(path):
     db.executescript(FAVORITES_SCHEMA)
     with db:
         db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(9)')
+    from .exam_difficulty import SCHEMA as DIFFICULTY_SCHEMA
+    db.executescript(DIFFICULTY_SCHEMA)
+    with db:
+        db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(10)')
     db.close()
 
 def get_db():

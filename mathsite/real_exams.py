@@ -8,6 +8,7 @@ from pathlib import Path
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for, send_from_directory
 from .db import connect, get_db
 from . import ink, assistant
+from . import exam_difficulty
 
 ROOT = Path(__file__).resolve().parents[1] / 'docs/初中数学/exams'
 bp = Blueprint('real', __name__, url_prefix='/real')
@@ -71,8 +72,10 @@ def import_catalog(path):
     db=connect(path)
     try:
         db.executescript(SCHEMA)
+        db.executescript(exam_difficulty.SCHEMA)
         current=db.execute('SELECT fingerprint FROM exam_imports ORDER BY rowid DESC LIMIT 1').fetchone()
         if current and current['fingerprint']==fingerprint:
+            exam_difficulty.refresh_ratings(db)
             return
         with db:
             db.execute('BEGIN IMMEDIATE')
@@ -97,17 +100,23 @@ def import_catalog(path):
                     for target in set(q['knowledgeIds']+q['topicIds']):
                         db.execute('INSERT INTO exam_question_knowledge VALUES(?,?,?)',(q['id'],target,dump([m for m in q['mapping'] if m['target']==target])))
             db.execute('INSERT OR REPLACE INTO exam_imports(fingerprint) VALUES(?)',(fingerprint,))
+        exam_difficulty.refresh_ratings(db)
     finally:
         db.close()
 
 def question(row):
     q=json.loads(row['source_json'])
     q.update(revision=row['revision'],correct=row['correct_choice'],title=row['paper_name']+' · 第 '+str(q['number'])+' 题',paperSource=dict(file=row['paper_source'],sha256=row['paper_sha']))
+    rating=row if 'difficulty_score' in row.keys() else get_db().execute('''
+        SELECT score difficulty_score,basis_json difficulty_basis,rubric_version difficulty_version
+        FROM exam_difficulty WHERE question_id=? AND source_revision=?''',(q['id'],row['revision'])).fetchone()
+    q['difficulty']=exam_difficulty.public_rating(rating)
     return q
 
 def public_question(q):
     result={k:q[k] for k in ('id','revision','title','type','stemHtml','stemText','knowledgeIds','topicIds','chapterId','score')}
     result.update({k:q[k] for k in ('answerStatus','sourceUrl','contentNote') if k in q})
+    if 'difficulty' in q:result['difficulty']=q['difficulty']
     return result
 
 def rendered(html):
@@ -115,7 +124,7 @@ def rendered(html):
     return re.sub(r'src="media/(p\d+/image\d+\.jpeg)"',lambda m:'src="'+url_for('real.image',name=m[1])+'"',html)
 
 def filters_from(values):
-    result={k:values.get(k,'') for k in ('chapter','knowledge','paper','type','collection','year','semester','examType')}
+    result={k:values.get(k,'') for k in ('chapter','knowledge','paper','type','collection','year','semester','examType','sort')}
     db=get_db()
     for key,table in (('chapter','exam_knowledge'),('knowledge','exam_knowledge'),('paper','exam_papers')):
         if result[key] and not db.execute('SELECT 1 FROM '+table+' WHERE id=?',(result[key],)).fetchone():abort(400)
@@ -124,6 +133,7 @@ def filters_from(values):
     if result['year'] not in ('','2024','2025','2026'):abort(400)
     if result['semester'] not in ('','上','下'):abort(400)
     if result['examType'] not in ('','期中','期末'):abort(400)
+    if result['sort'] not in exam_difficulty.SORTS:abort(400)
     return result
 
 def catalog_page(values):
@@ -150,8 +160,13 @@ def candidates(filters):
     for key,field in (('collection','collection'),('year','examYear'),('semester','semester'),('examType','examType')):
         if filters.get(key):
             where.append("CAST(json_extract(p.source_json,'$."+field+"') AS TEXT)=?");args.append(filters[key])
-    return get_db().execute('''SELECT q.*,p.name paper_name,p.source_file paper_source,p.sha256 paper_sha FROM exam_questions q JOIN exam_papers p ON p.id=q.paper_id
-        WHERE '''+' AND '.join(where)+' ORDER BY q.paper_id,q.number',args).fetchall()
+    order={'':'q.paper_id,q.number','difficulty_asc':'d.score IS NULL,d.score ASC,q.paper_id,q.number',
+           'difficulty_desc':'d.score IS NULL,d.score DESC,q.paper_id,q.number'}[filters.get('sort','')]
+    return get_db().execute('''SELECT q.*,p.name paper_name,p.source_file paper_source,p.sha256 paper_sha,
+        d.score difficulty_score,d.basis_json difficulty_basis,d.rubric_version difficulty_version
+        FROM exam_questions q JOIN exam_papers p ON p.id=q.paper_id
+        LEFT JOIN exam_difficulty d ON d.question_id=q.id AND d.source_revision=q.revision
+        WHERE '''+' AND '.join(where)+' ORDER BY '+order,args).fetchall()
 
 def owned(sid):
     row=get_db().execute('SELECT * FROM exam_sessions WHERE id=? AND user_id=?',(sid,g.user['id'])).fetchone()
@@ -193,7 +208,7 @@ def catalog():
     recent=db.execute('SELECT * FROM exam_sessions WHERE user_id=? ORDER BY created_at DESC,rowid DESC LIMIT 8',(g.user['id'],)).fetchall()
     selected=[question(r) for r in rows[(page-1)*20:page*20]]
     return render_template('real_catalog.html',filters=filters,questions=selected,previews={q['id']:rendered(q['stemHtml']) for q in selected},total=len(rows),page=page,pages=max(1,(len(rows)+19)//20),
-        chapters=chapters,knowledge=knowledge,papers=db.execute('SELECT * FROM exam_papers ORDER BY id').fetchall(),counts=counts,attempts=attempts,recent=recent)
+        chapters=chapters,knowledge=knowledge,papers=db.execute('SELECT * FROM exam_papers ORDER BY id').fetchall(),counts=counts,attempts=attempts,recent=recent,sorts=exam_difficulty.SORTS)
 
 @bp.post('/start')
 def start():
@@ -201,7 +216,11 @@ def start():
     if qid:rows=[r for r in rows if r['id']==qid]
     if not rows:abort(400,description='当前筛选没有可练习的完整题目。')
     counts={r['question_id']:r['n'] for r in get_db().execute('SELECT question_id,count(*) n FROM exam_attempts WHERE user_id=? GROUP BY question_id',(g.user['id'],))}
-    rows=sorted(rows,key=lambda r:(counts.get(r['id'],0),{'选择题':0,'填空题':1,'解答题':2}[r['type']],r['paper_id'],r['number']))[:6]
+    if filters['sort']:
+        # Stable sort preserves the selected difficulty order within equal attempt counts.
+        rows=sorted(rows,key=lambda r:counts.get(r['id'],0))[:6]
+    else:
+        rows=sorted(rows,key=lambda r:(counts.get(r['id'],0),{'选择题':0,'填空题':1,'解答题':2}[r['type']],r['paper_id'],r['number']))[:6]
     filters['page']=catalog_page(request.form)
     sid=secrets.token_urlsafe(16)
     with get_db() as db:db.execute('INSERT INTO exam_sessions(id,user_id,plan,filters) VALUES(?,?,?,?)',(sid,g.user['id'],dump([question(r) for r in rows]),dump(filters)))

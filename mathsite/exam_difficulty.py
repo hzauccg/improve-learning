@@ -1,8 +1,9 @@
 """Versioned, provisional question difficulty; never a measured pass rate."""
 import json
+import math
 import re
 
-VERSION = 'content-rules-v1'
+VERSION = 'paper-marks-v2'
 SCHEMA = '''
 CREATE TABLE IF NOT EXISTS exam_difficulty (
  question_id TEXT PRIMARY KEY REFERENCES exam_questions(id),
@@ -14,6 +15,8 @@ CREATE TABLE IF NOT EXISTS exam_difficulty (
 CREATE INDEX IF NOT EXISTS exam_difficulty_score ON exam_difficulty(score,question_id);
 '''
 SORTS = {'': '原卷顺序', 'difficulty_asc': '难度：从易到难', 'difficulty_desc': '难度：从难到易'}
+MARK_BANDS = ((1, 1), (2, 2), (3, 3), (4, 4), (6, 5), (8, 6), (10, 7), (12, 8), (14, 9))
+KNOWN_MARK_STATUSES = {'分值已核实', 'source'}
 
 # Each feature is counted once. Labels describe demand without quoting answers
 # or suggesting the auxiliary construction needed to solve a particular task.
@@ -39,8 +42,8 @@ def level(score):
     return ('基础', '较易', '中等', '较难', '挑战')[(score - 1) // 2]
 
 
-def estimate(question):
-    """A transparent initial ordering, independent of marks, position and users.
+def content_estimate(question):
+    """Auxiliary content estimate for missing marks and same-mark ordering.
 
     Only task text and curated knowledge mappings contribute. Missing solutions
     do not make a question easier; text length, image count and exam marks do not
@@ -96,6 +99,26 @@ def estimate(question):
     return dict(score=max(1, min(10, int(total + .5))), basis=basis, features=features)
 
 
+def estimate(question):
+    content = content_estimate(question)
+    if content['score'] is None:
+        return content
+    marks = question.get('score')
+    known = (type(marks) in (int, float) and math.isfinite(marks) and marks > 0
+             and question.get('scoreStatus') in KNOWN_MARK_STATUSES)
+    features = dict(content['features'], content_score=content['score'],
+                    paper_marks=marks if known else None,
+                    method='paper-marks' if known else 'content-fallback')
+    if not known:
+        return dict(score=content['score'], features=features,
+                    basis=['原卷单题分值缺失或未核实，暂用题干规则辅助预估；未将缺失分值当作零分'] + content['basis'])
+    score = next((value for upper, value in MARK_BANDS if marks <= upper), 10)
+    basis = [f'原题资料标注的单题分值为 {marks:g} 分，作为主要难度依据',
+             f'按原卷分值区间换算为难度 {score}/10',
+             f'题干辅助预估为 {content["score"]}/10，仅用于原卷分值相同的题目排序，不改变上述难度分']
+    return dict(score=score, basis=basis, features=features)
+
+
 def refresh_ratings(db):
     """Only rerate new/changed questions or a new rubric; leave attempts intact."""
     rows = db.execute('''SELECT q.* FROM exam_questions q
@@ -118,5 +141,7 @@ def refresh_ratings(db):
 def public_rating(row):
     if row is None or row['difficulty_version'] is None:
         return None
+    features=json.loads(row['difficulty_features'])
     return dict(score=row['difficulty_score'], label=level(row['difficulty_score']),
-                basis=json.loads(row['difficulty_basis']), version=row['difficulty_version'], estimated=True)
+                basis=json.loads(row['difficulty_basis']), version=row['difficulty_version'], estimated=True,
+                method=features.get('method'), paper_marks=features.get('paper_marks'))

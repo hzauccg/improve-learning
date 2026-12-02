@@ -108,7 +108,7 @@ def question(row):
     q=json.loads(row['source_json'])
     q.update(revision=row['revision'],correct=row['correct_choice'],title=row['paper_name']+' · 第 '+str(q['number'])+' 题',paperSource=dict(file=row['paper_source'],sha256=row['paper_sha']))
     rating=row if 'difficulty_score' in row.keys() else get_db().execute('''
-        SELECT score difficulty_score,basis_json difficulty_basis,rubric_version difficulty_version
+        SELECT score difficulty_score,basis_json difficulty_basis,rubric_version difficulty_version,features_json difficulty_features
         FROM exam_difficulty WHERE question_id=? AND source_revision=?''',(q['id'],row['revision'])).fetchone()
     q['difficulty']=exam_difficulty.public_rating(rating)
     return q
@@ -160,10 +160,14 @@ def candidates(filters):
     for key,field in (('collection','collection'),('year','examYear'),('semester','semester'),('examType','examType')):
         if filters.get(key):
             where.append("CAST(json_extract(p.source_json,'$."+field+"') AS TEXT)=?");args.append(filters[key])
-    order={'':'q.paper_id,q.number','difficulty_asc':'d.score IS NULL,d.score ASC,q.paper_id,q.number',
-           'difficulty_desc':'d.score IS NULL,d.score DESC,q.paper_id,q.number'}[filters.get('sort','')]
+    order='q.paper_id,q.number'
+    if filters.get('sort'):
+        direction={'difficulty_asc':'ASC','difficulty_desc':'DESC'}[filters['sort']]
+        order=f'''d.score IS NULL,d.score {direction},difficulty_marks IS NULL,difficulty_marks {direction},
+            difficulty_content {direction},q.paper_id,q.number'''
     return get_db().execute('''SELECT q.*,p.name paper_name,p.source_file paper_source,p.sha256 paper_sha,
-        d.score difficulty_score,d.basis_json difficulty_basis,d.rubric_version difficulty_version
+        d.score difficulty_score,d.basis_json difficulty_basis,d.rubric_version difficulty_version,d.features_json difficulty_features,
+        json_extract(d.features_json,'$.paper_marks') difficulty_marks,json_extract(d.features_json,'$.content_score') difficulty_content
         FROM exam_questions q JOIN exam_papers p ON p.id=q.paper_id
         LEFT JOIN exam_difficulty d ON d.question_id=q.id AND d.source_revision=q.revision
         WHERE '''+' AND '.join(where)+' ORDER BY '+order,args).fetchall()

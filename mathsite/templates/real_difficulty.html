@@ -1,7 +1,8 @@
 {% if q.difficulty and q.difficulty.score is not none %}
 <span class="tag real-difficulty" data-difficulty-score="{{ q.difficulty.score }}">预估难度 {{ q.difficulty.score }}/10 · {{ q.difficulty.label }}</span>
+{% if q.difficulty.method=='paper-marks' %}<span class="fine">主要参考原卷 {{ '%g'|format(q.difficulty.paper_marks) }} 分</span>{% elif q.difficulty.method=='content-fallback' %}<span class="fine">原卷分值待核 · 辅助预估</span>{% else %}<span class="fine">历史规则预估</span>{% endif %}
 <details class="real-difficulty-basis"><summary>难度评分依据</summary>
   <ul>{% for reason in q.difficulty.basis %}<li>{{ reason }}</li>{% endfor %}</ul>
-  <p class="fine">规则初评，用于选题排序，尚未经逐题教师复核。不是原卷分值或实测正确率；个人感受可能不同。</p>
+  <p class="fine">用于选题排序，尚未经逐题教师复核，不是实测正确率。原卷分值也反映作答量，个人难度感受可能不同。</p>
 </details>
 {% else %}<span class="tag neutral">难度待评定</span>{% endif %}

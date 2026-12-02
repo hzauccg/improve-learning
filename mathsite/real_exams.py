@@ -51,13 +51,22 @@ CREATE INDEX IF NOT EXISTS exam_attempt_owner ON exam_attempts(user_id,question_
 def dump(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True)
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=8)
 def catalog_bytes(path, modified):
     return Path(path).read_bytes()
 
 def import_catalog(path):
     source=ROOT/'data/exams.json'
     raw=catalog_bytes(str(source),source.stat().st_mtime_ns)
+    data=json.loads(raw)
+    supplement=ROOT/'data/exams-shenzhen-grade8.json'
+    if supplement.exists():
+        extra_raw=catalog_bytes(str(supplement),supplement.stat().st_mtime_ns)
+        extra=json.loads(extra_raw)
+        data['papers']+=extra['papers']
+        data['items']+=extra.get('items',[])
+        data['chapters']+=extra.get('chapters',[])
+        raw+=b'\0shenzhen-grade8\0'+extra_raw
     fingerprint=hashlib.sha256(raw).hexdigest()
     db=connect(path)
     try:
@@ -65,7 +74,6 @@ def import_catalog(path):
         current=db.execute('SELECT fingerprint FROM exam_imports ORDER BY rowid DESC LIMIT 1').fetchone()
         if current and current['fingerprint']==fingerprint:
             return
-        data=json.loads(raw)
         with db:
             db.execute('BEGIN IMMEDIATE')
             for item in data['items']+data['chapters']:
@@ -98,18 +106,24 @@ def question(row):
     return q
 
 def public_question(q):
-    return {k:q[k] for k in ('id','revision','title','type','stemHtml','stemText','knowledgeIds','topicIds','chapterId','score')}
+    result={k:q[k] for k in ('id','revision','title','type','stemHtml','stemText','knowledgeIds','topicIds','chapterId','score')}
+    result.update({k:q[k] for k in ('answerStatus','sourceUrl','contentNote') if k in q})
+    return result
 
 def rendered(html):
-    # Source HTML was generated from local OOXML by the repository extractor.
+    # Both extractors produce sanitized HTML with archived local media.
     return re.sub(r'src="media/(p\d+/image\d+\.jpeg)"',lambda m:'src="'+url_for('real.image',name=m[1])+'"',html)
 
 def filters_from(values):
-    result={k:values.get(k,'') for k in ('chapter','knowledge','paper','type')}
+    result={k:values.get(k,'') for k in ('chapter','knowledge','paper','type','collection','year','semester','examType')}
     db=get_db()
     for key,table in (('chapter','exam_knowledge'),('knowledge','exam_knowledge'),('paper','exam_papers')):
         if result[key] and not db.execute('SELECT 1 FROM '+table+' WHERE id=?',(result[key],)).fetchone():abort(400)
     if result['type'] not in ('','选择题','填空题','解答题'):abort(400)
+    if result['collection'] not in ('','shenzhen-grade8-2024-2026'):abort(400)
+    if result['year'] not in ('','2024','2025','2026'):abort(400)
+    if result['semester'] not in ('','上','下'):abort(400)
+    if result['examType'] not in ('','期中','期末'):abort(400)
     return result
 
 def catalog_page(values):
@@ -133,6 +147,9 @@ def candidates(filters):
         if filters[key]:where.append('q.'+column+'=?');args.append(filters[key])
     if filters['knowledge']:
         where.append('EXISTS(SELECT 1 FROM exam_question_knowledge l WHERE l.question_id=q.id AND l.knowledge_id=?)');args.append(filters['knowledge'])
+    for key,field in (('collection','collection'),('year','examYear'),('semester','semester'),('examType','examType')):
+        if filters.get(key):
+            where.append("CAST(json_extract(p.source_json,'$."+field+"') AS TEXT)=?");args.append(filters[key])
     return get_db().execute('''SELECT q.*,p.name paper_name,p.source_file paper_source,p.sha256 paper_sha FROM exam_questions q JOIN exam_papers p ON p.id=q.paper_id
         WHERE '''+' AND '.join(where)+' ORDER BY q.paper_id,q.number',args).fetchall()
 

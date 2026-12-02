@@ -1,0 +1,13 @@
+{
+  "asOf": "2026-12-01",
+  "papers": [
+    {"id":"p33","name":"深圳翠园中学 · 2024 八下期中","sourceUrl":"https://www.chujuan.cn/paper/view-5298430.shtml","sourceFile":"originals/shenzhen/5298430.html","examYear":2024,"schoolYear":"2023-2024","semester":"下","examType":"期中","grade":8,"region":"深圳·罗湖","questionCount":22},
+    {"id":"p34","name":"深圳新安中学集团 · 2024 八上期中","sourceUrl":"https://www.chujuan.cn/paper/view-5469156.shtml","sourceFile":"originals/shenzhen/5469156.html","examYear":2024,"schoolYear":"2024-2025","semester":"上","examType":"期中","grade":8,"region":"深圳·宝安","questionCount":20,"totalScore":100},
+    {"id":"p35","name":"深圳高级中学集团 · 2025 八下期末","sourceUrl":"https://www.chujuan.cn/paper/view-5595917.shtml","sourceFile":"originals/shenzhen/5595917.html","examYear":2025,"schoolYear":"2024-2025","semester":"下","examType":"期末","grade":8,"region":"深圳","questionCount":20,"totalScore":100},
+    {"id":"p36","name":"深圳红岭教育集团 · 2025 八上期中","sourceUrl":"https://www.chujuan.cn/paper/view-5762351.shtml","sourceFile":"originals/shenzhen/5762351.html","examYear":2025,"schoolYear":"2025-2026","semester":"上","examType":"期中","grade":8,"region":"深圳","questionCount":20,"totalScore":100},
+    {"id":"p37","name":"深圳高级中学 · 2026 八上期末","sourceUrl":"https://www.chujuan.cn/paper/view-6053178.shtml","sourceFile":"originals/shenzhen/6053178.html","examYear":2026,"schoolYear":"2025-2026","semester":"上","examType":"期末","grade":8,"region":"深圳","questionCount":20,"totalScore":100},
+    {"id":"p38","name":"深圳龙华区 · 2026 八下期中","sourceUrl":"https://www.chujuan.cn/paper/view-6446344.shtml","sourceFile":"originals/shenzhen/6446344.html","examYear":2026,"schoolYear":"2025-2026","semester":"下","examType":"期中","grade":8,"region":"深圳·龙华","questionCount":20,"totalScore":100},
+    {"id":"p39","name":"深圳宝安区 · 2026 八下期末","sourceUrl":"https://www.chujuan.cn/paper/view-7578718.shtml","sourceFile":"originals/shenzhen/7578718.html","examYear":2026,"schoolYear":"2025-2026","semester":"下","examType":"期末","grade":8,"region":"深圳·宝安","questionCount":20,"totalScore":100},
+    {"id":"p40","name":"深圳麒麟中学 · 2026 八上期中","sourceUrl":"https://www.chujuan.cn/paper/view-8382308.shtml","sourceFile":"originals/shenzhen/8382308.html","examYear":2026,"schoolYear":"2026-2027","semester":"上","examType":"期中","grade":8,"region":"深圳·南山","questionCount":20,"totalScore":100}
+  ]
+}

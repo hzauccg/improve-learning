@@ -23,13 +23,15 @@ def submit_real(c,url,qid,response='A',**extra):
 
 def test_catalog_import_completeness_provenance_and_idempotence(app):
     source=json.loads((real_exams.ROOT/'data/exams.json').read_text())
+    supplement=json.loads((real_exams.ROOT/'data/exams-shenzhen-grade8.json').read_text())
+    extra=[q for p in supplement['papers'] for q in p['questions']]
     with db(app) as d:
-        assert d.execute('SELECT count(*) FROM exam_questions').fetchone()[0]==795
-        assert d.execute('SELECT count(*) FROM exam_questions WHERE missing=0').fetchone()[0]==793
-        assert d.execute('SELECT sum(total_score) FROM exam_papers').fetchone()[0]==4080
-        assert d.execute('SELECT count(*) FROM exam_question_knowledge').fetchone()[0]==2012
+        assert d.execute('SELECT count(*) FROM exam_questions').fetchone()[0]==795+len(extra)
+        assert d.execute('SELECT count(*) FROM exam_questions WHERE missing=0').fetchone()[0]==793+sum(not q['missing'] for q in extra)
+        assert d.execute('SELECT sum(total_score) FROM exam_papers').fetchone()[0]==4080+sum(p['totalScore'] for p in supplement['papers'])
+        assert d.execute('SELECT count(*) FROM exam_question_knowledge').fetchone()[0]==2012+sum(len(q['knowledgeIds'])+len(q['topicIds']) for q in extra)
         assert d.execute('SELECT count(*) FROM exam_questions WHERE correct_choice IS NOT NULL').fetchone()[0]==305
-        for p in source['papers']:
+        for p in source['papers']+supplement['papers']:
             assert hashlib.sha256((real_exams.ROOT/p['sourceFile']).read_bytes()).hexdigest()==p['sha256']
             for q in p['questions']:
                 stored=d.execute('SELECT * FROM exam_questions WHERE id=?',(q['id'],)).fetchone()
@@ -45,7 +47,7 @@ def test_catalog_import_completeness_provenance_and_idempotence(app):
 def test_filtering_no_answer_leak_and_private_submissions(app):
     c=app.test_client();assert c.get('/real/').status_code==302
     register(c)
-    assert '793' in c.get('/real/').text and '实盘' in c.get('/').text
+    assert '深圳八年级' in c.get('/real/').text and '实盘' in c.get('/').text
     assert c.get('/real/?chapter=not-a-chapter').status_code==400
     url=start_real(c,chapter='c:20',knowledge='20.1.1')
     sid=url.rsplit('/',1)[-1]

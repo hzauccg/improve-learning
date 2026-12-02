@@ -16,10 +16,10 @@
 <div class="section-heading"><h2>{{ group.section.number }} {{ group.section.title }}</h2><a href="{{ url_for('cpp_lessons.lesson',id=group.section.id) }}">复习本节讲解 →</a></div>
 {% for category in ['练习','实验与思考'] %}{% set items=group.tasks|selectattr('category','equalto',category)|list %}
 {% if items %}<h3>{{ category }} · {{ items|length }} 项</h3>
-{% for task in items %}<article class="cpp-textbook-task" id="{{ task.id }}"><p class="fine">{{ task.origin }} · <strong>{{ states.get(task.id,'尚未作答') }}</strong></p><h4>{{ task.title }}</h4><details><summary>展开题目</summary>{% include 'cpp_task_prompt.html' %}</details><p><a class="button secondary" href="{{ url_for('cpp.practice',id=task.id) }}">{{ '继续作答' if task.id in states else '开始练习' }} →</a></p></article>{% endfor %}
+{% for task in items %}<article class="cpp-textbook-task" id="{{ task.id }}"><p class="fine">{{ task.origin }} · <strong>{{ states.get(task.id,'尚未作答') }}</strong></p><h4>{{ task.title }}</h4>{{ favorite_button('cpp',task.id) }}<details><summary>展开题目</summary>{% include 'cpp_task_prompt.html' %}</details><p><a class="button secondary" href="{{ url_for('cpp.practice',id=task.id) }}">{{ '继续作答' if task.id in states else '开始练习' }} →</a></p></article>{% endfor %}
 {% endif %}{% endfor %}</section>
 {% endif %}{% endfor %}
 {% if not count.visible %}<p class="notice">当前筛选下没有题目。可以切换到“全部”选择新的练习。</p>{% endif %}
 {% endif %}
-<section class="card cpp-exercise-group"><p class="eyebrow">拓展 · 本站配套题</p><h2>{{ supplement.title }}</h2><p>{{ supplement.prompt }}</p><a class="button secondary" href="{{ url_for('cpp.practice',id=chapter.id) }}">开始拓展练习 →</a></section>
+<section class="card cpp-exercise-group"><p class="eyebrow">拓展 · 本站配套题</p><h2>{{ supplement.title }}</h2>{{ favorite_button('cpp',supplement.id) }}<p>{{ supplement.prompt }}</p><a class="button secondary" href="{{ url_for('cpp.practice',id=chapter.id) }}">开始拓展练习 →</a></section>
 {% endblock %}

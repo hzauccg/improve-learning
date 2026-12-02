@@ -6,7 +6,7 @@
   <div class="writing-grid">
     <section class="card question-card">
       <div class="pills"><span class="tag blue">{{ levels[q.level] }}</span><span class="tag neutral">{{ skill_names[q.skill][0] }} · {{ '手写待评阅' if q.type=='handwriting' else (q.points|string)+' 分' }}</span></div>
-      <h1>{{ q.title }}</h1><div class="prompt">{{ q.prompt }}</div>
+      <h1>{{ q.title }}</h1>{{ favorite_button('math',q.id) }}<div class="prompt">{{ q.prompt }}</div>
       <form method="post" id="answer-form">
         <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="question_id" value="{{ q.id }}">
         <fieldset><legend>{{ '留下你的思考过程' if q.type=='handwriting' else '选择你的判断' }}</legend>

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% block content %}
 <link rel="stylesheet" href="{{ url_for('static',filename='real-exams.css') }}">
-<a href="{{ return_catalog_url }}">← 返回实盘</a><h1>{{ q.title }}</h1>{% include 'real_links.html' %}
+<a href="{{ return_catalog_url }}">← 返回实盘</a><h1>{{ q.title }}</h1>{{ favorite_button('real',q.id) }}{% include 'real_links.html' %}
 <div class="notice"><strong>{{ '选项核对正确' if answer.correct==1 else '选项需要修正' if answer.correct==0 else '原稿已保存，等待评阅' }}</strong><p>{% if answer.grading_status=='graded' %}{{ (answer.earned|string)+' / '+(answer.max_score|string)+' 分' if answer.max_score is not none else '原卷单题分值待核，已记录选项结果，暂不计入分值得分率。' }}{% else %}请逐小问核对依据与步骤，不以文字相似或看懂解析自动判分。{% endif %}</p></div>
 <div class="card"><h2>你的作答</h2><blockquote>{{ '暂时不会' if answer.response=='unsure' else answer.response or '见手写原稿' }}</blockquote>{% if answer.reasoning %}<blockquote>{{ answer.reasoning }}</blockquote>{% endif %}<p class="fine">{{ '使用过 AI 帮助' if answer.hint_used else '未记录 AI 帮助' }} · 首次原稿保留</p>{% include 'ink_versions.html' %}</div>
 <details class="card"><summary>回看原题</summary><div class="real-content">{{ stem|safe }}</div></details><section class="card"><h2>原卷答案与解析</h2><div class="real-content">{{ solution|safe }}</div></section>

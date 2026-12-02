@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% block content %}
 <div class="question-layout"><section class="card question-card">
 <span class="tag {{ 'blue' if answer.grading_status=='pending' else 'good' if answer.correct else 'warning' }}">{{ '手写原稿已保存 · 待评阅' if answer.grading_status=='pending' else '本次结果正确' if answer.correct else '这一处值得再想一想' }}</span>
-<h1>{{ q.title }}</h1><p>{{ q.prompt }}</p>
+<h1>{{ q.title }}</h1>{{ favorite_button('math',q.id) }}<p>{{ q.prompt }}</p>
 {% if answer.grading_status!='pending' %}<div class="answer-comparison"><div><span class="fine">你的选择</span><p>{{ selected }}</p></div><div><span class="fine">参考结果</span><p>{{ q.options[q.correct|int].text }}</p></div></div>{% endif %}
 {% include 'ink_versions.html' %}
 <details {% if answer.grading_status!='pending' %}open{% endif %}><summary>对照参考推导</summary><p>{{ q.explanation }}</p></details>

@@ -1,7 +1,8 @@
 <h3>教材例题完整代码与讲解核对</h3>
 {% for example in lesson.examples %}
-<details class="cpp-experiment"{% if loop.first %} open{% endif %}>
+<details id="example-{{ example.id }}" class="cpp-experiment"{% if loop.first %} open{% endif %}>
   <summary>{{ example.label }} · {{ example.title }} · 第 {{ example.page }} 页</summary>
+  {% if favorite_button is defined %}{{ favorite_button('cpp-example',lesson.id ~ ':' ~ lesson.fingerprint ~ ':' ~ example.id) }}{% endif %}
   {% with task=example %}{% include 'cpp_task_prompt.html' %}{% endwith %}
   {% if example.reasoning %}<p>{{ example.reasoning }}</p>{% endif %}
   {% if example.variants %}

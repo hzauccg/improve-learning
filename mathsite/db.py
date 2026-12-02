@@ -133,6 +133,10 @@ def init_db(path):
     db.executescript(VOICE_SCHEMA)
     with db:
         db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(8)')
+    from .favorites import SCHEMA as FAVORITES_SCHEMA
+    db.executescript(FAVORITES_SCHEMA)
+    with db:
+        db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(9)')
     db.close()
 
 def get_db():

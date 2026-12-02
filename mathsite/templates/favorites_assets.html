@@ -1,0 +1,1 @@
+{% if favorite_config and not download %}<link rel="stylesheet" href="{{ url_for('static',filename='favorites.css') }}"><script type="application/json" id="favorites-config">{{ favorite_config|tojson }}</script><script defer src="{{ url_for('static',filename='favorites.js') }}"></script>{% endif %}

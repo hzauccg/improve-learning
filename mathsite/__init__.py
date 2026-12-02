@@ -57,6 +57,8 @@ def create_app(config=None):
     cpp.init_app(app)
     from . import cpp_lessons
     cpp_lessons.init_app(app)
+    from . import favorites
+    favorites.init_app(app,course,manifest)
 
     @app.before_request
     def prepare():
@@ -384,6 +386,7 @@ def create_app(config=None):
             drawings.append(item)
         response=jsonify(schema=3,kind='mathsite-learning-record',student=g.user['username'],answers=answers,lesson_answers=lessons,handwriting=drawings,
             real_exam_attempts=real_exams.export_data(g.user['id']),
+            favorites=favorites.export_data(g.user['id']),
             guided_answers=[dict(r,question_snapshot=json.loads(r['question_snapshot'])) for r in get_db().execute('SELECT * FROM lesson_checkpoint_answers WHERE user_id=? ORDER BY id',(g.user['id'],))],
             guided_completions=[dict(r) for r in get_db().execute('SELECT * FROM lesson_completions WHERE user_id=?',(g.user['id'],))],
             ai_conversations=assistant.export_data(get_db(),g.user['id']),
@@ -467,6 +470,8 @@ def create_app(config=None):
             if not linked:abort(404)
             descriptor={'kind':'real','exam_session_id':linked['session_id'],'question_id':linked['question_id']}
         return render_template('revise.html',original=original,q=snapshot,ink_config=ink_config(ws),
+            favorite_kind={'real':'real','practice':'math','lesson':'math-lesson'}[descriptor['kind']],
+            favorite_target=descriptor.get('question_id',descriptor.get('unit_id')),
             real_stem=real_exams.rendered(snapshot['stemHtml']) if descriptor['kind']=='real' else None,
             assistant_config=assistant.widget(descriptor,snapshot.get('title','订正思路')))
 

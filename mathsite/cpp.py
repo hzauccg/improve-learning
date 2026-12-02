@@ -115,7 +115,7 @@ def learn(id):
         if step not in done:
             q=c['steps'][step]
             with get_db() as db:db.execute('INSERT OR IGNORE INTO cpp_checkpoints(user_id,chapter_id,version,step,choice,correct,snapshot) VALUES(?,?,?,?,?,?,?)',(g.user['id'],id,VERSION,step,choice,int(choice==q['correct']),dumps(q)))
-        return redirect(url_for('cpp.learn',id=id,feedback=step)+'#step-'+str(step))
+        return redirect(url_for('cpp.learn',id=id,feedback=step,legacy=1)+'#step-'+str(step))
     feedback=request.args.get('feedback');feedback=int(feedback) if feedback in ('0','1') else None
     # Explanations are only rendered after an actual answer has been saved.
     shown=[]
@@ -126,7 +126,7 @@ def learn(id):
         if feedback==i:break
     return render_template('cpp_learn.html',chapter=c,steps=shown,done=done,feedback=feedback,available=book_available(c['book']),chapters=CHAPTERS,
         textbook=TEXTBOOKS.get(id), textbook_exercises=textbook_tasks(chapter=id),
-        video_sections=cpp_lessons.chapter_sections(id),video_progress=cpp_lessons.coverage(g.user['id']),assistant_config=assistant.widget({'kind':'cpp_lesson','chapter_id':id},c['title']+' · C++ 讲解'))
+        video_sections=[] if request.args.get('legacy')=='1' else cpp_lessons.chapter_sections(id),video_progress=cpp_lessons.coverage(g.user['id']),assistant_config=assistant.widget({'kind':'cpp_lesson','chapter_id':id},c['title']+' · C++ 讲解'))
 
 @bp.get('/practice/<id>')
 def practice(id):

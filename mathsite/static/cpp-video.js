@@ -54,6 +54,7 @@ function showGate(){
  // timeupdate/seeking may repeat while paused. Keep focus, selection and scroll intact.
  if(!changed)return;
  gateView=view;CppQuestion.render(el('cpp-thinking-question'),g.question);
+ window.QuestionFavorites?.mount(el('cpp-gate-favorite'),'cpp-gate',cfg.id+':'+cfg.fingerprint+':'+g.index);
  el('cpp-thinking-form').hidden=!!a;el('cpp-thinking-feedback').hidden=!a;
  if(a){
   CppQuestion.render(el('cpp-thinking-verdict'),(a.correct?'这次预测正确':'这次预测需要修正')+' · 你的选择：'+g.options[a.choice]);

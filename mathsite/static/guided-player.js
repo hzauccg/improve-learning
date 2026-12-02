@@ -27,7 +27,7 @@ function transcript(){
  el('guided-read').textContent=gate?'已读本段，进入思考题':'已读剩余讲稿，完成本节';
 }
 function setClip(nextPhase,time,play=false){
- phase=nextPhase;blocked=false;panel.hidden=true;feedback.hidden=true;
+ phase=nextPhase;blocked=false;panel.hidden=true;feedback.hidden=true;el('guided-favorite').hidden=true;
  const clip=cfg.phases[phase];if(!clip){note('进度正在恢复，请刷新后继续。');return;}
  el('guided-phase').textContent=phase==='intro'?'观察与预测':'逐步推导与应用';
  const position=state.clamp(phase,time);
@@ -43,11 +43,15 @@ function showQuestion(){
   for(const option of gate.options){const label=document.createElement('label'),radio=document.createElement('input'),text=document.createElement('span');radio.type='radio';radio.name='choice';radio.value=option.id;radio.required=true;text.textContent=option.id+' · '+option.text;label.append(radio,text);el('guided-options').append(label);}
  }
  window.dispatchEvent(new CustomEvent('guided-checkpoint',{detail:gate.id}));
+ window.QuestionFavorites?.mount(el('guided-favorite'),'math-gate',cfg.unitId+':'+cfg.fingerprint+':'+gate.id);
+ el('guided-favorite').hidden=false;
  el('guided-prompt').textContent=gate.question;panel.hidden=false;feedback.hidden=true;el('guided-finished').hidden=true;note('先选择你认为能解释下一步的理由。提交后先看反馈，再继续。');
 }
 function showFeedback(answer){
  blocked=true;video.pause();panel.hidden=true;feedback.hidden=false;form.dataset.gate=answer.checkpoint_id;
  window.dispatchEvent(new CustomEvent('guided-checkpoint',{detail:answer.checkpoint_id}));
+ window.QuestionFavorites?.mount(el('guided-favorite'),'math-gate',cfg.unitId+':'+cfg.fingerprint+':'+answer.checkpoint_id);
+ el('guided-favorite').hidden=false;
  el('guided-feedback-title').textContent=answer.correct?'这一步判断正确':'先修正这一点';
  el('guided-selected').textContent='你的选择：'+answer.choice_id+' · '+answer.choice_text;
  el('guided-feedback-text').textContent=answer.feedback;
@@ -73,13 +77,13 @@ form.addEventListener('submit',async event=>{
 });
 el('guided-continue').addEventListener('click',async()=>{
  const pending=state.pending();if(!pending||busy)return;busy=true;el('guided-continue').disabled=true;
- try{const result=await post(cfg.continueUrl,{answer_id:pending.answer.id});apply(result);token=null;feedback.hidden=true;blocked=false;
+ try{const result=await post(cfg.continueUrl,{answer_id:pending.answer.id});apply(result);token=null;feedback.hidden=true;blocked=false;el('guided-favorite').hidden=true;
   if(pending.gate.phase==='intro'){setClip('explanation',0,true);}else{transcript();video.currentTime=pending.gate.at+.06;video.play().catch(()=>note('请点击播放继续推导。'));}
   note('反馈已保存，继续观察下一步推导。');
  }catch(error){note(error.message);}finally{busy=false;el('guided-continue').disabled=false;}
 });
 async function finish(){
- if(state.next()||completing)return;completing=true;video.pause();
+ if(state.next()||completing)return;completing=true;video.pause();el('guided-favorite').hidden=true;
  try{apply(await post(cfg.completeUrl,{}));el('guided-finished').hidden=false;el('guided-next').href=cfg.nextUrl;note('本节讲解与思考记录已保存。是否独立掌握，还需通过练习验证。');}
  catch(error){note(error.message+' 可再次点击“完成本节”重试。');}finally{completing=false;}
 }

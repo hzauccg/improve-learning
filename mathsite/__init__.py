@@ -175,6 +175,22 @@ def create_app(config=None):
         from .subjects import SUBJECTS
         return render_template('subjects.html',subjects=SUBJECTS)
 
+    @app.get('/methods')
+    @login_required
+    def learning_methods():
+        return render_template('learning_methods.html')
+
+    @app.get('/methods/how-to-solve-it')
+    @login_required
+    def learning_method():
+        source = ROOT / 'docs/how-to-solve-it.html'
+        if request.args.get('download') == '1':
+            return send_file(source, as_attachment=True, download_name='how-to-solve-it.html')
+        # Keep one source for the offline guide and the full-width online reader.
+        document = source.read_text(encoding='utf-8')
+        navigation = render_template('method_navigation.html')
+        return document.replace('<!-- site-navigation -->', navigation, 1)
+
     @app.get('/subjects/math')
     @login_required
     def math_home():

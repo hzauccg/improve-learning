@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}学习方法 · 知行学习{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">LEARNING HOW TO LEARN</p><h1>学会寻找，<br>解决问题的下一步。</h1><p class="muted">从具体例子出发，看清思路怎样产生，再用自己的问题练习。</p></div><span class="badge">跨学科 · 思考与实践</span></div>
+<section class="hero-card subject-card subject-methods">
+  <p class="eyebrow">01 / 怎样解题 · G. 波利亚</p>
+  <h2>好思路，<br>是怎样想出来的？</h2>
+  <p>为什么想到这个公式？为什么添这条线？为什么先算另一个量？</p>
+  <p>用 5 个原书例题，走过理解、计划、执行与回顾，看到每个关键选择背后的理由。</p>
+  <div class="actions"><a class="button light" href="{{ url_for('learning_method') }}">开始阅读与探索 →</a><a class="hero-link" href="{{ url_for('learning_method',download=1) }}">下载离线 HTML</a></div>
+</section>
+<div class="section-heading"><h2>带着一个问题，进入导读</h2></div>
+<div class="grid three">
+  <a class="card chapter-card" href="{{ url_for('learning_method') }}#triangle"><span class="tag blue">换一种表达</span><h3>这个条件还能怎样用？</h3><p>把“斜边上的高”写成面积关系，让分散的条件连接起来。</p><span>看直角三角形例题 →</span></a>
+  <a class="card chapter-card" href="{{ url_for('learning_method') }}#box"><span class="tag blue">先解一个辅助问题</span><h3>原题缺少哪一步？</h3><p>空间对角线不会求，先找出能接回原题的底面对角线。</p><span>探索长方体 →</span></a>
+  <a class="card chapter-card" href="{{ url_for('learning_method') }}#jugs"><span class="tag blue">从目标倒推</span><h3>要得到结果，之前需要什么？</h3><p>用 4 升与 9 升容器量出 6 升，先想最后一步，再找可执行的路线。</p><span>试试量水演示 →</span></a>
+</div>
+<section class="notice inline"><div><h2>把方法用在自己的一道题上</h2><p>先尝试三道迁移练习，再填写解题工作纸。草稿保存在当前浏览器、按本站账号区分，可导出 JSON；不会自动计入学科报告。</p></div><a class="button" href="{{ url_for('learning_method') }}#notebook">打开解题工作纸 →</a></section>
+{% endblock %}

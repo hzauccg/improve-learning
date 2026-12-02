@@ -1,0 +1,5 @@
+<div class="method-site-nav" id="method-site-nav" data-notes-key="polya-solving-notes-v1:user:{{ g.user.id }}">
+  <a class="method-site-brand" href="{{ url_for('home') }}">知行学习</a>
+  <nav aria-label="网站导航"><a href="{{ url_for('home') }}">全部学科</a><a href="{{ url_for('learning_methods') }}" aria-current="page">学习方法</a><a href="{{ url_for('learning_method',download=1) }}">下载离线版</a></nav>
+  <span class="method-site-user">{{ g.user.username }}</span>
+</div>

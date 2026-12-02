@@ -9,6 +9,8 @@ class Element{
  getAttribute(name){return this.attrs[name]??null;}
  removeAttribute(name){delete this.attrs[name];}
  append(node){this.children.push(node);}
+ before(){}
+ replaceChildren(...nodes){this.children=nodes;}
 }
 async function check({action=null,override=null,ok=true,cache='unavailable',offlineDraft=false}={}){
  const doc={schema:1,width:1000,height:720,grid:true,strokes:[{id:'saved_ink',tool:'pen',color:'#18344d',width:3.5,points:[[10,20,.5],[30,40,.5]]}]};

@@ -12,15 +12,22 @@
     <button type="button" data-ink="clear">清空笔迹</button>
   </div>
   <div class="ink-paper"><canvas id="ink-canvas" width="1000" height="720" aria-label="可用 Apple Pencil、鼠标或手指书写的答题纸。不能手写时可在文字框作答。"></canvas></div>
+  <div class="ink-paper-navigation" role="group" aria-label="答题纸空间与位置">
+    <button type="button" data-ink="page-up" aria-label="答题纸上移一屏">↑ 上移</button>
+    <input type="range" data-ink="position" min="0" max="0" value="0" step="1" aria-label="答题纸上下位置">
+    <button type="button" data-ink="page-down" aria-label="答题纸下移一屏">↓ 下移</button>
+    <button type="button" data-ink="add-space">＋ 增加空白</button>
+    <span data-ink="paper-size" class="fine">接近底部时自动增加空白</span>
+  </div>
   <div class="ink-footer"><span id="ink-status" role="status" aria-live="polite">正在恢复草稿…</span><button type="button" data-ink="sync">立即保存</button><button type="button" data-ink="backup">下载本机备份</button><label class="ink-import">导入备份<input type="file" data-ink="import" accept="application/json,.json"></label></div>
   <div id="ink-conflict" class="notice" hidden><p id="ink-conflict-message">另一窗口或设备有更新，本机笔迹已保留。请先下载备份，再选择继续使用哪个版本。</p><button type="button" data-ink="use-local">保留本机版本并同步</button> <button type="button" data-ink="use-server">载入服务器版本</button></div>
-  <p class="fine ink-help">笔写模式下，手指移动画布；双指缩放。画布外可正常滚动页面。支持撤销清空。断网后先留本机草稿，联网后同步；正式提交需联网。</p>
+  <p class="fine ink-help">接近底部时自动增加空白，也可点“增加空白”。用手指、鼠标滚轮、位置滑块或上下按钮移动答题纸；双指缩放。画布外可正常滚动页面。清空可撤销。断网后先留本机草稿，联网后同步；正式提交需联网。</p>
   <noscript><p class="notice">手写需要启用 JavaScript；仍可用文字框作答。</p></noscript>
 </section>
 <input type="hidden" name="ink_document" id="ink-document" value="{{ ink_config.document|tojson|forceescape }}" form="{{ ink_form_id }}">
 <input type="hidden" name="ink_token" id="ink-token" form="{{ ink_form_id }}">
 <input type="hidden" name="ink_version" id="ink-version" value="{{ ink_config.version }}" form="{{ ink_form_id }}">
 <script id="ink-config" type="application/json">{{ ink_config|tojson }}</script>
-<script defer src="{{ url_for('static',filename='ink-model.js') }}"></script>
+<script defer src="{{ url_for('static',filename='ink-model.js',v='20261202-space') }}"></script>
 <script defer src="{{ url_for('static',filename='ink-input.js',v='20261130-3') }}"></script>
-<script defer src="{{ url_for('static',filename='ink.js',v='20261130-6') }}"></script>
+<script defer src="{{ url_for('static',filename='ink.js',v='20261202-space') }}"></script>

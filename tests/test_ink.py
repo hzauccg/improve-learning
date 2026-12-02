@@ -134,6 +134,11 @@ def test_answered_lesson_reopens_and_accepts_a_new_version(app):
 
 @pytest.mark.parametrize('mutation',[
     lambda d:d.update(width=500),
+    lambda d:d.update(height=719),
+    lambda d:d.update(height=ink.MAX_HEIGHT+1),
+    lambda d:d.update(height=720.5),
+    lambda d:d.update(height=True),
+    lambda d:d.update(height='1440'),
     lambda d:d['strokes'][0].update(color='url(https://evil.example)'),
     lambda d:d['strokes'][0].update(color=[]),
     lambda d:d['strokes'][0].update(id='<script>'),
@@ -152,3 +157,47 @@ def test_server_snapshot_is_vector_image_with_no_active_content(app):
         valid=ink.validate_doc(DOC);result=ink.svg_snapshot(valid,ink.board('auxiliary'))
         assert '<script' not in result and '<image' not in result and '<foreignObject' not in result
         assert '200,100 800,350 200,350 320,260 200,100' in result
+
+
+def test_extended_paper_roundtrip_submission_export_and_revision(app):
+    c=app.test_client();register(c);sid=start(c,'handwriting');ws=workspace(c,'/practice/'+sid)
+    assert ws['document']['height']==1440
+    extended=copy.deepcopy(DOC);extended['height']=2160
+    extended['strokes'].append(dict(id='lower_line',tool='line',color='#18344d',width=4,points=[[300,1800,.5],[700,1900,.5]]))
+    saved=save(c,ws,document=extended)
+    assert saved.status_code==200 and saved.json['document']==extended
+    restored=workspace(c,'/practice/'+sid)
+    assert restored['document']==extended and restored['background']==ws['background']
+    conflict=save(c,ws,document=DOC)
+    assert conflict.status_code==409 and conflict.json['state']['document']==extended
+    assert submit_written(c,sid,restored,doc=extended).status_code==302
+    data=c.get('/export').json['handwriting'][0];id=data['id']
+    assert data['document']==extended
+    original=c.get(f'/ink/submissions/{id}/image.svg').text
+    assert 'viewBox="0 0 1000 2160"' in original and '300,1800 700,1900' in original
+    assert c.get(f'/ink/submissions/{id}/download').json['document']==extended
+    revision=workspace(c,f'/ink/submissions/{id}/revise')
+    assert revision['document']==extended
+    revised=copy.deepcopy(extended);revised['height']=2880
+    revised['strokes'][-1]['points'][1]=[700,2500,.5]
+    result=c.post(f'/ink/submissions/{id}/revise',data=dict(csrf=csrf(c),ink_document=json.dumps(revised),ink_version=str(revision['version']),ink_token='longpaperrevision0123456789',note='在新增空间继续订正'))
+    assert result.status_code==302
+    assert c.get(f'/ink/submissions/{id}/image.svg').text==original
+    assert c.get('/export').json['handwriting'][-1]['document']==revised
+
+
+def test_extended_svg_and_ai_png_include_bottom_ink(app):
+    from io import BytesIO
+    from PIL import Image
+    import xml.etree.ElementTree as ET
+    doc=copy.deepcopy(DOC);doc['height']=ink.MAX_HEIGHT;doc['grid']=False
+    doc['strokes'][0]['points']=[[200,ink.MAX_HEIGHT-80,.5],[800,ink.MAX_HEIGHT-80,.5]]
+    with app.app_context():
+        validated=ink.validate_doc(doc)
+        svg=ET.fromstring(ink.svg_snapshot(validated,ink.board('triangle')))
+        assert svg.attrib['viewBox']==f'0 0 1000 {ink.MAX_HEIGHT}'
+        assert svg[0].attrib['height']==str(ink.MAX_HEIGHT)
+        png=Image.open(BytesIO(ink.png_snapshot(validated,ink.board('triangle'))))
+        assert png.size==(1000,ink.MAX_HEIGHT)
+        assert png.getpixel((500,ink.MAX_HEIGHT-80))==(37,99,184)
+        assert png.getpixel((500,ink.MAX_HEIGHT-20))==(255,254,249)

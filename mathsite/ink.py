@@ -8,6 +8,7 @@ from io import BytesIO
 from flask import abort
 
 WIDTH, HEIGHT = 1000, 720
+DEFAULT_HEIGHT, MAX_HEIGHT = HEIGHT * 2, HEIGHT * 20
 COLORS = {'#18344d', '#2563b8', '#b34058'}
 
 def board(kind='blank'):
@@ -39,14 +40,17 @@ def board(kind='blank'):
     return {'id':kind+('-v2' if kind in ('triangle','proof','auxiliary') else '-v1'),'width':WIDTH,'height':HEIGHT,'elements':elements}
 
 def empty_doc():
-    return {'schema':1,'width':WIDTH,'height':HEIGHT,'grid':True,'strokes':[]}
+    return {'schema':1,'width':WIDTH,'height':DEFAULT_HEIGHT,'grid':True,'strokes':[]}
 
 def validate_doc(value):
     if isinstance(value,str):
         if len(value)>1500000: abort(413)
         try: value=json.loads(value)
         except (ValueError,TypeError): abort(400,description='无法读取笔迹，请先保存本机备份。')
-    if not isinstance(value,dict) or value.get('schema')!=1 or value.get('width')!=WIDTH or value.get('height')!=HEIGHT:
+    if not isinstance(value,dict) or value.get('schema')!=1 or value.get('width')!=WIDTH:
+        abort(400,description='笔迹格式或画布版本不匹配。')
+    height=value.get('height')
+    if type(height) is not int or not HEIGHT<=height<=MAX_HEIGHT:
         abort(400,description='笔迹格式或画布版本不匹配。')
     strokes=value.get('strokes')
     if not isinstance(strokes,list) or len(strokes)>1500: abort(400,description='笔迹过多，请分步提交。')
@@ -63,9 +67,9 @@ def validate_doc(value):
         if count>40000: abort(413,description='本页笔迹较多，请先下载备份后分步整理。')
         for point in points:
             if not isinstance(point,list) or len(point)!=3 or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in point): abort(400)
-            if not (0<=point[0]<=WIDTH and 0<=point[1]<=HEIGHT and 0<=point[2]<=1): abort(400)
+            if not (0<=point[0]<=WIDTH and 0<=point[1]<=height and 0<=point[2]<=1): abort(400)
         clean.append({'id':id,'color':color,'width':width,'tool':kind,'points':points})
-    return {'schema':1,'width':WIDTH,'height':HEIGHT,'grid':value.get('grid') is True,'strokes':clean}
+    return {'schema':1,'width':WIDTH,'height':height,'grid':value.get('grid') is True,'strokes':clean}
 
 def validate_fields(fields):
     if not isinstance(fields,dict): abort(400)
@@ -78,10 +82,11 @@ def validate_fields(fields):
 
 def svg_snapshot(doc, background):
     # Only validated numeric paths and server-authored labels enter SVG; no submitted XML.
-    root=ET.Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 {WIDTH} {HEIGHT}','width':str(WIDTH),'height':str(HEIGHT)})
-    ET.SubElement(root,'rect',{'width':'1000','height':'720','fill':'#fffef9'})
+    height=doc['height']
+    root=ET.Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 {WIDTH} {height}','width':str(WIDTH),'height':str(height)})
+    ET.SubElement(root,'rect',{'width':str(WIDTH),'height':str(height),'fill':'#fffef9'})
     if doc['grid']:
-        path=' '.join([f'M{x} 0V720' for x in range(0,1001,25)]+[f'M0 {y}H1000' for y in range(0,721,25)])
+        path=' '.join([f'M{x} 0V{height}' for x in range(0,WIDTH+1,25)]+[f'M0 {y}H{WIDTH}' for y in range(0,height+1,25)])
         ET.SubElement(root,'path',{'d':path,'stroke':'#e5edf2','stroke-width':'1','fill':'none'})
     for item in background['elements']:
         if item['type']=='image':
@@ -102,10 +107,11 @@ def svg_snapshot(doc, background):
 def png_snapshot(doc, background):
     """Render validated vector ink for vision input; no client image decoding."""
     from PIL import Image, ImageDraw, ImageFont
-    image=Image.new('RGB',(WIDTH,HEIGHT),'#fffef9');draw=ImageDraw.Draw(image)
+    height=doc['height']
+    image=Image.new('RGB',(WIDTH,height),'#fffef9');draw=ImageDraw.Draw(image)
     if doc['grid']:
-        for x in range(0,WIDTH+1,25): draw.line([(x,0),(x,HEIGHT)],fill='#e5edf2')
-        for y in range(0,HEIGHT+1,25): draw.line([(0,y),(WIDTH,y)],fill='#e5edf2')
+        for x in range(0,WIDTH+1,25): draw.line([(x,0),(x,height)],fill='#e5edf2')
+        for y in range(0,height+1,25): draw.line([(0,y),(WIDTH,y)],fill='#e5edf2')
     font=ImageFont.load_default(size=24)
     for item in background['elements']:
         if item['type']=='image':

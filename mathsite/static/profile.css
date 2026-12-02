@@ -1,0 +1,13 @@
+.profile-navigation{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.profile-navigation a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#fff}
+.profile-navigation a[aria-current=page]{background:var(--blue-soft);border-color:var(--blue);font-weight:600}
+.profile-card{min-width:0;overflow-wrap:anywhere}
+.profile-card-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--blue);margin-top:18px}
+.history-filters{display:flex;align-items:end;flex-wrap:wrap;gap:18px}
+.history-filters label{min-width:200px;margin:0}
+.history-item{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:16px 0}
+.history-item>div{min-width:0;overflow-wrap:anywhere}
+.history-item h2{font-size:22px}
+.history-item .button{flex-shrink:0}
+.empty .actions{justify-content:center}
+@media(max-width:620px){.history-item{align-items:flex-start;flex-direction:column}.history-filters label{min-width:0;flex:1 1 100%}}

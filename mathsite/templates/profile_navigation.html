@@ -1,0 +1,6 @@
+<link rel="stylesheet" href="{{ url_for('static',filename='profile.css') }}">
+<nav class="profile-navigation" aria-label="个人中心导航">
+  <a href="{{ url_for('profile.overview') }}" {% if request.endpoint=='profile.overview' %}aria-current="page"{% endif %}>个人中心</a>
+  <a href="{{ url_for('favorites.catalog') }}" {% if request.blueprint=='favorites' %}aria-current="page"{% endif %}>我的收藏</a>
+  <a href="{{ url_for('profile.history') }}" {% if request.endpoint=='profile.history' %}aria-current="page"{% endif %}>练习历史</a>
+</nav>

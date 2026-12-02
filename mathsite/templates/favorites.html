@@ -1,5 +1,6 @@
 {% extends 'base.html' %}{% block title %}我的收藏 · 知行学习{% endblock %}
 {% block content %}
+{% include 'profile_navigation.html' %}
 <div class="page-heading"><div><p class="eyebrow">MY QUESTION COLLECTION</p><h1>我的收藏</h1><p class="muted">把值得再想一次的题目留下来。收藏按账号保存，在其他设备登录也能找到。</p></div><a href="{{ url_for('favorites.export') }}">导出收藏清单 →</a></div>
 <form method="get" class="card favorite-filters">
 <label>课程<select name="subject"><option value="">全部课程</option>{% for key,label in subjects.items() %}<option value="{{ key }}" {% if filters.subject==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>

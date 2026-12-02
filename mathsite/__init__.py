@@ -59,6 +59,8 @@ def create_app(config=None):
     cpp_lessons.init_app(app)
     from . import favorites
     favorites.init_app(app,course,manifest)
+    from . import profile
+    app.register_blueprint(profile.bp)
 
     @app.before_request
     def prepare():

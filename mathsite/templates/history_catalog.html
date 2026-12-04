@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}初中历史 · 知行学习{% endblock %}
+{% block content %}
+<section class="hero-card subject-history"><p class="eyebrow">HISTORY · EVIDENCE & EXPLANATION</p><h1>初中历史</h1><p>把事件放回时代，用证据解释变化。</p><p>中国史与世界史六大板块 · {{ bank_total }} 道入门练习</p><div class="actions"><a class="button light" href="#questions">选择练习 ↓</a><a class="button light" href="{{ url_for('history.sources') }}">查找中考试卷来源 →</a></div></section>
+<p class="fine history-note">首批为本站自编练习，覆盖六大板块的部分基础知识与史料阅读方法，后续可继续扩充；没有原卷分值，不标为中考真题。材料题提交后保留原稿并展示参考要点，不自动判分。</p>
+<div class="history-chapters">{% for key,label in history_chapters.items() %}<a class="tag {{ 'blue' if filters.chapter==key else 'neutral' }}" href="{{ url_for('history.catalog',chapter=key) }}">{{ label }}</a>{% endfor %}</div>
+<form method="get" class="card favorite-filters" id="questions">
+  <label>历史板块<select name="chapter"><option value="">全部板块</option>{% for key,label in history_chapters.items() %}<option value="{{ key }}" {% if filters.chapter==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label>题型<select name="type"><option value="">全部题型</option>{% for key,label in history_types.items() %}<option value="{{ key }}" {% if filters.type==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label>搜索题目<input name="q" value="{{ filters.q }}" maxlength="120" placeholder="如：科举、工业革命、辛亥革命"></label>
+  <button class="button">搜索 / 筛选</button><a href="{{ url_for('history.catalog') }}">清除筛选</a>
+</form>
+<div class="section-heading history-heading"><h2>找到 {{ total }} 道练习</h2>{% if total %}<form method="post" action="{{ url_for('history.start') }}"><input type="hidden" name="csrf" value="{{ csrf }}">{% for key,value in filters.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}<button class="button">按筛选练一组（最多 6 题）</button></form>{% endif %}</div>
+<div class="grid two">{% for q in questions %}<article class="card history-question"><p class="eyebrow">{{ history_chapters[q.chapter] }} · {{ history_types[q.type] }}</p><h2>{{ q.title }}</h2><p>{{ q.prompt }}</p><p class="fine">{{ q.origin }}</p><div class="actions">{{ favorite_button('history',q.id) }}<form method="post" action="{{ url_for('history.start') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="question_id" value="{{ q.id }}">{% for key,value in filters.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}<button class="button secondary">练这道题 →</button></form></div></article>{% else %}<section class="empty"><h2>没有匹配的题目</h2><p>试试更短的关键词，或切换历史板块。</p></section>{% endfor %}</div>
+<nav class="actions" aria-label="历史题库分页">{% if page>1 %}<a href="{{ url_for('history.catalog',page=page-1,**filters) }}">← 上一页</a>{% endif %}<span>{{ page }} / {{ pages }}</span>{% if page<pages %}<a href="{{ url_for('history.catalog',page=page+1,**filters) }}">下一页 →</a>{% endif %}</nav>
+{% if recent %}<section class="card"><h2>最近的历史练习</h2>{% for item in recent %}<p><a href="{{ url_for('history.result' if item.completed_at else 'history.solve',sid=item.id) }}">{{ '查看本轮记录' if item.completed_at else '继续未完成练习' }} →</a> <span class="fine">{{ item.created_at }} UTC</span></p>{% endfor %}<a href="{{ url_for('profile.history',kind='history') }}">查看全部历史作答 →</a></section>{% endif %}
+{% endblock %}

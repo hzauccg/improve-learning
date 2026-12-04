@@ -11,7 +11,7 @@
 <div class="section-heading"><h2>找到 {{ total }} 道收藏题目</h2></div>
 {% for item in items %}<article class="card favorite-item"><p class="eyebrow">{{ subjects[item.subject] }} / {{ kinds[item.kind] }}</p><h2>{{ item.title }}</h2><p class="fine">{{ item.chapter }} · 收藏于 {{ item.created_at }} UTC</p><details><summary>查看题目摘要</summary><div class="favorite-prompt">{{ item.prompt }}</div></details><div class="actions">{{ favorite_button(item.kind,item.target) }}
 {% if item.url is none %}<span class="muted">题目已更新或暂不可用，收藏摘要仍保留。</span>
-{% elif item.kind in ['math','real'] %}<form method="post" action="{{ url_for('favorites.practice',id=item.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button">单独练这道题 →</button></form>
+{% elif item.kind in ['math','real','history'] %}<form method="post" action="{{ url_for('favorites.practice',id=item.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="button">单独练这道题 →</button></form>
 {% else %}<a class="button" href="{{ item.url }}">{{ '打开练习' if item.kind=='cpp' else '回到题目讲解' }} →</a>{% endif %}</div>
 {% if item.kind in ['math-gate','cpp-gate','cpp-step'] %}<p class="fine">视频思考题仍按课程顺序解锁；收藏不会跳过作答、反馈或提前显示答案。</p>{% endif %}</article>
 {% else %}<div class="empty"><h2>{{ '试试其他筛选条件' if filters.subject or filters.kind or filters.chapter or filters.q else '还没有收藏题目' }}</h2><p>在题目旁点击“☆ 收藏题目”，之后就能在这里再次找到。</p><a href="{{ url_for('real.catalog') }}">浏览真题实盘 →</a>　<a href="{{ url_for('cpp.catalog') }}">浏览编程课程 →</a></div>{% endfor %}

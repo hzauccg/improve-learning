@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}本轮记录 · 初中历史{% endblock %}
+{% block content %}
+<a href="{{ url_for('history.catalog',**filters) }}">← 返回历史题库</a>
+<div class="page-heading"><div><p class="eyebrow">HISTORY · PRACTICE RECORD</p><h1>本轮历史练习</h1><p>已提交 {{ items|length }} / {{ count }} 题 · 选择题答对 {{ correct }} / {{ graded }} 题 · 材料题待评阅 {{ items|length-graded }} 题</p></div></div>
+{% if remaining %}<a class="button" href="{{ url_for('history.solve',sid=sid) }}">继续剩余 {{ remaining }} 题 →</a>{% endif %}
+{% for item in items %}<article class="card"><h2>{{ item.question_snapshot.title }}</h2><p>{{ '待评阅' if item.grading_status!='graded' else '结果正确' if item.correct else '暂时不会' if item.response=='unsure' else '结果有误' }}</p><a href="{{ url_for('history.feedback',sid=sid,qid=item.question_id) }}">查看当次作答 →</a></article>{% else %}<p class="muted">本轮还没有提交的作答。</p>{% endfor %}
+<p class="fine">这里记录本轮结果，不据此推断整个历史学科的掌握程度。</p>
+{% endblock %}

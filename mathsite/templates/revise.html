@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% block content %}
-<a class="back-link" href="{{ url_for('report') }}">← 返回学习报告</a>
+<a class="back-link" href="{{ revision_return_url|default(url_for('report')) }}">← 返回学习记录</a>
 <div class="page-heading"><div><p class="eyebrow">重新思考 / REVISION</p><h1>给你的思路，再走一步。</h1><p class="muted">基于 {{ original.created_at }} UTC 的原稿订正；原有版本保留。</p></div></div>
 <div class="writing-grid">
 <section class="card question-card"><h2>{{ q.title }}</h2>{{ favorite_button(favorite_kind,favorite_target) }}{% if real_stem %}<link rel="stylesheet" href="{{ url_for('static',filename='real-exams.css') }}"><div class="real-content">{{ real_stem|safe }}</div>{% else %}<p>{{ q.prompt }}</p>{% endif %}<div class="notice">参考讲解后的订正属于有支持的学习证据。先写清楚改了什么、为什么改，再用一道新题检查独立性。</div>

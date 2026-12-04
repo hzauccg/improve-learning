@@ -6,8 +6,8 @@ from flask import Blueprint, g, redirect, render_template, request, url_for
 from .db import get_db
 
 bp = Blueprint('profile', __name__, url_prefix='/profile')
-KINDS = {'math': '数学练习', 'real': '真题实盘', 'cpp': 'C++ 编程'}
-TABLES = {'math': 'answers', 'real': 'exam_attempts', 'cpp': 'cpp_runs'}
+KINDS = {'math': '数学练习', 'real': '真题实盘', 'cpp': 'C++ 编程', 'history': '初中历史'}
+TABLES = {'math': 'answers', 'real': 'exam_attempts', 'cpp': 'cpp_runs', 'history': 'history_attempts'}
 PAGE_SIZE = 20
 
 
@@ -53,7 +53,7 @@ def history_item(entry):
                     status=LABELS.get(row['status'], '状态待确认'))
     else:
         item.update(action='提交作答', url=url_for(
-            'feedback' if kind == 'math' else 'real.feedback',
+            {'math': 'feedback', 'real': 'real.feedback', 'history': 'history.feedback'}[kind],
             **({'id': row['session_id']} if kind == 'math' else {'sid': row['session_id']}),
             qid=row['question_id'],
         ))
@@ -64,7 +64,8 @@ def history_item(entry):
             if row['response'] == 'unsure':
                 item['status'] = '暂时不会'
             item['tone'] = 'good' if row['correct'] else 'warning'
-            earned, possible = (row['points'], row['max_points']) if kind == 'math' else (row['earned'], row['max_score'])
+            earned, possible = ((row['points'], row['max_points']) if kind == 'math' else
+                                (row['earned'], row['max_score']) if kind == 'real' else (None, None))
             if earned is not None and possible is not None:
                 item['detail'] = f'{earned:g} / {possible:g} 分'
     return item

@@ -22,8 +22,8 @@ CREATE INDEX IF NOT EXISTS favorites_owner ON question_favorites(user_id,id DESC
 '''
 KINDS = {'real':'真题实盘', 'math':'数学练习', 'math-gate':'数学视频思考题',
          'math-lesson':'数学讲解提问', 'cpp':'编程练习与实验', 'cpp-gate':'编程视频思考题',
-         'cpp-example':'编程教材例题', 'cpp-step':'编程章节预测', 'method':'学习方法例题与练习'}
-SUBJECTS = {'math':'数学', 'cpp':'C++ 编程', 'methods':'学习方法'}
+         'cpp-example':'编程教材例题', 'cpp-step':'编程章节预测', 'method':'学习方法例题与练习', 'history':'历史练习'}
+SUBJECTS = {'math':'数学', 'cpp':'C++ 编程', 'methods':'学习方法', 'history':'初中历史'}
 
 class PlainText(HTMLParser):
     def __init__(self):
@@ -70,6 +70,11 @@ def resolve(kind, target):
         q=question(row);title=q['title'];prompt=plain(q['stemHtml']);chapter=q['chapterId']
         ch=get_db().execute('SELECT title FROM exam_knowledge WHERE id=?',(chapter,)).fetchone()
         chapter=ch['title'] if ch else chapter
+    elif kind=='history':
+        from .history_content import BY_ID as HISTORY, CHAPTERS as HISTORY_CHAPTERS
+        q=HISTORY.get(target)
+        if not q:return None
+        subject='history';title=q['title'];prompt=q['prompt'];chapter=HISTORY_CHAPTERS[q['chapter']]
     elif kind=='math':
         q=BY_ID.get(target)
         if not q:return None
@@ -177,9 +182,15 @@ def practice(id):
     row=get_db().execute('SELECT * FROM question_favorites WHERE id=? AND user_id=?',(id,g.user['id'])).fetchone()
     if row is None:abort(404)
     if resolve(row['kind'],row['target']) is None:abort(404,description='题目已更新或暂不可练习。')
-    if row['kind'] not in ('math','real'):abort(400)
+    if row['kind'] not in ('math','real','history'):abort(400)
     sid=secrets.token_urlsafe(16)
     with get_db() as db:
+        if row['kind']=='history':
+            from .history_content import BY_ID as HISTORY
+            from .history import filters_from
+            db.execute('INSERT INTO history_sessions(id,user_id,plan,filters) VALUES(?,?,?,?)',
+                       (sid,g.user['id'],json.dumps([HISTORY[row['target']]],ensure_ascii=False),json.dumps(filters_from({}))))
+            return redirect(url_for('history.solve',sid=sid))
         if row['kind']=='math':
             from .content import BY_ID
             q=BY_ID[row['target']];mode='handwriting' if q.get('type')=='handwriting' else q['skill']

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}作答反馈 · 初中历史{% endblock %}
+{% block content %}
+<a href="{{ url_for('history.catalog',**filters) }}">← 返回历史题库</a>
+<section class="card"><p class="eyebrow">{{ history_chapters[q.chapter] }} · {{ q.origin }}</p><h1>{{ q.title }}</h1>{{ favorite_button('history',q.id) }}<p>{{ q.prompt }}</p>
+<h2>{{ '材料题已保存 · 待评阅' if answer.grading_status!='graded' else '本次结果正确' if answer.correct else '暂时不会，先核对思路' if answer.response=='unsure' else '本次结果有误，核对依据' }}</h2>
+<p>你的作答：{{ selected }}</p>{% if answer.reasoning %}<div class="history-writing">{{ answer.reasoning }}</div>{% endif %}
+{% if q.type=='choice' %}<h3>参考选项：{{ q.correct }}</h3>{% for o in q.options %}<p>{{ o.id }}. {{ o.text }}</p>{% endfor %}{% else %}<h3>参考要点</h3>{% endif %}
+<p>{{ q.explanation }}</p><p class="fine">{{ '只核对选项结果，文字推理和笔迹未自动评阅。' if q.type=='choice' else '参考要点不是唯一表述。请核对史实、证据与解释之间的对应关系；本题不计自动得分。' }}</p>
+<div class="actions"><a class="button" href="{{ url_for('history.solve',sid=sid) }}">继续本轮 →</a><a href="{{ url_for('history.result',sid=sid) }}">本轮记录</a><a href="{{ url_for('ink_revise',id=answer.ink_submission_id) }}">查看手写原稿 / 另存订正</a><a href="{{ url_for('ink_download',id=answer.ink_submission_id) }}">下载笔迹</a></div>
+<details><summary>原稿与订正版本（{{ revisions|length }}）</summary>{% for version in revisions %}<p>{{ '首次原稿' if loop.first else '订正版本' }} · {{ version.created_at }} UTC <a href="{{ url_for('ink_image',id=version.id) }}">查看笔迹</a> · <a href="{{ url_for('ink_revise',id=version.id) }}">继续订正</a></p>{% endfor %}</details></section>
+{% endblock %}

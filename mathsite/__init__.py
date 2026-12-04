@@ -61,6 +61,8 @@ def create_app(config=None):
     favorites.init_app(app,course,manifest)
     from . import profile
     app.register_blueprint(profile.bp)
+    from . import history
+    app.register_blueprint(history.bp)
 
     @app.before_request
     def prepare():
@@ -388,6 +390,7 @@ def create_app(config=None):
             drawings.append(item)
         response=jsonify(schema=3,kind='mathsite-learning-record',student=g.user['username'],answers=answers,lesson_answers=lessons,handwriting=drawings,
             real_exam_attempts=real_exams.export_data(g.user['id']),
+            history_attempts=history.export_data(g.user['id']),
             favorites=favorites.export_data(g.user['id']),
             guided_answers=[dict(r,question_snapshot=json.loads(r['question_snapshot'])) for r in get_db().execute('SELECT * FROM lesson_checkpoint_answers WHERE user_id=? ORDER BY id',(g.user['id'],))],
             guided_completions=[dict(r) for r in get_db().execute('SELECT * FROM lesson_completions WHERE user_id=?',(g.user['id'],))],
@@ -414,6 +417,10 @@ def create_app(config=None):
         if ws['context'].startswith('real:'):
             _,sid,qid=ws['context'].split(':')
             if db.execute('SELECT 1 FROM exam_attempts WHERE user_id=? AND session_id=? AND question_id=?',(g.user['id'],sid,qid)).fetchone():
+                return jsonify(error='本题已经提交，请从反馈页进入订正。'),410
+        if ws['context'].startswith('history:'):
+            _,sid,qid=ws['context'].split(':')
+            if db.execute('SELECT 1 FROM history_attempts WHERE user_id=? AND session_id=? AND question_id=?',(g.user['id'],sid,qid)).fetchone():
                 return jsonify(error='本题已经提交，请从反馈页进入订正。'),410
         with db:
             cur=db.execute('UPDATE ink_workspaces SET draft_document=?,draft_fields=?,version=version+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND version=?',
@@ -446,6 +453,11 @@ def create_app(config=None):
     @login_required
     def ink_revise(id):
         original=owned_ink(id);snapshot=json.loads(original['question_snapshot'])
+        ancestor=original
+        while ancestor['parent_id']:
+            ancestor=owned_ink(ancestor['parent_id'])
+        history_link=get_db().execute('SELECT session_id,question_id FROM history_attempts WHERE ink_submission_id=? AND user_id=?',(ancestor['id'],g.user['id'])).fetchone()
+        revision_return_url=url_for('history.feedback',sid=history_link['session_id'],qid=history_link['question_id']) if history_link else url_for('report')
         background=json.loads(original['background'])
         if background.get('id')=='blank-v1' and snapshot.get('stemHtml'):
             from .exam_figures import figure_board
@@ -457,25 +469,25 @@ def create_app(config=None):
             with get_db() as db:
                 ink.save_snapshot(db,g.user['id'],ws,doc,{'note':note},request.form.get('ink_token') or secrets.token_hex(24),answer_id=original['answer_id'],lesson_id=original['lesson_answer_id'],parent_id=id)
             flash('订正已另存为新版本，首次作答和原有分数没有被覆盖。','success')
-            return redirect(url_for('report'))
+            return redirect(revision_return_url)
         if original['answer_id']:
             linked=get_db().execute('SELECT session_id,question_id FROM answers WHERE id=?',(original['answer_id'],)).fetchone()
             descriptor={'kind':'practice','session_id':linked['session_id'],'question_id':linked['question_id']}
         elif original['lesson_answer_id']:
             linked=get_db().execute('SELECT unit_id FROM lesson_answers WHERE id=?',(original['lesson_answer_id'],)).fetchone()
             descriptor={'kind':'lesson','unit_id':linked['unit_id']}
+        elif history_link:
+            descriptor={'kind':'history','question_id':history_link['question_id']}
         else:
-            ancestor=original
-            while ancestor['parent_id']:
-                ancestor=owned_ink(ancestor['parent_id'])
             linked=get_db().execute('SELECT session_id,question_id FROM exam_attempts WHERE ink_submission_id=? AND user_id=?',(ancestor['id'],g.user['id'])).fetchone()
             if not linked:abort(404)
             descriptor={'kind':'real','exam_session_id':linked['session_id'],'question_id':linked['question_id']}
         return render_template('revise.html',original=original,q=snapshot,ink_config=ink_config(ws),
-            favorite_kind={'real':'real','practice':'math','lesson':'math-lesson'}[descriptor['kind']],
+            favorite_kind={'real':'real','practice':'math','lesson':'math-lesson','history':'history'}[descriptor['kind']],
             favorite_target=descriptor.get('question_id',descriptor.get('unit_id')),
             real_stem=real_exams.rendered(snapshot['stemHtml']) if descriptor['kind']=='real' else None,
-            assistant_config=assistant.widget(descriptor,snapshot.get('title','订正思路')))
+            revision_return_url=revision_return_url,
+            assistant_config=assistant.widget(descriptor,snapshot.get('title','订正思路')) if descriptor['kind']!='history' else None)
 
     @app.errorhandler(400)
     @app.errorhandler(404)

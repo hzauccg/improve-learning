@@ -2,7 +2,7 @@
 {% block title %}练习历史 · 知行学习{% endblock %}
 {% block content %}
 {% include 'profile_navigation.html' %}
-<div class="page-heading"><div><p class="eyebrow">PRACTICE HISTORY</p><h1>练习历史</h1><p class="muted">按提交时间回顾数学练习、真题实盘与 C++ 代码记录。试运行单独标注。</p></div></div>
+<div class="page-heading"><div><p class="eyebrow">PRACTICE HISTORY</p><h1>练习历史</h1><p class="muted">按提交时间回顾数学、历史练习、真题实盘与 C++ 代码记录。试运行单独标注。</p></div></div>
 <form method="get" class="card history-filters">
   <label>练习类型<select name="kind"><option value="">全部类型</option>{% for key,label in kinds.items() %}<option value="{{ key }}" {% if kind==key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
   <button class="button">筛选</button>
@@ -18,7 +18,7 @@
   <a class="button secondary" href="{{ item.url }}">查看当次作答 →</a>
 </article>
 {% else %}
-<section class="empty"><h2>{{ '还没有这类练习记录' if kind else '还没有练习记录' }}</h2><p>提交数学或真题作答，或运行、提交 C++ 代码后，就能在这里回看。</p><div class="actions"><a class="button" href="{{ url_for('practice') }}">开始数学练习 →</a><a href="{{ url_for('real.catalog') }}">选择真题</a><a href="{{ url_for('cpp.catalog') }}">进入 C++ 编程</a></div></section>
+<section class="empty"><h2>{{ '还没有这类练习记录' if kind else '还没有练习记录' }}</h2><p>提交数学、历史或真题作答，或运行、提交 C++ 代码后，就能在这里回看。</p><div class="actions"><a class="button" href="{{ url_for('practice') }}">开始数学练习 →</a><a href="{{ url_for('real.catalog') }}">选择真题</a><a href="{{ url_for('cpp.catalog') }}">进入 C++ 编程</a></div></section>
 {% endfor %}
 {% if total %}<nav class="actions" aria-label="练习历史分页">
   {% if page>1 %}<a href="{{ url_for('profile.history',kind=kind,page=page-1) }}">← 上一页</a>{% endif %}

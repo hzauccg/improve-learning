@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}历史题目来源 · 知行学习{% endblock %}
+{% block content %}
+<a href="{{ url_for('history.catalog') }}">← 返回初中历史</a>
+<div class="page-heading"><div><p class="eyebrow">HISTORY · SOURCE LIBRARY</p><h1>查找历史中考试卷</h1><p class="muted">已检索的试卷资源入口，保留地区、年份和来源说明。</p></div></div>
+<section class="notice"><p>以下是外部试卷的来源页面，尚未作为完整真题导入站内练习。题名和答案情况按来源页面标注，下载可能需要来源站账号或点数。页面核对日期：2026-12-04。</p><a href="{{ curriculum_url }}" target="_blank" rel="noopener noreferrer">课程范围参考：教育部《义务教育历史课程标准（2022 年版）》 ↗</a></section>
+<form method="get" class="card favorite-filters"><label>搜索来源<input name="q" value="{{ query }}" maxlength="120" placeholder="地区、年份或来源站名称"></label><button class="button">搜索</button><a href="{{ url_for('history.sources') }}">全部来源</a></form>
+<p class="fine">找到 {{ sources|length }} 条来源</p>
+<div class="grid two">{% for source in sources %}<article class="card"><p class="eyebrow">{{ source.region }} · {{ source.year }}</p><h2>{{ source.title }}</h2><p>{{ source.note }}</p><p class="fine">来源：{{ source.publisher }}</p><a class="button secondary" href="{{ source.url }}" target="_blank" rel="noopener noreferrer">打开来源页面 ↗</a></article>{% else %}<div class="empty"><h2>暂无匹配来源</h2><p>试试地区或年份，例如“湖北”“2024”。</p></div>{% endfor %}</div>
+{% endblock %}

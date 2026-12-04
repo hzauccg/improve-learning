@@ -6,3 +6,15 @@
 .topbar nav{flex-wrap:wrap;row-gap:8px}
 
 .profile-entry{display:inline-flex;align-items:center;min-height:44px;max-width:240px;overflow-wrap:anywhere}.profile-entry[aria-current=page]{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+
+/* History uses the shared learning layout and responsive writing workspace. */
+.subject-history{background:linear-gradient(125deg,#523a2b,#875d3d);color:#fff}
+.subject-history .eyebrow{color:#f7d2a7}
+.subject-history p{color:#f1e4d6}
+.hero-card.subject-history:not(.subject-card){display:block}
+.history-heading{flex-wrap:wrap}
+.history-note{margin:20px 0}
+.history-chapters{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.history-question{display:flex;flex-direction:column}
+.history-question .actions{margin-top:auto;flex-wrap:wrap}
+.history-writing{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:16px;border-radius:12px;margin-bottom:20px}

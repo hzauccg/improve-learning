@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}{{ chapter.title }} · 配套练习{% endblock %}{% block content %}
+<a class="back-link" href="{{ url_for('math_chapters.chapter',chapter_id=chapter.id) }}">← {{ chapter.title }}讲解</a><p class="eyebrow">独立练习 / PRACTICE</p><h1>{{ chapter.title }} · 配套练习</h1>
+<p class="lead">先独立思考，保留依据；提交后再对照参考推导。</p>
+<section class="card"><form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label for="math-unit">练习范围</label><select id="math-unit" name="unit"><option value="">本章综合 · 每节一道</option>{% for u in units %}<option value="{{ u.id }}" {% if selected_unit==u.id %}selected{% endif %}>{{ u.title }}</option>{% endfor %}</select>
+<fieldset><legend>作答方式</legend><label class="option"><input type="radio" name="kind" value="choice" {% if kind=='choice' %}checked{% endif %}>客观题 · 本章 6 道 / 单节 2 道</label><label class="option"><input type="radio" name="kind" value="handwriting" {% if kind=='handwriting' %}checked{% endif %}>手写推理 · 本章 6 道 / 单节 1 道</label></fieldset>
+<button class="button">开始这一轮 →</button></form></section>
+<p class="notice">优先安排未练过的变式。客观题核对结果，手写题保存过程并等待评阅；答题纸可继续加长。作答会进入个人练习历史与数学报告，也可以收藏后重做。</p>
+<p class="fine">本章有 12 道客观题、6 道手写题，按课本知识点编写，练习分值用于本次结果统计。</p>
+<a href="{{ url_for('real.catalog',chapter='c:'~chapter.number) }}">继续做本章中考真题 →</a>
+{% endblock %}

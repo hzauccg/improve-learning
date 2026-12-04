@@ -145,6 +145,10 @@ def init_db(path):
     db.executescript(HISTORY_SCHEMA)
     with db:
         db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(11)')
+    from .math_chapters import SCHEMA as MATH_CHAPTER_SCHEMA
+    db.executescript(MATH_CHAPTER_SCHEMA)
+    with db:
+        db.execute('INSERT OR IGNORE INTO schema_migrations(version) VALUES(12)')
     db.close()
 
 def get_db():

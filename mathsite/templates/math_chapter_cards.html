@@ -1,0 +1,8 @@
+<link rel="stylesheet" href="{{ url_for('static',filename='math-chapters.css') }}">
+<div class="section-heading math-chapter-heading"><h2>课本章节 · 理解与练习</h2><span class="fine">阅读记录与练习结果分别保存</span></div>
+<div class="grid two math-chapter-cards">{% for c in math_chapters %}
+<article class="card"><p class="eyebrow">CHAPTER {{ c.number }} · {{ c.pages }} 页</p><h2>{{ c.title }}</h2><p>{{ c.intro }}</p><p class="fine">{{ c.sections }}</p>
+{% set progress = namespace(count=0) %}{% for u in math_units if u.chapter==c.id and u.id in read_units %}{% set progress.count=progress.count+1 %}{% endfor %}
+<p><span class="tag blue">6 节图文讲解 · 18 道配套练习</span> <span class="fine">已读 {{ progress.count }}/6 节</span></p>
+<div class="actions"><a class="button" href="{{ url_for('math_chapters.chapter',chapter_id=c.id) }}">进入本章 →</a><a href="{{ url_for('math_chapters.practice',chapter_id=c.id) }}">配套练习</a></div></article>
+{% endfor %}</div>

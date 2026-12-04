@@ -99,7 +99,7 @@ def test_history_choice_snapshot_idempotency_and_private_history(app, monkeypatc
     fresh = create_app({'TESTING': True, 'SECRET_KEY': 'test', 'DATABASE': app.config['DATABASE']})
     with db(fresh) as con:
         assert con.execute('SELECT COUNT(*) FROM history_attempts').fetchone()[0] == 1
-        assert con.execute('SELECT MAX(version) FROM schema_migrations').fetchone()[0] == 11
+        assert con.execute('SELECT MAX(version) FROM schema_migrations').fetchone()[0] == 12
 
 
 def test_history_written_ink_conflict_lock_and_revision(app):

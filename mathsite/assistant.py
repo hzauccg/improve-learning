@@ -13,6 +13,7 @@ from itsdangerous import BadSignature, URLSafeTimedSerializer
 
 from . import ink, openai_client
 from .content import BY_ID, SKILLS
+from .math_catalog import SKILLS as ALL_MATH_SKILLS
 from .db import get_db
 
 bp=Blueprint('assistant',__name__,url_prefix='/ai')
@@ -135,7 +136,7 @@ def resolve_context(token):
         if not ws and not answer: abort(404)
         q=json.loads(answer['question_snapshot'] if answer else ws['question_snapshot'])
         public={k:q[k] for k in ('id','version','title','prompt','options','skill')}
-        context=dict(descriptor=desc,title=q['title'],mode='practice',question=public,
+        context=dict(descriptor=desc,title=q['title'],mode='practice',question=public,chapter=q.get('chapter','pythagorean'),subject='数学',
                      background=json.loads(ws['background']) if ws else ink.board(q.get('board','blank')))
         return 'practice:'+sid+':'+qid,context,[q['skill']],None,sid,qid
     if kind in ('lesson','geometry'):
@@ -200,7 +201,7 @@ def open_conversation():
     key,context,skills,unit_id,sid,qid=resolve_context(data.get('context'))
     from .real_exams import skill_catalog
     from .cpp_content import skill_catalog as cpp_skills
-    catalog=dict(SKILLS,**skill_catalog(get_db()),**cpp_skills())
+    catalog=dict(ALL_MATH_SKILLS,**skill_catalog(get_db()),**cpp_skills())
     context['skills']={k:catalog[k][0] for k in skills}
     with get_db() as db:
         db.execute('''INSERT OR IGNORE INTO ai_conversations(id,user_id,context_key,mode,chapter,unit_id,session_id,question_id,skills,context_snapshot)
@@ -472,7 +473,7 @@ def report_data(db,user_id):
     groups=[]
     from .real_exams import skill_catalog
     from .cpp_content import skill_catalog as cpp_skills
-    for skill,(name,_,advice) in dict(SKILLS,**skill_catalog(db),**cpp_skills()).items():
+    for skill,(name,_,advice) in dict(ALL_MATH_SKILLS,**skill_catalog(db),**cpp_skills()).items():
         samples=[n for (_,s),n in notes.items() if s==skill]
         if samples: groups.append(dict(skill=skill,name=name,samples=samples[-5:],advice=advice))
     return {'conversations':[dict(c,title=json.loads(c['context_snapshot'])['title']) for c in conversations],

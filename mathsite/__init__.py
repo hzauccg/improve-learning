@@ -11,7 +11,9 @@ from pathlib import Path
 from flask import Flask, abort, flash, g, jsonify, redirect, render_template, request, send_file, send_from_directory, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 from .db import init_db, get_db, close_db
-from .content import QUESTIONS, BY_ID, SKILLS, LEVELS
+from .content import QUESTIONS, SKILLS, LEVELS
+from .math_catalog import BY_ID, SKILLS as ALL_SKILLS, CHAPTER_TITLES
+from .math_chapter_content import CHAPTERS as MATH_CHAPTERS, UNITS as MATH_UNITS
 from .analysis import summarize
 from . import ink
 from . import assistant
@@ -63,6 +65,8 @@ def create_app(config=None):
     app.register_blueprint(profile.bp)
     from . import history
     app.register_blueprint(history.bp)
+    from . import math_chapters
+    app.register_blueprint(math_chapters.bp)
 
     @app.before_request
     def prepare():
@@ -85,7 +89,13 @@ def create_app(config=None):
 
     @app.context_processor
     def context():
-        return {'csrf':session.get('csrf',''), 'levels':LEVELS, 'skill_names':SKILLS}
+        args=request.view_args or {}
+        chapter_id=args.get('chapter_id') or MATH_UNITS.get(args.get('unit_id'),{}).get('chapter')
+        return {'csrf':session.get('csrf',''), 'levels':LEVELS, 'skill_names':ALL_SKILLS,
+                'math_chapter_titles':CHAPTER_TITLES,'practice_url':practice_url(chapter_id)}
+
+    def practice_url(chapter_id):
+        return url_for('math_chapters.practice',chapter_id=chapter_id) if chapter_id in MATH_CHAPTERS else url_for('practice')
 
     def login_required(fn):
         @wraps(fn)
@@ -200,10 +210,11 @@ def create_app(config=None):
     @app.get('/subjects/math')
     @login_required
     def math_home():
-        report=summarize(all_answers())
+        report=summarize(all_answers(),ALL_SKILLS)
         completed=get_db().execute('SELECT COUNT(DISTINCT unit_id) FROM lesson_completions WHERE user_id=? AND course_fingerprint=?',(g.user['id'],fingerprint)).fetchone()[0]
         recent=get_db().execute('SELECT * FROM practice_sessions WHERE user_id=? ORDER BY created_at DESC, rowid DESC LIMIT 5',(g.user['id'],)).fetchall()
-        return render_template('home.html',report=report,completed=completed,recent=recent)
+        return render_template('home.html',report=report,completed=completed,recent=recent,
+                               math_chapters=MATH_CHAPTERS.values(),read_units=math_chapters.completed_units(),math_units=MATH_UNITS.values())
 
     @app.get('/chapters/pythagorean')
     @login_required
@@ -283,6 +294,9 @@ def create_app(config=None):
     def practice():
         if request.method=='POST':
             mode=request.form.get('mode','mixed')
+            if mode in MATH_UNITS:
+                unit=MATH_UNITS[mode]
+                return math_chapters.start_session([q for q in math_chapters.QUESTIONS if q['unit_id']==mode and q.get('type')!='handwriting'],unit['chapter'],mode)
             if mode not in ('mixed','handwriting','1','2','3') and mode not in SKILLS: abort(400)
             candidates=[q for q in QUESTIONS if (q.get('type')=='handwriting')==(mode=='handwriting') and (mode in ('mixed','handwriting') or str(q['level'])==mode or q['skill']==mode)]
             counts={r['question_id']:r['n'] for r in get_db().execute('SELECT question_id,COUNT(*) n FROM answers WHERE user_id=? GROUP BY question_id',(g.user['id'],))}
@@ -293,7 +307,7 @@ def create_app(config=None):
             with get_db() as db:
                 db.execute('INSERT INTO practice_sessions(id,user_id,chapter,plan,mode) VALUES(?,?,?,?,?)',(sid,g.user['id'],'pythagorean',json.dumps([q['id'] for q in selected]),mode))
             return redirect(url_for('question',id=sid))
-        return render_template('practice.html',report=summarize(all_answers()))
+        return render_template('practice.html',report=summarize([a for a in all_answers() if a['skill'] in SKILLS]))
 
     @app.route('/practice/<id>',methods=['GET','POST'])
     @login_required
@@ -340,6 +354,7 @@ def create_app(config=None):
                     db.execute('UPDATE practice_sessions SET completed_at=CURRENT_TIMESTAMP WHERE id=?',(id,))
             return redirect(url_for('feedback',id=id,qid=q['id']))
         return render_template('question.html',q=q,practice=row,index=len(answered),count=len(plan),hint=hint,ink_config=ink_config(ws),
+            practice_url=practice_url(row['chapter']),
             assistant_config=assistant.widget({'kind':'practice','session_id':id,'question_id':q['id']},q['title']))
 
     @app.get('/practice/<id>/feedback/<qid>')
@@ -349,7 +364,10 @@ def create_app(config=None):
         answer=get_db().execute('SELECT * FROM answers WHERE session_id=? AND question_id=? AND user_id=?',(id,qid,g.user['id'])).fetchone()
         if answer is None: abort(404)
         q=json.loads(answer['question_snapshot'])
-        return render_template('feedback.html',q=q,answer=answer,advice=SKILLS[q['skill']],ink_versions=ink_versions(answer_id=answer['id']),
+        advice=ALL_SKILLS[q['skill']]
+        return render_template('feedback.html',q=q,answer=answer,advice=advice,ink_versions=ink_versions(answer_id=answer['id']),
+            practice_url=practice_url(q.get('chapter')),
+            lesson_url=url_for('math_chapters.learn' if q['skill'] in MATH_UNITS else 'learn',unit_id=advice[1]),
             assistant_config=assistant.widget({'kind':'practice','session_id':id,'question_id':q['id']},q['title']),
             selected=next((o['text'] for o in q['options'] if o['id']==answer['response']),'暂时不会'))
 
@@ -359,7 +377,7 @@ def create_app(config=None):
         row=owned_practice(id)
         rows=get_db().execute('SELECT * FROM answers WHERE session_id=? ORDER BY id',(id,)).fetchall()
         graded=[r for r in rows if r['grading_status']=='graded']
-        return render_template('result.html',practice=row,rows=rows,pending=len(rows)-len(graded),earned=sum(r['points'] for r in graded),possible=sum(r['max_points'] for r in graded))
+        return render_template('result.html',practice=row,rows=rows,pending=len(rows)-len(graded),earned=sum(r['points'] for r in graded),possible=sum(r['max_points'] for r in graded),practice_url=practice_url(row['chapter']))
 
     @app.get('/report')
     @login_required
@@ -368,7 +386,7 @@ def create_app(config=None):
         lessons=get_db().execute('SELECT * FROM lesson_answers WHERE user_id=? ORDER BY id DESC LIMIT 12',(g.user['id'],)).fetchall()
         drawings=get_db().execute('SELECT id,parent_id,created_at,question_snapshot,snapshot_svg,document,fields FROM ink_submissions WHERE user_id=? ORDER BY id DESC',(g.user['id'],)).fetchall()
         drawings=[dict(d,title=json.loads(d['question_snapshot']).get('title','手写作答'),note=json.loads(d['fields']).get('note',''),image='data:image/svg+xml;base64,'+base64.b64encode(d['snapshot_svg'].encode()).decode()) for d in drawings if json.loads(d['document'])['strokes'] or d['parent_id']][:50]
-        html=render_template('report.html',report=summarize(rows),lessons=lessons,drawings=drawings,
+        html=render_template('report.html',report=summarize(rows,ALL_SKILLS),lessons=lessons,drawings=drawings,
             real_report=real_exams.report_data(g.user['id']),guided_report=guided.report_data(g.user['id']),ai_report=assistant.report_data(get_db(),g.user['id']),download=request.args.get('download')=='1')
         if request.args.get('download')=='1':
             # Inline local styles/scripts so the downloaded report can render formulas offline.
@@ -391,6 +409,7 @@ def create_app(config=None):
         response=jsonify(schema=3,kind='mathsite-learning-record',student=g.user['username'],answers=answers,lesson_answers=lessons,handwriting=drawings,
             real_exam_attempts=real_exams.export_data(g.user['id']),
             history_attempts=history.export_data(g.user['id']),
+            math_reading_progress=[dict(r) for r in get_db().execute('SELECT unit_id,version,completed_at FROM math_unit_completions WHERE user_id=?',(g.user['id'],))],
             favorites=favorites.export_data(g.user['id']),
             guided_answers=[dict(r,question_snapshot=json.loads(r['question_snapshot'])) for r in get_db().execute('SELECT * FROM lesson_checkpoint_answers WHERE user_id=? ORDER BY id',(g.user['id'],))],
             guided_completions=[dict(r) for r in get_db().execute('SELECT * FROM lesson_completions WHERE user_id=?',(g.user['id'],))],

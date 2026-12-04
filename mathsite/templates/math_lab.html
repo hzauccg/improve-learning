@@ -1,0 +1,18 @@
+<section class="card math-lab math-step" data-math-lab="{{ unit.lab }}">
+{% if unit.lab=='roots' %}
+<p class="eyebrow">动手观察 · 开方与数轴</p><h2>面积变化，根怎样变化？</h2>
+<label for="root-area">面积 a（0–36）</label><input id="root-area" data-value="area" type="range" min="0" max="36" step="1" value="9">
+<svg viewBox="0 0 640 320" role="img" aria-label="正方形面积与平方根在数轴上的位置"><rect data-shape="square" x="40" y="30" width="90" height="90" fill="#e1ecff" stroke="#315cb0" stroke-width="2"/><text x="240" y="90" data-label="area">面积 a=9</text><text x="240" y="125" data-label="side">边长 √a=3</text><path d="M30 250H610 M600 245L610 250L600 255" fill="none" stroke="#243b53"/>{% for n in range(-6,7) %}<path d="M{{ 320+n*45 }} 246v8" stroke="#243b53"/><text x="{{ 320+n*45 }}" y="278" text-anchor="middle">{{ n }}</text>{% endfor %}<circle data-point="negative" cx="185" cy="250" r="6" fill="#b45309"/><circle data-point="positive" cx="455" cy="250" r="6" fill="#245ac2"/></svg>
+<p data-result aria-live="polite">面积为 9 时，边长为 3；方程 x²=9 有两个解：−3、3。</p><p class="fine">蓝点是算术平方根；橙点是它的相反数。面积为 0 时两点重合；图示只展示 a≥0 的情况。</p>
+{% else %}
+<p class="eyebrow">动手观察 · 位置与平移</p><h2>先选位置，再让图形一起移动</h2>
+<div class="coordinate-controls">{% for key,title,value,lo,hi in [('x','横坐标 x',-2,-4,4),('y','纵坐标 y',1,-4,4),('dx','横向位移 Δx',3,-3,3),('dy','纵向位移 Δy',2,-3,3)] %}<label>{{ title }}<input data-value="{{ key }}" type="range" min="{{ lo }}" max="{{ hi }}" value="{{ value }}"><output data-output="{{ key }}">{{ value }}</output></label>{% endfor %}</div>
+<svg viewBox="0 0 560 560" role="img" aria-label="坐标平面上原图形与平移后图形，蓝色为原图形，橙色为平移后的图形">
+{% for n in range(-8,9) %}<path d="M{{ 280+n*28 }} 56V504 M56 {{ 280+n*28 }}H504" stroke="#e4e9f0"/>{% if n and n%2==0 %}<text x="{{ 280+n*28 }}" y="298" text-anchor="middle">{{ n }}</text><text x="260" y="{{ 285-n*28 }}" text-anchor="end">{{ n }}</text>{% endif %}{% endfor %}
+<path d="M42 280H520 M510 274L520 280L510 286 M280 518V38 M274 48L280 38L286 48" fill="none" stroke="#243b53" stroke-width="2"/><text x="526" y="286">x</text><text x="288" y="34">y</text><text x="263" y="298">O</text>
+<path data-shape="original" d="M224 252L252 252L224 224Z" stroke="#245ac2" fill="#245ac2" fill-opacity=".1" stroke-width="2"/>
+<path data-shape="translated" d="M308 196L336 196L308 168Z" stroke="#b45309" fill="#b45309" fill-opacity=".1" stroke-width="2" stroke-dasharray="5 3"/>
+<circle data-point="original" cx="224" cy="252" r="5" fill="#245ac2"/><circle data-point="translated" cx="308" cy="196" r="5" fill="#b45309"/><text data-label="original" x="206" y="242">P</text><text data-label="translated" x="290" y="186">P′</text></svg>
+<p data-result aria-live="polite">P(−2,1) 在第二象限；平移 (3,2) 后为 P′(1,3)。</p><p class="fine">蓝色实线为原三角形，橙色虚线为平移后的三角形。每个顶点都加同一个位移；点到 x 轴的距离看 |y|，到 y 轴的距离看 |x|。</p>
+{% endif %}<noscript><p>启用 JavaScript 可调整滑块；当前图示展示默认值，正文推导仍可阅读。</p></noscript>
+</section>

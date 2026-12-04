@@ -57,7 +57,7 @@ def real_row(target):
 
 def resolve(kind, target):
     """Allowlisted source lookup. Returned previews contain no grading fields."""
-    from .content import BY_ID
+    from .math_catalog import BY_ID, CHAPTER_TITLES
     from .cpp_content import ALL_TASKS as TASKS, CHAPTERS
     from .cpp_lessons import COURSE
     course,manifest=current_app.extensions['favorite_course']
@@ -78,7 +78,7 @@ def resolve(kind, target):
     elif kind=='math':
         q=BY_ID.get(target)
         if not q:return None
-        title=q['title'];prompt=q['prompt'];chapter='勾股定理'
+        title=q['title'];prompt=q['prompt'];chapter=CHAPTER_TITLES[q.get('chapter','pythagorean')]
     elif kind in ('math-gate','math-lesson'):
         parts=target.split(':');unit=next((u for u in course['units'] if u['id']==parts[0]),None)
         if not unit:return None
@@ -192,8 +192,11 @@ def practice(id):
                        (sid,g.user['id'],json.dumps([HISTORY[row['target']]],ensure_ascii=False),json.dumps(filters_from({}))))
             return redirect(url_for('history.solve',sid=sid))
         if row['kind']=='math':
-            from .content import BY_ID
+            from .math_catalog import BY_ID
             q=BY_ID[row['target']];mode='handwriting' if q.get('type')=='handwriting' else q['skill']
+            if q.get('chapter'):
+                from .math_chapters import start_session
+                return start_session([q],q['chapter'],mode)
             db.execute('INSERT INTO practice_sessions(id,user_id,chapter,plan,mode) VALUES(?,?,?,?,?)',(sid,g.user['id'],'pythagorean',json.dumps([q['id']]),mode))
             return redirect(url_for('question',id=sid))
         from .real_exams import question

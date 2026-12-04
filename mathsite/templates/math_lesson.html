@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}{{ unit.title }} · {{ chapter.title }}{% endblock %}{% block content %}
+<link rel="stylesheet" href="{{ url_for('static',filename='math-chapters.css') }}">
+<script defer src="{{ url_for('static',filename='math-chapters.js') }}"></script>
+<div class="math-reader"><a class="back-link" href="{{ url_for('math_chapters.chapter',chapter_id=chapter.id) }}">← {{ chapter.title }}</a>
+<p class="eyebrow">第 {{ index+1 }} / 6 节 · 课本 {{ unit.pages }} 页</p><h1>{{ unit.title }}</h1><p class="lead">{{ unit.intro }}</p>
+{% for step in unit.steps %}<section class="card math-step"><span class="eyebrow">理解 {{ loop.index }}</span><h2>{{ step.title }}</h2><p>{{ step.text }}</p></section>{% endfor %}
+{% if unit.lab %}{% include 'math_lab.html' %}{% endif %}
+<section class="card math-step"><p class="eyebrow">一起推导</p><h2>把依据用在例题中</h2><p>{{ unit.example }}</p><details><summary>展开推导与核对</summary><p>{{ unit.solution }}</p></details></section>
+<section class="card math-step"><p class="eyebrow">停下来想一想</p><h2>先给出自己的判断</h2><p>{{ unit.check }}</p><details><summary>思考后查看参考</summary><p>{{ unit.answer }}</p></details><p class="fine">{{ unit.advice }}</p></section>
+<div class="notice">读过不等于会用。完成本节练习，才能留下可核对的学习证据。</div>
+<div class="actions"><form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="read"><button class="button secondary" {% if completed %}disabled{% endif %}>{{ '已记录本节阅读' if completed else '标记本节已读' }}</button></form><a class="button" href="{{ url_for('math_chapters.practice',chapter_id=chapter.id,unit=unit.id) }}">独立练习本节 →</a></div>
+<div class="section-heading">{% if previous %}<a href="{{ url_for('math_chapters.learn',unit_id=previous.id) }}">← {{ previous.title }}</a>{% else %}<span></span>{% endif %}{% if next_unit %}<a href="{{ url_for('math_chapters.learn',unit_id=next_unit.id) }}">{{ next_unit.title }} →</a>{% else %}<a href="{{ url_for('math_chapters.chapter',chapter_id=chapter.id) }}">返回章节 →</a>{% endif %}</div>
+</div>{% endblock %}

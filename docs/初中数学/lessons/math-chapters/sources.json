@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "title": "初中知识清单 · 数学",
+  "source_directory": "~/Downloads/pic",
+  "pages": [
+    {
+      "chapter": "real-numbers",
+      "page": 60,
+      "file": "实数/图片_20261204144519_285_16.jpg",
+      "sha256": "d3730efb0446ce713a7b80242f888eec47e4837962396d724fc9019fb29d422f"
+    },
+    {
+      "chapter": "real-numbers",
+      "page": 61,
+      "file": "实数/图片_20261204144530_286_16.jpg",
+      "sha256": "bbb95a7e62d77a91ac84fa3480da977a0d9a7f9f71ca559dab498e0b343a1cf1"
+    },
+    {
+      "chapter": "real-numbers",
+      "page": 62,
+      "file": "实数/图片_20261204144545_287_16.jpg",
+      "sha256": "c82d130d680ab671847a273f9f917c17b5c89e7dcbda2bb7a0e653d0c6c868cc"
+    },
+    {
+      "chapter": "real-numbers",
+      "page": 63,
+      "file": "实数/图片_20261204144555_288_16.jpg",
+      "sha256": "420925d175d24a062d4aef69a328671356e71f485ee63c85d42a8ace1fb38fea"
+    },
+    {
+      "chapter": "real-numbers",
+      "page": 64,
+      "file": "实数/图片_20261204144603_289_16.jpg",
+      "sha256": "126591c2c2646dafb58947144b081316c75673297c95e5756ddd9d59101fa84b"
+    },
+    {
+      "chapter": "real-numbers",
+      "page": 65,
+      "file": "实数/图片_20261204144613_290_16.jpg",
+      "sha256": "f175831b0801165d0523696c65c9348f5d987a3a276dbb9648c0bdf6fd6d3a68"
+    },
+    {
+      "chapter": "real-numbers",
+      "page": 66,
+      "file": "实数/图片_20261204144632_291_16.jpg",
+      "sha256": "29b995724a85405344e1cd6f205fc5aa9673b2455215625e29a82092284e5d03"
+    },
+    {
+      "chapter": "real-numbers",
+      "page": 67,
+      "file": "实数/图片_20261204144640_292_16.jpg",
+      "sha256": "7f20ff12fd0bfaf672d04097266d8739e224904ee4e024856bb3d53e9e251a5f"
+    },
+    {
+      "chapter": "coordinates",
+      "page": 68,
+      "file": "平面直角坐标系/图片_20261204144650_293_16.jpg",
+      "sha256": "1d09755bafe364d622b9faabf1c2ab32be05868c2269d66a3823e2db7b1ae550"
+    },
+    {
+      "chapter": "coordinates",
+      "page": 69,
+      "file": "平面直角坐标系/图片_20261204144659_294_16.jpg",
+      "sha256": "b64f5828cd7838c01147bcd088dde44524155fffcdf1c76b798a51a84be6df3c"
+    },
+    {
+      "chapter": "coordinates",
+      "page": 70,
+      "file": "平面直角坐标系/图片_20261204144710_295_16.jpg",
+      "sha256": "a6a3a424861682611565fb109d5885b961a288def0f6dc3dfae8d8283ec5ed4a"
+    },
+    {
+      "chapter": "coordinates",
+      "page": 71,
+      "file": "平面直角坐标系/图片_20261204144718_296_16.jpg",
+      "sha256": "2d03649595769ca7fad871d996c257b419877b598831d992a03ee3a3e9cc05ba"
+    },
+    {
+      "chapter": "coordinates",
+      "page": 72,
+      "file": "平面直角坐标系/图片_20261204144733_297_16.jpg",
+      "sha256": "6a65823db420b663253f9ec5a782edc268d060be871f9912b98dbd54db8dff48"
+    },
+    {
+      "chapter": "coordinates",
+      "page": 73,
+      "file": "平面直角坐标系/图片_20261204144740_298_16.jpg",
+      "sha256": "1cf80f8121e106bdd0ace60497a82a7c59425fab05be4511efa84fe8e81168cb"
+    },
+    {
+      "chapter": "coordinates",
+      "page": 74,
+      "file": "平面直角坐标系/图片_20261204144749_299_16.jpg",
+      "sha256": "46079cea0aeb5a9dc42e3aa371f56397c51a0034fdf40e561b517dfa430718d7"
+    },
+    {
+      "chapter": "coordinates",
+      "page": 75,
+      "file": "平面直角坐标系/图片_20261204144800_300_16.jpg",
+      "sha256": "b0fc4e44eedbde0b777c22934a800cca551a76a6c0f10cc763f6cb483e9e07eb"
+    }
+  ],
+  "scope": "仅实数与平面直角坐标系；未重新处理勾股定理"
+}

@@ -1,7 +1,8 @@
 """Evidence-based summaries, not a claim of stable mastery or AI-reviewed reasoning."""
 from .content import SKILLS
 
-def summarize(rows):
+def summarize(rows, catalog=None):
+    catalog = SKILLS if catalog is None else catalog
     latest, counts, pending = {}, {}, []
     for row in rows:
         if dict(row).get('grading_status')=='pending':
@@ -11,7 +12,7 @@ def summarize(rows):
         counts[qid] = counts.get(qid, 0) + 1
         latest[qid] = dict(row, repeated=counts[qid] > 1)
     skills = []
-    for key, (name, scene, advice) in SKILLS.items():
+    for key, (name, scene, advice) in catalog.items():
         samples = [a for a in latest.values() if a['skill'] == key]
         wrong = [a for a in samples if not a['correct']]
         independent = [a for a in samples if a['correct'] and a['help']=='independent' and not a['hint_used'] and not a['repeated']]

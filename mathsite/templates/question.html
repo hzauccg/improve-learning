@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="question-layout ink-layout">
-  <div class="page-heading"><a class="back-link" href="{{ url_for('practice') }}">← 返回练习</a><span class="badge">第 {{ index+1 }} / {{ count }} 题</span></div>
+  <div class="page-heading"><a class="back-link" href="{{ practice_url|default(url_for('practice')) }}">← 返回练习</a><span class="badge">第 {{ index+1 }} / {{ count }} 题</span></div>
   <div class="progress-track"><span style="width:{{ (100*index/count)|round }}%"></span></div>
   <div class="writing-grid">
     <section class="card question-card">

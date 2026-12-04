@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}{{ chapter.title }} · 知行学习{% endblock %}{% block content %}
+<a class="back-link" href="{{ url_for('math_home') }}">← 初中数学</a>
+<div class="page-heading"><div><p class="eyebrow">CHAPTER {{ chapter.number }} · 课本 {{ chapter.pages }} 页</p><h1>{{ chapter.title }}</h1><p class="lead">{{ chapter.intro }}</p><p class="muted">{{ chapter.sections }}</p></div><a class="button" href="{{ url_for('math_chapters.practice',chapter_id=chapter.id) }}">本章练习 →</a></div>
+<p class="notice">先理解依据，再用例题检查，最后独立完成变式。标记“已读”只记录阅读进度；掌握情况需要后续作答验证。</p>
+<div class="grid two">{% for u in units %}<article class="card"><span class="tag {{ 'good' if u.id in completed else 'neutral' }}">{{ '已读' if u.id in completed else '待阅读' }} · 第 {{ loop.index }} 节</span><h2><a href="{{ url_for('math_chapters.learn',unit_id=u.id) }}">{{ u.title }}</a></h2><p>{{ u.intro }}</p><p class="fine">课本 {{ u.pages }} 页{% if u.lab %} · 含交互演示{% endif %}</p><a href="{{ url_for('math_chapters.learn',unit_id=u.id) }}">开始理解 →</a></article>{% endfor %}</div>
+<section class="notice inline"><div><h2>把知识用到真题中</h2><p>按本章筛选已有中考题库，练习文字表达与手写推理。</p></div><a class="button secondary" href="{{ url_for('real.catalog',chapter='c:'~chapter.number) }}">本章真题 →</a></section>
+<p class="fine">依据你提供的《初中知识清单 · 数学》照片第 {{ chapter.pages }} 页整理；讲解、图示与练习依据课本例题及知识点整理编写。</p>
+{% endblock %}

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="J. E. Gordon《Structures》16章中文精读：弹性、断裂、拉伸、弯曲、屈曲与设计，附图解、互动演示和原书页码。">
+<title>结构：万物为什么不会倒塌 · 中文精读</title>
+<style>
+:root{--ink:#172f3d;--muted:#526973;--paper:#f4f7f7;--line:#d7e2e4;--blue:#235d7a;--teal:#14766d;--rust:#b14b32;--soft:#eaf3f2;--white:#fff;--reading-size:18px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button,a,input,summary,select{outline-offset:5px}button{cursor:pointer}button,.control-button{padding:8px 15px;border:1px solid var(--line);background:#fff;border-radius:7px;color:var(--ink)}button:hover{border-color:var(--teal)}[hidden]{display:none!important}.skip{position:absolute;top:-70px;padding:10px;background:white;z-index:10}.skip:focus{top:8px}.site-nav{display:flex;justify-content:space-between;gap:20px;align-items:center;background:#fff;padding:14px max(24px,calc((100vw - 1320px)/2));border-bottom:1px solid var(--line)}.site-nav>a{font-weight:700}.site-nav nav{display:flex;gap:22px;flex-wrap:wrap}.hero{background:#142f3d;color:white;overflow:hidden}.hero-inner{max-width:1320px;margin:auto;padding:64px 32px 54px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}.eyebrow{font-size:14px;letter-spacing:.15em;font-weight:700;color:var(--teal);margin:0 0 16px}.hero .eyebrow{color:#94d2c6}.hero h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(36px,4.7vw,65px);line-height:1.25;font-weight:600;letter-spacing:.02em;margin:12px 0 22px}.hero p{color:#d0dfe4}.hero .subtitle{font-size:20px;line-height:1.6}.meta{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:14px}.hero-art{width:100%;max-height:320px}.hero-art text{font:16px sans-serif;fill:#cfe2e8}.hero-art .tiny{font-size:14px}.layout{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:248px minmax(0,1fr);gap:48px;padding:40px 32px 80px}.sidebar{align-self:start;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding-right:10px}.sidebar h2{font-size:18px;margin:0 0 16px}.sidebar input{width:100%;min-width:0;border:1px solid #a6babe;border-radius:7px;padding:9px 10px;background:#fff;margin:6px 0 12px}.sidebar label{font-size:14px}.toc-group{font-size:14px;font-weight:700;color:var(--muted);margin:19px 0 7px}.toc-list{list-style:none;padding:0;margin:0}.toc-list a{display:block;padding:7px 10px;border-left:2px solid transparent;line-height:1.5;font-size:15px}.toc-list a:hover,.toc-list a[aria-current]{border-color:var(--teal);background:#e4eeed;text-decoration:none;color:#12584f}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.tools button{font-size:14px;padding:6px 10px}.sidebar .hint{font-size:13px;line-height:1.6}.content{min-width:0}.intro,.chapter,.reference{background:#fff;border:1px solid var(--line);border-radius:12px;padding:36px 40px;margin-bottom:24px}.content h2{font-size:29px;line-height:1.45;letter-spacing:-.02em;margin:0 0 16px}.content h3{font-size:21px;margin:28px 0 12px;line-height:1.5}.content p,.content li{font-size:var(--reading-size)}.content p{margin:0 0 18px}.content p:last-child{margin-bottom:0}.content ul,.content ol{padding-left:1.4em}.content li{margin:6px 0}.chapter-head{border-bottom:1px solid var(--line);padding-bottom:21px;margin-bottom:26px}.chapter-head .eyebrow{margin:0 0 9px}.chapter-head .original{font-size:15px;color:var(--muted);margin:0 0 8px}.source{font-size:14px!important;color:var(--muted);margin:0!important}.key{border-left:4px solid var(--teal);padding:16px 20px;background:var(--soft);font-size:19px!important;margin:22px 0!important}.part{padding:36px 0 20px}.part h2{font-size:25px;margin-bottom:8px}.part p{color:var(--muted)}.hint{font-size:14px!important;color:var(--muted)}.equation{background:#f1f5f7;padding:18px 22px;border-radius:8px;margin:18px 0;overflow-wrap:anywhere;font-size:21px;line-height:1.7;color:#194d68}.equation small{display:block;font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--muted);margin-top:10px}.question{border:1px solid #bfd5d1;border-radius:8px;padding:20px;margin-top:24px;background:#fafdfc}.question>p{font-size:17px}.question .q-label{font-size:14px;color:var(--teal);font-weight:700;margin-bottom:8px}.question details{margin-top:14px}.question summary{color:var(--blue);cursor:pointer;font-weight:600;font-size:16px}.question details p{font-size:16px;margin-top:12px}.figure{background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:20px;margin:24px 0}.figure svg{display:block;width:100%;height:auto;max-height:370px}.figure text{font:16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:var(--ink)}.figure figcaption{color:var(--muted);font-size:14px;line-height:1.7;margin-top:12px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tile{padding:18px;background:#f3f7f8;border-radius:8px}.tile h3{margin:0 0 10px;font-size:18px}.tile p{font-size:16px}.table-scroll{overflow-x:auto;margin:22px 0}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f4;font-weight:600}td:first-child{font-weight:600;min-width:95px}.lab{border:1px solid #aecbc7;border-radius:10px;padding:24px;margin:24px 0;background:#f6fbfa}.lab h3{margin-top:0}.lab label{display:block;margin:18px 0 8px;font-size:16px}.lab input[type=range]{width:100%;accent-color:var(--teal)}.lab .metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.metric{padding:14px;background:#fff;border-radius:8px;border:1px solid var(--line)}.metric span{font-size:14px;color:var(--muted);display:block}.metric output{font-size:25px;color:var(--teal);font-variant-numeric:tabular-nums;font-weight:600}.lab .hint{margin-top:16px}.bar-track{background:#e3ecec;height:22px;border-radius:4px;margin:12px 0;overflow:hidden}.bar-fill{background:var(--teal);height:100%;width:25%;transition:width .12s}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:14px}.jump{display:inline-block;margin-top:20px;font-size:14px}.chapter:target{border-color:#659e94}.offline-label{max-width:1320px;margin:auto;padding:12px 32px;font-size:14px;color:var(--muted)}body:has(.site-nav) .offline-label{display:none}.chapter-count{font-size:14px!important;color:var(--muted)}
+@media(min-width:901px){.toc-panel>summary{display:none}}
+@media(max-width:1100px){.layout{gap:28px;grid-template-columns:220px minmax(0,1fr)}.intro,.chapter,.reference{padding:30px}.hero-inner{gap:26px}}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;padding:40px 24px}.hero-art{max-height:210px}.layout{display:block;padding:24px 20px 50px}.sidebar{position:static;max-height:none;padding:0;margin-bottom:25px}.toc-panel{background:white;border:1px solid var(--line);border-radius:8px;padding:15px}.toc-panel>summary{font-weight:600;cursor:pointer}.toc-list{columns:2}.toc-list li{break-inside:avoid}.tools{margin-top:15px}.chapter-head{padding-bottom:18px}.site-nav{padding:12px 20px;align-items:flex-start}.site-nav nav{gap:10px 16px;font-size:14px}}
+@media(max-width:540px){.hero-inner{padding:32px 20px;gap:20px}.hero .subtitle{font-size:17px}.hero-art{max-height:170px}.intro,.chapter,.reference{padding:24px 20px}.content h2{font-size:25px}.content h3{font-size:20px}.toc-list{columns:1}.twocol{grid-template-columns:1fr}.equation{font-size:19px;padding:15px}.figure,.lab{padding:15px}.lab .metrics{grid-template-columns:1fr}.layout{padding:18px 12px 40px}.metric output{font-size:23px}.site-nav{flex-wrap:wrap}.meta{gap:6px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill{transition:none}}
+@media print{body{background:white;color:#172f3d;--reading-size:11pt}.site-nav,.sidebar,.offline-label,.skip,.jump,.interactive-controls,.tools{display:none!important}.hero{background:white;color:#172f3d}.hero p,.hero .eyebrow{color:#526973}.hero-inner{display:block;padding:0 0 20px}.hero h1{font-size:30pt}.hero-art{display:none}.layout{display:block;padding:0}.intro,.chapter,.reference{padding:18px 0;border:0;border-radius:0}.chapter{break-before:page}.content h2{font-size:22pt}.content h3{font-size:15pt}.part{break-before:page}.figure,.question,.lab,.equation{break-inside:avoid}.source,.hint,figcaption{font-size:10pt!important}.content a{color:inherit}details{display:block}details>summary{display:none}details::details-content{content-visibility:visible;height:auto}.footer{font-size:10pt}.lab input,.lab button{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">跳到正文</a>
+<!-- site-navigation -->
+<div class="offline-label">知行学习 · 读书 / 独立 HTML 精读版</div>
+<header class="hero" id="top"><div class="hero-inner"><div>
+<p class="eyebrow">THE SCIENCE BEHIND EVERYDAY THINGS</p>
+<h1>结构<br>万物为什么<br>不会倒塌</h1>
+<p class="subtitle">一块地板、一根树枝、一座桥。<br>学会看见它们内部，力走过的路。</p>
+<p lang="en">Structures: Or Why Things Don't Fall Down<br>J. E. Gordon</p>
+<div class="meta"><span>16 章中文精读</span><span>3 个交互演示</span><span>逐章思考与图解</span></div>
+</div><svg class="hero-art" viewBox="0 0 480 330" role="img" aria-label="桥梁的受力路径示意：桥面荷载经拱传至两侧支座，再传到地基">
+<defs><pattern id="hero-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#254554" stroke-width="1"/></pattern><marker id="hero-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0L6 3.5L0 7" fill="#a4d8cb"/></marker></defs>
+<rect x="0" y="0" width="480" height="330" fill="url(#hero-grid)"/>
+<path d="M45 263H435M60 240V263M420 240V263" stroke="#819daa" stroke-width="3"/>
+<path d="M60 240Q240 -65 420 240" fill="none" stroke="#88c4b7" stroke-width="12"/>
+<path d="M42 175H438" stroke="#d0e4e8" stroke-width="6"/>
+<path d="M110 175V168M170 175V115M240 175V88M310 175V115M370 175V168" stroke="#a6c3cb" stroke-width="3"/>
+<g stroke="#a4d8cb" stroke-width="2" marker-end="url(#hero-arrow)"><path d="M170 24V65"/><path d="M240 24V65"/><path d="M310 24V65"/></g>
+<g stroke="#a4d8cb" stroke-width="2" marker-end="url(#hero-arrow)"><path d="M104 224L70 248"/><path d="M376 224L410 248"/></g>
+<text x="240" y="16" text-anchor="middle">荷载</text><text x="240" y="211" text-anchor="middle">形状，改变力的路径</text><text x="240" y="297" text-anchor="middle" class="tiny">示意图 · 不是受力计算模型</text>
+</svg></div></header>
+<div class="layout"><aside class="sidebar" aria-label="阅读工具">
+<details class="toc-panel" open><summary>阅读目录与搜索</summary><h2>沿着问题读下去</h2>
+<div class="interactive-controls"><label for="chapter-search">搜索章节与概念</label><input id="chapter-search" type="search" placeholder="例如：裂纹、桥梁、刚度" aria-controls="chapter-toc"><p id="search-status" class="chapter-count" role="status">16 章 · 按原书顺序</p></div>
+<nav id="chapter-toc" aria-label="书籍目录"><ul class="toc-list"><li><a href="#overview">阅读地图</a></li><li data-chapter="ch1"><a href="#ch1">01 · 身边的结构</a></li></ul>
+<p class="toc-group">Ⅰ 弹性科学的诞生</p><ul class="toc-list"><li data-chapter="ch2"><a href="#ch2">02 · 结构为什么能承重</a></li><li data-chapter="ch3"><a href="#ch3">03 · 应力与应变</a></li><li data-chapter="ch4"><a href="#ch4">04 · 怎样设计才安全</a></li><li data-chapter="ch5"><a href="#ch5">05 · 应变能与断裂</a></li></ul>
+<p class="toc-group">Ⅱ 拉伸结构</p><ul class="toc-list"><li data-chapter="ch6"><a href="#ch6">06 · 拉索与压力容器</a></li><li data-chapter="ch7"><a href="#ch7">07 · 接头、连接与人</a></li><li data-chapter="ch8"><a href="#ch8">08 · 柔软的生命结构</a></li></ul>
+<p class="toc-group">Ⅲ 压缩与弯曲结构</p><ul class="toc-list"><li data-chapter="ch9"><a href="#ch9">09 · 墙、拱与坝</a></li><li data-chapter="ch10"><a href="#ch10">10 · 桥梁的难题</a></li><li data-chapter="ch11"><a href="#ch11">11 · 梁的优势</a></li><li data-chapter="ch12"><a href="#ch12">12 · 剪切与扭转</a></li><li data-chapter="ch13"><a href="#ch13">13 · 压缩的失效方式</a></li></ul>
+<p class="toc-group">Ⅳ 设计的后果</p><ul class="toc-list"><li data-chapter="ch14"><a href="#ch14">14 · 设计的哲学</a></li><li data-chapter="ch15"><a href="#ch15">15 · 事故教给我们的事</a></li><li data-chapter="ch16"><a href="#ch16">16 · 效率与美学</a></li></ul>
+<p class="toc-group">回看与延伸</p><ul class="toc-list"><li><a href="#appendices">四个附录怎么读</a></li><li><a href="#glossary">概念速查</a></li><li><a href="#review">全书回想</a></li><li><a href="#sources">版本与来源</a></li></ul></nav>
+</details><div class="tools" hidden id="reader-tools"><button id="font-toggle" type="button" aria-pressed="false">大字阅读</button><button id="answers-toggle" type="button" aria-expanded="false">展开全部解析</button><button id="print-guide" type="button">打印 / 存为 PDF</button></div><p class="hint">正文与图解可离线阅读。搜索只筛选目录，不隐藏正文。</p></aside>
+<main class="content" id="main">
+<section class="intro" id="overview"><p class="eyebrow">READING MAP</p><h2>先学会问：力最终去了哪里？</h2>
+<p>这本书把工程学带回日常经验：地板托住我们，树干撑住枝叶，帆在风中绷紧。它们看起来很不一样，却都必须让荷载沿着某条路径传递，并在变形、破坏和失稳之前保持工作。</p>
+<p>Gordon 的重要提醒是：<strong>结构是否可靠，不能只看材料有多结实。</strong>形状、接头、缺陷、使用时间和人怎样制造它，都可能成为决定性因素。全书也不断把人造结构与生命结构放在一起，让“柔软”成为值得认真研究的能力。</p>
+<div class="twocol"><div class="tile"><h3>初次读，可以这样走</h3><p>先读 1–3 章建立语言，再用 11、13 章理解弯曲与失稳，最后回到 4–8 章的缺陷、能量与拉伸。14–16 章把这些知识放回设计和生活。</p></div><div class="tile"><h3>希望系统读，就按目录走</h3><p>每章先看核心问题，读解释后再回答思考题。公式需要比例、面积与简单代数；梁和屈曲部分给直观推导，较完整的计算放在附录入口。</p></div></div>
+<p class="hint" style="margin-top:20px">本页为依据原书编写的中文精读，章名为译写，原理图、互动算例与思考题为本站自编。页码均指所提供文件的 PDF 页序（封面为第 1 页），不对应纸书印刷页码。默认读者了解基本力、面积与比例；阅读不代表已经掌握。</p>
+</section>
+<article class="chapter" id="ch1"><header class="chapter-head"><p class="eyebrow">CHAPTER 01 · 导论</p><h2>身边的结构</h2><p class="original" lang="en">The structures in our lives</p><p class="source">原书 PDF 10–19 页</p></header>
+<p class="key">只要某种材料组织起来承担荷载，它就有一个结构问题。</p>
+<h3>从“东西是什么”改问“它怎样工作”</h3><p>房屋和桥梁当然是结构，但皮肤、肌腱、树木也要承受力。Gordon 把这些对象放在同一张地图里：生命需要一个把内部与外界分开的容器，行动需要把力传出去，长高需要抵抗自重和风。结构不是建筑的专利。</p>
+<p>先用一个熟悉的例子：把书放在桌面上，书向下压桌面，桌面通过连接把力传给桌腿，桌腿再压地面。桌面没有把重力“消灭”，而是在发生细小变形的同时，把荷载传递下去。<strong>只知道桌面是什么材料，还没说清桌子为什么能用。</strong></p>
+<h3>材料与结构之间没有绝对界线</h3><p>从桥梁的尺度看，木材是一种材料；靠近看，木材内部的纤维、细胞壁和孔隙又组成了结构。骨、混凝土和纺织物也如此。换一个观察尺度，就会换一套值得研究的连接方式。</p>
+<p>本章还提出本书始终保留的问题：我们为何把艺术、生命与工程分开看？理解结构，不只是会算一根杆的强度，也会改变我们看树木、古建筑和器物之美的方式。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>一块很结实的桌面，如果与桌腿连接得很差，能算一张可靠的桌子吗？</p><details><summary>展开思考线索</summary><p>不能。承载是一条连续路径；接头失效时，桌面的材料强度还可能远没有用上。观察结构时，要同时找承载部件、连接与支承条件。</p></details></div></article>
+<section class="part" id="part1"><p class="eyebrow">PART I</p><h2>弹性科学的艰难诞生</h2><p>从“物体会回弹”，走向可以计算的应力、变形与能量。</p></section>
+<article class="chapter" id="ch2"><header class="chapter-head"><p class="eyebrow">CHAPTER 02</p><h2>结构为什么能承重</h2><p class="original" lang="en">Why structures carry loads</p><p class="source">原书 PDF 21–29 页</p></header>
+<p class="key">承重并不是完全不变形；恰恰是弹性变形，使结构产生抵抗荷载的力。</p>
+<h3>地板怎样知道该托你多大的力？</h3><p>弹簧被拉长，会拉回来；地板被压弯，也会推回来。对于静止站着的人，地板的支持力与重力平衡。人对地板的压力和地板对人的支持力则是作用在不同物体上的一对作用力与反作用力，不能在同一个物体的受力图里互相抵消。</p>
+<p>地板的变形通常小得看不见，但这不等于没有变形。把固体想成完全刚硬、不发生任何位移的东西，会遮住它产生恢复力的机制。书中从 Hooke 的工作谈起，说明这一步认识为什么比直接做算术更根本。</p>
+<div class="equation">F = kδ<small>F 是弹性力的大小，δ 是伸长量，k 是这根弹簧或这个构件的刚度。只适用于相应的线性弹性范围；这里说的是大小，恢复力的方向与变形方向相反。</small></div>
+<h3>“有弹性”和“容易拉长”不是一回事</h3><p>在日常语言里，我们常把橡皮筋叫作“有弹性”，把钢叫作“硬”。物理里的弹性强调卸载后能恢复。钢在适当范围内也很有弹性，只是同样的力通常只让它变形很少。橡胶能恢复，却未必服从简单的直线关系。</p>
+<p>线性关系意味着：在条件不变且没有越界时，力增大一倍，变形也增大一倍。真正的结构还可能出现永久变形、裂纹或大幅改变形状，不能把这条直线无限延长。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>如果一根杆受力后看不出伸长，能否断定它没有弹性变形？</p><details><summary>展开思考线索</summary><p>不能。肉眼的分辨能力有限。材料可以用很小的应变产生很大的应力。应先测量，或在明确的模型下估算，而不是把“看不出”当成“等于零”。</p></details></div></article>
+<article class="chapter" id="ch3"><header class="chapter-head"><p class="eyebrow">CHAPTER 03</p><h2>应力与应变：把大小因素分开</h2><p class="original" lang="en">The invention of stress and strain</p><p class="source">原书 PDF 30–43 页</p></header>
+<p class="key">力与伸长描述一个构件；应力与应变帮助我们比较材料内部的状态。</p>
+<h3>为什么要除以面积、除以长度？</h3><p>两根同材质的直杆，一根截面积是另一根的两倍。如果拉力平均分布，大杆有两倍的面积分担负荷。“承受了多少牛顿”不足以公平比较；用力除以截面积，才得到每单位面积上的负荷。这个量叫正应力。</p>
+<p>同样，把一根杆的原长加倍，若每一小段都伸长相同的比例，总伸长也会加倍。为了比较变形程度，用伸长除以原长，得到无量纲的应变。</p>
+<div class="equation">σ = F/A　　ε = ΔL/L　　E = σ/ε<small>σ：平均轴向应力；F：轴向拉力；A：原截面积；ε：轴向应变；ΔL：伸长；L：原长；E：杨氏模量。直杆、均匀轴向受力、小变形线性弹性时适用。1 N/mm² = 1 MPa。</small></div>
+<p>把三式接起来，得到 <strong>ΔL = FL/(EA)</strong>。同材质同长度的杆，截面积加倍，伸长减半；同截面同长度的杆，E 越大，伸长越小。这里的 E 是材料性质，而 EA/L 才是这根杆的轴向刚度。</p>
+<div class="table-scroll"><table><caption>三个常被混在一起的概念</caption><thead><tr><th>概念</th><th>回答的问题</th><th>容易弄错的地方</th></tr></thead><tbody><tr><td>刚度</td><td>同样受力，会变形多少？</td><td>材料模量高，不保证细长构件也难弯。</td></tr><tr><td>强度</td><td>承受到什么程度会屈服或破坏？</td><td>很硬的东西也可能容易碎。</td></tr><tr><td>韧性</td><td>抵抗断裂、吸收破坏能量的能力如何？</td><td>抗拉强度高，不自动意味着裂纹难扩展。</td></tr></tbody></table></div>
+<section class="lab" id="stress-lab"><h3>试一试：同样的拉力，换一根粗杆</h3><p>自编理想算例：F = 1,000 N，L = 1,000 mm，E = 200,000 MPa。先猜：面积加倍，应力和伸长怎样变？</p><div class="interactive-controls"><label for="area">截面积 A：<output id="area-value" for="area">20</output> mm²</label><input type="range" id="area" min="10" max="100" value="20" step="10"></div><div class="metrics"><div class="metric"><span>平均应力 σ</span><output id="stress-value" for="area">50.0 MPa</output></div><div class="metric"><span>伸长 ΔL</span><output id="extension-value" for="area">0.250 mm</output></div></div><p class="hint">只演示均匀轴向拉伸；没有模拟接头、裂纹和屈服，不作实际承载能力判断。</p></section>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>一根杆加长到两倍，材料和截面不变，同样拉力下，应力和总伸长各如何变化？</p><details><summary>展开思考线索</summary><p>应力 F/A 不变，线性弹性下应变 σ/E 也不变，但总伸长 εL 加倍。“变形更长”不意味着材料承受了更大的应力。</p></details></div></article>
+<article class="chapter" id="ch4"><header class="chapter-head"><p class="eyebrow">CHAPTER 04</p><h2>怎样设计才安全</h2><p class="original" lang="en">Designing for safety</p><p class="source">原书 PDF 44–51 页</p></header>
+<p class="key">计算正确，还不够；必须检查算的模型是不是现实中真正危险的那一个。</p>
+<h3>平均值会藏住局部的危险</h3><p>用总力除以面积，很容易得到一个让人放心的应力值。但真实结构有舱口、螺栓孔、焊接处和划痕。荷载经过这些部位时，不能再均匀地分布。书中讨论船体强度计算与实测的落差：测量如果绕开关键的局部区域，也可能错过危险。</p>
+<p>可以把应力传递的路线画出来。开孔后，一部分路线必须绕路，在孔边变得密集。<strong>尖角、狭长裂纹的端部，往往比圆滑过渡更容易形成很高的局部应力。</strong>这种图像帮助理解趋势，但线条不是材料里实际存在的小绳子。</p>
+<figure class="figure"><svg viewBox="0 0 640 245" role="img" aria-label="受拉板中的圆孔使传力路径绕行，在孔两侧局部密集">
+<rect x="60" y="35" width="520" height="165" rx="6" fill="#e7eff3" stroke="#a1bbc6"/><circle cx="320" cy="118" r="42" fill="white" stroke="#b14b32" stroke-width="3"/>
+<g fill="none" stroke="#235d7a" stroke-width="2"><path d="M80 60H560M80 175H560"/><path d="M80 85H220Q320 40 420 85H560M80 105H220Q320 22 420 105H560M80 130H220Q320 212 420 130H560M80 150H220Q320 194 420 150H560"/></g>
+<path d="M52 118H12L25 107M12 118L25 129M588 118H628L615 107M628 118L615 129" stroke="#b14b32" fill="none" stroke-width="3"/>
+<text x="320" y="124" text-anchor="middle">孔</text><text x="320" y="232" text-anchor="middle">路线绕开孔洞，局部应力重新分布</text></svg><figcaption>概念重绘。线条仅用于说明传力绕行，不代表精确应力场或有限元结果。</figcaption></figure>
+<h3>增加材料，也可能增加问题</h3><p>突然加上一块很硬的补强板，会让那里不愿意随周围一起变形。连接处因此可能产生新的应力集中。问题不仅是“哪里材料太少”，也是“相邻部分的变形是否协调”。本章把这种协调性与自然结构中的平滑过渡联系起来。</p>
+<p>安全系数给不确定性留余量，但不能替你找出遗漏的失效方式。若把一个会失稳的构件只按压碎来计算，再把结果乘一个倍数，依旧可能没有抓住真正的风险。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>把有尖角的开口改成圆角，为什么常常有帮助？是不是因此就能放心开孔？</p><details><summary>展开思考线索</summary><p>圆滑过渡通常降低局部应力集中，但开孔也削弱截面、改变传力路径。圆角只是一个因素，还需判断位置、大小、荷载与材料。不能把改善某个局部指标理解成整体安全保证。</p></details></div></article>
+<article class="chapter" id="ch5"><header class="chapter-head"><p class="eyebrow">CHAPTER 05</p><h2>应变能与现代断裂力学</h2><p class="original" lang="en">Strain energy and modern fracture mechanics</p><p class="source">原书 PDF 52–84 页</p></header>
+<p class="key">裂纹会不会继续长，不只看尖端应力有多高，还要看释放的能量能否支付断裂的代价。</p>
+<h3>为什么一条小划痕没有让所有桥都断掉？</h3><p>上一章让人担心：裂纹尖端的应力可能很高。可真实结构到处有小缺陷，并不都会立刻崩溃。Gordon 因而引入另一种问法：裂纹向前多走一步，会释放多少能量，又需要消耗多少能量？</p>
+<p>先回想拉弹簧。力随伸长从零增加到 F，做功就是力—位移图下的三角形面积。如果加载过程缓慢、弹簧线性且没有耗散，外力做的功便储存为弹性应变能。</p>
+<div class="equation">U = ½Fδ　　u = ½σε = σ²/(2E)<small>U 是构件储存的弹性能；u 是均匀单轴线性弹性状态下的单位体积能量。能量单位为 J，能量密度单位为 J/m³。非线性情况下须用曲线下的面积，不能直接套 ½Fδ。</small></div>
+<h3>储能可以有用，也可以推动破坏</h3><p>弓、肌腱和跳跃动物利用弹性储能，把缓慢输入的能量释放出来。这里重要的不是“越硬越好”，而是在允许的应力、应变和重量下能储存多少可恢复的能量。对相同应力而言，较小的 E 对应更大的弹性应变能密度；但不同材料的允许应力不同，不能只按这一式排名。</p>
+<p>裂纹增长时，附近原本绷紧的材料得到放松，储能得以释放；同时，创造断面、使裂尖附近变形等过程又需要能量。用现代记号作概念表达，能量释放率 G 达到相应断裂阻力 G<sub>c</sub>，裂纹才具备继续扩展的条件；是否稳定增长还要看荷载方式、几何和阻力随裂纹长度的变化。</p>
+<p>这解释了为什么“很强”与“很韧”不是同一件事，也解释了尺寸和裂纹长度的重要性。塑性变形、纤维拔出或裂纹转向等机制能消耗能量；同样平均应力下，较大的缺陷可能更危险。第 4 章的局部应力观点和本章的能量观点是互相补充的。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>两种材料抗拉强度相近，为什么带裂纹时的承载表现仍可能差很多？</p><details><summary>展开思考线索</summary><p>强度并没有说明裂纹扩展的代价。断裂阻力、裂尖变形机制、缺陷尺寸和结构储能都可能不同。小试样的抗拉强度不能独自回答大结构怎样断裂。</p></details></div></article>
+<section class="part" id="part2"><p class="eyebrow">PART II</p><h2>拉伸结构</h2><p>从一根绳子，走向压力容器、接头和柔软的生命。</p></section>
+<article class="chapter" id="ch6"><header class="chapter-head"><p class="eyebrow">CHAPTER 06</p><h2>拉索与压力容器</h2><p class="original" lang="en">Tension structures and pressure vessels</p><p class="source">原书 PDF 86–102 页</p></header>
+<p class="key">向外顶的压力，常常需要由外壳沿表面的拉力来平衡。</p>
+<h3>绳子很好用，但不能推</h3><p>绳索可以用很少的材料承担拉力，却不能像柱子那样承担轴向压力。帆、帐篷和吊索的形状必须让材料始终得到合适的拉伸。边界固定方式和风向一变，绷紧与松弛的区域也会改变。</p>
+<p>压力容器是拉伸结构的另一种形式。内部流体把容器撑开，壳体需要用沿表面的应力把它拉住。瓶、气球和管道的共同点，不在装的是什么，而在怎样把内部压力转成壳体中的拉力。</p>
+<h3>切开半个球，就能推出一个关系</h3><p>设球壳半径 r、厚度 t，内外压差 p。想象沿赤道切开，压力作用在投影圆面上的合力是 pπr²；切口周围的壳体截面总面积近似为 2πrt，能提供的拉力是 σ·2πrt。两者平衡，便得到 σ = pr/(2t)。</p>
+<div class="equation">球壳：σ = pr/(2t)<br>封闭圆筒：σ<sub>环向</sub> = pr/t，σ<sub>轴向</sub> = pr/(2t)<small>薄壁、均匀内压差，忽略端部和开口附近的局部效应；r 是半径，t 远小于 r。圆筒轴向公式依赖封闭端部由筒壁承担端盖压力这一条件。</small></div>
+<p>圆筒的环向公式也来自切开后的平衡：沿轴线剖开长度为 L 的半圆筒，压力合力为 p·2rL，两侧壳体截面合力为 σ·2tL。抵消公共项后就得到 pr/t。<strong>所以同一个薄壁封闭圆筒，环向应力是轴向的两倍。</strong></p>
+<p>固定厚度和压差，半径越大，壳体应力越高；几何相似地放大时，厚度也要随半径变化。真实气球和软组织还会改变厚度、形状与材料刚度，不能把初始尺寸一直代入。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>把薄壁圆筒半径加倍，保持压差和壁厚不变，环向应力怎样变化？若壁厚也加倍呢？</p><details><summary>展开思考线索</summary><p>第一种情况加倍；第二种情况保持原值。关键是 r/t，而不是只看容器体积。这里比较的是理想膜应力，没有计入接缝与缺陷。</p></details></div></article>
+<article class="chapter" id="ch7"><header class="chapter-head"><p class="eyebrow">CHAPTER 07</p><h2>接头、连接与人</h2><p class="original" lang="en">Joints, fastenings and people</p><p class="source">原书 PDF 103–117 页</p></header>
+<p class="key">部件够强不代表连接够好；接头必须把力平顺地交给另一个部件。</p>
+<h3>为什么胶合面积加倍，承载不一定加倍？</h3><p>想象两片材料搭接粘在一起。一个部件中的拉力要经过胶层中的剪切转交给另一个部件。这个过程并不自动沿整个搭接长度均匀发生：材料与胶的刚度不同，接头两端常会先承担较大的负荷，内部区域却没有同样充分地工作。</p>
+<p>书中讨论嵌入式连接的试验：作者曾以为把钢丝分散埋入塑料就能有效传力，实际却很早被拉出。改变连接的形状与宽度，才显著改善结果。教训不是记住一种万能形状，而是重新观察力究竟在哪里进入、在哪里离开。</p>
+<h3>相邻部分需要有协调变形的余地</h3><p>木材会随含水状态变化，构件会随温度伸缩。若把本来需要移动的地方刚性锁死，应力可能在没有新增外荷载的情况下出现。传统木作中的某些滑动与留缝，不能只因“不够刚”就判定为落后。</p>
+<p>持续受力还带来<strong>蠕变</strong>：荷载不变，变形却随时间增长。它不同于瞬间的弹性伸长，也不同于反复加载造成的疲劳。接头、绳索、车轮和其他长期工作的部件，都可能需要把时间纳入设计。</p>
+<h3>工艺不是理论之外的小事</h3><p>Gordon 用制造与检验中的经历说明，一处遗漏的胶、一种难以检查的工序，都可能使理论上很好的连接失效。可靠性不仅存在于图纸，也存在于普通人实际能否把它做好、检查好、维护好。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>一个接头通过了刚做完时的拉力测试，是否已经证明它长期可靠？</p><details><summary>展开思考线索</summary><p>还没有。持续载荷下的蠕变、反复载荷、湿度温度、界面老化及制造差异，都可能改变表现。短时试验回答的是特定条件下的一个问题。</p></details></div></article>
+<article class="chapter" id="ch8"><header class="chapter-head"><p class="eyebrow">CHAPTER 08</p><h2>柔软的材料与生命结构</h2><p class="original" lang="en">Soft materials and living structures</p><p class="source">原书 PDF 118–133 页</p></header>
+<p class="key">生命结构常常需要大幅变形并恢复；柔软本身可以是一种功能。</p>
+<h3>钢的直线规律，不是所有材料的规律</h3><p>皮肤和其他软组织需要包容运动、生长与形状变化。一开始容易伸展、随后逐渐变硬的响应，能兼顾活动余地与限制过度扩张。若直接把它们当成一个常数 E 的小变形钢杆，就会失去关键特征。</p>
+<p>书中从液体表面张力讲到生物膜、动脉和蠕虫。表面张力是一种真实的力学效应，但它与固体的应力—应变关系不同；不能把液滴和活体组织简单画等号。作者对早期生命容器的推测，也不应被读作已经证明的起源历史。</p>
+<h3>横向收缩，让两个方向联系起来</h3><p>拉长橡皮筋，它通常会变细。小变形模型用泊松比 ν 表示横向收缩与轴向伸长的比例。对于理想各向同性线弹性薄壁封闭圆筒，轴向应变不仅受轴向拉应力影响，也受到环向拉应力带来的横向收缩影响。</p>
+<div class="equation">ε<sub>轴向</sub> = (σ<sub>轴向</sub> − νσ<sub>环向</sub>)/E<small>代入 σ轴向 = σ环向/2，当 ν 接近 ½ 时，两项可近似抵消。这个小变形、各向同性、薄壁模型用来理解耦合，不是完整的血管模型；真实组织还有非线性、方向性和周围约束。</small></div>
+<p>这正是本章的思维转折：一个方向上的力，会改变另一个方向上的变形。动脉扩张与回缩可以缓冲脉动；蠕虫则把液体、体壁和纤维方向组合起来，在没有硬骨头的情况下维持形态并运动。把柔软视为缺陷，会错过这些结构如何工作。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>一段软管受到两个方向的拉应力，能不能分别用 ε = σ/E，再认为两方向互不影响？</p><details><summary>展开思考线索</summary><p>一般不能。一个方向的拉伸还会引起横向收缩，应把相关效应一起考虑。若材料为软组织，还要检查小变形和各向同性等假设是否成立。</p></details></div></article>
+<section class="part" id="part3"><p class="eyebrow">PART III</p><h2>压缩与弯曲结构</h2><p>材料可能还没压坏，结构却已经改变形状、失去稳定。</p></section>
+<article class="chapter" id="ch9"><header class="chapter-head"><p class="eyebrow">CHAPTER 09</p><h2>墙、拱与坝</h2><p class="original" lang="en">Walls, arches and dams</p><p class="source">原书 PDF 135–184 页，其中夹有集中图版</p></header>
+<p class="key">砖石结构常常不是因为材料被压碎而倒下，而是因为传力路径和稳定条件遭到了破坏。</p>
+<h3>积木倒了，哪块积木被压碎了？</h3><p>把积木越叠越高，它会倒，但通常没有哪块积木先被压坏。这个儿童经验揭示了一个重要区别：材料强度和结构稳定性是两回事。对于许多砖石建筑，平均压应力并不高，偏心、倾斜和支承移动却会改变局面。</p>
+<p>石块能够有效地传递压力，而没有可靠连接的石块之间很难传递拉力。因而要观察截面上合力的作用位置，以及压缩传力路径能否留在砌体内部。这里还必须满足局部抗压与不滑动等条件，不能只凭一条线就在现实中宣告安全。</p>
+<h3>拱为什么需要稳固的两侧？</h3><p>拱把上方荷载转化为沿弧线传递的压力，并在两端产生水平推力。若两侧支座向外移动，原先能维持的形状就可能失效。扶壁、厚墙或拉杆各用不同的方式处理这一推力。拱的美观轮廓，背后是一套必须闭合的受力关系。</p>
+<figure class="figure"><svg viewBox="0 0 640 270" role="img" aria-label="拱把竖向荷载传到两侧，对支座产生向外水平推力；稳固支承提供相反的约束">
+<path d="M105 212Q320 -65 535 212" stroke="#235d7a" stroke-width="29" fill="none"/><path d="M105 212Q320 -65 535 212" stroke="#9dd7c7" stroke-dasharray="8 6" stroke-width="3" fill="none"/>
+<rect x="70" y="215" width="85" height="24" fill="#90a4ae"/><rect x="485" y="215" width="85" height="24" fill="#90a4ae"/>
+<path d="M320 6V48L310 35M320 48L330 35M100 205H35L48 195M35 205L48 215M540 205H605L592 195M605 205L592 215" stroke="#b14b32" fill="none" stroke-width="3"/>
+<text x="355" y="30">荷载</text><text x="30" y="185">向外推</text><text x="540" y="185">向外推</text><text x="320" y="160" text-anchor="middle">压缩传力路径</text><text x="320" y="261" text-anchor="middle">支座必须抵抗水平推力与竖向荷载</text></svg><figcaption>重绘的概念图。虚线表示压缩传力的直观路径，不是给定荷载下计算得到的压力线。</figcaption></figure>
+<p>坝也要把水压力与自重一起考虑。重量可以帮助抵抗倾覆，但地基、接触面、渗流与滑移同样重要。原书借墙、拱和坝强调：几何与边界条件常比增加材料抗压强度更先决定成败。</p>
+<h3>把东西放大，会发生什么？</h3><p>几何相似放大到 λ 倍，体积与自重变为 λ³ 倍，截面积只变为 λ² 倍，因此自重引起的特征应力会随 λ 增大。可在强度远有余量、主要由几何稳定支配的砖石结构中，沿用比例有时仍能工作。平方—立方规律并非消失，而是未必先成为限制。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>用更抗压的石材，能否解决拱脚持续向外移动的问题？</p><details><summary>展开思考线索</summary><p>单独换石材不能保证解决。拱脚位移改变几何形状与压力传递，可能使接缝张开、形成机构。需要检查支承、推力和整体稳定，而非只提高石材抗压强度。</p></details></div></article>
+<article class="chapter" id="ch10"><header class="chapter-head"><p class="eyebrow">CHAPTER 10</p><h2>桥梁的难题</h2><p class="original" lang="en">Something about bridges</p><p class="source">原书 PDF 185–195 页</p></header>
+<p class="key">桥不只要不断，还必须在移动荷载下保持可接受的形状。</p>
+<h3>同一条河，可以有不同的跨越方式</h3><p>拱桥以压缩为主把荷载传给两端；悬索桥让主缆受拉，再由桥塔、锚碇和基础承担相应的力；梁桥主要依靠弯曲与剪切把荷载送向支点。名字背后，是不同的受力组织方式和不同的地形、材料、施工约束。</p>
+<p>本章把桥梁史中的尝试与失败放在这些约束中看。选一种漂亮的外形，不能替代对桥台、地基、通航净空和使用荷载的考虑。材料在拉与压中的优势，也要由整个系统才能兑现。</p>
+<h3>悬索为什么既高效，又带来麻烦？</h3><p>柔索主要靠改变形状来适应荷载。假设两段对称直绳在中点吊起重量 W，每段与水平方向夹角为 θ，竖向平衡要求 2T sinθ = W。θ 越小，所需拉力 T 就越大。这个简化例子说明，把承重绳拉得几乎水平，会付出很大的拉力代价。</p>
+<div class="equation">T = W/(2 sinθ)<small>只针对两段无自重的对称直绳、中点集中荷载。真实桥缆有连续分布荷载和自重，形状与计算方式不同；此式用于理解垂度的重要性。</small></div>
+<p>当火车等移动荷载经过时，柔索的平衡形状改变，桥面也可能明显起伏。承受得住拉力，不等于能提供适合通行的刚度。加劲梁、桁架或其他约束便有了任务：限制形状变化，把“不会断”推进到“能够好好使用”。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>一座桥在试验中没有断裂，是否足以说明它适合高速列车通过？</p><details><summary>展开思考线索</summary><p>还不够。要考虑变形、振动、移动荷载效应以及长期反复使用。强度合格不能自动代替刚度和动态性能要求。</p></details></div></article>
+<article class="chapter" id="ch11"><header class="chapter-head"><p class="eyebrow">CHAPTER 11</p><h2>梁的优势：让材料待在合适的位置</h2><p class="original" lang="en">The advantage of being a beam</p><p class="source">原书 PDF 196–222 页；弯曲应力图见 220 页</p></header>
+<p class="key">抗弯能力不仅取决于材料的多少，还取决于材料离中性轴有多远。</p>
+<h3>弯曲时，为什么一边拉、一边压？</h3><p>想象一叠粘合起来的薄片弯成弧线。外侧走的路径较长，必须伸长；内侧路径较短，必须缩短。对于向下挠的简支梁，上部受压、下部受拉，中间存在纵向应变为零的中性层。这描述的是这种弯曲方向，换成不同支承与荷载，拉压区域也可能反转。</p>
+<figure class="figure"><svg viewBox="0 0 640 260" role="img" aria-label="简支梁受中间向下的荷载时弯曲，上部受压、下部受拉，中间是中性层">
+<path d="M75 88Q320 162 565 88L565 142Q320 216 75 142Z" fill="#e6eef1" stroke="#7d9da9" stroke-width="2"/>
+<path d="M75 89Q320 163 565 89" stroke="#b14b32" fill="none" stroke-width="5"/><path d="M75 142Q320 216 565 142" stroke="#235d7a" fill="none" stroke-width="5"/><path d="M75 115Q320 189 565 115" stroke="#627781" fill="none" stroke-dasharray="7 5" stroke-width="2"/>
+<path d="M75 144L58 173H92ZM565 144L548 173H582Z" fill="#8a9fa9"/>
+<path d="M320 12V92L309 77M320 92L331 77" stroke="#172f3d" fill="none" stroke-width="3"/>
+<text x="340" y="47">向下荷载</text><text x="95" y="66" style="fill:#b14b32">上部缩短 · 压缩</text><text x="120" y="225" style="fill:#235d7a">下部伸长 · 拉伸</text><text x="435" y="227">虚线：中性层</text></svg><figcaption>形变经过夸大以便观察。图中的上下拉压关系适用于所画的向下弯曲；中性层纵向正应力为零，不代表那里没有剪应力。</figcaption></figure>
+<h3>材料放远一点，为什么更有用？</h3><p>在均质、线性弹性、小变形且截面保持平面的梁模型里，离中性轴越远，伸缩越大。设曲率为 κ，则 ε = κy，进而 σ = Eκy。一小块面积 dA 上的力是 σdA，它对中性轴的力矩还要再乘一次距离 y。因此整个截面的抗弯关系里出现了 y²。</p>
+<div class="equation">I = ∫y² dA　　M = EκI　　σ = My/I<br>矩形截面：I = bh³/12<small>I 是对所讨论中性轴的截面二次矩，M 是弯矩，b 是宽，h 是沿弯曲方向的截面高度。积分表示把各小块的贡献相加。以上是经典梁模型的关系，未包含局部屈曲与大变形。</small></div>
+<p>于是，同一把矩形尺子旋转 90°，弯曲刚度就可能大幅变化。工字梁把较多材料安排在上下翼缘，用腹板保持它们的间距并传递剪力；桁架则利用杆件的拉压协作。<strong>中间的材料对抗弯贡献较小，不代表连接上下部分的腹板可以随意拿掉。</strong></p>
+<section class="lab" id="beam-lab"><h3>试一试：把同一根矩形杆转过来</h3><p>自编比较：截面 40 × 10 mm，材料、跨度与小荷载保持不变。先假定杆不会侧向失稳，比较同一弯曲方向的 I。</p><div class="interactive-controls"><button id="beam-toggle" type="button" aria-pressed="false">切换为立放</button></div><figure class="figure"><svg viewBox="0 0 500 215" role="img" aria-label="矩形截面朝向与对应截面二次矩比较"><rect id="beam-section" x="90" y="75" width="160" height="40" rx="2" fill="#235d7a"/><path d="M55 95H285" stroke="#b14b32" stroke-dasharray="6 5" stroke-width="2"/><text x="320" y="82" id="beam-dimensions">b = 40 mm</text><text x="320" y="113" id="beam-height">h = 10 mm</text><text x="170" y="205" text-anchor="middle">虚线：比较抗弯的轴</text></svg><figcaption>两种朝向的截面积相同，均为 400 mm²。</figcaption></figure><div class="metrics"><div class="metric"><span>截面二次矩 I</span><output id="beam-i">3,333 mm⁴</output></div><div class="metric"><span>相对平放的弯曲刚度 EI</span><output id="beam-ratio">1 倍</output></div></div><p class="hint">立放时 I = 10 × 40³/12，是平放的 16 倍。仅在其他条件相同的经典梁模型下，挠度相应约为平放的 1/16；极限承载能力不能直接说成 16 倍。</p></section>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>矩形梁宽度不变，高度加倍，I 增大多少？为什么不能说只是材料多了一倍？</p><details><summary>展开思考线索</summary><p>I 增大到 2³ = 8 倍。除了面积增加，新增和原有材料离中性轴的分布也改变了；距离在 I 中以平方计入。这是几何布置的收益。</p></details></div></article>
+<article class="chapter" id="ch12"><header class="chapter-head"><p class="eyebrow">CHAPTER 12</p><h2>剪切与扭转的奥秘</h2><p class="original" lang="en">The mysteries of shear and torsion</p><p class="source">原书 PDF 223–247 页</p></header>
+<p class="key">不让相邻部分滑过去、不让截面轻易扭起来，是结构保持形状的重要条件。</p>
+<h3>把长方形推成平行四边形</h3><p>如果一个框架的四角可以自由转动，它的边杆即使很结实，也可能轻易歪成平行四边形。加入合适的斜撑，框架变形就要伴随斜杆的伸缩。这个熟悉的现象说明，抗剪切的能力与单根材料的抗拉能力并不是同一个层面的事。</p>
+<p>连续材料中的剪切，应理解为邻近部分相对滑动的趋势。理想纯剪切状态还可以换一个方向来观察：沿约 45° 的方向表现为一组拉伸与一组压缩。方向换了，物理状态没变。这为桁架斜杆、织物斜裁和张力场提供了联系。</p>
+<h3>为什么布料沿斜方向比较容易拉长？</h3><p>顺着经线或纬线拉布，需要直接拉长纱线；斜着拉时，部分变形可以来自经纬夹角的改变。纱线本身没有大幅拉长，布片整体也能变形。裁缝、制帆者面对的是有方向性的结构，不能把布当作各方向性质相同的均匀薄片。</p>
+<h3>封闭截面给扭转带来了什么？</h3><p>薄壁封闭管或箱能让剪力沿周向形成连续的传递路径。把管子沿长度切开一道缝，材料几乎没少，抗扭刚度却可能显著下降。关键变化在于截面从闭合变为开口，并允许不同的翘曲方式。</p>
+<div class="equation">圆轴或圆管：θ = TL/(GJ)<small>T 是扭矩，L 是长度，G 是剪切模量，J 是圆截面的极二次矩，θ 以弧度计。此处仅给均匀圆轴、圆管的线弹性关系；非圆截面不能直接拿极二次矩替代扭转常数。</small></div>
+<p>本章还用机翼说明弯曲与扭转的耦合：载荷使机翼扭转，扭转又改变气动载荷，可能形成越变越大的反馈。只做“能承受多大静力”的检查，可能遗漏这种结构与环境相互作用的问题。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>一根薄壁管被纵向开了一条很窄的槽，重量几乎不变，为什么抗扭表现仍可能大变？</p><details><summary>展开思考线索</summary><p>开槽破坏了封闭的周向传力路径，截面的变形与翘曲方式改变。抗扭不仅取决于有多少材料，还取决于这些材料如何连接成截面。</p></details></div></article>
+<article class="chapter" id="ch13"><header class="chapter-head"><p class="eyebrow">CHAPTER 13</p><h2>压缩时的多种失效方式</h2><p class="original" lang="en">The various ways of failing in compression</p><p class="source">原书 PDF 248–272 页</p></header>
+<p class="key">承受压力的构件，有时会选择先弯掉、皱掉或塌扁，而不是等材料被压碎。</p>
+<h3>短柱和细长杆，面对的不是同一种难题</h3><p>短粗柱可以把问题主要表现为材料受压破坏；细长杆却可能在平均应力还不高时向侧面弯曲。最初一点弯曲使压力产生额外弯矩，额外弯矩又增大弯曲。在达到某个条件后，直杆状态失去稳定，这就是屈曲。</p>
+<p>Euler 的理想模型把材料弹性、截面分布、长度和端部约束联系起来。这里给出结果，并说明趋势；完整求解需要微分方程，不把下式的直观解释当成完整证明。</p>
+<div class="equation">P<sub>cr</sub> = π²EI/(KL)²<small>理想直、细长、等截面线弹性柱，轴心受压；I 取相关屈曲方向的截面二次矩，KL 为有效长度。两端理想铰支时 K = 1。实际初弯曲、偏心、残余应力及材料屈服会影响承载表现。</small></div>
+<section class="lab" id="column-lab"><h3>试一试：长度加倍，临界力剩多少？</h3><p>自编理想模型：E = 200,000 N/mm²，I = 10,000 mm⁴，两端铰支。固定其余条件，只改变长度。</p><div class="interactive-controls"><label for="column-length">长度 L：<output id="length-value" for="column-length">2.0</output> m</label><input id="column-length" type="range" min="1" max="4" step="0.5" value="2"></div><div class="bar-track" aria-hidden="true"><div class="bar-fill" id="column-bar"></div></div><div class="metrics"><div class="metric"><span>Euler 理想临界力</span><output id="critical-load" for="column-length">4.93 kN</output></div><div class="metric"><span>相对 1 m 长柱</span><output id="column-ratio" for="column-length">25.0%</output></div></div><p class="hint">横条显示相对临界力。演示不核验实际材料屈服、初始缺陷和接头，数值不能用作实际柱子的允许载荷。</p></section>
+<h3>中空能省材料，却不是无限薄才最好</h3><p>把材料移离中心，有利于提高截面二次矩。但薄壁管还可能局部起皱，弯曲时圆截面可能椭圆化，导致承载下降。即使整根柱的整体屈曲条件看上去很好，局部壳壁也可能先失稳。</p>
+<p>竹节、肋骨、加筋条和夹层结构，都在处理“薄而高效”与“局部稳定”之间的矛盾。夹层板用较轻的芯材隔开两层面板，让面板远离中性面，同时靠芯材传剪并支撑面板。只留下两张互不连接的薄片，并不能获得同样效果。</p>
+<p>木材和复合材料受压时还会发生纤维局部失稳与折皱；拉压交替后，原先的压伤可能在后续受拉时成为危险的缺陷。不能用一次静态受压表现推断全部使用情形。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>材料和截面不变，把理想铰支柱长度减半，Euler 临界力怎样变化？若只把抗压强度提高一倍呢？</p><details><summary>展开思考线索</summary><p>减半长度使临界力变为四倍。若 E、I 和有效长度不变，只提高材料抗压强度，并不改变理想 Euler 临界力。受材料破坏控制和受失稳控制，是不同的限制。</p></details></div></article>
+<section class="part" id="part4"><p class="eyebrow">PART IV</p><h2>设计的后果</h2><p>会计算一个结构之后，还要判断为什么选择它、怎样使用它，以及它给生活带来什么。</p></section>
+<article class="chapter" id="ch14"><header class="chapter-head"><p class="eyebrow">CHAPTER 14</p><h2>设计的哲学</h2><p class="original" lang="en">The philosophy of design</p><p class="source">原书 PDF 274–290 页</p></header>
+<p class="key">“最好的材料”和“最高效的形状”，都要先说明为谁、在什么约束下、优化什么。</p>
+<h3>分析一个方案，与选择一个方案</h3><p>给定材料和尺寸，计算它能承受多大的力，是分析问题。先决定用拉索还是压杆、实心还是空心、金属还是木材，则是设计问题。仅仅会分析，未必知道该从哪一种形状开始。</p>
+<p>受拉构件的截面通常能较直接地按力分配；受压构件还要付出避免失稳的代价。这使“用更多拉伸、减少细长受压”有时很有吸引力。但拉索需要锚固、受压的支架和连接，所以不能把单个杆件的节省当成整套结构的节省。</p>
+<h3>材料比较，为什么需要目标函数？</h3><p>若均匀拉杆只受允许应力约束，截面至少需要 A = F/σ<sub>allow</sub>，质量 m = ρAL，于是 m = ρFL/σ<sub>allow</sub>。在这个特定问题里，较高的允许应力与密度之比有利于轻量化。换成限制伸长的拉杆，重要比值就变成 E/ρ。</p>
+<div class="equation">受拉、强度限制：m = ρFL/σ<sub>allow</sub><br>受拉、伸长限制：m = ρFL²/(Eδ<sub>max</sub>)<small>ρ 为密度，δmax 为允许伸长。这里忽略接头、自重等因素，用于展示不同约束产生不同评价指标；不是所有构件都按这两个比值选材。</small></div>
+<p>改成弯曲或屈曲问题，截面形状与尺寸约束会使指标再变。木材、泡沫、蜂窝或空心结构看似“材料不够硬”，却可能凭借低密度与高效布置发挥作用。这一章要求读者先找限制条件，再谈材料排名。</p>
+<p>书中还比较制造材料的能耗和经济性。那些数值属于原书写作时代，不能直接当作今天的采购、碳排放或全生命周期结论。可以保留的是比较思路：把制造、重量、寿命、维护和连接一起放进问题。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>“某合金比钢轻，所以用它造的任何结构都会更轻。”这个推断漏了什么？</p><details><summary>展开思考线索</summary><p>漏掉了强度、模量、屈曲、尺寸和接头等约束。密度低的材料可能需要更大的截面；不同设计目标下，整件重量的比较结果可能不同。</p></details></div></article>
+<article class="chapter" id="ch15"><header class="chapter-head"><p class="eyebrow">CHAPTER 15</p><h2>事故教给我们的事</h2><p class="original" lang="en">A chapter of accidents</p><p class="source">原书 PDF 291–314 页</p></header>
+<p class="key">结构安全要面对时间、反复载荷、环境与人的决策；一次成功不能替代整段使用寿命的判断。</p>
+<h3>为什么低于静态破坏载荷，也可能出事？</h3><p>反复载荷可以使裂纹逐渐萌生、长大，这就是疲劳问题的核心。一次拉伸试验不破坏，并不意味着重复很多次也不破坏。裂纹、应力集中、表面状态、腐蚀与载荷谱都会改变结果。</p>
+<p>书中讨论飞机、船舶和压力容器等事故，提醒读者不能把试验中通过的一个峰值载荷等同于长期安全。寿命还存在统计离散：相似部件也不会像闹钟一样在同一时刻坏掉。需要把检测和维护纳入结构的工作过程。</p>
+<h3>变化本身，可能比原设计更危险</h3><p>在已有结构上开一个孔、改变某条控制连杆的路线、加上一块看似加强的板，都可能切断或改变原有的传力路径。原书叙述了改装时开槽削弱机身的经历，意在说明局部改动需要重新审视整体。</p>
+<p>自重增加也会带来连锁负担：更重的部分需要更强的支承，更强的支承又更重。设计没有及时控制这样的反馈，可能在许多“小改进”中失去最初的余量。</p>
+<h3>还要留意环境与结构之间的反馈</h3><p>风与柔性结构相互作用时，变形会改变受力，受力再改变变形。机翼发散或桥梁振动不能都粗略归结为“材料太弱”，也不能把每种风致振动都笼统叫作简单共振；必须辨认实际的反馈机制。</p>
+<p>作者最后把技术事故连接到人的判断：忽略坏消息、过度自信、沟通不清、把责任分散到没人看全局，都可能使小问题汇聚。计算、试验和经验各自有价值，也各自有盲点。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>某零件每天反复受力，数月后开裂；另一个零件一直吊着重物，逐渐伸长。两者最先应区分什么？</p><details><summary>展开思考线索</summary><p>前者首先考虑反复载荷下的疲劳；后者首先考虑持续载荷下的蠕变。两者可能与环境、材料损伤耦合，但不能只因“时间久了”就当成同一机制。</p></details></div></article>
+<article class="chapter" id="ch16"><header class="chapter-head"><p class="eyebrow">CHAPTER 16</p><h2>效率与美学</h2><p class="original" lang="en">Efficiency and aesthetics</p><p class="source">原书 PDF 315–327 页</p></header>
+<p class="key">结构最终进入人的生活；效率并不是可以脱离目的、体验与文化而独立最大化的东西。</p>
+<h3>“功能”里应不应该包含美？</h3><p>如果一件器物只被要求完成某个机械任务，重量、成本和强度可以主导比较。但建筑、桥梁和日用品也塑造人所处的环境。Gordon 反对把人的视觉感受与愉悦简单排除在功能之外。</p>
+<p>这并不意味着外形可以无视受力。了解结构，可以帮助我们看出比例、支承与材料表达的意味；但它也不会自动导出一种唯一正确的审美。把“最省材料的结构一定最美”当成定律，同样越过了证据。</p>
+<h3>形式、传统与装饰</h3><p>本章讨论功能主义、形式与装饰，也谈到新材料模仿旧材料或旧器物形式的现象。作者对装饰和趣味持鲜明的个人立场，希望技术留下供人喜欢、欣赏和表达的空间。</p>
+<p>这里需要换一种阅读方式：前面关于力平衡的关系可以在模型条件下推导；这一章许多判断属于审美和价值论证。可以赞同，也可以提出不同意见，但应分清“作者认为值得追求”与“力学证明必须如此”。</p>
+<p>读完全书后，再看一座桥，便多了几层问题：它怎样承重？什么使它保持稳定？它如何制造和维护？它的轮廓与细节又给人怎样的感受？结构知识不是替世界去掉美感，而是增加理解美感的维度。</p>
+<div class="question"><p class="q-label">停下来想一想 · 自编</p><p>两座桥都满足使用要求，一座造价略低，一座更好地融入城市景观。哪座“效率更高”？</p><details><summary>展开思考线索</summary><p>先说明效率的目标。若只计初始造价，结论可能明确；若包括寿命、维护、公共空间体验和文化价值，就需要多目标权衡。力学能提供部分证据，不能代替价值选择。</p></details></div></article>
+<section class="reference" id="appendices"><p class="eyebrow">READ FURTHER</p><h2>原书的四个附录怎么读</h2><p>正文先建立判断，附录让这些判断可以进一步计算。下面是阅读入口与内容提要，不是原附录的全文译写。</p>
+<div class="table-scroll"><table><thead><tr><th>原书附录</th><th>PDF 页序</th><th>值得带着什么问题读</th></tr></thead><tbody><tr><td>1 · 手册与公式</td><td>328–329</td><td>手册公式预设了怎样的形状、荷载和支承？找到了公式，还要核对条件。</td></tr><tr><td>2 · 梁理论</td><td>330–340</td><td>怎样求截面二次矩、弯曲应力和挠度？回到第 11 章，区分材料模量 E 与几何量 I。</td></tr><tr><td>3 · 扭转</td><td>341</td><td>角度 θ 怎样随扭矩、长度和截面变化？先确认截面类型，避免把圆轴公式套到任意薄壁开口截面。</td></tr><tr><td>4 · 受压柱与板的效率</td><td>342–344</td><td>尺寸、数量和形状怎样影响受压结构的重量？把整体屈曲与局部失稳分别考虑。</td></tr></tbody></table></div>
+<p class="hint">本页采用 σ、ε、ν、G 等常用记号帮助区分概念；原书部分字母记号不同。查附录时应先读作者的符号定义。</p></section>
+<section class="reference" id="glossary"><p class="eyebrow">A SMALL TOOLBOX</p><h2>把关键概念放在一起</h2><div class="table-scroll"><table><thead><tr><th>概念 / 英文</th><th>用自己的话说</th><th>回到哪章</th></tr></thead><tbody>
+<tr><td>荷载 / Load</td><td>结构需要承受的外部作用；先辨认方向、位置和变化方式。</td><td><a href="#ch1">1–2</a></td></tr>
+<tr><td>应力 / Stress</td><td>材料内部单位面积上力的强度；平均值不能代替所有局部值。</td><td><a href="#ch3">3–4</a></td></tr>
+<tr><td>应变 / Strain</td><td>相对变形量；轴向小应变为伸长除以原长。</td><td><a href="#ch3">3</a></td></tr>
+<tr><td>杨氏模量 / Young's modulus</td><td>线性单轴关系中应力与应变的比值；不是破坏强度。</td><td><a href="#ch3">3</a></td></tr>
+<tr><td>应力集中 / Stress concentration</td><td>孔洞、尖角、裂纹或刚度突变引起的局部应力增大。</td><td><a href="#ch4">4</a></td></tr>
+<tr><td>应变能 / Strain energy</td><td>变形储存的能量，可用于做功，也可能推动裂纹增长。</td><td><a href="#ch5">5</a></td></tr>
+<tr><td>韧性 / Toughness</td><td>抵抗断裂并耗散能量的能力；具体量化指标需看试验与模型。</td><td><a href="#ch5">5</a></td></tr>
+<tr><td>蠕变 / Creep</td><td>持续受力时，变形随时间发展。</td><td><a href="#ch7">7</a></td></tr>
+<tr><td>泊松比 / Poisson's ratio</td><td>单轴拉伸时横向与轴向应变的关联，常用定义含负号。</td><td><a href="#ch8">8</a></td></tr>
+<tr><td>弯矩 / Bending moment</td><td>使构件弯曲的内力矩；要区分具体截面和方向。</td><td><a href="#ch11">11</a></td></tr>
+<tr><td>截面二次矩 / Second moment of area</td><td>面积离指定轴的分布量，I = ∫y²dA，单位为长度四次方。</td><td><a href="#ch11">11</a></td></tr>
+<tr><td>剪切 / Shear</td><td>相邻部分相对滑动的趋势，常伴随角度改变。</td><td><a href="#ch12">12</a></td></tr>
+<tr><td>扭转 / Torsion</td><td>构件截面沿长度方向相对转动。</td><td><a href="#ch12">12</a></td></tr>
+<tr><td>屈曲 / Buckling</td><td>结构失去原有稳定形态，未必等到材料达到破坏强度。</td><td><a href="#ch13">13</a></td></tr>
+<tr><td>疲劳 / Fatigue</td><td>反复载荷下的累积损伤与裂纹发展。</td><td><a href="#ch15">15</a></td></tr>
+</tbody></table></div></section>
+<section class="reference" id="review"><p class="eyebrow">CLOSE THE BOOK, THEN EXPLAIN</p><h2>合上书，重新解释三个现象</h2><p>以下是本站自编的回想任务。先说出原因，再展开核对；重点是把不同章节联系起来。</p>
+<div class="question"><p class="q-label">连接第 3、11、13 章</p><p>一张纸平放时软，折起来能撑住一点重量，再用力却会突然塌下。为什么材料没变，表现却变了？</p><details><summary>展开思考线索</summary><p>折叠改变截面形状与材料相对中性轴的分布，提高某些方向的抗弯刚度。进一步受力时，局部折皱或整体失稳可能先发生。要同时谈材料、几何和失效方式，不能只用“纸变结实了”概括。</p></details></div>
+<div class="question"><p class="q-label">连接第 4、5、7、15 章</p><p>一处接头看起来牢固，却从孔边开始出现裂纹，并在反复使用后扩大。应怎样组织解释？</p><details><summary>展开思考线索</summary><p>先找接头的传力路径和孔边应力集中，再考虑制造缺陷与反复载荷；疲劳使裂纹发展，裂纹长度与断裂阻力共同影响剩余承载能力。外观牢固不是这些环节都可靠的证据。</p></details></div>
+<div class="question"><p class="q-label">连接第 8、14、16 章</p><p>设计一把椅子，是不是越轻、越硬、越省材料越好？</p><details><summary>展开思考线索</summary><p>先列目标：承载、舒适、稳定、耐用、制造与维护、外观。适当柔顺可能改善舒适性，过薄可能带来局部失稳；材料最少也未必总成本最低。不同目标需要一起权衡。</p></details></div>
+<h3>下次再看一个真实物件</h3><p>选择椅子、雨伞、树枝或自行车，用四句话描述：荷载是什么；力通过哪里传递；哪里在拉、压、弯或扭；它可能怎样失效。若某一步说不清，就回到对应章节，而不急着记更多公式。</p></section>
+<section class="reference" id="sources"><p class="eyebrow">SOURCE &amp; EDITORIAL NOTES</p><h2>版本、来源与整理说明</h2>
+<p>依据 J. E. Gordon 的 <cite lang="en">Structures: Or Why Things Don't Fall Down</cite>，用户提供的 360 页 PDF 整理。文件版权页（PDF 第 4 页）载明原作版权年份为 1978，Second Da Capo Press edition 2003，电子书 ISBN 为 9780786730353。</p>
+<p>本文件由电子书重新排版而成，正文没有与纸书一一对应的页码。这里的来源索引统一采用 PDF 文件页序，从封面第 1 页开始。第 9 章范围中包含集中图版；四部分的分隔页为 20、85、134、273 页。</p>
+<p>中文正文是独立编写的精读与解释，不是逐页翻译。章序及章末论题按原书保留；中文章名为本页译写。三组互动中的参数、所有思考题和概念图为本站自编；图中的比例、形变与传力线用于说明关系，不代表工程计算结果。</p>
+<p>原书带有写作年代的材料数据、技术评价和价值判断。本页重点整理可解释的力学关系，并明确模型条件；没有把历史统计、材料价格或作者的审美意见当作今天普遍成立的结论。涉及生命起源的设想也保留为设想。</p>
+<p class="hint">整理日期：2026 年 12 月 10 日。离线版的正文、样式、图解与交互均内嵌，无需外部字体或脚本。阅读操作不上传，也不计入网站的练习成绩。</p>
+<a class="jump" href="#top">回到书页开头</a></section>
+<footer class="footer">知行学习 · 读书<br>从材料、形状与连接，看见结构怎样工作。</footer>
+</main></div>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  byId('reader-tools').hidden = false;
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const search = byId('chapter-search');
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    let count = 0;
+    chapters.forEach(chapter => {
+      const match = chapter.textContent.toLocaleLowerCase().includes(query);
+      document.querySelector('[data-chapter="' + chapter.id + '"]').hidden = !match;
+      if (match) count++;
+    });
+    byId('search-status').textContent = query ? '找到 ' + count + ' 章；正文保持完整' : '16 章 · 按原书顺序';
+  });
+  byId('font-toggle').addEventListener('click', event => {
+    const large = event.currentTarget.getAttribute('aria-pressed') !== 'true';
+    document.documentElement.style.setProperty('--reading-size', large ? '21px' : '18px');
+    event.currentTarget.setAttribute('aria-pressed', String(large));
+    event.currentTarget.textContent = large ? '标准字号' : '大字阅读';
+  });
+  const answers = [...document.querySelectorAll('.question details')];
+  const answersButton = byId('answers-toggle');
+  function syncAnswers() {
+    const allOpen = answers.every(detail => detail.open);
+    answersButton.setAttribute('aria-expanded', String(allOpen));
+    answersButton.textContent = allOpen ? '收起全部解析' : '展开全部解析';
+  }
+  answersButton.addEventListener('click', () => {
+    const open = !answers.every(detail => detail.open);
+    answers.forEach(detail => { detail.open = open; });
+    syncAnswers();
+  });
+  answers.forEach(detail => detail.addEventListener('toggle', syncAnswers));
+  let printState = null;
+  window.addEventListener('beforeprint', () => {
+    if (printState) return;
+    printState = answers.map(detail => detail.open);
+    answers.forEach(detail => { detail.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    if (printState) answers.forEach((detail, i) => { detail.open = printState[i]; });
+    printState = null;
+    syncAnswers();
+  });
+  byId('print-guide').addEventListener('click', () => window.print());
+  function updateStress() {
+    const area = Number(byId('area').value);
+    byId('area-value').value = String(area);
+    byId('stress-value').value = (1000 / area).toFixed(1) + ' MPa';
+    byId('extension-value').value = (1000 * 1000 / (200000 * area)).toFixed(3) + ' mm';
+  }
+  byId('area').addEventListener('input', updateStress);
+  updateStress();
+  byId('beam-toggle').addEventListener('click', event => {
+    const upright = event.currentTarget.getAttribute('aria-pressed') !== 'true';
+    event.currentTarget.setAttribute('aria-pressed', String(upright));
+    event.currentTarget.textContent = upright ? '切换为平放' : '切换为立放';
+    const rect = byId('beam-section');
+    Object.entries(upright ? {x:150,y:15,width:40,height:160} : {x:90,y:75,width:160,height:40}).forEach(([key,value]) => rect.setAttribute(key,value));
+    byId('beam-dimensions').textContent = 'b = ' + (upright ? 10 : 40) + ' mm';
+    byId('beam-height').textContent = 'h = ' + (upright ? 40 : 10) + ' mm';
+    byId('beam-i').value = upright ? '53,333 mm⁴' : '3,333 mm⁴';
+    byId('beam-ratio').value = upright ? '16 倍' : '1 倍';
+  });
+  function updateColumn() {
+    const length = Number(byId('column-length').value);
+    const load = Math.PI ** 2 * 200000 * 10000 / ((length * 1000) ** 2) / 1000;
+    byId('length-value').value = length.toFixed(1);
+    byId('critical-load').value = load.toFixed(2) + ' kN';
+    byId('column-ratio').value = (100 / length ** 2).toFixed(1) + '%';
+    byId('column-bar').style.width = (100 / length ** 2) + '%';
+  }
+  byId('column-length').addEventListener('input', updateColumn);
+  updateColumn();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.find(entry => entry.isIntersecting);
+      if (!visible) return;
+      document.querySelectorAll('#chapter-toc a').forEach(link => {
+        if (link.getAttribute('href') === '#' + visible.target.id) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    }, {rootMargin:'-5% 0px -65% 0px',threshold:0});
+    document.querySelectorAll('main>section[id],main>article[id]').forEach(section => observer.observe(section));
+  }
+  if (window.matchMedia('(max-width: 900px)').matches) document.querySelector('.toc-panel').open = false;
+})();
+</script>
+</body></html>

@@ -2,6 +2,12 @@
 
 Python / Flask + SQLite，提供数学、初中历史和 C++ 三个学科入口。数学提供 **实数、平面直角坐标系、勾股定理** 三章讲解，共 50 道客观练习、15 道手写题和 25 个知识点的证据汇总。勾股定理继续使用原有 12 幕几何讲义与 24 段 OpenAI 配音视频。网站入口：**http://train.local:8088**（能访问 train.local 的局域网设备）。
 
+## 读书
+
+`/reading/` 是独立读书板块，已接入首页和主导航。首本 `/reading/structures` 为 J. E. Gordon《Structures: Or Why Things Don't Fall Down》的中文精读：按原书 16 章和四部分组织，约 1.2 万中文字，含原理重绘图、3 个互动演示（轴向应力、梁截面朝向、Euler 屈曲）、19 组自编思考题与可展开解析，以及附录入口、术语和逐章 PDF 页序。
+
+正文单一来源是 `docs/reading/structures.html`，样式、SVG 和 JavaScript 全部内嵌，可从页面下载离线 HTML；在线阅读与下载均要求登录。支持目录搜索、大字阅读、展开解析和打印，阅读不写入练习或成绩记录。来源版本、原文件 SHA-256 与页码索引在 `docs/reading/structures-source.json`；原 PDF 不复制到网站或 Git。`tests/test_reading.py` 检查登录保护、导航和在线/离线内容一致性。
+
 ## 实数与平面直角坐标系
 
 数学首页 `/subjects/math` 新增两章入口，分别为 `/math/chapters/real-numbers` 与 `/math/chapters/coordinates`。内容依据用户提供的 `~/Downloads/pic/实数/`、`~/Downloads/pic/平面直角坐标系/` 共 16 张课本照片（第 60–75 页）整理；未重新处理勾股定理。照片页码、文件名及 SHA-256 记录在 `docs/初中数学/lessons/math-chapters/sources.json`，原始照片不复制到网站。

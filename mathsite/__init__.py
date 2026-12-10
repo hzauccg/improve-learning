@@ -67,6 +67,8 @@ def create_app(config=None):
     app.register_blueprint(history.bp)
     from . import math_chapters
     app.register_blueprint(math_chapters.bp)
+    from . import reading
+    app.register_blueprint(reading.bp)
 
     @app.before_request
     def prepare():

@@ -1,0 +1,94 @@
+{
+  "title": "Structures: Or Why Things Don’t Fall Down",
+  "author": "J. E. Gordon",
+  "original_year": 1978,
+  "edition": "Second Da Capo Press edition 2003 (per copyright page)",
+  "source_file": "Structures Or Why Things Dont Fall Down (J. E. Gordon) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+  "sha256": "d45cfe5b8703e8990f64cee812effafb65a43a1d51eb415c74ebf90a215d4707",
+  "pdf_pages": 360,
+  "page_numbering": "1-based PDF page sequence; not printed book page numbers",
+  "prepared_on": "2026-12-10",
+  "format": "Original Chinese reading guide; not a full translation",
+  "chapters": [
+    {
+      "id": "ch1",
+      "english_title": "The structures in our lives",
+      "source": "原书 PDF 10–19 页"
+    },
+    {
+      "id": "ch2",
+      "english_title": "Why structures carry loads",
+      "source": "原书 PDF 21–29 页"
+    },
+    {
+      "id": "ch3",
+      "english_title": "The invention of stress and strain",
+      "source": "原书 PDF 30–43 页"
+    },
+    {
+      "id": "ch4",
+      "english_title": "Designing for safety",
+      "source": "原书 PDF 44–51 页"
+    },
+    {
+      "id": "ch5",
+      "english_title": "Strain energy and modern fracture mechanics",
+      "source": "原书 PDF 52–84 页"
+    },
+    {
+      "id": "ch6",
+      "english_title": "Tension structures and pressure vessels",
+      "source": "原书 PDF 86–102 页"
+    },
+    {
+      "id": "ch7",
+      "english_title": "Joints, fastenings and people",
+      "source": "原书 PDF 103–117 页"
+    },
+    {
+      "id": "ch8",
+      "english_title": "Soft materials and living structures",
+      "source": "原书 PDF 118–133 页"
+    },
+    {
+      "id": "ch9",
+      "english_title": "Walls, arches and dams",
+      "source": "原书 PDF 135–184 页，其中夹有集中图版"
+    },
+    {
+      "id": "ch10",
+      "english_title": "Something about bridges",
+      "source": "原书 PDF 185–195 页"
+    },
+    {
+      "id": "ch11",
+      "english_title": "The advantage of being a beam",
+      "source": "原书 PDF 196–222 页；弯曲应力图见 220 页"
+    },
+    {
+      "id": "ch12",
+      "english_title": "The mysteries of shear and torsion",
+      "source": "原书 PDF 223–247 页"
+    },
+    {
+      "id": "ch13",
+      "english_title": "The various ways of failing in compression",
+      "source": "原书 PDF 248–272 页"
+    },
+    {
+      "id": "ch14",
+      "english_title": "The philosophy of design",
+      "source": "原书 PDF 274–290 页"
+    },
+    {
+      "id": "ch15",
+      "english_title": "A chapter of accidents",
+      "source": "原书 PDF 291–314 页"
+    },
+    {
+      "id": "ch16",
+      "english_title": "Efficiency and aesthetics",
+      "source": "原书 PDF 315–327 页"
+    }
+  ]
+}

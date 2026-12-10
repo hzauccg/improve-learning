@@ -1,6 +1,6 @@
 <div class="method-site-nav" id="method-site-nav" data-notes-key="polya-solving-notes-v1:user:{{ g.user.id }}">
   <a class="method-site-brand" href="{{ url_for('home') }}">知行学习</a>
-  <nav aria-label="网站导航"><a href="{{ url_for('home') }}">全部学科</a><a href="{{ url_for('learning_methods') }}" aria-current="page">学习方法</a><a href="{{ url_for('learning_method',download=1) }}">下载离线版</a></nav>
+  <nav aria-label="网站导航"><a href="{{ url_for('reading.catalog') }}">读书书架</a><a href="{{ url_for('reading.how_to_solve_it') }}" aria-current="page">怎样解题</a><a href="{{ url_for('reading.how_to_solve_it',download=1) }}">下载离线版</a></nav>
   <a class="method-site-user" href="{{ url_for('profile.overview') }}">个人中心 · {{ g.user.username }}</a>
 </div>
 {% include 'favorites_assets.html' %}

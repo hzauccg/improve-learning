@@ -117,7 +117,7 @@ def resolve(kind, target):
         path=Path(__file__).resolve().parents[1]/'docs/how-to-solve-it.html'
         item=method_questions(path.stat().st_mtime_ns).get(target)
         if not item:return None
-        subject='methods';chapter='怎样解题';title,prompt=item;url=url_for('learning_method')+'#'+target
+        subject='methods';chapter='怎样解题';title,prompt=item;url=url_for('reading.how_to_solve_it')+'#'+target
     else:return None
     return dict(kind=kind,target=target,subject=subject,chapter=chapter,title=title,prompt=prompt[:6000],url=url)
 

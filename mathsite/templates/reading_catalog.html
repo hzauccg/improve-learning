@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}读书 · 知行学习{% endblock %}
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">READ · CONNECT · REFLECT</p><h1>把一本书，<br>读成看世界的方法。</h1><p class="muted">沿着作者的问题往前走，用图解与思考把观点连接起来。</p></div><span class="badge">初中生图解版 · 可离线阅读</span></div>
-<article class="hero-card subject-card subject-methods">
+<div class="page-heading"><div><p class="eyebrow">READ · CONNECT · REFLECT</p><h1>把一本书，<br>读成看世界的方法。</h1><p class="muted">沿着作者的问题往前走，用图解与思考把观点连接起来。</p></div><span class="badge">图解导读 · 可离线阅读</span></div>
+<div class="grid two">
+<article class="hero-card subject-card subject-methods" id="structures">
   <p class="eyebrow">结构与工程 · J. E. GORDON</p>
   <h2>结构：万物为什么不会倒塌</h2>
   <p lang="en">Structures: Or Why Things Don't Fall Down</p>
@@ -10,11 +11,25 @@
   <p>16 个生活问题、48 幅分步图、3 个互动演示、12 道双层自测。先看现象，再理解原理；较难的计算可按需展开。</p>
   <div class="actions"><a class="button light" href="{{ url_for('reading.structures') }}">看图开始阅读</a><a class="hero-link" href="{{ url_for('reading.structures',download=1) }}">下载离线 HTML</a><a class="hero-link" href="{{ url_for('reading.structures') }}#self-check">检验理解</a></div>
 </article>
-<div class="section-heading"><h2>从一个身边的问题开始</h2></div>
-<div class="grid three">
-  <a class="card chapter-card" href="{{ url_for('reading.structures') }}#ch3"><span class="tag blue">分清概念</span><h3>硬的东西一定结实吗？</h3><p>把刚度、强度与韧性放在一起比较。</p></a>
-  <a class="card chapter-card" href="{{ url_for('reading.structures') }}#ch11"><span class="tag blue">动手观察</span><h3>尺子立起来为什么难弯？</h3><p>材料没变，截面的摆法却改变了抗弯能力。</p></a>
-  <a class="card chapter-card" href="{{ url_for('reading.structures') }}#ch13"><span class="tag blue">发现边界</span><h3>柱子会先压碎还是先弯掉？</h3><p>观察柱长怎样影响失稳，理解“承受不住”的不同含义。</p></a>
+<article class="hero-card subject-card subject-methods" id="how-to-solve-it">
+  <p class="eyebrow">学习方法 · G. 波利亚</p>
+  <h2>怎样解题</h2>
+  <p lang="en">How to Solve It</p>
+  <p>为什么想到这个公式？为什么添这条线？从具体例子出发，学会寻找解决问题的下一步。</p>
+  <p>四步解题流程、5 个原书例题、交互图示与分层提示，再用 3 道迁移练习和解题工作纸把方法用到自己的问题上。</p>
+  <div class="actions"><a class="button light" href="{{ url_for('reading.how_to_solve_it') }}">开始阅读与探索</a><a class="hero-link" href="{{ url_for('reading.how_to_solve_it',download=1) }}">下载离线 HTML</a><a class="hero-link" href="{{ url_for('reading.how_to_solve_it') }}#notebook">解题工作纸</a></div>
+</article>
 </div>
-<section class="notice"><h2>怎样使用精读版</h2><p>讲解依据用户提供的英文原书整理，中文章名为本页译写。每章保留来源页码，分步图、生活实验、算例和自检为本站重新编写。可按顺序阅读，也可通过目录检索概念；阅读本身不计入学科成绩。</p></section>
+<div class="section-heading"><h2>带着一个问题，选择一本书</h2></div>
+<div class="grid three">
+  <a class="card chapter-card" href="{{ url_for('reading.structures') }}#ch3"><span class="tag blue">结构 · 分清概念</span><h3>硬的东西一定结实吗？</h3><p>把刚度、强度与韧性放在一起比较。</p></a>
+  <a class="card chapter-card" href="{{ url_for('reading.structures') }}#ch11"><span class="tag blue">结构 · 动手观察</span><h3>尺子立起来为什么难弯？</h3><p>材料没变，截面的摆法却改变了抗弯能力。</p></a>
+  <a class="card chapter-card" href="{{ url_for('reading.structures') }}#ch13"><span class="tag blue">结构 · 发现边界</span><h3>柱子会先压碎还是先弯掉？</h3><p>观察柱长怎样影响失稳，理解“承受不住”的不同含义。</p></a>
+</div>
+<div class="grid three" style="margin-top:20px">
+  <a class="card chapter-card" href="{{ url_for('reading.how_to_solve_it') }}#triangle"><span class="tag blue">怎样解题 · 换一种表达</span><h3>这个条件还能怎样用？</h3><p>把“斜边上的高”写成面积关系，让分散的条件连接起来。</p></a>
+  <a class="card chapter-card" href="{{ url_for('reading.how_to_solve_it') }}#box"><span class="tag blue">怎样解题 · 辅助问题</span><h3>原题缺少哪一步？</h3><p>空间对角线不会求，先找出能接回原题的底面对角线。</p></a>
+  <a class="card chapter-card" href="{{ url_for('reading.how_to_solve_it') }}#jugs"><span class="tag blue">怎样解题 · 从目标倒推</span><h3>要得到结果，之前需要什么？</h3><p>用 4 升与 9 升容器量出 6 升，先想最后一步，再找可执行的路线。</p></a>
+</div>
+<section class="notice"><h2>把阅读变成自己的理解</h2><p>两本书都提供图解、思考与练习，并注明原书来源。先尝试，再展开提示或核对解释；也可以下载离线 HTML 阅读。阅读本身不计入学科成绩。</p><p>《怎样解题》的例题与练习支持收藏；解题工作纸草稿保存在当前浏览器，按本站账号区分，可导出 JSON。</p></section>
 {% endblock %}

@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
 {% block title %}读书 · 知行学习{% endblock %}
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">READ · CONNECT · REFLECT</p><h1>把一本书，<br>读成看世界的方法。</h1><p class="muted">沿着作者的问题往前走，用图解与思考把观点连接起来。</p></div><span class="badge">中文精读 · 可离线阅读</span></div>
+<div class="page-heading"><div><p class="eyebrow">READ · CONNECT · REFLECT</p><h1>把一本书，<br>读成看世界的方法。</h1><p class="muted">沿着作者的问题往前走，用图解与思考把观点连接起来。</p></div><span class="badge">初中生图解版 · 可离线阅读</span></div>
 <article class="hero-card subject-card subject-methods">
   <p class="eyebrow">结构与工程 · J. E. GORDON</p>
   <h2>结构：万物为什么不会倒塌</h2>
   <p lang="en">Structures: Or Why Things Don't Fall Down</p>
-  <p>从脚下的地板到桥梁、树木和帆船，追问力怎样传递，结构又为什么会失效。</p>
-  <p>16 章中文精读、原理图解、3 个交互演示，以及逐章思考题与 PDF 页码索引。</p>
-  <div class="actions"><a class="button light" href="{{ url_for('reading.structures') }}">开始阅读</a><a class="hero-link" href="{{ url_for('reading.structures',download=1) }}">下载离线 HTML</a></div>
+  <p>从尺子、纸桥、气球和积木出发，看见力怎样传递，结构为什么会变形。</p>
+  <p>16 个生活问题、48 幅分步图、3 个互动演示。先看现象，再理解原理；较难的计算可按需展开。</p>
+  <div class="actions"><a class="button light" href="{{ url_for('reading.structures') }}">看图开始阅读</a><a class="hero-link" href="{{ url_for('reading.structures',download=1) }}">下载离线 HTML</a></div>
 </article>
 <div class="section-heading"><h2>从一个身边的问题开始</h2></div>
 <div class="grid three">
@@ -16,5 +16,5 @@
   <a class="card chapter-card" href="{{ url_for('reading.structures') }}#ch11"><span class="tag blue">动手观察</span><h3>尺子立起来为什么难弯？</h3><p>材料没变，截面的摆法却改变了抗弯能力。</p></a>
   <a class="card chapter-card" href="{{ url_for('reading.structures') }}#ch13"><span class="tag blue">发现边界</span><h3>柱子会先压碎还是先弯掉？</h3><p>观察柱长怎样影响失稳，理解“承受不住”的不同含义。</p></a>
 </div>
-<section class="notice"><h2>怎样使用精读版</h2><p>讲解依据用户提供的英文原书整理，中文章名为本页译写。每章保留来源页码，图解、算例和自检为本站重新编写。可按顺序阅读，也可通过目录检索概念；阅读本身不计入学科成绩。</p></section>
+<section class="notice"><h2>怎样使用精读版</h2><p>讲解依据用户提供的英文原书整理，中文章名为本页译写。每章保留来源页码，分步图、生活实验、算例和自检为本站重新编写。可按顺序阅读，也可通过目录检索概念；阅读本身不计入学科成绩。</p></section>
 {% endblock %}

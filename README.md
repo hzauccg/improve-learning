@@ -4,7 +4,7 @@ Python / Flask + SQLite，提供数学、初中历史和 C++ 三个学科入口�
 
 ## 读书
 
-`/reading/` 是独立读书板块，已接入首页和主导航。首本 `/reading/structures` 为 J. E. Gordon《Structures: Or Why Things Don't Fall Down》的中文精读：按原书 16 章和四部分组织，约 1.2 万中文字，含原理重绘图、3 个互动演示（轴向应力、梁截面朝向、Euler 屈曲）、19 组自编思考题与可展开解析，以及附录入口、术语和逐章 PDF 页序。
+`/reading/` 是独立读书板块，已接入首页和主导航。首本 `/reading/structures` 为 J. E. Gordon《Structures: Or Why Things Don't Fall Down》的中文精读：按原书 16 章和四部分组织的初中生图解版。每章用一个生活问题、3 幅分步或对照 SVG 图（共 48 幅）、简短解释和小观察展开；3 个互动演示（拉杆面积、梁截面朝向、柱长与屈曲）也用图形显示变化。保留 19 组自编思考题及解析、简明术语与逐章 PDF 页序；较难计算和原书附录放在可选展开区。所有生活算例与实验均标明模型边界，不把一次观察当作一般证明。
 
 正文单一来源是 `docs/reading/structures.html`，样式、SVG 和 JavaScript 全部内嵌，可从页面下载离线 HTML；在线阅读与下载均要求登录。支持目录搜索、大字阅读、展开解析和打印，阅读不写入练习或成绩记录。来源版本、原文件 SHA-256 与页码索引在 `docs/reading/structures-source.json`；原 PDF 不复制到网站或 Git。`tests/test_reading.py` 检查登录保护、导航和在线/离线内容一致性。
 

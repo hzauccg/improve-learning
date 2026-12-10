@@ -92,7 +92,10 @@
     }
   ],
   "audience": "Junior secondary students; basic area and ratio assumed",
-  "revision": "junior-visual-v2",
+  "revision": "junior-visual-v3-self-check",
   "original_storyboard_panels": 48,
-  "editorial_note": "All storyboard panels and classroom activities are original explanatory models based on the cited chapters; advanced mathematics is optional."
+  "editorial_note": "All storyboard panels and classroom activities are original explanatory models based on the cited chapters; advanced mathematics is optional.",
+  "diagnostic_questions": 12,
+  "diagnostic_situation_diagrams": 12,
+  "diagnostic_note": "Two-tier conclusion/reason choices with first-attempt feedback and oral transfer prompts. No mastery inference from selection results; no persistence or upload."
 }

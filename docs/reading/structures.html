@@ -22,6 +22,12 @@
 @media(max-width:680px){.storyboard{grid-template-columns:1fr;gap:16px}.scene h4{min-height:0;font-size:18px;padding:18px 18px 6px}.scene svg{max-width:340px;margin:0 auto 8px}.scene figcaption{padding:16px 18px}.reading-route{grid-template-columns:1fr}.reading-route a{display:flex;align-items:center;gap:18px}.reading-route strong{margin:0;white-space:nowrap}.term-grid{grid-template-columns:1fr}.lab-visual{grid-template-columns:1fr;gap:8px}.lab-visual svg{max-width:280px;margin:auto}.lab-visual p{margin:0}.wonder{font-size:19px!important;padding:16px}.deeper,.lab-settings{padding:16px}.hero-inner{padding:28px 20px}.hero h1{font-size:36px}.hero-art{max-height:170px}}
 @media print{.storyboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.scene{display:block}.scene h4{font-size:11pt;min-height:0}.scene figcaption{font-size:10pt}.scene svg{width:100%}.reading-route{display:none}.deeper:not([open]){display:none}.lab-settings:not([open]){display:none}.wonder{font-size:13pt!important}.try-it{break-inside:avoid}.term-grid{grid-template-columns:repeat(2,1fr)}}
 
+
+/* Two-tier checks distinguish a conclusion from its supporting reason. */
+.quiz-intro{background:#fff7e7;padding:20px;border-radius:9px}.quiz-jumps{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.quiz-jumps a{padding:8px 12px;background:#eaf3f2;border-radius:7px}.quiz-card{border-top:2px solid #d7e2e4;margin-top:36px;padding-top:24px;scroll-margin-top:20px}.quiz-card h3{margin:0 0 14px}.quiz-art{max-width:460px;margin:18px auto;background:#f5f9fa;border-radius:10px;padding:12px}.quiz-art svg{display:block;width:100%;height:auto}.quiz-art text{font:17px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;fill:#235d7a}.quiz-art figcaption{font-size:13px;color:#526973;margin-top:7px}.quiz-card fieldset{border:0;padding:0;margin:20px 0;min-width:0}.quiz-card legend{font-weight:700;margin-bottom:9px;font-size:17px}.quiz-option{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin:8px 0;border:1px solid #d2dfe3;border-radius:8px;font-size:17px;line-height:1.7;cursor:pointer;background:#fff}.quiz-option:has(input:checked){background:#eaf3f2;border-color:#14766d}.quiz-option input{flex:none;margin-top:7px;width:18px;height:18px;accent-color:#14766d}.quiz-card button{background:#14766d;color:#fff;border-color:#14766d}.quiz-feedback{margin-top:18px;padding:20px;border-left:4px solid #14766d;background:#eef6f3;border-radius:0 8px 8px 0}.quiz-feedback h4{font-size:18px;margin:0 0 10px}.quiz-feedback p{font-size:17px}.quiz-feedback .quiz-next{font-weight:600;margin-top:20px}.quiz-feedback details{margin-top:12px}.quiz-feedback summary{cursor:pointer;color:#235d7a}.quiz-feedback details p{margin-top:12px}.quiz-status{font-size:14px!important;color:#526973;margin:12px 0 0!important}.quiz-summary{padding:22px;background:#edf3f6;border:1px solid #c4d6df;border-radius:10px;margin-top:32px}.quiz-summary ul{margin-bottom:0}.quiz-summary li{font-size:16px}.quiz-summary h3{margin-top:0}.quiz-error{color:#a33523;font-size:16px!important}
+@media(max-width:540px){.quiz-option{padding:12px;font-size:16px}.quiz-art{padding:5px}.quiz-feedback{padding:16px}.quiz-jumps{display:grid;grid-template-columns:1fr}.quiz-summary{padding:17px}}
+@media print{.quiz-card{break-before:page}.quiz-card button,.quiz-jumps,.quiz-summary{display:none}.quiz-option{break-inside:avoid}.quiz-feedback{break-inside:avoid}.quiz-art{max-width:330px}}
+
 </style>
 </head>
 <body>
@@ -53,10 +59,10 @@
 <p class="toc-group">Ⅱ 拉伸结构</p><ul class="toc-list"><li data-chapter="ch6"><a href="#ch6">06 · 气球里的气，为什么撑不破球皮？</a></li><li data-chapter="ch7"><a href="#ch7">07 · 为什么“接得好”也很重要？</a></li><li data-chapter="ch8"><a href="#ch8">08 · 没有骨头，软身体怎么撑住？</a></li></ul>
 <p class="toc-group">Ⅲ 压缩与弯曲结构</p><ul class="toc-list"><li data-chapter="ch9"><a href="#ch9">09 · 积木没碎，为什么塔先倒了？</a></li><li data-chapter="ch10"><a href="#ch10">10 · 一条河，为什么有不同的桥？</a></li><li data-chapter="ch11"><a href="#ch11">11 · 尺子立起来，为什么更难弯？</a></li><li data-chapter="ch12"><a href="#ch12">12 · 框架为什么要加斜撑？</a></li><li data-chapter="ch13"><a href="#ch13">13 · 柱子会先压碎，还是先弯掉？</a></li></ul>
 <p class="toc-group">Ⅳ 设计的后果</p><ul class="toc-list"><li data-chapter="ch14"><a href="#ch14">14 · 纸桥比赛，怎样才算好设计？</a></li><li data-chapter="ch15"><a href="#ch15">15 · 昨天没坏，今天为什么裂了？</a></li><li data-chapter="ch16"><a href="#ch16">16 · 能用以外，还要好看、好用吗？</a></li></ul>
-<p class="toc-group">回看与延伸</p><ul class="toc-list"><li><a href="#appendices">四个附录怎么读</a></li><li><a href="#glossary">概念速查</a></li><li><a href="#review">全书回想</a></li><li><a href="#sources">版本与来源</a></li></ul></nav>
+<p class="toc-group">回看与延伸</p><ul class="toc-list"><li><a href="#appendices">四个附录怎么读</a></li><li><a href="#glossary">概念速查</a></li><li><a href="#self-check">12 道理解自测</a></li><li><a href="#review">全书回想</a></li><li><a href="#sources">版本与来源</a></li></ul></nav>
 </details><div class="tools" hidden id="reader-tools"><button id="font-toggle" type="button" aria-pressed="false">大字阅读</button><button id="answers-toggle" type="button" aria-expanded="false">展开全部解析</button><button id="print-guide" type="button">打印 / 存为 PDF</button></div><p class="hint">正文与图解可离线阅读。搜索只筛选目录，不隐藏正文。</p></aside>
 <main class="content" id="main">
-<section class="intro" id="overview"><p class="eyebrow">从生活里的小问题开始</p><h2>先看图，再说“为什么”</h2><p>你压过尺子、折过纸、拉过橡皮筋。Gordon 这本书要解释的桥梁、建筑和生命结构，就可以从这些经验出发。</p><div class="reading-route"><a href="#ch1"><strong>找路线</strong><span>书的重量去哪了？</span></a><a href="#ch11"><strong>看变化</strong><span>尺子为什么会弯？</span></a><a href="#ch13"><strong>比条件</strong><span>变长后还稳不稳？</span></a></div><p>每章先猜一个问题，顺着三幅图看变化，再用自己的话解释。先读主线就够了；想多算一步，再展开“选读”。</p><div class="legend"><span><i style="background:#b34c35"></i>挤压 / 外部推力</span><span><i style="background:#235d7a"></i>拉伸 / 构件</span><span><i style="background:#16776b"></i>支持 / 恢复 / 加固</span></div><p class="hint">箭头方向和文字共同说明受力；图中变形常被放大。48 幅分步图及生活算例为本站自编，依据原书的原理组织，不是施工图。默认你会面积与比例，不需要先学高等数学。</p></section>
+<section class="intro" id="overview"><p class="eyebrow">从生活里的小问题开始</p><h2>先看图，再说“为什么”</h2><p>你压过尺子、折过纸、拉过橡皮筋。Gordon 这本书要解释的桥梁、建筑和生命结构，就可以从这些经验出发。</p><div class="reading-route"><a href="#ch1"><strong>找路线</strong><span>书的重量去哪了？</span></a><a href="#ch11"><strong>看变化</strong><span>尺子为什么会弯？</span></a><a href="#ch13"><strong>比条件</strong><span>变长后还稳不稳？</span></a></div><p>每章先猜一个问题，顺着三幅图看变化，再用自己的话解释。先读主线就够了；想多算一步，再展开“选读”。</p><p><a class="control-button" href="#self-check">读过了？做 12 道理解自测 →</a></p><div class="legend"><span><i style="background:#b34c35"></i>挤压 / 外部推力</span><span><i style="background:#235d7a"></i>拉伸 / 构件</span><span><i style="background:#16776b"></i>支持 / 恢复 / 加固</span></div><p class="hint">箭头方向和文字共同说明受力；图中变形常被放大。48 幅分步图及生活算例为本站自编，依据原书的原理组织，不是施工图。默认你会面积与比例，不需要先学高等数学。</p></section>
 <article class="chapter" id="ch1"><header class="chapter-head"><p class="eyebrow">CHAPTER 01 · 导论</p><h2>一本书的重量，去了哪里？</h2><p class="original" lang="en">The structures in our lives</p><p class="source">原书 PDF 10–19 页</p></header>
 <p class="wonder"><span>先想一想</span>把书放在桌上。书没有掉下去，是桌面一个人在“撑着”吗？</p>
 <div class="storyboard" aria-label="分步图解"><figure class="scene"><h4>书压桌面</h4><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="书压桌面。书往下压；桌面也托着书。先找出是谁在推谁。"><rect x="45" y="83" width="210" height="14" rx="4" fill="#e9bc7a" stroke="#235d7a" stroke-width="2"/><rect x="66" y="98" width="14" height="62" rx="4" fill="#e9bc7a" stroke="#235d7a" stroke-width="2"/><rect x="220" y="98" width="14" height="62" rx="4" fill="#e9bc7a" stroke="#235d7a" stroke-width="2"/><path d="M20 160H280" fill="none" stroke="#788e98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="114" y="59" width="70" height="22" rx="4" fill="#efb548" stroke="#235d7a" stroke-width="2"/><path d="M121 66h58" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 28L150 56" fill="none" stroke="#b34c35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="150,56 155.0,46.0 145.0,46.0" fill="#b34c35"/><text x="150" y="181" text-anchor="middle" fill="#235d7a" font-size="18">书有重量</text></svg><figcaption>书往下压；桌面也托着书。先找出是谁在推谁。</figcaption></figure><figure class="scene"><h4>桌面把力传给桌腿</h4><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="桌面把力传给桌腿。桌面把负担传向两边，再沿桌腿传下去。箭头是传力示意。"><rect x="45" y="83" width="210" height="14" rx="4" fill="#e9bc7a" stroke="#235d7a" stroke-width="2"/><rect x="66" y="98" width="14" height="62" rx="4" fill="#e9bc7a" stroke="#235d7a" stroke-width="2"/><rect x="220" y="98" width="14" height="62" rx="4" fill="#e9bc7a" stroke="#235d7a" stroke-width="2"/><path d="M20 160H280" fill="none" stroke="#788e98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="114" y="59" width="70" height="22" rx="4" fill="#efb548" stroke="#235d7a" stroke-width="2"/><path d="M121 66h58" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M132 110L88 110" fill="none" stroke="#b34c35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="88,110 98.0,115.0 98.0,105.0" fill="#b34c35"/><path d="M168 110L211 110" fill="none" stroke="#b34c35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="211,110 201.0,105.0 201.0,115.0" fill="#b34c35"/><path d="M73 123L73 154" fill="none" stroke="#b34c35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="73,154 78.0,144.0 68.0,144.0" fill="#b34c35"/><path d="M227 123L227 154" fill="none" stroke="#b34c35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="227,154 232.0,144.0 222.0,144.0" fill="#b34c35"/></svg><figcaption>桌面把负担传向两边，再沿桌腿传下去。箭头是传力示意。</figcaption></figure><figure class="scene"><h4>地面托住桌腿</h4><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="地面托住桌腿。传力没有在桌腿尽头消失。地面提供支持，整张桌子才能静止。"><rect x="45" y="83" width="210" height="14" rx="4" fill="#e9bc7a" stroke="#235d7a" stroke-width="2"/><rect x="66" y="98" width="14" height="62" rx="4" fill="#e9bc7a" stroke="#235d7a" stroke-width="2"/><rect x="220" y="98" width="14" height="62" rx="4" fill="#e9bc7a" stroke="#235d7a" stroke-width="2"/><path d="M20 160H280" fill="none" stroke="#788e98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="114" y="59" width="70" height="22" rx="4" fill="#efb548" stroke="#235d7a" stroke-width="2"/><path d="M121 66h58" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M73 186L73 162" fill="none" stroke="#16776b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="73,162 68.0,172.0 78.0,172.0" fill="#16776b"/><path d="M227 186L227 162" fill="none" stroke="#16776b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="227,162 222.0,172.0 232.0,172.0" fill="#16776b"/><text x="150" y="139" text-anchor="middle" fill="#16776b" font-size="18">地面也在用力</text></svg><figcaption>传力没有在桌腿尽头消失。地面提供支持，整张桌子才能静止。</figcaption></figure></div>
@@ -193,6 +199,164 @@
 <details class="deeper"><summary>展开附录入口<span>进阶选读</span></summary><div class="table-scroll"><table><thead><tr><th>原书附录</th><th>PDF 页序</th><th>值得带着什么问题读</th></tr></thead><tbody><tr><td>1 · 手册与公式</td><td>328–329</td><td>手册公式预设了怎样的形状、荷载和支承？找到了公式，还要核对条件。</td></tr><tr><td>2 · 梁理论</td><td>330–340</td><td>怎样求截面二次矩、弯曲应力和挠度？回到第 11 章，区分材料模量 E 与几何量 I。</td></tr><tr><td>3 · 扭转</td><td>341</td><td>角度 θ 怎样随扭矩、长度和截面变化？先确认截面类型，避免把圆轴公式套到任意薄壁开口截面。</td></tr><tr><td>4 · 受压柱与板的效率</td><td>342–344</td><td>尺寸、数量和形状怎样影响受压结构的重量？把整体屈曲与局部失稳分别考虑。</td></tr></tbody></table></div></details>
 <p class="hint">本页采用 σ、ε、ν、G 等常用记号帮助区分概念；原书部分字母记号不同。查附录时应先读作者的符号定义。</p></section>
 <section class="reference" id="glossary"><p class="eyebrow">不用急着背</p><h2>用一句话找回一个概念</h2><p>遇到陌生词，再回来查。能用身边的例子解释，比先背下名字更有用。</p><div class="term-grid"><a href="#ch1"><strong>荷载</strong><span>结构需要承受的外部作用。先问：谁在推、拉或压？</span></a><a href="#ch2"><strong>弹性</strong><span>在一定范围内，卸去外力后能恢复。</span></a><a href="#ch3"><strong>应力</strong><span>单位面积分担的力；平均值可能藏住局部危险。</span></a><a href="#ch3"><strong>应变</strong><span>相对变形，像“伸长量 ÷ 原长”。</span></a><a href="#ch11"><strong>刚度</strong><span>同样条件下，多难让它变形。</span></a><a href="#ch3"><strong>强度</strong><span>能承受到什么程度才屈服或破坏。</span></a><a href="#ch5"><strong>韧性</strong><span>多能抵抗断裂、吸收破坏时的能量。</span></a><a href="#ch4"><strong>应力集中</strong><span>尖角、孔边等位置比周围更吃力。</span></a><a href="#ch12"><strong>剪切</strong><span>相邻部分想相对滑动，角度也可能改变。</span></a><a href="#ch12"><strong>扭转</strong><span>两端相对转动，比如拧纸筒。</span></a><a href="#ch13"><strong>屈曲</strong><span>受压时先侧弯或起皱，未必先被压碎。</span></a><a href="#ch15"><strong>疲劳</strong><span>反复受力，损伤或裂纹逐渐发展。</span></a><a href="#ch15"><strong>蠕变</strong><span>持续受力时，变形随时间增加。</span></a></div></section>
+<section class="reference" id="self-check"><p class="eyebrow">先判断，再说明依据</p><h2>我真的理解了吗？</h2><div class="quiz-intro"><p>12 道双层自测，每次可以做 4 道。先不翻正文：每题选一个判断，再选一个支持它的理由，最后核对。</p><p>选对结果，还要看理由。核对后，试着<strong>不看选项，用自己的话回答“换个情况”</strong>，再展开要点。隔一天换个物件再解释一次，能更好地检查是否会用。</p></div><nav class="quiz-jumps" aria-label="自测分组"><a href="#check-1">1–4 · 找受力与分清概念</a><a href="#check-5">5–8 · 解释结构怎样工作</a><a href="#check-9">9–12 · 判断条件与失效</a><a href="#quiz-summary">查看本次作答记录</a></nav><p class="hint">每题的首次记录会保留到刷新页面；看过反馈后改对会另行标记。本次选择不上传、不计入成绩，也不等于“已经掌握”。刷新或离开页面后记录清空。</p><noscript><p>请启用 JavaScript 后核对选择。也可以先在纸上作答，再回对应章节检查理由。</p></noscript>
+<form class="quiz-card" id="check-1" data-answer="1" data-reason="2" aria-labelledby="check-1-title"><h3 id="check-1-title">01 · 书架还缺哪一环？</h3><p>墙上的书架板很厚，托架也很结实，但固定托架的螺钉已经松动。能仅凭“板和托架够结实”判断它能可靠地托住书吗？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="书架还缺哪一环？的情境示意；完整条件见题干"><rect x="90" y="62" width="65" height="30" rx="3" fill="#efb548" stroke="#235d7a" stroke-width="2"/><path d="M65 98H305M230 100V155L300 100" fill="none" stroke="#235d7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M305 35V175" fill="none" stroke="#788e98" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="295" y="94" width="22" height="7" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><text x="120" y="44" text-anchor="middle">书</text><text x="225" y="181" text-anchor="middle">托架</text><text x="330" y="80" text-anchor="middle">墙</text></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-1-answer" value="0" required><span>A · 能，主要看板够不够厚。</span></label>
+<label class="quiz-option"><input type="radio" name="check-1-answer" value="1" required><span>B · 不能，还要检查连接处。</span></label>
+<label class="quiz-option"><input type="radio" name="check-1-answer" value="2" required><span>C · 能，螺钉只是让外形整齐。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-1-reason" value="0" required><span>A · 只要有一件零件特别强，就能补偿其余零件。</span></label>
+<label class="quiz-option"><input type="radio" name="check-1-reason" value="1" required><span>B · 重量会停留在书架板里，不会传到墙。</span></label>
+<label class="quiz-option"><input type="radio" name="check-1-reason" value="2" required><span>C · 书的力要经过板、托架、螺钉传到墙，连接也要传力。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>零件本身结实，不代表连接可靠。把“书→板→托架→螺钉→墙”的路径连起来，螺钉正是其中一环。</p><p><a href="#ch1">回第 1 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>书包布料完好，但肩带接缝开线了。还能仅凭布料厚就判断它能承重吗？</p><details><summary>说完后，展开核对要点</summary><p>不能。书包的负担还要通过接缝传给肩带；说明这个连接环节，才解释了问题。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-2" data-answer="2" data-reason="0" aria-labelledby="check-2-title"><h3 id="check-2-title">02 · 拉力也变了，还能只看粗细吗？</h3><p>两根均匀直杆受轴向拉力。甲：拉力 100 N、截面积 10 mm²；乙：拉力 200 N、截面积 20 mm²。只比较平均拉应力，谁更大？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="拉力也变了，还能只看粗细吗？的情境示意；完整条件见题干"><rect x="105" y="54" width="20" height="80" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><rect x="265" y="54" width="40" height="80" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><path d="M115 50l0 -28" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="115,22 110,31 120,31" fill="#b34c35"/><path d="M115 140l0 27" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="115,167 110,158 120,158" fill="#b34c35"/><path d="M285 50l0 -28" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="285,22 280,31 290,31" fill="#b34c35"/><path d="M285 140l0 27" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="285,167 280,158 290,158" fill="#b34c35"/><text x="115" y="190" text-anchor="middle">甲 100 N / 10 mm²</text><text x="285" y="190" text-anchor="middle">乙 200 N / 20 mm²</text></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-2-answer" value="0" required><span>A · 甲更大。</span></label>
+<label class="quiz-option"><input type="radio" name="check-2-answer" value="1" required><span>B · 乙更大。</span></label>
+<label class="quiz-option"><input type="radio" name="check-2-answer" value="2" required><span>C · 一样大。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-2-reason" value="0" required><span>A · 两者都是每 1 mm² 分担 10 N，力和面积要一起比较。</span></label>
+<label class="quiz-option"><input type="radio" name="check-2-reason" value="1" required><span>B · 乙的总拉力更大，所以平均应力一定更大。</span></label>
+<label class="quiz-option"><input type="radio" name="check-2-reason" value="2" required><span>C · 甲更细，所以无论拉力多少，应力都更大。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>平均应力比较的是“力÷面积”：100÷10 = 200÷20 = 10。总拉力和粗细都变了，不能只抓住其中一个。</p><p><a href="#ch3">回第 3 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>如果乙的拉力改为 100 N、面积仍是 20 mm²，乙的平均应力是甲的多少？</p><details><summary>说完后，展开核对要点</summary><p>一半。乙为 5 N/mm²，甲为 10 N/mm²。先固定拉力，再比较面积。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-3" data-answer="0" data-reason="1" aria-labelledby="check-3-title"><h3 id="check-3-title">03 · 弯得少，就更不容易断吗？</h3><p>两根杆以同样方式支撑，放上同样的小重物。甲弯 1 mm，乙弯 3 mm，都能恢复原状。只凭这次观察，能知道哪根更晚断吗？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="弯得少，就更不容易断吗？的情境示意；完整条件见题干"><text x="200" y="35" text-anchor="middle">相同小重物，相同支撑</text><path d="M55 78Q120 83 185 78" fill="none" stroke="#235d7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M235 78Q300 110 365 78" fill="none" stroke="#235d7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="105" y="52" width="30" height="25" rx="3" fill="#efb548" stroke="#235d7a" stroke-width="2"/><rect x="285" y="68" width="30" height="25" rx="3" fill="#efb548" stroke="#235d7a" stroke-width="2"/><text x="120" y="145" text-anchor="middle">甲：弯 1 mm</text><text x="300" y="145" text-anchor="middle">乙：弯 3 mm</text><text x="200" y="181" text-anchor="middle">两根卸去重物都恢复</text><path d="M55 84L46 102H64ZM185 84L176 102H194ZM235 84L226 102H244ZM365 84L356 102H374Z" fill="#c3d2d7" stroke="#788e98" stroke-width="2"/></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-3-answer" value="0" required><span>A · 不能；目前只知道甲在这个条件下更难弯。</span></label>
+<label class="quiz-option"><input type="radio" name="check-3-answer" value="1" required><span>B · 能，甲弯得少，所以一定更晚断。</span></label>
+<label class="quiz-option"><input type="radio" name="check-3-answer" value="2" required><span>C · 能，乙弯得多，所以一定更晚断。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-3-reason" value="0" required><span>A · 变形大小和破坏极限是同一个量。</span></label>
+<label class="quiz-option"><input type="radio" name="check-3-reason" value="1" required><span>B · 小载荷下的变形提供刚度信息，不能直接给出破坏极限。</span></label>
+<label class="quiz-option"><input type="radio" name="check-3-reason" value="2" required><span>C · 能恢复原状的杆就永远不会断。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>这次观察比较了刚度：同样载荷下谁变形少。强度还要看达到什么程度会屈服或破坏。可恢复也有范围。</p><p><a href="#ch3">回第 3 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>一把脆硬的尺子不易弯，另一条柔软带子容易弯。仅凭手感，能排出谁更能承受拉力吗？</p><details><summary>说完后，展开核对要点</summary><p>不能。手感是在比较弯曲表现；拉伸破坏还与材料、截面等有关，也换了受力方式。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-4" data-answer="1" data-reason="0" aria-labelledby="check-4-title"><h3 id="check-4-title">04 · 少掉一点点，影响就很小吗？</h3><p>两条相同纸带，乙的边缘多了一个尖小缺口，其余条件相同。两端轻拉时，“乙只少了一点材料，所以一定几乎不受影响”可靠吗？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="少掉一点点，影响就很小吗？的情境示意；完整条件见题干"><rect x="45" y="62" width="130" height="68" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><rect x="245" y="62" width="130" height="68" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><path d="M300 62L310 89L320 62" fill="#f5f9fa" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="110" y="165" text-anchor="middle">甲：完整边缘</text><text x="310" y="165" text-anchor="middle">乙：尖缺口</text><path d="M38 95l-25 0" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="13,95 22,90 22,100" fill="#b34c35"/><path d="M182 95l25 0" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="207,95 198,90 198,100" fill="#b34c35"/><path d="M238 95l-25 0" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="213,95 222,90 222,100" fill="#b34c35"/><path d="M382 95l25 0" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="407,95 398,90 398,100" fill="#b34c35"/></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-4-answer" value="0" required><span>A · 可靠，只比较剩下多少材料就够了。</span></label>
+<label class="quiz-option"><input type="radio" name="check-4-answer" value="1" required><span>B · 不可靠，缺口尖端可能明显更吃力。</span></label>
+<label class="quiz-option"><input type="radio" name="check-4-answer" value="2" required><span>C · 可靠，小缺口会自动把力均匀分开。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-4-reason" value="0" required><span>A · 力会绕过缺口，尖端附近可能发生应力集中。</span></label>
+<label class="quiz-option"><input type="radio" name="check-4-reason" value="1" required><span>B · 任何一个小缺口都会让纸带立即断开。</span></label>
+<label class="quiz-option"><input type="radio" name="check-4-reason" value="2" required><span>C · 只要平均应力一样，每个位置的应力就一样。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>关键是局部的力怎样分布。缺口可以让尖端比周围更吃力；这并不等于有缺口就必然立刻断。</p><p><a href="#ch4">回第 4 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>把尖底改成相近大小的圆底，能否保证结构绝对安全？</p><details><summary>说完后，展开核对要点</summary><p>不能。圆滑过渡通常能减轻应力集中，但还要检查剩余截面、材料、载荷和其他失效方式。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-5" data-answer="2" data-reason="1" aria-labelledby="check-5-title"><h3 id="check-5-title">05 · 橡皮筋把能量藏到哪里了？</h3><p>小车用拉长的橡皮筋带动。松手后橡皮筋回缩，小车移动。使小车运动的这部分能量，主要来自哪里？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="橡皮筋把能量藏到哪里了？的情境示意；完整条件见题干"><path d="M45 100Q120 50 200 100Q120 150 45 100" fill="none" stroke="#16776b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="250" y="78" width="90" height="43" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><path d="M200 100H250" fill="none" stroke="#235d7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="270" cy="130" r="9" fill="#235d7a"/><circle cx="323" cy="130" r="9" fill="#235d7a"/><text x="120" y="177" text-anchor="middle">先拉长</text><text x="295" y="177" text-anchor="middle">再带动小车</text><path d="M45 50V150" stroke="#788e98" stroke-width="6"/><text x="45" y="194" text-anchor="middle">固定端</text></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-5-answer" value="0" required><span>A · 橡皮筋凭空产生了能量。</span></label>
+<label class="quiz-option"><input type="radio" name="check-5-answer" value="1" required><span>B · 小车原来静止，所以不需要能量。</span></label>
+<label class="quiz-option"><input type="radio" name="check-5-answer" value="2" required><span>C · 先前拉长橡皮筋时，人做的功有一部分储存了下来。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-5-reason" value="0" required><span>A · 橡皮筋只能存力，不能存能量。</span></label>
+<label class="quiz-option"><input type="radio" name="check-5-reason" value="1" required><span>B · 回缩时，部分弹性能转为运动，也可能有部分变成热。</span></label>
+<label class="quiz-option"><input type="radio" name="check-5-reason" value="2" required><span>C · 只要松手，储存的能量一定全部转为小车运动。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>“力”和“能量”要分开说。拉伸时做功，能量可暂存在橡皮筋里；回缩时发生转化，并非凭空产生或必定全部变成运动。</p><p><a href="#ch5">回第 5 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>把橡皮筋拉住但暂时不放，小车尚未移动。能否据此说橡皮筋没有储存能量？</p><details><summary>说完后，展开核对要点</summary><p>不能。能量可以先储存在变形中，不必已经表现成物体运动。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-6" data-answer="0" data-reason="2" aria-labelledby="check-6-title"><h3 id="check-6-title">06 · 球皮是往里压，还是沿表面拉？</h3><p>一个薄壁球形气球暂时保持形状。想象只研究它的右半球：气体使这半球受到向右的净外推。相连的左半球球皮，怎样帮助它平衡？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="球皮是往里压，还是沿表面拉？的情境示意；完整条件见题干"><circle cx="200" cy="99" r="65" fill="#e6f1ef" stroke="#16776b" stroke-width="3"/><path d="M200 22V176" fill="none" stroke="#788e98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 99l55 0" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="325,99 316,94 316,104" fill="#b34c35"/><text x="315" y="72" text-anchor="middle">气体外推</text><text x="166" y="100" text-anchor="middle">左半</text><text x="235" y="100" text-anchor="middle">右半</text><text x="200" y="195" text-anchor="middle">中线位置：想象的切口</text></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-6-answer" value="0" required><span>A · 在切口边缘沿表面向左拉住右半球。</span></label>
+<label class="quiz-option"><input type="radio" name="check-6-answer" value="1" required><span>B · 球皮只需要变得更重。</span></label>
+<label class="quiz-option"><input type="radio" name="check-6-answer" value="2" required><span>C · 右半球可以完全不受其他力，仍保持静止。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-6-reason" value="0" required><span>A · 球内气体只向上推，所以左右不需要平衡。</span></label>
+<label class="quiz-option"><input type="radio" name="check-6-reason" value="1" required><span>B · 气体向外顶时，球皮里面就没有拉力。</span></label>
+<label class="quiz-option"><input type="radio" name="check-6-reason" value="2" required><span>C · 绷紧的球皮能传递沿表面的拉力，与外推相平衡。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>受力要成对地放到同一个研究对象上比较。右半球受到外推，也受到切口周围球皮的拉力。球皮的拉力沿表面，不是简单地处处向球心压。</p><p><a href="#ch6">回第 6 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>只比较理想薄壁球壳：内外压差、壁厚都相同，半径变大，皮中的拉应力会增大还是减小？</p><details><summary>说完后，展开核对要点</summary><p>增大。压力作用的面积随半径平方增加，分担拉力的切口周长只随半径增加；这些比较需要保持压差和壁厚相同。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-7" data-answer="1" data-reason="2" aria-labelledby="check-7-title"><h3 id="check-7-title">07 · 拱脚滑开，换硬石头就够了吗？</h3><p>模型石拱承受顶部的重物，两边支座却向外滑动。有人说：“只要换更硬的石块，不用管支座。”这个建议抓住关键了吗？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="拱脚滑开，换硬石头就够了吗？的情境示意；完整条件见题干"><path d="M80 148Q200 -45 320 148" fill="none" stroke="#235d7a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="143" width="50" height="25" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><rect x="300" y="143" width="50" height="25" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><path d="M200 8l0 34" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="200,42 195,33 205,33" fill="#b34c35"/><path d="M68 183l-35 0" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="33,183 42,178 42,188" fill="#b34c35"/><path d="M332 183l35 0" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="367,183 358,178 358,188" fill="#b34c35"/><text x="200" y="193" text-anchor="middle">支座正在向外滑</text></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-7-answer" value="0" required><span>A · 抓住了，石块硬就不会倒。</span></label>
+<label class="quiz-option"><input type="radio" name="check-7-answer" value="1" required><span>B · 没有，必须检查支座能否约束拱脚外移。</span></label>
+<label class="quiz-option"><input type="radio" name="check-7-answer" value="2" required><span>C · 抓住了，拱的重量只会竖直传下去。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-7-reason" value="0" required><span>A · 拱只靠中间那块石头悬住。</span></label>
+<label class="quiz-option"><input type="radio" name="check-7-reason" value="1" required><span>B · 越硬的材料，越不需要支承。</span></label>
+<label class="quiz-option"><input type="radio" name="check-7-reason" value="2" required><span>C · 拱会向两端传递推力，支座的约束是工作条件之一。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>材料受压能力和结构能否保持形状，是两个问题。拱脚失去约束时，换硬石块并不能自动补回支承条件。</p><p><a href="#ch9">回第 9 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>若可靠的拉杆连接两端、限制拱脚分开，还需要检查拉杆和连接吗？</p><details><summary>说完后，展开核对要点</summary><p>需要。拉杆及其连接成为传力路径的一部分，必须能承担相应拉力。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-8" data-answer="2" data-reason="0" aria-labelledby="check-8-title"><h3 id="check-8-title">08 · 弯下去时，上下两面怎样变？</h3><p>图中尺子两端支撑，中间轻压，向下弯，仍处于可恢复的小变形范围。把尺子看成粘在一起的很多层，哪种说法对？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="弯下去时，上下两面怎样变？的情境示意；完整条件见题干"><path d="M65 85Q200 140 335 85" fill="none" stroke="#235d7a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 98L47 130H83ZM335 98L317 130H353Z" fill="none" stroke="#788e98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 20l0 57" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="200,77 195,68 205,68" fill="#b34c35"/><text x="200" y="179" text-anchor="middle">两端支撑，中间向下压</text></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-8-answer" value="0" required><span>A · 上面被拉长，下面被压短。</span></label>
+<label class="quiz-option"><input type="radio" name="check-8-answer" value="1" required><span>B · 上下两面都一样伸长。</span></label>
+<label class="quiz-option"><input type="radio" name="check-8-answer" value="2" required><span>C · 上面被压短，下面被拉长。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-8-reason" value="0" required><span>A · 这次弯曲中，上侧弧线较短，下侧弧线较长。</span></label>
+<label class="quiz-option"><input type="radio" name="check-8-reason" value="1" required><span>B · 往下压就表示尺子每一层都只受压。</span></label>
+<label class="quiz-option"><input type="radio" name="check-8-reason" value="2" required><span>C · 只要尺子材料相同，各层长度就必须始终相同。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>不要把外力方向直接当成每一层的受力方式。对图中的弯曲，上面压短、下面拉长；中间有长度变化很小的层。</p><p><a href="#ch11">回第 11 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>若把弯曲方向反过来，让尺子中间向上拱，上下两面的拉压关系会怎样？</p><details><summary>说完后，展开核对要点</summary><p>互换：上面受拉、下面受压。判断依据是具体弯曲方向，不能死记“上压下拉”。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-9" data-answer="0" data-reason="1" aria-labelledby="check-9-title"><h3 id="check-9-title">09 · 四边没断，框架为什么还能歪？</h3><p>四根杆的长度几乎不变，四角都能转动。轻推上边，方框会歪。要限制这种变形，以下哪种改动更直接？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="四边没断，框架为什么还能歪？的情境示意；完整条件见题干"><path d="M60 55H170V155H60Z" fill="none" stroke="#235d7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M245 55H355V155H245Z" fill="none" stroke="#235d7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 155L87 55H197L170 155" fill="none" stroke="#788e98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M245 155L355 55" fill="none" stroke="#16776b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="115" y="190" text-anchor="middle">四角可转动</text><text x="300" y="190" text-anchor="middle">加斜杆</text><path d="M70 30l70 0" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="140,30 131,25 131,35" fill="#b34c35"/></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-9-answer" value="0" required><span>A · 加一根可靠连接两对角的斜杆。</span></label>
+<label class="quiz-option"><input type="radio" name="check-9-answer" value="1" required><span>B · 只把四根杆涂成更深的颜色。</span></label>
+<label class="quiz-option"><input type="radio" name="check-9-answer" value="2" required><span>C · 只把四根杆换成更难拉长的杆，四角仍自由转动。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-9-reason" value="0" required><span>A · 四根杆没断，就表示方框不可能变形。</span></label>
+<label class="quiz-option"><input type="radio" name="check-9-reason" value="1" required><span>B · 斜杆使歪斜需要改变对角线长度，从而参与抵抗变形。</span></label>
+<label class="quiz-option"><input type="radio" name="check-9-reason" value="2" required><span>C · 斜杆的作用只是增加重量。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>四边长度不变，角度仍能改变。加斜杆后，原来的歪斜会要求斜杆伸长或缩短；可靠的斜杆与连接就能参与抵抗。</p><p><a href="#ch12">回第 12 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>若斜撑只是一根细绳，而且推的方向让绳子松下来，这根绳一定还能阻止框架变形吗？</p><details><summary>说完后，展开核对要点</summary><p>不能。绳子擅长受拉，松弛时不能像刚性杆那样受压。要检查变形方向和绳子是否绷紧。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-10" data-answer="1" data-reason="0" aria-labelledby="check-10-title"><h3 id="check-10-title">10 · 同样粗细，变长有什么代价？</h3><p>比较同材料、同截面、相同端部约束的理想细长柱。乙的长度是甲的 2 倍。只考虑弹性屈曲，乙的理论临界力是甲的多少？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="同样粗细，变长有什么代价？的情境示意；完整条件见题干"><path d="M110 160V100M300 160V40" fill="none" stroke="#235d7a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 170H345" fill="none" stroke="#788e98" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 56l0 31" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="110,87 105,78 115,78" fill="#b34c35"/><path d="M300 4l0 23" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="300,27 295,18 305,18" fill="#b34c35"/><text x="150" y="130" text-anchor="middle">1 m</text><text x="340" y="95" text-anchor="middle">2 m</text><text x="200" y="195" text-anchor="middle">相同材料、截面和约束</text></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-10-answer" value="0" required><span>A · 2 倍。</span></label>
+<label class="quiz-option"><input type="radio" name="check-10-answer" value="1" required><span>B · 1/4。</span></label>
+<label class="quiz-option"><input type="radio" name="check-10-answer" value="2" required><span>C · 一样。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-10-reason" value="0" required><span>A · 临界力与长度的平方成反比：长度乘 2，临界力除以 4。</span></label>
+<label class="quiz-option"><input type="radio" name="check-10-reason" value="1" required><span>B · 柱子更长、材料更多，所以更能承受压力。</span></label>
+<label class="quiz-option"><input type="radio" name="check-10-reason" value="2" required><span>C · 截面积相同就足以保证所有失效极限都相同。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>细长柱可能先侧弯失稳，未必先压碎。这个理想比较中，临界力随长度平方的倒数变化；不能把结果直接当作真实柱子的安全载荷。</p><p><a href="#ch13">回第 13 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>在相同理想条件下，长度变成原来的 3 倍，理论临界力变为多少？</p><details><summary>说完后，展开核对要点</summary><p>1/9。还应说清这是细长柱的弹性屈曲比较，材料、截面、端部约束都没有改变。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-11" data-answer="2" data-reason="1" aria-labelledby="check-11-title"><h3 id="check-11-title">11 · 通过一次测试，就能用很多年吗？</h3><p>一个金属连接件第一次承受规定载荷时没有断。小明说：“以后反复承受同样载荷，也一定不会断。”这个推论可靠吗？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="通过一次测试，就能用很多年吗？的情境示意；完整条件见题干"><rect x="50" y="65" width="130" height="65" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><rect x="245" y="65" width="130" height="65" rx="3" fill="#dceaf0" stroke="#235d7a" stroke-width="2"/><path d="M110 65L115 80" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M305 65L298 87L311 102L303 121" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="115" y="170" text-anchor="middle">较早：短裂纹</text><text x="310" y="170" text-anchor="middle">后来：裂纹变长</text><path d="M194 97l35 0" fill="none" stroke="#b34c35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><polygon points="229,97 220,92 220,102" fill="#b34c35"/></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-11-answer" value="0" required><span>A · 可靠，每次载荷相同，结果必然永远相同。</span></label>
+<label class="quiz-option"><input type="radio" name="check-11-answer" value="1" required><span>B · 可靠，金属不会积累损伤。</span></label>
+<label class="quiz-option"><input type="radio" name="check-11-answer" value="2" required><span>C · 不可靠，还要考虑反复受力中的损伤和裂纹发展。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-11-reason" value="0" required><span>A · 第一次没断，已经证明里面永远没有裂纹。</span></label>
+<label class="quiz-option"><input type="radio" name="check-11-reason" value="1" required><span>B · 反复载荷可能使疲劳裂纹逐渐长大，一次静态结果不够。</span></label>
+<label class="quiz-option"><input type="radio" name="check-11-reason" value="2" required><span>C · 反复使用的零件一定会在第二次断掉。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>“通过这一次”是有限证据。疲劳损伤可能在反复使用中发展，但不能由此断言任何零件都会在某一次必然断裂。</p><p><a href="#ch15">回第 15 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>一处裂纹经过多次使用后变长，即使每次载荷没增加，为什么仍需要重新评估？</p><details><summary>说完后，展开核对要点</summary><p>结构本身的条件变了：裂纹更长，局部受力和剩余承载能力可能改变。“载荷没变”不等于“风险没变”。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<form class="quiz-card" id="check-12" data-answer="0" data-reason="2" aria-labelledby="check-12-title"><h3 id="check-12-title">12 · 更轻、更硬，就一定更好吗？</h3><p>两把椅子都满足承重要求。甲轻、便于搬动，但坐着偏硬；乙略重，却坐得更舒服。要给阅览室选椅子，能直接说甲一定更好吗？</p>
+<figure class="quiz-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" role="img" aria-label="更轻、更硬，就一定更好吗？的情境示意；完整条件见题干"><text x="115" y="35" text-anchor="middle">甲：轻，偏硬</text><text x="300" y="35" text-anchor="middle">乙：略重，舒适</text><path d="M70 65V120H160M82 120V165M148 120V165" fill="none" stroke="#235d7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M255 65Q245 115 270 120H350M270 120V165M338 120V165" fill="none" stroke="#16776b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="200" y="197" text-anchor="middle">同样满足承重要求</text></svg><figcaption>示意图，比例与变形不按实物绘制；判断以题干条件为准。</figcaption></figure>
+<fieldset disabled><legend>第一层 · 你的判断</legend>
+<label class="quiz-option"><input type="radio" name="check-12-answer" value="0" required><span>A · 不能，要先明确使用目标并一起比较。</span></label>
+<label class="quiz-option"><input type="radio" name="check-12-answer" value="1" required><span>B · 能，越轻就一定越好。</span></label>
+<label class="quiz-option"><input type="radio" name="check-12-answer" value="2" required><span>C · 能，越硬就一定越好。</span></label>
+</fieldset>
+<fieldset disabled><legend>第二层 · 支持判断的理由</legend>
+<label class="quiz-option"><input type="radio" name="check-12-reason" value="0" required><span>A · 只要能承重，就不必考虑人的感受。</span></label>
+<label class="quiz-option"><input type="radio" name="check-12-reason" value="1" required><span>B · 好设计只能有一个目标。</span></label>
+<label class="quiz-option"><input type="radio" name="check-12-reason" value="2" required><span>C · 阅览室要权衡久坐舒适、搬动、耐用、成本等实际需要。</span></label>
+</fieldset>
+<button type="submit" disabled>核对判断与理由</button><p class="quiz-error" role="alert" hidden>请先完成两层选择，再核对。</p><p class="quiz-status" aria-live="polite">尚未核对</p><div class="quiz-feedback" hidden><h4 class="quiz-outcome" tabindex="-1"></h4><p class="quiz-result"></p><p><strong>关键依据：</strong>工程和设计要回答的是“为了谁、在什么条件下使用”。这道题没有要求你必须选甲或乙；关键是不能由单一指标宣布总冠军。</p><p><a href="#ch14">回第 14 章，看图重新解释</a></p><p class="quiz-next">换个情况 · 先口头回答</p><p>如果改成需要每天搬走的临时活动椅，选择理由可能发生什么变化？</p><details><summary>说完后，展开核对要点</summary><p>轻便、堆叠和搬运的权重可能提高，但承重、稳定等仍要满足。能说明目标改变怎样影响取舍即可，允许不同的有依据选择。</p></details><p class="hint">能否不看选项说出依据，还需要你自己核对，或请同学、老师听一听。</p></div></form>
+<section class="quiz-summary" id="quiz-summary" aria-labelledby="quiz-summary-title"><h3 id="quiz-summary-title">本次作答记录</h3><p id="quiz-progress" aria-live="polite">还没有核对题目。先做一组，再回来查看。</p><ul id="quiz-review-list"></ul><p class="hint">这里记录的是选择表现，不是理解能力的评分。优先重看首次依据不正确的题，再用“换个情况”检验修正；看过反馈后改对，不计为首次答对。</p></section></section>
 <section class="reference" id="review"><p class="eyebrow">CLOSE THE BOOK, THEN EXPLAIN</p><h2>合上书，重新解释三个现象</h2><p>以下是本站自编的回想任务。先说出原因，再展开核对；重点是把不同章节联系起来。</p>
 <div class="question"><p class="q-label">连接第 3、11、13 章</p><p>一张纸平放时软，折起来能撑住一点重量，再用力却会突然塌下。为什么材料没变，表现却变了？</p><details><summary>展开思考线索</summary><p>折叠改变截面形状与材料相对中性轴的分布，提高某些方向的抗弯刚度。进一步受力时，局部折皱或整体失稳可能先发生。要同时谈材料、几何和失效方式，不能只用“纸变结实了”概括。</p></details></div>
 <div class="question"><p class="q-label">连接第 4、5、7、15 章</p><p>一处接头看起来牢固，却从孔边开始出现裂纹，并在反复使用后扩大。应怎样组织解释？</p><details><summary>展开思考线索</summary><p>先找接头的传力路径和孔边应力集中，再考虑制造缺陷与反复载荷；疲劳使裂纹发展，裂纹长度与断裂阻力共同影响剩余承载能力。外观牢固不是这些环节都可靠的证据。</p></details></div>
@@ -287,6 +451,65 @@
   }
   byId('column-length').addEventListener('input', updateColumn);
   updateColumn();
+
+  const quizCards = [...document.querySelectorAll('.quiz-card')];
+  const quizRecords = new Map();
+  function updateQuizSummary() {
+    const records = [...quizRecords.values()];
+    const firstBoth = records.filter(record => record.first.answer && record.first.reason).length;
+    const firstAnswerOnly = records.filter(record => record.first.answer && !record.first.reason).length;
+    const revised = records.filter(record => !(record.first.answer && record.first.reason) && record.current && record.current.answer && record.current.reason).length;
+    const pending = records.filter(record => !record.current).length;
+    byId('quiz-progress').textContent = '已核对 ' + records.length + ' / ' + quizCards.length + ' 题。首次判断与理由都正确：' + firstBoth + ' 题；首次判断正确但理由不正确：' + firstAnswerOnly + ' 题；看过反馈后两层改正：' + revised + ' 题。' + (pending ? '另有 ' + pending + ' 题修改了选择，待再次核对。' : '');
+    const list = byId('quiz-review-list');
+    list.replaceChildren();
+    quizCards.forEach(card => {
+      const record = quizRecords.get(card.id);
+      if (!record) return;
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + card.id;
+      link.textContent = card.querySelector('h3').textContent;
+      item.append(link, document.createTextNode(' — ' + card.querySelector('.quiz-status').textContent));
+      list.append(item);
+    });
+  }
+  quizCards.forEach(card => {
+    card.querySelectorAll('fieldset').forEach(fieldset => { fieldset.disabled = false; });
+    card.querySelector('button').disabled = false;
+    card.addEventListener('submit', event => {
+      event.preventDefault();
+      const answer = card.querySelector('input[name="' + card.id + '-answer"]:checked');
+      const reason = card.querySelector('input[name="' + card.id + '-reason"]:checked');
+      const error = card.querySelector('.quiz-error');
+      if (!answer || !reason) { error.hidden = false; return; }
+      error.hidden = true;
+      const result = {answer:answer.value === card.dataset.answer, reason:reason.value === card.dataset.reason};
+      const previous = quizRecords.get(card.id);
+      const record = previous || {first:result};
+      record.current = result;
+      quizRecords.set(card.id, record);
+      const both = result.answer && result.reason;
+      const firstBoth = record.first.answer && record.first.reason;
+      const title = both ? '这次判断与理由都正确' : result.answer ? '判断正确，再检查依据' : result.reason ? '理由选对了，但判断与它不一致' : '先沿受力关系重新想一遍';
+      card.querySelector('.quiz-outcome').textContent = title;
+      card.querySelector('.quiz-result').textContent = '你的判断：' + 'ABC'[Number(answer.value)] + '（' + (result.answer ? '正确' : '需调整') + '）；你的理由：' + 'ABC'[Number(reason.value)] + '（' + (result.reason ? '正确' : '需调整') + '）。参考组合：' + 'ABC'[Number(card.dataset.answer)] + ' + ' + 'ABC'[Number(card.dataset.reason)] + '。';
+      card.querySelector('.quiz-status').textContent = firstBoth ? (both ? '首次两层都正确；请继续做口头变式。' : '首次两层正确；这次修改后需再检查。') : (both ? '看过反馈后已改正；用新情境再检查。' : '首次未两层全对；建议回看对应图解。');
+      card.querySelector('.quiz-feedback').hidden = false;
+      card.querySelector('button').textContent = '再次核对';
+      updateQuizSummary();
+      card.querySelector('.quiz-outcome').focus();
+    });
+    card.addEventListener('change', () => {
+      if (!quizRecords.has(card.id)) return;
+      quizRecords.get(card.id).current = null;
+      card.querySelector('.quiz-feedback').hidden = true;
+      card.querySelector('.quiz-feedback details').open = false;
+      card.querySelector('.quiz-status').textContent = '选择已修改，待再次核对；首次记录保留。';
+      updateQuizSummary();
+    });
+  });
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       const visible = entries.find(entry => entry.isIntersecting);

@@ -19,6 +19,14 @@
   <p>四步解题流程、5 个原书例题、交互图示与分层提示，再用 3 道迁移练习和解题工作纸把方法用到自己的问题上。</p>
   <div class="actions"><a class="button light" href="{{ url_for('reading.how_to_solve_it') }}">开始阅读与探索</a><a class="hero-link" href="{{ url_for('reading.how_to_solve_it',download=1) }}">下载离线 HTML</a><a class="hero-link" href="{{ url_for('reading.how_to_solve_it') }}#notebook">解题工作纸</a></div>
 </article>
+<article class="hero-card subject-card subject-methods" id="rsa-to-ecc">
+  <p class="eyebrow">密码学 · 从余数到秘密通信</p>
+  <h2>从 RSA 到椭圆曲线</h2>
+  <p>再到后量子加密</p>
+  <p>公钥人人都能看，秘密为什么没有泄漏？用手算例子理解密钥、点运算与共享秘密。</p>
+  <p>10 节完整正文、7 组原理图、8 道理解自测。67 条引用对应 58 份本地资料，提供 PDF、网页阅读快照与完整离线包。</p>
+  <div class="actions"><a class="button light" href="{{ url_for('reading.rsa_to_ecc') }}">开始阅读</a><a class="hero-link" href="{{ url_for('reading.rsa_to_ecc') }}#sources">本地参考资料</a><a class="hero-link" href="{{ url_for('reading.crypto_bundle') }}">下载完整离线包</a></div>
+</article>
 </div>
 <div class="section-heading"><h2>带着一个问题，选择一本书</h2></div>
 <div class="grid three">
@@ -31,5 +39,5 @@
   <a class="card chapter-card" href="{{ url_for('reading.how_to_solve_it') }}#box"><span class="tag blue">怎样解题 · 辅助问题</span><h3>原题缺少哪一步？</h3><p>空间对角线不会求，先找出能接回原题的底面对角线。</p></a>
   <a class="card chapter-card" href="{{ url_for('reading.how_to_solve_it') }}#jugs"><span class="tag blue">怎样解题 · 从目标倒推</span><h3>要得到结果，之前需要什么？</h3><p>用 4 升与 9 升容器量出 6 升，先想最后一步，再找可执行的路线。</p></a>
 </div>
-<section class="notice"><h2>把阅读变成自己的理解</h2><p>两本书都提供图解、思考与练习，并注明原书来源。先尝试，再展开提示或核对解释；也可以下载离线 HTML 阅读。阅读本身不计入学科成绩。</p><p>《怎样解题》的例题与练习支持收藏；解题工作纸草稿保存在当前浏览器，按本站账号区分，可导出 JSON。</p></section>
+<section class="notice"><h2>把阅读变成自己的理解</h2><p>书架中的书籍与专题提供图解、思考与练习，并注明资料来源。先尝试，再展开提示或核对解释；也可以下载离线 HTML 阅读。阅读本身不计入学科成绩。</p><p>《怎样解题》的例题与练习支持收藏；解题工作纸草稿保存在当前浏览器，按本站账号区分，可导出 JSON。</p></section>
 {% endblock %}

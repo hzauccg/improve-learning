@@ -75,3 +75,78 @@ def test_polya_reader_preserves_old_links_downloads_and_notebook_identity(app):
     home = client.get('/').text
     assert '《怎样解题》' in home
     assert 'href="/methods"' not in home
+
+
+def test_crypto_reader_and_sources_require_login(app):
+    client = app.test_client()
+    for path in ('/reading/rsa-to-ecc', '/reading/rsa-to-ecc?download=1',
+                 '/reading/rsa-to-ecc/sources/2', '/reading/rsa-to-ecc/sources/1?download=1',
+                 '/reading/rsa-to-ecc/bundle', '/reading/rsa-to-ecc/manifest'):
+        response = client.get(path)
+        assert response.status_code == 302
+        assert response.location.endswith('/login')
+    register(client, 'crypto_reader')
+    assert '/reading/rsa-to-ecc' in client.get('/reading/').text
+    online = client.get('/reading/rsa-to-ecc')
+    assert online.status_code == 200
+    assert 'crypto_reader' in online.text
+    assert '/reading/rsa-to-ecc/bundle' in online.text
+    for number in range(1, 11):
+        assert f'id="ch{number}"' in online.text
+    for number in range(1, 68):
+        assert f'id="ref-{number}"' in online.text
+    assert online.text.count('<figure>') == 7
+    assert 'm<sup>e</sup>' in online.text
+    assert '4a³ + 27b² ≢ 0' in online.text
+    assert 'Henri Poincaré' in online.text
+    assert 'SecP384r1MLKEM1024' in online.text
+    assert '暂无评论' not in online.text
+    offline = client.get('/reading/rsa-to-ecc?download=1')
+    assert offline.data == (Path(__file__).resolve().parents[1] / 'docs/reading/rsa-to-ecc.html').read_bytes()
+    assert 'crypto_reader' not in offline.text
+    assert '<script src=' not in offline.text
+    manifest = client.get('/reading/rsa-to-ecc/manifest')
+    assert manifest.status_code == 200
+    assert len(manifest.json['references']) == 67
+    assert len(manifest.json['assets']) == 58
+
+
+def test_crypto_archive_serving_and_missing_files(app, tmp_path):
+    import json
+    from mathsite.reading import CRYPTO_MANIFEST
+    manifest = json.loads(CRYPTO_MANIFEST.read_text())
+    assets = {a['url']: a for a in manifest['assets']}
+    refs = {r['number']: r for r in manifest['references']}
+    folder = tmp_path / 'reading' / 'rsa-to-ecc'
+    folder.mkdir(parents=True)
+    app.config['READING_ASSET_DIR'] = str(folder.parent)
+    page = assets[refs[1]['base_url']]
+    pdf = assets[refs[2]['base_url']]
+    (folder/page['filename']).write_text('<html><script>alert(1)</script></html>')
+    (folder/page['readable_filename']).write_text('<html><p>Archived readable body</p></html>')
+    (folder/pdf['filename']).write_bytes(b'%PDF-1.7\nfixture')
+    (folder/'rsa-to-ecc-offline.zip').write_bytes(b'PK\x03\x04fixture')
+    client = app.test_client()
+    register(client, 'archive_reader')
+    readable = client.get('/reading/rsa-to-ecc/sources/1')
+    assert readable.status_code == 200
+    assert readable.mimetype == 'text/html'
+    assert 'Archived readable body' in readable.text
+    assert '<script>' not in readable.text
+    assert "default-src 'none'" in readable.headers['Content-Security-Policy']
+    assert 'sandbox' in readable.headers['Content-Security-Policy']
+    raw = client.get('/reading/rsa-to-ecc/sources/1?download=1')
+    assert raw.status_code == 200
+    assert raw.mimetype == 'application/octet-stream'
+    assert raw.headers['Content-Disposition'].startswith('attachment;')
+    assert raw.headers['X-Content-Type-Options'] == 'nosniff'
+    assert client.get('/reading/rsa-to-ecc/sources/2').data == b'%PDF-1.7\nfixture'
+    assert client.get('/reading/rsa-to-ecc/sources/2').mimetype == 'application/pdf'
+    assert client.get('/reading/rsa-to-ecc/bundle').headers['Content-Disposition'].startswith('attachment;')
+    for path in ('/reading/rsa-to-ecc/sources/0', '/reading/rsa-to-ecc/sources/68',
+                 '/reading/rsa-to-ecc/sources/3', '/reading/rsa-to-ecc/sources/../../session-secret'):
+        assert client.get(path).status_code == 404
+    (folder/pdf['filename']).unlink()
+    (folder/pdf['filename']).symlink_to(tmp_path/'outside.pdf')
+    (tmp_path/'outside.pdf').write_bytes(b'%PDF-private')
+    assert client.get('/reading/rsa-to-ecc/sources/2').status_code == 404

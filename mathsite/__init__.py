@@ -32,6 +32,7 @@ def create_app(config=None):
         SESSION_COOKIE_SECURE=os.environ.get('MATH_HTTPS')=='1', PERMANENT_SESSION_LIFETIME=timedelta(days=7))
     if config:
         app.config.update(config)
+    app.config.setdefault('READING_ASSET_DIR', str(data / 'reading'))
     from . import https
     https.init_app(app, data)
     if not app.config['SECRET_KEY']:

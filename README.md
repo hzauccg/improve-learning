@@ -4,7 +4,7 @@ Python / Flask + SQLite，提供数学、初中历史和 C++ 三个学科入口�
 
 ## 读书
 
-`/reading/` 是统一读书板块，已接入首页和主导航，收录《结构》和波利亚《怎样解题》（`/reading/how-to-solve-it`）。其中 `/reading/structures` 为 J. E. Gordon《Structures: Or Why Things Don't Fall Down》的中文精读：按原书 16 章和四部分组织的初中生图解版。每章用一个生活问题、3 幅分步或对照 SVG 图（共 48 幅）、简短解释和小观察展开；3 个互动演示（拉杆面积、梁截面朝向、柱长与屈曲）也用图形显示变化。新增 12 道配情境图的双层自测（`#self-check`）：分别核对判断和理由，保留本次首次选择与反馈后修正的区别，并提供口头变式；不上传或持久保存作答，不把选择正确率当作掌握程度。保留 19 组自编思考题及解析、简明术语与逐章 PDF 页序；较难计算和原书附录放在可选展开区。所有生活算例与实验均标明模型边界，不把一次观察当作一般证明。
+`/reading/` 是统一读书板块，已接入首页和主导航，收录《结构》、波利亚《怎样解题》（`/reading/how-to-solve-it`）和密码学专题《从 RSA 到椭圆曲线》（`/reading/rsa-to-ecc`）。其中 `/reading/structures` 为 J. E. Gordon《Structures: Or Why Things Don't Fall Down》的中文精读：按原书 16 章和四部分组织的初中生图解版。每章用一个生活问题、3 幅分步或对照 SVG 图（共 48 幅）、简短解释和小观察展开；3 个互动演示（拉杆面积、梁截面朝向、柱长与屈曲）也用图形显示变化。新增 12 道配情境图的双层自测（`#self-check`）：分别核对判断和理由，保留本次首次选择与反馈后修正的区别，并提供口头变式；不上传或持久保存作答，不把选择正确率当作掌握程度。保留 19 组自编思考题及解析、简明术语与逐章 PDF 页序；较难计算和原书附录放在可选展开区。所有生活算例与实验均标明模型边界，不把一次观察当作一般证明。
 
 正文单一来源是 `docs/reading/structures.html`，样式、SVG 和 JavaScript 全部内嵌，可从页面下载离线 HTML；在线阅读与下载均要求登录。支持目录搜索、大字阅读、展开解析和打印，阅读不写入练习或成绩记录。来源版本、原文件 SHA-256 与页码索引在 `docs/reading/structures-source.json`；原 PDF 不复制到网站或 Git。`tests/test_reading.py` 检查登录保护、导航和在线/离线内容一致性。
 
@@ -335,3 +335,15 @@ SQLite 版本 9 增量新增 `question_favorites`，按 `(user_id, kind, target)
 `/profile/history` 汇总当前账号的数学练习提交、真题实盘提交和 C++ 代码记录，按时间倒序排列，每页 20 条，可按类型筛选。每次重复练习均保留独立记录，题目标题取自当次快照，点击可回到当次作答与反馈。手写题标为待评阅，C++ 试运行与提交评测分别标注。未提交草稿及视频中的教学预测仍在原学习页面与报告中查看。页面只读取现有记录，无需增加数据库表，也不会重新评分。
 
 `tests/test_profile.py` 覆盖登录保护、导航与空状态、账号隔离、三类记录与详情链接、时间排序、重复作答分页、历史题目快照及手写待评阅状态。
+
+## 密码学专题与本地引用
+
+`/reading/rsa-to-ecc` 收录用户提供的《从 RSA 到椭圆曲线加密到后量子加密》：保留 10 节正文，修复纯文本粘贴中的公式上下标，重绘 7 组图解，并补充 8 道解释与迁移自测。原始输入在 `docs/reading/rsa-to-ecc.txt`，生成脚本为 `scripts/reading/build_crypto_reader.py`，正文是独立 HTML，不依赖外部脚本、字体或图床。第 8 节单独注明 Chrome 公告 2026-12-11 的适用范围补充，不把原稿日期更新成已全面核查的日期。
+
+67 条引用去重为 58 份：16 份 PDF、42 份 HTML。57 份原文件下载成功；NSA 官方网页直接请求返回 HTTP 403，以从官方页面提取的正文快照归档，清单明确标记 `extracted`，不冒充原始网页。HTML 另有移除脚本、表单和外部资源的正文阅读版，原始 HTML 仅作为附件下载。MathWorld 公式图片保留其替代文本；阅读版不保证原站所有图像与排版相同。进一步阅读链接保留来源地址，不递归下载整站。
+
+- 版本控制：正文、原始输入、构建脚本、`docs/reading/rsa-to-ecc-sources.json`（来源、最终 URL、日期、大小和 SHA-256）。
+- 本地归档：`var/reading/rsa-to-ecc/`；生产归档：`/Users/alpha/learning-data/reading/rsa-to-ecc/`。通过应用配置 `READING_ASSET_DIR` 可覆盖其父目录，默认取 `$MATH_DATA_DIR/reading`。
+- `/reading/rsa-to-ecc/sources/<引用编号>` 读取本地文件，保留引用中的页码/章节片段；`?download=1` 下载原文件（提取页下载快照）。全部入口沿用网站登录。
+- `/reading/rsa-to-ecc/bundle` 下载 ZIP，解压后打开 `index.html` 即可阅读正文和全部引用；站外的进一步阅读链接仍需联网。单独下载 HTML 只保证正文、图解和自测离线可用。
+- 在归档文件就位后执行 `conda run -n alpha1 python scripts/reading/build_crypto_reader.py` 重建正文和 ZIP。若需从原始 HTML 重建正文快照，先运行 `scripts/reading/sanitize_crypto_sources.py`（构建环境需 `beautifulsoup4`，线上运行不依赖它）。发布时需同步 Git 代码，并单独同步归档目录；文件不进入 Git。

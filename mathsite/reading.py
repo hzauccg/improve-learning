@@ -90,3 +90,21 @@ def crypto_bundle():
 @bp.get('/rsa-to-ecc/manifest')
 def crypto_manifest():
     return send_file(CRYPTO_MANIFEST, as_attachment=True, download_name=CRYPTO_MANIFEST.name)
+
+
+@bp.get('/investment-valuation')
+def investment_valuation():
+    return book_guide('investment-valuation', 'reading.investment_valuation')
+
+
+@bp.get('/wanli-1587')
+def wanli_1587():
+    return book_guide('wanli-1587', 'reading.wanli_1587')
+
+
+def book_guide(slug, endpoint):
+    guide = GUIDE.with_name(slug + '.html')
+    if request.args.get('download') == '1':
+        return send_file(guide, as_attachment=True, download_name=slug + '.html')
+    navigation = render_template('reading_navigation.html', download_endpoint=endpoint)
+    return guide.read_text(encoding='utf-8').replace('<!-- site-navigation -->', navigation, 1)

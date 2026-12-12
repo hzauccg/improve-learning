@@ -150,3 +150,28 @@ def test_crypto_archive_serving_and_missing_files(app, tmp_path):
     (folder/pdf['filename']).symlink_to(tmp_path/'outside.pdf')
     (tmp_path/'outside.pdf').write_bytes(b'%PDF-private')
     assert client.get('/reading/rsa-to-ecc/sources/2').status_code == 404
+
+
+def test_investment_and_wanli_readers(app):
+    client = app.test_client()
+    books = [('investment-valuation', '投资估值', 9), ('wanli-1587', '万历十五年', 7)]
+    for slug, _, _ in books:
+        for suffix in ('', '?download=1'):
+            assert client.get('/reading/' + slug + suffix).location.endswith('/login')
+    register(client, 'new_book_reader')
+    shelf = client.get('/reading/').text
+    for slug, title, count in books:
+        assert title in shelf
+        online = client.get('/reading/' + slug)
+        assert online.status_code == 200
+        assert 'new_book_reader' in online.text
+        assert '<!-- site-navigation -->' not in online.text
+        for n in range(1, count + 1):
+            assert f'id="unit{n}"' in online.text
+        offline = client.get('/reading/' + slug + '?download=1')
+        assert offline.data == (Path(__file__).resolve().parents[1] / 'docs/reading' / (slug + '.html')).read_bytes()
+        assert offline.headers['Content-Disposition'].startswith('attachment;')
+        assert 'new_book_reader' not in offline.text
+        assert '<script src=' not in offline.text
+    assert 'updatePV' in client.get('/reading/investment-valuation').text
+    assert '不是明朝灭亡的年份' in client.get('/reading/wanli-1587').text

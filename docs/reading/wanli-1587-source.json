@@ -1,0 +1,53 @@
+{
+  "title": "万历十五年",
+  "author": "黄仁宇",
+  "edition": "生活·读书·新知三联书店，1997 年 5 月北京第 1 版，1997 年 9 月第 2 次印刷",
+  "pdf_pages": 292,
+  "source_filename": "万历十五年 (黄仁宇) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+  "sha256": "3f35090379a31f838352864d72075f55971d4bb1f9a3168ff666b6fb74ef1d02",
+  "page_numbering": "1-based PDF page sequence; chapter starts from scanned contents, print page + 10",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "万历皇帝",
+      "pdf_start": 11,
+      "pdf_end": 54
+    },
+    {
+      "number": 2,
+      "title": "首辅申时行",
+      "pdf_start": 55,
+      "pdf_end": 88
+    },
+    {
+      "number": 3,
+      "title": "世间已无张居正",
+      "pdf_start": 89,
+      "pdf_end": 121
+    },
+    {
+      "number": 4,
+      "title": "活着的祖宗",
+      "pdf_start": 122,
+      "pdf_end": 147
+    },
+    {
+      "number": 5,
+      "title": "海瑞：古怪的模范官僚",
+      "pdf_start": 148,
+      "pdf_end": 178
+    },
+    {
+      "number": 6,
+      "title": "戚继光：孤独的将领",
+      "pdf_start": 179,
+      "pdf_end": 219
+    },
+    {
+      "number": 7,
+      "title": "李贽：自相冲突的哲学家",
+      "pdf_start": 220,
+      "pdf_end": 260
+    }
+  ]
+}

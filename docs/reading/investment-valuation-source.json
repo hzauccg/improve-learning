@@ -1,0 +1,220 @@
+{
+  "title": "Investment Valuation: Tools and Techniques for Determining the Value of Any Asset",
+  "author": "Aswath Damodaran",
+  "edition": "3rd edition",
+  "publication_year": 2012,
+  "publisher": "John Wiley & Sons",
+  "source_filename": "Investment Valuation (Aswath Damodaran) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+  "sha256": "44ba114988b7555eaa50caef2d443c544c03a438336ee3178903591c9b8266d6",
+  "pdf_pages": 1357,
+  "page_numbering": "1-based PDF page sequence, not print page numbers",
+  "guide_language": "zh-CN",
+  "guide_type": "中文图解导读；自编教学算例与自测；不是逐页翻译",
+  "author_companion_url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/Inv3ed.htm",
+  "chapters": [
+    {
+      "number": 1,
+      "pdf_start": 21,
+      "pdf_end": 34,
+      "title": "估值导论"
+    },
+    {
+      "number": 2,
+      "pdf_start": 35,
+      "pdf_end": 56,
+      "title": "估值方法"
+    },
+    {
+      "number": 3,
+      "pdf_start": 57,
+      "pdf_end": 100,
+      "title": "理解财务报表"
+    },
+    {
+      "number": 4,
+      "pdf_start": 101,
+      "pdf_end": 141,
+      "title": "风险基础"
+    },
+    {
+      "number": 5,
+      "pdf_start": 142,
+      "pdf_end": 171,
+      "title": "期权定价"
+    },
+    {
+      "number": 6,
+      "pdf_start": 172,
+      "pdf_end": 230,
+      "title": "市场效率"
+    },
+    {
+      "number": 7,
+      "pdf_start": 231,
+      "pdf_end": 269,
+      "title": "无风险利率与风险溢价"
+    },
+    {
+      "number": 8,
+      "pdf_start": 270,
+      "pdf_end": 332,
+      "title": "风险参数与融资成本"
+    },
+    {
+      "number": 9,
+      "pdf_start": 333,
+      "pdf_end": 360,
+      "title": "衡量盈利"
+    },
+    {
+      "number": 10,
+      "pdf_start": 361,
+      "pdf_end": 388,
+      "title": "从盈利到现金流"
+    },
+    {
+      "number": 11,
+      "pdf_start": 389,
+      "pdf_end": 433,
+      "title": "估计增长"
+    },
+    {
+      "number": 12,
+      "pdf_start": 434,
+      "pdf_end": 458,
+      "title": "终值"
+    },
+    {
+      "number": 13,
+      "pdf_start": 459,
+      "pdf_end": 493,
+      "title": "股利折现模型"
+    },
+    {
+      "number": 14,
+      "pdf_start": 494,
+      "pdf_end": 528,
+      "title": "股权自由现金流"
+    },
+    {
+      "number": 15,
+      "pdf_start": 529,
+      "pdf_end": 580,
+      "title": "企业估值：资本成本与调整现值"
+    },
+    {
+      "number": 16,
+      "pdf_start": 581,
+      "pdf_end": 622,
+      "title": "每股权益价值"
+    },
+    {
+      "number": 17,
+      "pdf_start": 623,
+      "pdf_end": 644,
+      "title": "相对估值原则"
+    },
+    {
+      "number": 18,
+      "pdf_start": 645,
+      "pdf_end": 700,
+      "title": "盈利倍数"
+    },
+    {
+      "number": 19,
+      "pdf_start": 701,
+      "pdf_end": 740,
+      "title": "账面价值倍数"
+    },
+    {
+      "number": 20,
+      "pdf_start": 741,
+      "pdf_end": 788,
+      "title": "收入与行业倍数"
+    },
+    {
+      "number": 21,
+      "pdf_start": 789,
+      "pdf_end": 826,
+      "title": "金融服务企业"
+    },
+    {
+      "number": 22,
+      "pdf_start": 827,
+      "pdf_end": 867,
+      "title": "亏损或异常盈利企业"
+    },
+    {
+      "number": 23,
+      "pdf_start": 868,
+      "pdf_end": 901,
+      "title": "初创企业"
+    },
+    {
+      "number": 24,
+      "pdf_start": 902,
+      "pdf_end": 946,
+      "title": "非上市企业"
+    },
+    {
+      "number": 25,
+      "pdf_start": 947,
+      "pdf_end": 998,
+      "title": "收购与兼并"
+    },
+    {
+      "number": 26,
+      "pdf_start": 999,
+      "pdf_end": 1034,
+      "title": "房地产"
+    },
+    {
+      "number": 27,
+      "pdf_start": 1035,
+      "pdf_end": 1055,
+      "title": "其他资产"
+    },
+    {
+      "number": 28,
+      "pdf_start": 1056,
+      "pdf_end": 1085,
+      "title": "等待期权"
+    },
+    {
+      "number": 29,
+      "pdf_start": 1086,
+      "pdf_end": 1114,
+      "title": "扩张与放弃期权"
+    },
+    {
+      "number": 30,
+      "pdf_start": 1115,
+      "pdf_end": 1134,
+      "title": "困境企业股权"
+    },
+    {
+      "number": 31,
+      "pdf_start": 1135,
+      "pdf_end": 1172,
+      "title": "用现金流框架提升价值"
+    },
+    {
+      "number": 32,
+      "pdf_start": 1173,
+      "pdf_end": 1204,
+      "title": "经济增加值等工具"
+    },
+    {
+      "number": 33,
+      "pdf_start": 1205,
+      "pdf_end": 1248,
+      "title": "情景、决策树与模拟"
+    },
+    {
+      "number": 34,
+      "pdf_start": 1249,
+      "pdf_end": 1267,
+      "title": "总结与模型选择"
+    }
+  ]
+}

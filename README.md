@@ -347,3 +347,10 @@ SQLite 版本 9 增量新增 `question_favorites`，按 `(user_id, kind, target)
 - `/reading/rsa-to-ecc/sources/<引用编号>` 读取本地文件，保留引用中的页码/章节片段；`?download=1` 下载原文件（提取页下载快照）。全部入口沿用网站登录。
 - `/reading/rsa-to-ecc/bundle` 下载 ZIP，解压后打开 `index.html` 即可阅读正文和全部引用；站外的进一步阅读链接仍需联网。单独下载 HTML 只保证正文、图解和自测离线可用。
 - 在归档文件就位后执行 `conda run -n alpha1 python scripts/reading/build_crypto_reader.py` 重建正文和 ZIP。若需从原始 HTML 重建正文快照，先运行 `scripts/reading/sanitize_crypto_sources.py`（构建环境需 `beautifulsoup4`，线上运行不依赖它）。发布时需同步 Git 代码，并单独同步归档目录；文件不进入 Git。
+
+## 新增读书导读
+
+- `/reading/investment-valuation`：《投资估值》第三版（2012）的中文主题导读。9 个主题覆盖估值基础、现金流、增长、终值、模型匹配、倍数与特殊资产，提供全部 34 章 PDF 页序索引、9 幅关系图、9 组自测，以及金额/年数/折现率可调整的现值演示。教学数值不对应现实证券。
+- `/reading/wanli-1587`：《万历十五年》三联书店 1997 年版，按原书 7 章提供人物与制度导读、7 幅关系图、逐章自测、综合问题与读书工作纸。区分史实、作者解释和读者推测。
+
+两页均为独立 HTML，在线阅读和下载沿用登录保护；自测不上传或记录成绩。原书版本、SHA-256 与页序记录在各自 `docs/reading/*-source.json`；原 PDF 不进入 Git 或服务器。导读为概念梳理，不是逐页翻译；历史扫描版的目录经图像核对，正文通过系统 OCR 辅助阅读。

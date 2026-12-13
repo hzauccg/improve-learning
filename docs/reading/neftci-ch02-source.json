@@ -83,23 +83,31 @@
   "reader_sections": [
     {
       "anchor": "background",
-      "title": "先认符号：每个字母都对应例子中的什么？"
+      "title": "无套利原理：先说清什么叫“白赚”"
     },
     {
       "anchor": "state-prices",
       "title": "状态价格 ψⱼ：今天买一张“条件付款票”要多少钱？"
     },
     {
+      "anchor": "theorem",
+      "title": "无套利的数学判据：先认识定理的结论"
+    },
+    {
+      "anchor": "market-example",
+      "title": "一个具体市场：把符号填上数字"
+    },
+    {
       "anchor": "pricing-equations",
       "title": "s = Dψ 怎么来的：先写两条普通方程"
     },
     {
-      "anchor": "linear-algebra",
-      "title": "线性代数补课：把表格写成可计算的语言"
+      "anchor": "example",
+      "title": "改变例子的利率：什么时候出现套利？"
     },
     {
-      "anchor": "theorem",
-      "title": "把定理说准确：一个“当且仅当”"
+      "anchor": "linear-algebra",
+      "title": "证明准备：先读懂矩阵运算"
     },
     {
       "anchor": "sufficiency",
@@ -116,10 +124,6 @@
     {
       "anchor": "necessity",
       "title": "把几何向量变回状态价格"
-    },
-    {
-      "anchor": "example",
-      "title": "用课本的两状态例子检验定理"
     },
     {
       "anchor": "check",
@@ -148,6 +152,36 @@
     "Strictly positive state prices mean every component is positive. Completeness and a traded bank account are not assumed for the general proof.",
     "The proof, illustrations, interactive rate experiment and self-checks are independent educational exposition.",
     "Added prerequisite exposition on column vectors, transpose, matrix dimensions and multiplication; conditional unit-payoff state claims, explicit replication, probability distinction, and an expanded scalar/matrix derivation of portfolio pricing.",
-    "Reordered the reader to define all main symbols with one concrete market before equations; added a dedicated derivation from two scalar pricing equations to s=Dψ, separating observed data, unknown weights, and the theorem's existence claim."
+    "Reordered the reader to define all main symbols with one concrete market before equations; added a dedicated derivation from two scalar pricing equations to s=Dψ, separating observed data, unknown weights, and the theorem's existence claim.",
+    "Reorganized into three explicit parts: no-arbitrage principle and symbols; worked market and pricing examples including boundary arbitrage; complete proof with linear algebra preparation."
+  ],
+  "reader_parts": [
+    {
+      "title": "无套利原理与符号",
+      "sections": [
+        "background",
+        "state-prices",
+        "theorem"
+      ]
+    },
+    {
+      "title": "用具体例子说明",
+      "sections": [
+        "market-example",
+        "pricing-equations",
+        "example"
+      ]
+    },
+    {
+      "title": "最后给出完整证明",
+      "sections": [
+        "linear-algebra",
+        "sufficiency",
+        "geometry",
+        "separation",
+        "necessity",
+        "check"
+      ]
+    }
   ]
 }

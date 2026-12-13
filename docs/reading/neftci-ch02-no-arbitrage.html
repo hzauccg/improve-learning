@@ -30,7 +30,7 @@ body.large-type{font-size:20px}body.large-type .small{font-size:16px}.hero-art h
 <header class="top"><div class="top-inner"><a class="brand" href="#top">NEFTCI · 套利定理的证明</a><div class="tools"><button id="font-button" aria-pressed="false">大字阅读</button><button id="print-button">打印 / PDF</button><button class="primary" id="save-button">保存 HTML</button></div></div><div class="progress" id="progress"></div></header>
 <div class="hero" id="top"><div><div class="eyebrow">第二章读书专题 · 一期有限状态市场</div><h1>套利定理<br><span>如何证明？</span></h1><p class="lede">为什么“没有免费午餐”，就意味着一定存在一组严格为正的状态价格？先介绍无套利原理与符号，再用具体例子解释 s = Dψ，最后给出完整证明。</p><div class="meta"><span>必要背景</span><span>双向完整证明</span><span>6 幅图解</span><span>1 个交互算例</span></div></div><div class="hero-art"><div class="eyebrow">三步阅读路线</div><h2>原理 → 例子 → 证明</h2><div class="proof-recap"><div>第一部分：什么是套利？每个符号是什么意思？</div><div>第二部分：银行与股票怎样写出 s = Dψ？</div><div>第三部分：为什么这个定价条件与无套利等价？</div></div><p>先理解问题，再看得见的数字，最后完成两个方向的推导。</p></div></div>
 <div class="intro-strip"><div><strong>一 · 原理与符号</strong><span>定义套利、状态价格与定理结论。</span></div><div><strong>二 · 具体例子</strong><span>写出定价方程，检查套利边界。</span></div><div><strong>三 · 完整证明</strong><span>从矩阵运算到最近点分离引理。</span></div></div>
-<div class="layout"><aside class="toc" aria-label="阅读目录"><h2>阅读路线</h2><div class="toc-group">第一部分 · 无套利原理与符号</div><a href="#background">01 · 无套利原理：先说清什么叫“白赚”</a><a href="#state-prices">02 · 状态价格 ψⱼ：今天买一张“条件付款票”要多少钱？</a><a href="#theorem">03 · 无套利的数学判据：先认识定理的结论</a><div class="toc-group">第二部分 · 用具体例子说明</div><a href="#market-example">04 · 一个具体市场：把符号填上数字</a><a href="#pricing-equations">05 · s = Dψ 怎么来的：先写两条普通方程</a><a href="#example">06 · 改变例子的利率：什么时候出现套利？</a><div class="toc-group">第三部分 · 最后给出完整证明</div><a href="#linear-algebra">07 · 证明准备：先读懂矩阵运算</a><a href="#sufficiency">08 · 方向 A：有正状态价格，就不可能套利</a><a href="#geometry">09 · 方向 B 的准备：把套利翻译成几何</a><a href="#separation">10 · 核心引理：最近点给出严格正的分离向量</a><a href="#necessity">11 · 把几何向量变回状态价格</a><a href="#check">12 · 检查证明，而不只是记住结论</a><a href="#sources">来源与证明范围</a><small>先介绍原理与符号，再说明具体例子，最后证明。</small></aside><main><section class="chapter" id="background"><div class="part-intro"><div class="eyebrow">第一部分</div><h2>无套利原理与符号</h2><p>先理解套利的定义、全部记号与定理要表达的结论。</p></div><div class="sec-head"><span class="num">01</span><div><h2>无套利原理：先说清什么叫“白赚”</h2><p class="source">原书 §2、§3.1 与 §10；先介绍原理、符号及适用条件</p></div></div>
+<div class="layout"><aside class="toc" aria-label="阅读目录"><h2>阅读路线</h2><div class="toc-group">第一部分 · 无套利原理与符号</div><a href="#background">01 · 无套利原理：先说清什么叫“白赚”</a><a href="#state-prices">02 · 状态价格 ψⱼ：今天买一张“条件付款票”要多少钱？</a><a href="#theorem">03 · 无套利的数学判据：先认识定理的结论</a><div class="toc-group">第二部分 · 用具体例子说明</div><a href="#market-example">04 · 一个具体市场：把符号填上数字</a><a href="#pricing-equations">05 · s = Dψ 怎么来的：先写两条普通方程</a><a href="#example">06 · 改变例子的利率：什么时候出现套利？</a><div class="toc-group">第三部分 · 最后给出完整证明</div><a href="#linear-algebra">07 · 证明准备：先读懂矩阵运算</a><a href="#sufficiency">08 · 方向 A：有正状态价格，就不可能套利</a><a href="#geometry">09 · 方向 B 的准备：把套利翻译成几何</a><a href="#separation">10 · 核心引理：最近点给出严格正的分离向量</a><a href="#necessity">11 · 方向 B：无套利必能构造正状态价格</a><a href="#no-state-prices">12 · 没有严格正状态价格，就一定有套利吗？</a><a href="#check">13 · 检查证明，而不只是记住结论</a><a href="#sources">来源与证明范围</a><small>先介绍原理与符号，再说明具体例子，最后证明。</small></aside><main><section class="chapter" id="background"><div class="part-intro"><div class="eyebrow">第一部分</div><h2>无套利原理与符号</h2><p>先理解套利的定义、全部记号与定理要表达的结论。</p></div><div class="sec-head"><span class="num">01</span><div><h2>无套利原理：先说清什么叫“白赚”</h2><p class="source">原书 §2、§3.1 与 §10；先介绍原理、符号及适用条件</p></div></div>
 <p class="lead">无套利原理说的是：在所研究的市场中，不存在一笔交易，今天不用净掏钱、未来任何可能情景都不净亏钱，而且今天或某个未来情景确实能净赚到钱。</p>
 <p>“没有套利”不是“不许赚钱”，也不是“所有资产收益都相同”。承担亏损风险后可能获得的利润，不在这里排除的范围内。我们研究的是<strong>既无净投入、又无亏损风险的获利机会是否存在</strong>。</p>
 <div class="two"><div class="card"><h4>无套利原理的直接含义</h4><p>两个可交易组合，如果在每个未来状态都支付相同的金额，它们今天的价格就必须相同。否则，买便宜的、卖贵的，就会出现今天拿到差价、未来支付相抵的机会。</p></div><div class="card"><h4>这与套利定理的区别</h4><p>原理先规定我们排除哪类交易。套利定理进一步给出一个数学判据：无套利与存在统一的严格正状态价格等价。先理解定义和例子，第三部分再证明这个等价关系。</p></div></div>
@@ -52,7 +52,7 @@ body.large-type{font-size:20px}body.large-type .small{font-size:16px}.hero-art h
 <p><strong>状态价格 ψⱼ</strong>表示“只在状态 j 支付 1”的现值权重。若这样的状态证券能被交易或复制，它就是该证券的价格；一般市场中则先把 ψ 理解为对全部已交易资产一致的定价权重。</p>
 <p>“严格为正”是每一个分量都大于零；“同一组”意味着不能给股票用一组 ψ、给期权又换另一组。</p>
 <div class="proof-map"><a href="#sufficiency"><strong>方向 A：有正状态价格 ⇒ 无套利</strong><span>正支付乘正权重，价格不会凭空消失。用一个等式就能反证。</span></a><a href="#geometry"><strong>方向 B：无套利 ⇒ 有正状态价格</strong><span>把全部交易现金流看成一个空间，构造能分开“可交易”与“白赚”的正权重。</span></a></div>
-<p class="small">定理保证“存在”，不保证“唯一”。证明也不会假设每一种未来支付都可复制；否则就把市场完备性额外加进去了。</p>
+<p>等价地，<strong>若不存在任何满足 s=Dψ 的严格正 ψ，就必有套利。</strong><a href="#no-state-prices">第三部分会把这一推论单独展开，并写出实际套利组合。</a></p><p class="small">定理保证“存在”，不保证“唯一”。证明也不会假设每一种未来支付都可复制；否则就把市场完备性额外加进去了。</p>
 </section><section class="chapter" id="market-example"><div class="part-intro"><div class="eyebrow">第二部分</div><h2>用具体例子说明</h2><p>沿用同一个银行与股票市场：填入数字、写出 s=Dψ，再观察套利边界。</p></div><div class="sec-head"><span class="num">04</span><div><h2>一个具体市场：把符号填上数字</h2><p class="source">原书 §2，书页 14–17；本页用同一个银行与股票例子说明</p></div></div>
 <p class="lead">现在把第一部分的符号放进一个具体市场：两种资产、两个状态。后面的定价方程与证明都沿用这组数字。</p>
 <h3>例子的全部已知条件</h3>
@@ -186,7 +186,7 @@ body.large-type{font-size:20px}body.large-type .small{font-size:16px}.hero-art h
 <p>所以 z 的每个坐标都严格为正，而且 z⊥L。引理得证。<span class="final-square">□</span></p>
 </div>
 <details class="detail"><summary>所用数学背景：为什么垂足存在，为什么最小值能取到？</summary><div><p>给 L 选一组正交单位基 u₁,…,uᵣ。对任意 k，令 ℓ=∑ₐ(k·uₐ)uₐ，则 k−ℓ 与 L 垂直。对任意 v∈L，勾股关系给出 ‖k−v‖²=‖k−ℓ‖²+‖ℓ−v‖²，因此 ℓ 就是最近点。若 L={0}，最近点就是 0。</p><p>距离函数连续，因为 |dist(k,L)−dist(k′,L)|≤‖k−k′‖。K 由 kᵢ≥0、∑kᵢ=1 定义，既闭又有界；有限维中这意味着紧性。连续函数在紧集上取得最小值。上述两个基本事实保证了 STEP 1，不需要先假设分离超平面存在。</p></div></details>
-</section><section class="chapter" id="necessity"><div class="sec-head"><span class="num">11</span><div><h2>把几何向量变回状态价格</h2><p class="source">完成必要性方向，并与方向 A 合起来</p></div></div>
+</section><section class="chapter" id="necessity"><div class="sec-head"><span class="num">11</span><div><h2>方向 B：无套利必能构造正状态价格</h2><p class="source">完成必要性方向，并与方向 A 合起来</p></div></div>
 <p>现在回到市场。无套利给出 L∩K=∅；上一节的引理于是给出：</p>
 <div class="eq">z=(z₀,z₁,…,zₘ)，　每个 zᵢ&gt;0<br>z·x(θ)=0，　对所有 θ。</div>
 <p>把 x(θ) 的定义代回去，记 <span class="math">z<sub>f</sub>=(z₁,…,zₘ)ᵀ</span>：</p>
@@ -196,7 +196,39 @@ body.large-type{font-size:20px}body.large-type .small{font-size:16px}.hero-art h
 <p>除以 z₀ 合法，因为我们已经证明 z₀&gt;0。它的意义是把“今天的一单位现金”的权重归一为 1。未来各状态相对于今天的权重，就是状态价格。必要性方向得证。<span class="final-square">□</span></p>
 <div class="proof-card"><div class="proof-badge">完整证明链</div><div class="proof-recap"><div><strong>方向 A：</strong>s=Dψ、ψ&gt;0 ⇒ 非负非零支付不可能免费取得 ⇒ 无套利。</div><div><strong>方向 B：</strong>无套利 ⇒ L∩K=∅ ⇒ 最近点差向量 z⊥L 且 z&gt;0 ⇒ ψ=z<sub>f</sub>/z₀&gt;0 ⇒ s=Dψ。</div></div></div>
 <p>这说明：<strong>“没有一笔白赚交易”与“存在一套统一的严格正定价权重”，是同一件事的两种表达。</strong>证明没有输入真实概率的具体数值，也没有要求市场完备。</p>
-</section><section class="chapter" id="check"><div class="sec-head"><span class="num">12</span><div><h2>检查证明，而不只是记住结论</h2><p class="source">围绕证明关键环节的自编检验题</p></div></div>
+</section>
+<section class="chapter" id="no-state-prices"><div class="sec-head"><span class="num">12</span><div><h2>没有严格正状态价格，就一定有套利吗？</h2><p class="source">补充说明：必要性方向的逆否命题、套利组合的存在与边界实例</p></div></div>
+<p class="lead">是的。在本页的一期、有限状态、无交易摩擦且允许任意实数持仓的模型中，找不到任何满足 s=Dψ 的严格正 ψ，就一定存在套利交易。</p>
+<p class="small">记号统一：如果把状态价格记作 φ，那么这里的 ψ 就对应 φ。以下继续沿用 ψ；ψ&gt;0 始终表示每个分量都严格大于零。</p>
+<div class="proof-card"><div class="proof-badge">完整的二选一结论</div><div class="eq"><b>存在 ψ&gt;0 且 s=Dψ　⇔　无套利<br>不存在这样的 ψ　⇔　存在套利</b></div><p>“存在相容的严格正状态价格”与“存在套利交易”恰有一个成立。两行等价式都成立，不是只有“有 ψ 时无套利”这一半。</p></div>
+<h3>1. 这句话来自哪个证明方向？</h3>
+<p>如果只证明“有正 ψ ⇒ 无套利”，确实不能推出“没有正 ψ ⇒ 有套利”。这相当于误把一个命题的反面也当成真。还需要我们在最近点引理之后完成的<strong>方向 B：无套利 ⇒ 有正 ψ</strong>。</p>
+<div class="table-wrap"><table><thead><tr><th>已经证明的方向</th><th>与它逻辑等价的逆否命题</th><th>在本页的位置</th></tr></thead><tbody><tr><td>方向 A：有正 ψ ⇒ 无套利</td><td>有套利 ⇒ 没有正 ψ</td><td><a href="#sufficiency">正权重与组合支付的等式</a></td></tr><tr><td><strong>方向 B：无套利 ⇒ 有正 ψ</strong></td><td><strong>没有正 ψ ⇒ 有套利</strong></td><td><a href="#geometry">现金流几何</a> → <a href="#separation">最近点引理</a> → <a href="#necessity">构造状态价格</a></td></tr></tbody></table></div>
+<p>“P ⇒ Q”的逆否命题是“不是 Q ⇒ 不是 P”，两者等价。因此：假定没有合适的正 ψ，如果仍无套利，方向 B 就会构造出正 ψ，与假定矛盾。于是必有套利。</p>
+<h3>2. 不只说“矛盾”：套利交易到底从哪里出现？</h3>
+<p>回顾两个集合：L 是所有可交易现金流 x(θ)=(−c,y₁,…,yₘ) 组成的子空间；K 是坐标非负、坐标和为 1 的集合。</p>
+<div class="proof-step"><div class="proof-badge">STEP 1</div><h3>假定不存在合适的严格正 ψ</h3><p>我们仍能取到 L 与 K 的最近点对，因为 L 闭、K 紧。设最近距离为 δ。现在不预先假定它们是否相交。</p></div>
+<div class="proof-step"><div class="proof-badge">STEP 2</div><h3>最近距离不可能大于零</h3><p>如果 δ&gt;0，前面的最近点论证就给出 z⊥L 且每个 zᵢ&gt;0；再令 ψⱼ=zⱼ/z₀，便得到 s=Dψ。这与“不存在正 ψ”矛盾。</p><div class="eq"><b>因此 δ=0。</b></div></div>
+<div class="proof-step"><div class="proof-badge">STEP 3</div><h3>距离取到零，意味着真的有公共点</h3><p>最近点对不是只存在一个趋近的序列，而是实际取到。于是 k*=ℓ*，所以 k*∈L∩K。因为 k*∈L，按 L 的定义，存在某个持仓 θ* 实现这个现金流。</p><div class="eq">x(θ*) = k*∈K<br>−sᵀθ* ≥ 0，　Dᵀθ* ≥ 0<br>所有这些坐标的和为 1。</div><p>坐标全非负、和为 1，保证至少一个坐标严格为正。换回经济语言：今天净成本 c≤0，所有未来净支付 yⱼ≥0，而且今天净收钱或某个未来状态有正支付。这正是一笔套利。<span class="final-square">□</span></p></div>
+<div class="callout"><strong>完整链条是：</strong><p>没有正 ψ ⇒ 最近点不可能有正距离 ⇒ L 与 K 有公共点 ⇒ 存在实现该点的持仓 θ* ⇒ 有套利。</p></div>
+<details class="detail"><summary>实际计算时，怎样寻找这份持仓？</summary><div><p>可以直接解以下关于 θ 的线性可行性问题。θ 的每个分量允许正、负或零：</p><div class="eq">sᵀθ ≤ 0<br>(Dᵀθ)ⱼ ≥ 0，j=1,…,m<br>−sᵀθ + ∑ⱼ(Dᵀθ)ⱼ = 1。</div><p>最后一行排除了全零现金流。任何套利的非负非零现金流，都可以按正比例缩放，使坐标和为 1，所以这项归一化不会漏掉套利。在本页模型中，如果严格正状态价格不存在，这个系统就一定有解。它提供了找持仓的实际计算方式；理论上的“存在”，并不等于凭空猜出每个持仓数值。</p></div></details>
+<h3>3. 一个完整实例：正 ψ 不存在，套利交易也能写出来</h3>
+<p>仍用银行与股票，但把银行总回报改为 R=1.5。今天价格仍是银行 1、股票 100；未来银行支付 1.5，股票在 L、H 分别支付 100、150。</p>
+<div class="eq">1 = 1.5ψ<sub>L</sub> + 1.5ψ<sub>H</sub><br>100 = 100ψ<sub>L</sub> + 150ψ<sub>H</sub></div>
+<p>第一式给出 ψ<sub>L</sub>+ψ<sub>H</sub>=2/3；代入第二式：</p>
+<div class="eq">100 = 100×(2/3) + 50ψ<sub>H</sub><br>ψ<sub>H</sub>=2/3，　ψ<sub>L</sub>=0。</div>
+<p>这两条方程的解唯一，其中一个分量为零，所以<strong>不存在每个分量都严格为正的解</strong>。不是方程完全没解，而是它没有定理要求的正解。</p>
+<p>相应套利很具体：<strong>卖空 1 股股票，把收到的 100 元全部存入银行</strong>。持仓为 θ=(100,−1)ᵀ。</p>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>今天净成本</th><th>L 到期净支付</th><th>H 到期净支付</th></tr></thead><tbody><tr><td>存入 100 元</td><td>100</td><td>150</td><td>150</td></tr><tr><td>卖空 1 股</td><td>−100</td><td>−100</td><td>−150</td></tr><tr class="total"><td>整个组合</td><td>0</td><td>50</td><td>0</td></tr></tbody></table></div>
+<p>今天没有净投入，未来不亏，且可能赚 50，因此是套利。其现金流为 x=(0,50,0)；把持仓除以 50 得 θ*=(2,−0.02)ᵀ，现金流就变成 k=(0,1,0)∈L∩K。前面的几何交点在这个例子里正好落到了实际交易上。</p>
+<p class="small">用非严格正的解 (0,2/3) 给该组合加权，会得到 0×50+(2/3)×0=0：零权重把 L 状态的正收益完全忽略了。这再次说明为什么要求 ψ 的每个分量都严格为正。</p>
+<h3>4. “ψ 不存在”必须说准确</h3>
+<div class="table-wrap"><table><thead><tr><th>发现了什么</th><th>能否据此断言有套利？</th></tr></thead><tbody><tr><td>随手试的一组 ψ 不满足 s=Dψ</td><td>不能。可能还有别的正 ψ 满足全部方程。</td></tr><tr><td>某个解含零或负分量，但方程可能有多个解</td><td>不能仅凭这一组就断言。必须排除所有严格正的解。</td></tr><tr><td>不存在任何 ψ&gt;0 同时满足全部定价方程</td><td><strong>能。在本页模型中，必有套利。</strong></td></tr><tr><td>s=Dψ 连实数解都没有</td><td>能。这当然也排除了严格正解。</td></tr></tbody></table></div>
+<details class="detail"><summary>为什么“找到一个含零的解”还不够？一个对照例子</summary><div><p>假设两状态市场只有一张到期在两种状态都支付 1、今天价格也是 1 的债券。定价方程只有 ψ₁+ψ₂=1。虽然 (0,1) 是一个含零分量的解，但 (1/2,1/2) 也是解，而且严格为正；这个市场无套利。判断的是<strong>有没有任何一组正解</strong>，不是你首先找到的解是否为正。</p></div></details>
+<h3>“套利空间”更准确地指什么？</h3>
+<p>L 是全部可交易现金流的线性子空间，它总包含零交易。有套利的准确说法是：L 中出现了一个<strong>非负且非零</strong>的现金流，也就是 L∩ℝ<sub>+</sub><sup>m+1</sup> 不再只有原点。套利机会本身通常不构成线性子空间，因为把一笔套利反向操作，就可能成为亏损交易。所以这里保证的是“至少有一笔套利”，不是“整个可交易空间都能套利”。</p>
+</section>
+<section class="chapter" id="check"><div class="sec-head"><span class="num">13</span><div><h2>检查证明，而不只是记住结论</h2><p class="source">围绕证明关键环节的自编检验题</p></div></div>
 <div class="checks">
 <article class="quiz"><h4>为什么把今天写成 −c？</h4><details><summary>展开解释</summary><p>c 是付出的净成本，而其他坐标 yⱼ 表示收到的净支付。写成 −c，才能让所有坐标都统一为“正数表示流入”，于是套利就是非负非零的现金流向量。</p></details></article>
 <article class="quiz"><h4>无套利为什么不要求 L 与非负区域完全不相交？</h4><details><summary>展开解释</summary><p>零交易总在 L 中，也在非负区域中，但没有任何盈利。无套利只排除原点之外的交点；改用 K 后去掉了原点，才变成完全不相交。</p></details></article>

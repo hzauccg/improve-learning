@@ -123,7 +123,11 @@
     },
     {
       "anchor": "necessity",
-      "title": "把几何向量变回状态价格"
+      "title": "方向 B：无套利必能构造正状态价格"
+    },
+    {
+      "anchor": "no-state-prices",
+      "title": "没有严格正状态价格，就一定有套利吗？"
     },
     {
       "anchor": "check",
@@ -153,7 +157,8 @@
     "The proof, illustrations, interactive rate experiment and self-checks are independent educational exposition.",
     "Added prerequisite exposition on column vectors, transpose, matrix dimensions and multiplication; conditional unit-payoff state claims, explicit replication, probability distinction, and an expanded scalar/matrix derivation of portfolio pricing.",
     "Reordered the reader to define all main symbols with one concrete market before equations; added a dedicated derivation from two scalar pricing equations to s=Dψ, separating observed data, unknown weights, and the theorem's existence claim.",
-    "Reorganized into three explicit parts: no-arbitrage principle and symbols; worked market and pricing examples including boundary arbitrage; complete proof with linear algebra preparation."
+    "Reorganized into three explicit parts: no-arbitrage principle and symbols; worked market and pricing examples including boundary arbitrage; complete proof with linear algebra preparation.",
+    "Added an explicit contrapositive of necessity: absence of any strictly positive compatible state-price vector guarantees an arbitrage, with closest-point intersection argument, normalized portfolio feasibility system, and R=1.5 witness. Clarified that a failed candidate or one nonpositive solution does not rule out all positive solutions."
   ],
   "reader_parts": [
     {
@@ -180,6 +185,7 @@
         "geometry",
         "separation",
         "necessity",
+        "no-state-prices",
         "check"
       ]
     }

@@ -203,6 +203,7 @@ def test_neftci_reader_login_navigation_and_offline_content(app):
     assert offline.headers['Content-Disposition'] == 'attachment; filename=neftci-ch02-no-arbitrage.html'
     assert 'neftci_reader' not in offline.text
     assert '课本内容 · 中文提要' in offline.text
-    assert '套利定理如何证明？' in offline.text
-    for anchor in ('background', 'state-prices', 'theorem', 'market-example', 'pricing-equations', 'example', 'linear-algebra', 'sufficiency', 'pricing-identity', 'geometry', 'separation', 'necessity', 'no-state-prices', 'check', 'sources'):
+    assert '合成概率与无套利定理' in offline.text
+    assert 'Synthetic Probabilities' in offline.text
+    for anchor in ('market', 'state-prices', 'synthetic-probabilities', 'pricing-example', 'theorem', 'proof-forward', 'proof-reverse', 'no-state-prices', 'finite-states', 'check', 'sources'):
         assert f'id="{anchor}"' in offline.text

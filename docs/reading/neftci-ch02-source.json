@@ -17,23 +17,27 @@
   "prepared_date": "2026-12-13",
   "html": "neftci-ch02-no-arbitrage.html",
   "source_pdf_not_reproduced": true,
-  "scope": "Proof-focused Chinese reader for the finite-state, one-period arbitrage theorem. Necessary background, both directions, a complete closest-point separation lemma, figures and one interactive example. Textbook précis and independent exposition, not verbatim translation.",
+  "scope": "Complete replacement centered on Synthetic Probabilities: state prices, normalization q=Rψ, discounted synthetic expectations, explicit two-state proof in both directions, and a finite-state zero-cost-payoff separation proof. Independent Chinese exposition, not verbatim translation.",
+  "provided_excerpts": {
+    "printed_pages": [
+      19,
+      23
+    ],
+    "sections": [
+      "3.1",
+      "3.2",
+      "3.3"
+    ],
+    "equations": [
+      10,
+      36
+    ],
+    "medium": "User-provided textbook page images"
+  },
   "section_index": [
     {
-      "number": "2",
-      "title": "Notation",
-      "printed_pages": [
-        14,
-        17
-      ],
-      "pdf_pages_one_based": [
-        38,
-        41
-      ]
-    },
-    {
       "number": "3.1",
-      "title": "The Arbitrage Theorem",
+      "title": "A First Glance at the Arbitrage Theorem",
       "printed_pages": [
         19,
         20
@@ -41,6 +45,30 @@
       "pdf_pages_one_based": [
         43,
         44
+      ]
+    },
+    {
+      "number": "3.2",
+      "title": "Relevance of the Arbitrage Theorem",
+      "printed_pages": [
+        20,
+        21
+      ],
+      "pdf_pages_one_based": [
+        44,
+        45
+      ]
+    },
+    {
+      "number": "3.3",
+      "title": "The Use of Synthetic Probabilities",
+      "printed_pages": [
+        21,
+        23
+      ],
+      "pdf_pages_one_based": [
+        45,
+        47
       ]
     },
     {
@@ -82,112 +110,64 @@
   ],
   "reader_sections": [
     {
-      "anchor": "background",
-      "title": "无套利原理：先说清什么叫“白赚”"
+      "anchor": "market",
+      "title": "先确定市场与“无套利”的含义"
     },
     {
       "anchor": "state-prices",
-      "title": "状态价格 ψⱼ：今天买一张“条件付款票”要多少钱？"
+      "title": "状态价格：先为“条件付款”标价"
+    },
+    {
+      "anchor": "synthetic-probabilities",
+      "title": "关键转换：Synthetic Probabilities"
+    },
+    {
+      "anchor": "pricing-example",
+      "title": "把转换算一遍：股票与一份看涨期权"
     },
     {
       "anchor": "theorem",
-      "title": "无套利的数学判据：先认识定理的结论"
+      "title": "现在准确陈述：三个条件等价"
     },
     {
-      "anchor": "market-example",
-      "title": "一个具体市场：把符号填上数字"
+      "anchor": "proof-forward",
+      "title": "方向 A：有合成概率，就没有套利"
     },
     {
-      "anchor": "pricing-equations",
-      "title": "s = Dψ 怎么来的：先写两条普通方程"
+      "anchor": "proof-reverse",
+      "title": "方向 B：没有套利，就能构造合成概率"
     },
     {
-      "anchor": "example",
-      "title": "改变例子的利率：什么时候出现套利？"
-    },
-    {
-      "anchor": "linear-algebra",
-      "title": "证明准备：先读懂矩阵运算"
-    },
-    {
-      "anchor": "sufficiency",
-      "title": "方向 A：有正状态价格，就不可能套利"
-    },
-    {
-      "anchor": "geometry",
-      "title": "方向 B 的准备：把套利翻译成几何"
-    },
-    {
-      "anchor": "separation",
-      "title": "核心引理：最近点给出严格正的分离向量"
-    },
-    {
-      "anchor": "necessity",
-      "title": "方向 B：无套利必能构造正状态价格"
-    },
-    {
-      "anchor": "no-state-prices",
-      "title": "没有严格正状态价格，就一定有套利吗？"
+      "anchor": "finite-states",
+      "title": "补充：更多状态时，为什么仍然成立？"
     },
     {
       "anchor": "check",
-      "title": "检查证明，而不只是记住结论"
+      "title": "用六个问题检查自己是否真正读懂"
     },
     {
       "anchor": "sources",
-      "title": "来源与证明范围"
+      "title": "与课本逐项对照"
     }
   ],
   "supplementary_reference": {
     "author": "Jonathan Levin",
     "title": "General Equilibrium",
-    "date": "November 2006",
     "url": "https://web.stanford.edu/~jdlevin/Econ%20202/General%20Equilibrium.pdf",
     "theorem": 15,
     "pages": [
       46,
       47
     ],
-    "use": "Cash-flow subspace and separation framework; reader expands the needed lemma using closest points."
+    "use": "Finite-state cash-flow subspace and separation framework. This reader gives a closest-point lemma and uses bank-financed zero-cost payoffs to construct synthetic probabilities directly."
   },
   "editorial_notes": [
-    "All included future states are possible; unrestricted real portfolios; frictionless finite-state one-period market.",
-    "Arbitrage means c <= 0 and all future payments >= 0, with either c < 0 or at least one future payment > 0.",
-    "Strictly positive state prices mean every component is positive. Completeness and a traded bank account are not assumed for the general proof.",
-    "The proof, illustrations, interactive rate experiment and self-checks are independent educational exposition.",
-    "Added prerequisite exposition on column vectors, transpose, matrix dimensions and multiplication; conditional unit-payoff state claims, explicit replication, probability distinction, and an expanded scalar/matrix derivation of portfolio pricing.",
-    "Reordered the reader to define all main symbols with one concrete market before equations; added a dedicated derivation from two scalar pricing equations to s=Dψ, separating observed data, unknown weights, and the theorem's existence claim.",
-    "Reorganized into three explicit parts: no-arbitrage principle and symbols; worked market and pricing examples including boundary arbitrage; complete proof with linear algebra preparation.",
-    "Added an explicit contrapositive of necessity: absence of any strictly positive compatible state-price vector guarantees an arbitrage, with closest-point intersection argument, normalized portfolio feasibility system, and R=1.5 witness. Clarified that a failed candidate or one nonpositive solution does not rule out all positive solutions."
-  ],
-  "reader_parts": [
-    {
-      "title": "无套利原理与符号",
-      "sections": [
-        "background",
-        "state-prices",
-        "theorem"
-      ]
-    },
-    {
-      "title": "用具体例子说明",
-      "sections": [
-        "market-example",
-        "pricing-equations",
-        "example"
-      ]
-    },
-    {
-      "title": "最后给出完整证明",
-      "sections": [
-        "linear-algebra",
-        "sufficiency",
-        "geometry",
-        "separation",
-        "necessity",
-        "no-state-prices",
-        "check"
-      ]
-    }
+    "q_j abbreviates the textbook synthetic probability P-tilde_j, and equals R times state price psi_j. It is not assumed equal to physical probability P_j.",
+    "R>0, finite states with positive physical probability, unrestricted real holdings, frictionless common-rate borrowing and lending.",
+    "The elementary necessity proof assumes two states, S1<S2 and S0>0; bank and stock then span both states.",
+    "The finite-state supplementary proof does not assume completeness or uniqueness of q.",
+    "Strictly positive state-price/probability vectors must price all traded assets simultaneously.",
+    "Risk premia need not be positive; the textbook risk-premium discussion is not an assumption of the theorem.",
+    "The arbitrage definition includes nonpositive initial cost and nonnegative future payoffs, with a strict improvement today or in at least one possible future state."
   ]
 }

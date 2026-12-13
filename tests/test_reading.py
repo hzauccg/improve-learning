@@ -204,5 +204,5 @@ def test_neftci_reader_login_navigation_and_offline_content(app):
     assert 'neftci_reader' not in offline.text
     assert '课本内容 · 中文提要' in offline.text
     assert '套利定理如何证明？' in offline.text
-    for anchor in ('background', 'linear-algebra', 'state-prices', 'theorem', 'sufficiency', 'pricing-identity', 'geometry', 'separation', 'necessity', 'example', 'check', 'sources'):
+    for anchor in ('background', 'state-prices', 'pricing-equations', 'linear-algebra', 'theorem', 'sufficiency', 'pricing-identity', 'geometry', 'separation', 'necessity', 'example', 'check', 'sources'):
         assert f'id="{anchor}"' in offline.text

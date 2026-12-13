@@ -34,20 +34,37 @@
 .reader-table table{font-size:14px}
 }
 @media print{.intro-steps,.terms>div,.reader-table{break-inside:avoid}.intro-steps li{padding:8px}.terms>div{padding:6px 0}}
+.matrix-example{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.matrix-example .eq-note{width:100%}
+.matrix-example .augmented span:nth-child(3n){border-left:1px solid #869998;padding-left:14px}
+.plot-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;margin:18px 0}
+.plot-row>div{min-width:0}
+.matrix-plot{margin:0;padding:12px;overflow:visible}
+.matrix-plot:before{display:none}
+.matrix-plot svg{display:block;width:100%;max-width:430px;margin:auto}
+.matrix-plot figcaption{font-size:13px;line-height:1.65}
+#matrix-lab .presets button{font-size:14px}
+#matrix-lab .plot-controls label{margin-top:10px}
+#matrix-lab .lab-result p{margin:8px 0}
+#matrix-lab .lab-result{font-variant-numeric:tabular-nums}
+#matrix-view .equation{overflow-wrap:anywhere}
+@media screen and (max-width:1000px){.plot-row{grid-template-columns:1fr;gap:12px}.matrix-plot{max-width:465px;width:100%;justify-self:center}}
+@media screen and (max-width:500px){#matrix-lab{padding:13px;margin-inline:-9px}.matrix-plot{padding:6px}.matrix-example{gap:3px}.matrix-example .matrix{font-size:16px}.matrix-plot figcaption{margin:7px}}
+@media print{.plot-row{break-inside:avoid;gap:10px}.matrix-plot{padding:5px}.matrix-plot svg{max-height:255px}.matrix-plot figcaption{font-size:9pt}.plot-controls .caption{display:none}#matrix-lab{break-inside:avoid}}
 </style></head><body>
 <!-- site-navigation -->
 <header class="toolbar"><div class="toolbar-inner"><a class="wordmark" href="#top">NEFTCI · SYNTHETIC PROBABILITIES</a><div class="tools"><button id="font-button" aria-pressed="false">大字阅读</button><button id="print-button">打印 / PDF</button><button id="save-button">保存 HTML</button></div></div><div id="progress"></div></header>
 <div class="hero" id="top"><div class="hero-inner">
 <div><p class="kicker">Neftci · 第二章 · 一期两状态模型</p><h1>从无套利原理<br><span>到合成概率</span></h1>
 <p class="intro">两份合约在每一种情况下都付同样的钱，今天能卖出不同的价格吗？从这笔交易出发，我们要证明，市场里没有套利机会，等价于能用同一组严格为正的概率权重给所有资产定价。</p>
-<div class="tags"><span>七步证明</span><span>双向推导</span><span>2 个交互实验</span></div></div>
+<div class="tags"><span>七步证明</span><span>双向推导</span><span>3 个交互实验</span></div></div>
 <nav class="hero-card" aria-label="证明全景导读"><p class="kicker">证明全景</p><h2>先认清什么算套利，再读证明</h2>
 <a class="route" href="#proof-overview"><b>01</b>无套利原理 · 怎样判断一笔交易？</a>
 <a class="route" href="#symbols"><b>02</b>符号说明 · 怎样读懂支付表？</a>
 <a class="route" href="#proof-goal"><b>03</b>定理与路线 · 两个方向各要证明什么？</a>
 <a class="route" href="#proof-steps"><b>04</b>完整演算 · 连续读完七步证明</a></nav>
 </div></div>
-<div class="layout"><aside class="toc" aria-label="阅读目录"><h2>先总览，再逐步展开</h2><a href="#proof-overview">00 · 证明全景｜从无套利原理到七步证明</a><a href="#market">01 · 借钱买股票，什么时候构成套利？</a><a href="#state-prices">02 · 状态价格：先为“条件付款”标价</a><a href="#synthetic-probabilities">03 · 关键转换：Synthetic Probabilities</a><a href="#pricing-example">04 · 把转换算一遍：股票与一份看涨期权</a><a href="#theorem">05 · 回看定理中的“同一组”和“严格正”</a><a href="#proof-forward">06 · 方向 A：有合成概率，就没有套利</a><a href="#proof-reverse">07 · 方向 B：没有套利，就能构造合成概率</a><a href="#finite-states">08 · 补充：更多状态时，为什么仍然成立？</a><a href="#check">09 · 用六个问题检查自己是否真正读懂</a><a href="#sources">10 · 与课本逐项对照</a><p>每步演算都能跳到详解，再从详解回到原来的位置。</p></aside><main>
+<div class="layout"><aside class="toc" aria-label="阅读目录"><h2>先总览，再逐步展开</h2><a href="#proof-overview">00 · 证明全景｜从无套利原理到七步证明</a><a href="#market">01 · 借钱买股票，什么时候构成套利？</a><a href="#state-prices">02 · 状态价格：先为“条件付款”标价</a><a href="#synthetic-probabilities">03 · 关键转换：Synthetic Probabilities</a><a href="#pricing-example">04 · 把转换算一遍：股票与一份看涨期权</a><a href="#theorem">05 · 回看定理中的“同一组”和“严格正”</a><a href="#proof-forward">06 · 方向 A：有合成概率，就没有套利</a><a href="#proof-reverse">07 · 方向 B：没有套利，就能构造合成概率</a><a href="#matrix-view">08 · 从支付矩阵 D 看无套利</a><a href="#finite-states">09 · 补充：更多状态时，为什么仍然成立？</a><a href="#check">10 · 用八个问题检查自己是否真正读懂</a><a href="#sources">11 · 与课本逐项对照</a><p>每步演算都能跳到详解，再从详解回到原来的位置。</p></aside><main>
 <section id="proof-overview" class="chapter">
 <header class="section-heading"><span>00</span><div><p class="kicker">原理 → 符号 → 定理 → 演算</p><h2>证明全景｜从无套利原理到七步证明</h2></div></header>
 <div id="principle">
@@ -78,6 +95,7 @@
 <div><dt>θ<sub>B</sub>，θ<sub>S</sub>，θ<sub>C</sub></dt><dd>银行、股票、期权的持仓数量。正数表示持有，负数表示借款或卖空。例如 (−100, 1, 0) 表示借 100 元买一股，不持有期权。</dd></div>
 <div><dt>V₀，Xⱼ</dt><dd>V₀ 是今天的净成本，负值表示收到钱。Xⱼ 是状态 j 的到期净收入，负值表示还要付钱。今天的净收入写作 −V₀。</dd></div>
 <div><dt>Pⱼ</dt><dd>状态 j 实际发生的概率。只需知道两种状态都可能发生，即 P₁、P₂ 都大于零，无需知道各自的具体数值。</dd></div>
+<div><dt>s，D，φ</dt><dd>s 把今天的价格按资产排成一列。D 是表中右侧两列组成的支付矩阵，每行代表一项资产。φ 与课本的 ψ 都表示状态价格向量。</dd></div>
 <div><dt>ψⱼ · 状态价格</dt><dd>想象一张只在状态 j 发生时付 1 元、其余情况付 0 元的票。ψⱼ 是这张票今天值多少元。例如，支付为 (0, 50) 的期权相当于 50 张状态 2 的票。</dd></div>
 <div><dt>qⱼ = P̃ⱼ · 合成概率</dt><dd>课本称为 Synthetic Probabilities。我们要找一组能从到期支付算回今天报价的概率权重。用它们求的加权平均记作 Eᵠ[X] = q₁X₁ + q₂X₂。qⱼ 与真实概率 Pⱼ 可以不同。</dd></div>
 <div><dt>a，b，C*</dt><dd>第 6 步用 a 股股票和 b 单位银行账户，逐个状态复制期权的支付。C* 是复制成本，C₀ 是期权的市场报价。两者为什么必须相等，要用一价定律来说明。</dd></div>
@@ -92,6 +110,7 @@
 <div class="equation">q₁ &gt; 0，q₂ &gt; 0，q₁ + q₂ = 1<br><b>V₀ = Eᵠ[X] / R = (q₁X₁ + q₂X₂) / R</b></div>
 <p>先把这个等式看作需要验证的条件。依次代入一单位银行账户、一股股票、一份期权的支付，如果同一组 q₁、q₂ 能还原全部三项报价，就称这组 q 与市场报价<strong>相容</strong>。第 2 步再证明，等式对任意持仓组合也成立。</p>
 <p>课本用状态价格表述同一个定理。我们还要说明，把每个状态价格乘以银行本息倍数，就能把一种表述换成另一种。</p>
+<p><strong>矩阵写法</strong>　无套利 ⇔ 存在每个分量都大于零的 φ，使 Dφ = s。D 决定各状态能提供哪些支付，s 决定这些支付今天卖多少钱。<a href="#matrix-view">第 08 节</a>用矩阵的秩和<a href="#matrix-lab">可移动的报价点</a>解释“有解”和“有严格正解”的区别。</p>
 <div class="proof-map"><h3>证明路线</h3>
 <p><strong>换一种写法</strong>　① 用银行方程将状态价格 ψ 和合成概率 q 互相转换。</p>
 <p><strong>方向 A</strong>　假设有相容的正 q <span>→</span> ② 给任意组合定价 <span>→</span> ③ 排除套利。</p>
@@ -120,7 +139,7 @@
 <div class="equation">银行：1 = Rψ₁ + Rψ₂<br>股票：S₀ = S₁ψ₁ + S₂ψ₂<br>期权：C₀ = C₁ψ₁ + C₂ψ₂</div>
 <p>这三行可以合写成矩阵式。左边是今天价格，右边是“到期支付表 × 状态价格”：</p>
 <div class="equation"><span class="matrix" style="--cols:1"><span>1</span><span>S₀</span><span>C₀</span></span> = <span class="matrix" style="--cols:2"><span>R</span><span>R</span><span>S₁</span><span>S₂</span><span>C₁</span><span>C₂</span></span><span class="matrix" style="--cols:1"><span>ψ₁</span><span>ψ₂</span></span><span class="eq-note">左边记为 s，支付表记为 D，就得到 s=Dψ。矩阵每一行与 ψ 对应相乘再相加，恰好恢复上面的一条方程。</span></div>
-<div class="callout"><strong>等号是市场价格必须满足的条件。</strong><p>s 和 D 来自市场报价与模型支付，ψ 是要寻找的未知权重。矩阵乘法不会自动保证相等，也不能给每项资产各挑一组 ψ。一般市场的状态票未必可复制；此时 ψ 是支持全部已交易资产的隐含定价权重，后面的定理负责证明它何时存在。</p></div>
+<div class="callout"><strong>等号是市场价格必须满足的条件。</strong><p>s 和 D 来自市场报价与模型支付，ψ 是要寻找的未知权重。矩阵乘法不会自动保证相等，也不能给每项资产各挑一组 ψ。一般市场的状态票未必可复制；此时 ψ 是支持全部已交易资产的隐含定价权重，<a href="#matrix-view">后面的矩阵证明</a>会说明这个方程何时有严格正解。</p></div>
 <p>注意 ψ₁、ψ₂ 是今天的价值，尚不是概率。各买一张票，到期无论哪种状态都收 1 元，其今天价格应等于 1 元的现值。银行那一行正好给出：</p>
 <div class="equation"><b>ψ₁ + ψ₂ = 1/R。</b></div>
 <p>当 R&gt;1 时，两者之和小于 1；这反映折现，不是“概率缺了一块”。</p>
@@ -178,8 +197,146 @@
 </div>
 <div class="callout" id="no-state-prices"><strong>如果正 q 或正 ψ 不存在，是否一定有套利？是的。</strong><p>这是方向 B 的逆否命题。在这个模型里还能明确定位交易：要么第 4 步的严格区间失效，套利出现在银行与股票之间；要么区间成立，银行与股票确定唯一正 q，但某项新增资产不服从它，第 6 步就给出该资产与复制组合之间的套利。</p><p>这里说的是“没有任何一组相容的正权重”，不是“某次试出的权重不合适”。在更一般的市场里，某组解含零或负数，不排除另一组解严格为正。</p></div>
 <div class="lab" id="arbitrage-lab"><p class="kicker">交互 2 · 沿证明找出交易</p><h3>改变利率或期权报价，哪一步会失败？</h3><p>固定 S₀=100、S₁=100、S₂=150，期权支付为 (0,50)。先检查银行与股票，再检查期权。</p><label for="rate">银行总回报 R <output id="rate-value" for="rate">1.10</output></label><input type="range" id="rate" min="0.8" max="1.7" step="0.01" value="1.1"><div class="presets"><button data-rate="1">下端点 1.00</button><button data-rate="1.1">原例 1.10</button><button data-rate="1.5">上端点 1.50</button></div><label for="option-quote">期权今天报价</label><select id="option-quote"><option value="fair">取复制成本 C*</option><option value="25">报价 25</option><option value="5">报价 5</option></select><div class="metrics"><div><span>由方程解出的 q₁</span><b id="q-low">0.8000</b></div><div><span>由方程解出的 q₂</span><b id="q-high">0.2000</b></div><div><span>复制成本 C*</span><b id="call-fair">9.0909</b></div></div><div class="lab-result" aria-live="polite"><strong id="market-status">三项资产相容：无套利</strong><p id="market-explanation">两个权重都严格为正，期权报价也服从同一组 q。</p><p id="market-trade">无需构造套利；方向 A 排除了任何套利组合。</p><div class="table-scroll"><table><thead><tr><th>给出的组合</th><th>今天净收入</th><th>状态 1 净支付</th><th>状态 2 净支付</th></tr></thead><tbody><tr><td id="trade-label">—</td><td id="trade-today">—</td><td id="trade-low">—</td><td id="trade-high">—</td></tr></tbody></table></div></div><p class="caption">若权重含零或负数，它们只是方程的代数解，不是定理要求的严格正合成概率。此时银行与股票已经有套利，期权不必再参与。</p></div>
-</section><section id="finite-states" class="chapter"><header class="section-heading"><span>08</span><div><p class="kicker">一般有限状态证明 · 不依赖市场完备</p><h2>补充：更多状态时，为什么仍然成立？</h2></div></header>
-<p>上面的显式复制证明利用了“两状态 + 两个线性独立的基础资产”。状态更多时，银行与股票未必能复制每个支付，q 也未必唯一。但含有银行账户、允许任意实数持仓的有限状态套利定理仍成立。下面给出存在性证明；可在掌握主体后阅读。</p>
+</section><section id="matrix-view" class="chapter">
+<header class="section-heading"><span>08</span><div><p class="kicker">回看第 1、2、6、7 步 · 线性代数与几何</p><h2>从支付矩阵 D 看无套利</h2></div></header>
+<p class="lead">把期权报价从 100/11 元改成 25 元，未来的支付一分没变。为什么原来存在的状态价格向量会消失？</p>
+<p><strong>D 给出所有资产在各状态的到期支付，s 给出今天的报价。</strong>两者一起决定方程 Dφ = s 有没有严格正解。这里用 φ（phi）表示前文的 ψ（psi），两者是同一个状态价格向量。合成概率仍为 q = Rφ。</p>
+<p class="back-link"><a href="#matrix-rank">用秩判断有解</a>　<a href="#matrix-lab">在图上移动报价</a>　<a href="#cash-space">看零成本组合</a>　<a href="#alternative">看一般证明</a></p>
+<h3>一张支付表，两个乘法方向</h3>
+<p>按银行、股票、期权的顺序排三行，按状态 1、状态 2 排两列。把今天的价格单独放在右边。上标 ᵀ 表示转置，即行列互换。</p>
+<div class="equation matrix-example">D = <span class="matrix" style="--cols:2"><span>1.1</span><span>1.1</span><span>100</span><span>150</span><span>0</span><span>50</span></span>
+<span>s = <span class="matrix" style="--cols:1"><span>1</span><span>S₀</span><span>C₀</span></span></span></div>
+<div class="cards two">
+<article><h3>从持仓算支付　Dᵀθ = X</h3><p>给每一行乘上持仓数量，再把三行相加。3 个持仓数变成 2 个未来净支付。</p><p>借 100 元买 1 股，θ = (−100, 1, 0)ᵀ。第一列算出 −110 + 100 = −10，第二列算出 −110 + 150 = 40。</p></article>
+<article><h3>从状态价格算报价　Dφ = s</h3><p>给每一列乘上对应的状态价格，再把两列相加。2 个权重需要同时解释 3 个报价。</p><p>例如股票这一行要求 100φ₁ + 150φ₂ = S₀。期权这一行要求 50φ₂ = C₀。同一个 φ₂ 必须兼顾两行。</p></article>
+</div>
+<p>这两个乘法为何能连起来？用持仓乘各项报价并求和，先按资产相加或先按状态相加，算的是同一笔钱。</p>
+<div class="equation">V₀ = sᵀθ = (Dφ)ᵀθ<br>　 = φᵀ(Dᵀθ) = φᵀX<br>　 = φ₁X₁ + φ₂X₂</div>
+<p>其中 (Dφ)ᵀ = φᵀDᵀ，接着只用乘法结合律。用原例的 φ = (8/11, 2/11)ᵀ 验算，(8/11) × (−10) + (2/11) × 40 = 0，正好是借钱买股的初始成本。若 φ 每项都大于零，非负且非零的 X 一定有正成本。这就是<a href="#overview-3">方向 A</a>。</p>
+<h3 id="matrix-rank">第一关 · 方程有没有实数解？</h3>
+<p>把 D 的两列叫作 d₁、d₂。所有形如 φ₁d₁ + φ₂d₂ 的向量组成 D 的<strong>列空间</strong>，先允许系数取任意实数。秩是线性独立的列的最大个数。在 D 右边附上 s 得到增广矩阵 [D | s]。如果 s 能由原来的列拼出来，加入它就不会增加秩。</p>
+<div class="equation"><b>Dφ = s 有解</b><br>⇔ s ∈ Col(D)<br>⇔ rank(D) = rank([D | s])</div>
+<p>本例两列的第一个数相同且非零，最后一个数却不同，所以两列不成比例，rank(D) = 2。把增广矩阵做一次消元，就能看出第三个报价要满足什么条件。</p>
+<div class="equation matrix-example"><span class="matrix augmented" style="--cols:3"><span>1.1</span><span>1.1</span><span>1</span><span>100</span><span>150</span><span>S₀</span><span>0</span><span>50</span><span>C₀</span></span>
+<span class="eq-note">第 3 行减第 2 行，再加上第 1 行的 100/1.1 倍。左边两项都化为零。</span>
+<b>0 = C₀ − S₀ + 100/1.1</b></div>
+<p>这一步同时找出了一笔交易。消元时用到的三个系数，正好可以当作三种资产的持仓。</p>
+<div class="equation">θ = (100/1.1, −1, 1)ᵀ<br>Dᵀθ = (100 − 100 + 0, 100 − 150 + 50)ᵀ = 0<br>sᵀθ = 100/1.1 − S₀ + C₀</div>
+<p>如果右边不为零，取这笔交易或它的反向，选今天净收钱的那一边。到期两个状态都恰好抵消。例如 S₀ = 100、C₀ = 25 时，卖出期权，买一股并借入 100/1.1 元，今天净收 25 − 100/11 ≈ 15.91 元。这正是<a href="#overview-6">第 6 步的复制套利</a>。</p>
+<div class="callout"><strong>为什么消元总能找到这种交易？</strong>
+<p>使 Dᵀθ = 0 的持仓构成零空间 ker(Dᵀ)。其中每个 θ 都与 D 的每一列垂直。线性代数的正交补关系给出 Col(D) = ker(Dᵀ)⊥。</p>
+<p>因此，Dφ = s 有实数解，恰好等价于所有到期支付为零的组合今天成本也为零。这是一价定律。若 s 落在列空间外，就有一个 θ 满足 Dᵀθ = 0 而 sᵀθ ≠ 0。改变持仓方向就能套利。</p></div>
+<h3>第二关 · 系数能不能全部大于零？</h3>
+<p>假设第三行已经通过检查。用银行和股票两行解出 φ。先把股票方程中的 100(φ₁ + φ₂) 减掉，剩下的就是 50φ₂。</p>
+<div class="equation">φ₁ + φ₂ = 1/R<br>50φ₂ = S₀ − 100/R<br><b>φ₂ = (RS₀ − 100)/(50R)</b><br><b>φ₁ = (150 − RS₀)/(50R)</b></div>
+<p>两列独立，所以只要有解，解就唯一。要求两个分子均为正，便得到 <strong>100 &lt; RS₀ &lt; 150</strong>。结合消元的结果，这个市场无套利的充要条件为</p>
+<div class="equation"><b>C₀ = S₀ − 100/R</b>　且　<b>100 &lt; RS₀ &lt; 150</b></div>
+<p>试把 S₀ 改为 100/1.1，C₀ 改为 0。方程有解 (1/1.1, 0)ᵀ，也符合一价定律。可是免费拿一份期权，到期可收 (0, 50)。<strong>秩相等只保证有解，零权重可能让一笔正支付免费。</strong></p>
+<h3 id="price-geometry">几何视角一 · 报价落在哪里？</h3>
+<p>在三维报价空间里，D 的两列从原点伸出两条射线。允许任意实系数，它们张成一个平面。要求系数非负，只剩两条射线夹出的扇形区域，称为<strong>凸锥</strong>。两个系数都严格为正时，本例只取这个扇形内部，排除两条边。</p>
+<p>银行价格固定为 1，相当于用第一坐标等于 1 的平面去切这个锥。为什么截面恰好是一条线段？把 Dφ = s 两边乘 R，利用 q₁ + q₂ = 1，去掉恒为 R 的银行坐标，得到</p>
+<div class="equation">A = (100, 0)，B = (150, 50)<br>T = (RS₀, RC₀) = q₁A + q₂B<br><b>T = A + q₂(B − A)</b></div>
+<p>A 和 B 是两种状态下的股票与期权支付。T 是今天两项报价各乘 R 得到的点。从 A 朝 B 走完全程的 20%，就到原例 T = (110, 10)。横坐标和纵坐标必须走过<strong>同一比例</strong>，这就是同一组 q 给两项资产定价的几何含义。</p>
+<div id="matrix-lab" class="lab">
+<p class="kicker">交互 3 · 固定 D 和 R = 1.10</p>
+<h3>移动报价点，观察方程与套利</h3>
+<p>先试着只抬高期权报价。点还在直线上吗？再让它沿直线走到端点，比较两次失败的原因。</p>
+<div class="presets"><button data-point="110,10">原例</button><button data-point="110,27.5">期权报 25 元</button><button data-point="100,0">左端点</button><button data-point="160,60">越过右端点</button></div>
+<div class="plot-row">
+<figure class="matrix-plot">
+<svg viewBox="0 0 390 386" role="img" aria-labelledby="price-title price-desc">
+<title id="price-title">图 3 · 股票和期权的报价平面</title><desc id="price-desc">只有 A 和 B 之间的开线段允许严格正的状态价格。初始报价点为 (110, 10)。</desc>
+<path d="M48 20V340H368" fill="none" stroke="#829593" stroke-width="1.4"/>
+<path d="M88 20V340 M168 20V340 M248 20V340 M288 20V340 M328 20V340 M48 300H368 M48 220H368 M48 140H368 M48 100H368 M48 60H368" fill="none" stroke="#dde7e1"/>
+<g font-size="13" fill="#486467" text-anchor="middle"><text x="88" y="359">100</text><text x="168" y="359">120</text><text x="248" y="359">140</text><text x="288" y="359">150</text><text x="328" y="359">160</text><text x="208" y="380">股票　RS₀</text></g>
+<g font-size="13" fill="#486467" text-anchor="end"><text x="38" y="305">0</text><text x="38" y="225">20</text><text x="38" y="145">40</text><text x="38" y="105">50</text><text x="38" y="65">60</text></g>
+<text x="48" y="15" font-size="14" fill="#486467">期权　RC₀</text>
+<path d="M48 340L368 20" stroke="#7b8e92" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M88 300L288 100" stroke="#18766c" stroke-width="5"/>
+<g fill="white" stroke="#18766c" stroke-width="2.5"><circle cx="88" cy="300" r="6"/><circle cx="288" cy="100" r="6"/></g>
+<g fill="#185f59" font-size="15" font-weight="700"><text x="99" y="320">A</text><text x="265" y="86">B</text></g>
+<line id="price-gap" x1="128" y1="260" x2="128" y2="260" stroke="#af512d" stroke-dasharray="4 3" stroke-width="2"/>
+<circle id="price-dot" cx="128" cy="260" r="8" fill="#c15b27" stroke="white" stroke-width="2.5"/>
+</svg>
+<figcaption>图 3 · 橙点为 T，绿线不含端点。灰虚线是延长线。橙色虚线表示期权偏离复制价格的幅度乘以 R。</figcaption>
+</figure>
+<div class="plot-controls">
+<label for="stock-scaled">股票 RS₀ <output id="stock-coordinate">110</output></label><input id="stock-scaled" type="range" min="95" max="160" step=".5" value="110">
+<label for="call-scaled">期权 RC₀ <output id="call-coordinate">10</output></label><input id="call-scaled" type="range" min="-5" max="60" step=".5" value="10">
+<div class="presets"><button id="match-line">保持股票报价，让期权回到直线</button></div>
+<p id="today-quotes">今天 S₀ = 100，C₀ ≈ 9.0909</p>
+<p class="caption">滑块表示报价乘以 R 后的坐标。允许输入负的期权报价，便于观察左端点外会发生什么。</p>
+</div></div>
+<div class="lab-result" aria-live="polite" aria-atomic="true">
+<strong id="matrix-status">线段内部 · 存在严格正解</strong>
+<p id="matrix-ranks">rank(D) = rank([D | s]) = 2</p>
+<p id="matrix-solution">φ ≈ (0.7273, 0.1818)，q = (0.8, 0.2)</p>
+<p id="matrix-trade">三项资产由同一组严格正权重定价。根据方向 A，市场无套利。</p>
+</div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>报价点 T</th><th>方程 Dφ = s</th><th>市场含义</th></tr></thead><tbody>
+<tr class="emphasis"><td>开线段内</td><td>唯一解，两个分量都为正</td><td>无套利</td></tr>
+<tr><td>在端点</td><td>唯一解，有一个零分量</td><td>零成本可取得非负非零支付</td></tr>
+<tr><td>在延长线上</td><td>唯一解，有一个负分量</td><td>银行和股票就能构成套利</td></tr>
+<tr><td>在直线外</td><td>增广矩阵的秩升到 3，无解</td><td>期权与复制组合价格不同</td></tr>
+</tbody></table></div>
+<h3 id="cash-space">几何视角二 · 一笔零成本交易能走到哪里？</h3>
+<p>换一张坐标纸。刚才两个轴是<strong>两项资产的报价</strong>，现在两个轴是<strong>一份组合在两个状态的净收入</strong>。把价格恢复到原例，S₀ = 100、C₀ = 100/11。</p>
+<p>借钱买一股得到 (−10, 40)。借钱买一份期权，到期还 10 元，也得到 (−10, 40)。任意零成本组合都可以拆成这两种融资交易的倍数，所以所有可达支付都在同一条过原点的直线上。</p>
+<div class="plot-row">
+<figure class="matrix-plot">
+<svg viewBox="0 0 360 354" role="img" aria-labelledby="cash-title cash-desc">
+<title id="cash-title">图 4 · 零成本支付直线与正法向量</title><desc id="cash-desc">可达直线 X₂ 等于负四倍 X₁，只在原点接触非负区域。垂直于它的向量 (4,1) 指向第一象限。</desc>
+<rect x="174" y="18" width="162" height="162" fill="#e4f1ed"/>
+<path d="M12 180H342 M174 345V12" stroke="#6b8484" stroke-width="1.4"/>
+<path d="M334 176L342 180L334 184 M170 20L174 12L178 20" fill="none" stroke="#6b8484" stroke-width="1.5"/>
+<path d="M134 20L214 340" stroke="#13576a" stroke-width="3.5"/>
+<circle cx="144" cy="60" r="5" fill="#13576a"/><circle cx="174" cy="180" r="5" fill="#17343b"/>
+<path d="M174 180L294 150" stroke="#b45326" stroke-width="3"/><path d="M294 150L281 148L284 159Z" fill="#b45326"/>
+<path d="M170 164L186 160L190 176" fill="none" stroke="#537470" stroke-width="1.4"/>
+<g font-size="14" fill="#17343b"><text x="184" y="17">X₂</text><text x="323" y="201">X₁</text><text x="153" y="201">0</text><text x="56" y="65">(−10, 40)</text><text x="210" y="56" fill="#18766c">非负支付区</text><text x="226" y="134" fill="#a64620">法向量 ∝ q</text><text x="29" y="274" fill="#13576a">X₂ = −4X₁</text><text x="29" y="295" fill="#13576a">零成本支付</text></g>
+</svg>
+<figcaption>图 4 · 绿色区域包括两条正半轴。除原点外，区域里任一点都能让零成本交易变成套利。</figcaption>
+</figure>
+<div><p>沿蓝线往任一方向走，只要离开原点，就有一个状态亏钱。无套利在图上的表现是<strong>蓝线与非负区域只在原点相交</strong>。</p>
+<p>与蓝线垂直的向量叫法向量。点积为零表示垂直。令法向量为 (u, v)，则</p>
+<div class="equation">−10u + 40v = 0<br>u = 4v<br>u + v = 1 ⇒ (u, v) = (0.8, 0.2)</div>
+<p>这就从几何中重新找到了 q。正法向量给每笔零成本交易的加权和都是零，给任何非负非零支付的加权和都严格为正。两类支付因此无法重合。</p></div></div>
+<p>在左端点 T = A，借钱买股的净支付变成 (0, 50)。可达直线转到纵轴，已经碰到正半轴。这时任何垂直于纵轴的向量，第二个分量只能为零。几何上也看出了严格正解为什么消失。</p>
+<h3 id="alternative">一般证明 · 为什么恰好有一种情况成立？</h3>
+<p>把今天也看成一个现金流坐标，就能把上图的几何直觉写成适用于有限个状态的矩阵证明。设有 n 项资产和 m 个可能状态，D 有 n 行 m 列。在 D 的左边加一列 −s，记作 H。负号将今天的成本换成今天的净收入。</p>
+<div class="equation">H = [−s | D]<br>Hᵀθ = (−V₀, X₁, …, Xₘ)ᵀ</div>
+<p>每个 θ 产生一个现金流向量。持仓可自由相加、放大和反向，所以所有这些向量组成线性子空间。无套利的定义现在可以直接写成一个交集条件，其中 ℝ₊ 包含零。</p>
+<div class="equation"><b>无套利 ⇔ Col(Hᵀ) ∩ ℝ₊<sup>m+1</sup> = {0}</b></div>
+<p>这里用到 <a href="https://healy.econ.ohio-state.edu/kcb/Notes/Arbitrage.pdf#page=21">Stiemke 择一定理</a>。一个线性子空间只在原点碰到非负区域，当且仅当它的正交补里有一个每个分量都严格大于零的向量。应用到 H，下面两种情形必有且仅有一种成立。</p>
+<div class="cards two"><article><h3>能找到套利持仓 θ</h3><p>Hᵀθ 的每一项都 ≥ 0，至少有一项 &gt; 0。</p></article><article><h3>能找到正权重 y</h3><p>Hy = 0，且 y₀, y₁, …, yₘ 全部 &gt; 0。这里用到 Col(Hᵀ)⊥ = ker(H)。</p></article></div>
+<p><strong>为什么不能同时成立？</strong>如果两者都有，yᵀHᵀθ 按现金流相乘求和应严格大于零，按 (Hy)ᵀθ 计算却为零。</p>
+<p><strong>为什么不会两者都没有？</strong>把非负非零向量缩放到分量和为 1，它们组成一个紧的凸集。若没有套利，这个集合与现金流子空间不相交。取两者之间最近的一对点，从子空间指向凸集的连线垂直于子空间，且每个坐标都严格为正。<a href="#finite-states">下一节的最近点证明</a>逐行证明这一结论，把其中的 M 换成 Col(Hᵀ)，维数从 m 换成 m+1 即可。</p>
+<p>现在假设市场无套利。由择一定理取第二种情形，记 y 的未来部分为 y<sub>F</sub> = (y₁, …, yₘ)ᵀ。把矩阵乘法拆开，并用今天的权重 y₀ 作为单位。</p>
+<div class="equation">0 = Hy = −s y₀ + D y<sub>F</sub><br>⇒ D y<sub>F</sub> = s y₀<br>⇒ <b>Dφ = s，φ = y<sub>F</sub>/y₀，φⱼ &gt; 0</b></div>
+<p>反过来，给定这样的 φ，取 y = (1, φ₁, …, φₘ)ᵀ 就有 Hy = 0。由互斥性排除套利。最后用银行那一行得到 ∑φⱼ = 1/R，再令 q = Rφ，就回到全景中的合成概率。<span class="qed">□</span></p>
+<div class="callout"><strong>存在与唯一是两个问题</strong><p>无套利保证至少一组严格正解。若 rank(D) = m，列向量独立，解唯一。若 rank(D) &lt; m，存在非零向量 h 使 Dh = 0。由一个严格正解 φ 出发，取足够小的 ε，φ + εh 仍严格为正且报价不变。</p>
+<p>例如只有银行且 R = 1，D 只有一行 (1, 1)。方程 φ₁ + φ₂ = 1 有解 (1, 0)，也有解 (0.5, 0.5)。第二组足以排除套利。判断时必须问<strong>有没有任何一组严格正解</strong>。</p></div>
+<h3>拿到任意一张支付表，如何判断 φ 是否存在？</h3>
+<ol>
+<li><strong>消元判断相容性。</strong>对 [D | s] 做行变换。若出现左边全零、右边非零的行，方程无解。记录这行由原来各行怎样组合而成，就能像本例那样读出套利持仓。</li>
+<li><strong>求出全部解。</strong>若每列都有主元，代回求出唯一解并逐项检查符号。若有自由变量，保留它们，写出通解 φ = φ⁰ + h。其中 φ⁰ 是一个特解，h 取遍满足 Dh = 0 的向量。</li>
+<li><strong>同时检查所有分量。</strong>把每个 φⱼ &gt; 0 写成自由变量的不等式，求它们的公共解。例如上面的纯银行市场，通解为 (t, 1 − t)ᵀ。两个不等式 t &gt; 0 和 1 − t &gt; 0 给出 0 &lt; t &lt; 1，取 t = 1/2 即可。</li>
+</ol>
+<details><summary>资产和状态很多时，如何交给计算机判断？</summary><div class="detail-body">
+<p>方程有实数解后，可以做一个线性规划。给所有分量设同一个下限 ε，允许 ε 取负数，再把这个下限尽量抬高。</p>
+<div class="equation">最大化 ε<br>满足 Dφ = s，且每个 φⱼ ≥ ε。</div>
+<p>最优值 ε* &gt; 0 就找到了严格正解。若 ε* = 0，只能做到非负，无法让所有分量同时为正。若 ε* &lt; 0，每个解都至少有一个负分量。银行方程保证 ε ≤ 1/(mR)，因为最小分量不超过平均数。</p>
+</div></details>
+<p>多状态时，报价向量 s 必须位于 D 各列生成的凸锥的<strong>相对内部</strong>，即只在这些列张成的空间内判断内外。有银行时等价地看 Rs 是否在各状态支付列的凸包的相对内部。凸包就是所有非负且权重和为 1 的加权平均所形成的集合。两状态例子的开线段正是这种相对内部。</p>
+<details><summary>为什么相对内部恰好对应所有权重都严格为正？</summary><div class="detail-body">
+<p>先看凸锥。若 s = Dφ 且 φ 严格为正，从各列中挑出一组基。沿这些基方向作足够小的任意扰动，只会使对应系数略微变化，仍能让全部系数保持为正。因此 s 周围在该空间里有一小块区域完全属于凸锥。</p>
+<p>反过来，设 s 在相对内部。向量 w 取 D 所有列之和。选足够小的 ε &gt; 0，s − εw 仍在锥内，可以写成 Dα，且 α 各项非负。给 α 每项加上 ε 就得到严格正的 φ，满足 Dφ = s。银行方程固定了权重之和，乘 R 后便得到凸包中的概率表示。</p>
+</div></details>
+<p class="back-link"><a href="#proof-goal">↑ 回看定理</a>　<a href="#matrix-lab">再试一组报价</a>　<a href="#matrix-quiz">做两道判断题</a></p>
+</section>
+<section id="finite-states" class="chapter"><header class="section-heading"><span>09</span><div><p class="kicker">一般有限状态证明 · 不依赖市场完备</p><h2>补充：更多状态时，为什么仍然成立？</h2></div></header>
+<p><a href="#proof-reverse">第 07 节</a>的显式复制证明利用了“两状态 + 两个线性独立的基础资产”。状态更多时，银行与股票未必能复制每个支付，q 也未必唯一。但含有银行账户、允许任意实数持仓的有限状态套利定理仍成立。这里用最近点方法直接构造 q，同时补足<a href="#alternative">第 08 节</a>择一定理的几何依据。</p>
 <details id="general-proof"><summary>展开一般证明：从零成本收益空间构造正 q</summary><div class="detail-body">
 <h3>一、把每笔交易变成零成本交易</h3>
 <p>设 sᵢ 是资产 i 的今天价格，dᵢⱼ 是它在状态 j 的支付。买一单位资产 i，同时借入 sᵢ 元，今天净成本为零，状态 j 的净收益为：</p><div class="equation">Aᵢⱼ = dᵢⱼ − Rsᵢ</div>
@@ -196,7 +353,7 @@
 <p>这正是全部已交易资产由同一组合成概率定价。反方向仍由“非负非零支付的正加权期望严格为正”排除套利，故一般有限状态定理成立。<span class="qed">□</span></p>
 <p class="caption">这一证明只保证 q 存在。若市场不完备，可能有多组相容 q；它们对已交易及可复制支付给出相同价格，对不可复制的新支付可能给出不同价格。不能把任意选定的一个 q 的报价说成唯一无套利价格。</p>
 </div></details>
-</section><section id="check" class="chapter"><header class="section-heading"><span>09</span><div><p class="kicker">从概率解释，到两个证明方向</p><h2>用六个问题检查自己是否真正读懂</h2></div></header>
+</section><section id="check" class="chapter"><header class="section-heading"><span>10</span><div><p class="kicker">从概率解释，到两个证明方向</p><h2>用八个问题检查自己是否真正读懂</h2></div></header>
 <div class="quiz-grid">
 <details><summary>ψ 和 q 的区别，能用一个公式说清吗？</summary><div class="detail-body"><p>qⱼ=Rψⱼ。ψ 是条件付款的今天价值，和为 1/R；q 是归一后的定价概率，和为 1。定价时既可以算 ∑ψⱼXⱼ，也可以算 Eᵠ[X]/R。</p></div></details>
 <details><summary>为什么 q₂=0.2 不等于“真实上涨概率是 20%”？</summary><div class="detail-body"><p>0.2 由股票报价、两状态支付与银行回报联立解出，不是对真实发生频率的估计。真实概率 P 可能不同，也可能碰巧相同。</p></div></details>
@@ -204,16 +361,60 @@
 <details><summary>银行和股票有正 q，为什么还要检查期权？</summary><div class="detail-body"><p>因为同一组 q 必须解释所有已交易资产。期权若偏离复制成本，买便宜的一边、卖贵的一边，今天拿到差价，未来支付完全抵消。</p></div></details>
 <details><summary>没有正 q，为什么就必然有套利？</summary><div class="detail-body"><p>这是方向 B“无套利 ⇒ 有正 q”的逆否命题。两状态模型里，要么股票与银行的严格区间失效，要么期权与复制组合价格不一致；前面分别给出了具体交易。</p></div></details>
 <details><summary>如果某个 qⱼ=0，哪里出了问题？</summary><div class="detail-body"><p>该状态的正收益可以被期望忽略，零成本非负支付不再必然有正价格。在两状态边界例中，q 为 (0,1) 或 (1,0) 时，确实已经能构造套利。</p></div></details>
+<details id="matrix-quiz"><summary>rank(D) = rank([D | s])，能断定无套利吗？</summary><div class="detail-body"><p>只能断定有实数解。试取图 3 的左端点，方程的唯一解是 (1/R, 0)ᵀ。期权今天免费，到期可能支付 50 元，仍然存在套利。</p></div></details>
+<details><summary>保持 D 不变，报价点从 (110, 10) 移到 (110, 15)，哪笔交易能获利？</summary><div class="detail-body"><p>股票仍要求 q₂ = 0.2，期权要求 q₂ = 0.3。卖期权、买一股并借入 100/1.1 元，今天净收 5/1.1 元，未来净支付为零。可到<a href="#matrix-lab">报价图</a>核对。</p></div></details>
 </div>
 <div class="closing"><strong>证明的完整结构</strong><p>银行方程把状态价格变成合成概率；正合成概率排除套利。反过来，无套利限制可实现现金流，从而迫使相容的正合成概率存在。两者共同构成定理。</p></div>
-</section><section id="sources" class="chapter"><header class="section-heading"><span>10</span><div><p class="kicker">内容来源与证明范围</p><h2>与课本逐项对照</h2></div></header>
+</section><section id="sources" class="chapter"><header class="section-heading"><span>11</span><div><p class="kicker">内容来源与证明范围</p><h2>与课本逐项对照</h2></div></header>
 <p>本页依据 Salih N. Neftci《An Introduction to the Mathematics of Financial Derivatives》第二版第二章，以及本次提供的书页 19–23 截图重新编写。概念提要与数学推导为中文解释，不是原书逐字翻译。</p>
 <div class="table-scroll"><table><thead><tr><th>原书位置</th><th>关键内容</th><th>本页如何使用</th></tr></thead><tbody><tr><td>§3.1，页 19–20，式 (10)–(11)</td><td>套利定理与状态价格</td><td>同一组正 ψ 对全部资产的表示</td></tr><tr><td>§3.2，页 20，式 (13)–(14)</td><td>银行方程、P̃ⱼ=(1+r)ψⱼ</td><td>q=Rψ 的定义及概率性质</td></tr><tr><td>§3.3，页 21–23，式 (15)–(36)</td><td>合成期望定价、区别于真实期望</td><td>用 q 折现定价；不用真实概率取代 q</td></tr><tr><td>§3.7，页 26；§4，页 27–28</td><td>两状态无套利条件与数值例子</td><td>严格区间、股票 100→100/150、期权支付</td></tr><tr><td>§10，页 38–40</td><td>有限状态的一般陈述</td><td>补充部分的范围；非完备市场不要求 q 唯一</td></tr></tbody></table></div>
+<p>第 08 节的矩阵论证参考 <a href="https://healy.econ.ohio-state.edu/kcb/Notes/Arbitrage.pdf">K. C. Border《Elementary Asset Pricing Theory》定理 4 和定理 9</a>。本页沿用课本的资产分行约定，报价图、现金流图和消元算例为补充讲解。</p>
 <p>两状态显式双向证明、交互实验及最近点引理的展开是本页补充。一般现金流空间与分离方法可对照 <a href="https://web.stanford.edu/~jdlevin/Econ%20202/General%20Equilibrium.pdf#page=46">Jonathan Levin《General Equilibrium》，Theorem 15，页 46–47</a>；本页在含银行账户的条件下，先转为零成本收益，再直接构造 q。</p>
 <p class="caption">范围：一期、有限状态、所有列出的状态真实概率为正、无摩擦、任意实数持仓、可按同一 R&gt;0 借贷。连续时间或交易约束需要另外的条件。课本页码是印刷页码；对应 PDF 页序为印刷页码加 24。</p>
 <p class="caption">本页使用内嵌样式、图形和脚本，可离线阅读。打印自动展开补充证明与答案；保存 HTML 自动移除网站账号导航。<span id="download-status" role="status"></span></p>
 </section></main></div><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),fmt=x=>(Math.abs(x)<1e-10?0:x).toFixed(4);
+function updateMatrix(){
+  const u=Number($('stock-scaled').value),v=Number($('call-scaled').value);
+  const R=1.1,gap=v-(u-100),q2=(u-100)/50,q1=1-q2;
+  $('stock-coordinate').textContent=u;
+  $('call-coordinate').textContent=v;
+  $('today-quotes').textContent='今天 S₀ ≈ '+fmt(u/R)+'，C₀ ≈ '+fmt(v/R);
+  const x=48+4*(u-90),y=300-4*v;
+  $('price-dot').setAttribute('cx',x);
+  $('price-dot').setAttribute('cy',y);
+  const line=$('price-gap');
+  for(const [key,val] of Object.entries({x1:x,x2:x,y1:y,y2:300-4*(u-100)}))line.setAttribute(key,val);
+  $('matrix-ranks').textContent=gap?'rank(D) = 2，rank([D | s]) = 3':'rank(D) = rank([D | s]) = 2';
+  let status,solution,trade;
+  if(gap){
+    status='直线外 · 方程无解，有套利';
+    solution='股票要求 q₂ = '+fmt(q2)+'，期权要求 q₂ = '+fmt(v/50)+'。两者相差 '+fmt(Math.abs(gap)/50)+'。';
+    trade=(gap>0?'卖一份期权，买一股，借入 100/1.1 元。':'买一份期权，卖空一股，存入 100/1.1 元。')+'今天净收约 '+fmt(Math.abs(gap)/R)+' 元，到期净收入为 (0, 0)。';
+  }else{
+    const positive=q1>0&&q2>0;
+    status=positive?'开线段内 · 存在严格正解，无套利':(q1===0||q2===0?'端点 · 有零分量，有套利':'延长线 · 有负分量，有套利');
+    solution='φ ≈ ('+fmt(q1/R)+', '+fmt(q2/R)+')，'+(positive?'合成概率 q':'候选权重 Rφ')+' = ('+fmt(q1)+', '+fmt(q2)+')。';
+    trade=positive?'三项资产由同一组严格正权重定价。根据方向 A，市场无套利。':
+      (u<=100?'借入 S₀ 元买一股，今天零成本，到期净收入为 ('+(100-u)+', '+(150-u)+')。':'卖空一股并存入 S₀ 元，今天零成本，到期净收入为 ('+(u-100)+', '+(u-150)+')。');
+  }
+  $('matrix-status').textContent=status;
+  $('matrix-solution').textContent=solution;
+  $('matrix-trade').textContent=trade;
+  $('price-desc').textContent='固定端点 A(100, 0)、B(150, 50)，报价点 T('+u+', '+v+')。'+status;
+}
+for(const id of ['stock-scaled','call-scaled'])$(id).addEventListener('input',updateMatrix);
+document.querySelectorAll('[data-point]').forEach(button=>button.addEventListener('click',()=>{
+  const [u,v]=button.dataset.point.split(',');
+  $('stock-scaled').value=u;
+  $('call-scaled').value=v;
+  updateMatrix();
+}));
+$('match-line').addEventListener('click',()=>{
+  $('call-scaled').value=Number($('stock-scaled').value)-100;
+  updateMatrix();
+});
+updateMatrix();
 function updatePhysical(){const p=Number($('physical').value)/100;$('physical-value').textContent=(p*100).toFixed(0)+'%';$('p-one').style.width=((1-p)*100)+'%';$('p-two').style.width=(p*100)+'%';$('p-stock').textContent=fmt(100+50*p);$('p-call').textContent=fmt(50*p);$('p-stock-discount').textContent=fmt((100+50*p)/1.1);$('p-call-discount').textContent=fmt(50*p/1.1);}
 function updateMarket(){const R=Number($('rate').value),q2=(100*R-100)/50,q1=1-q2,fair=100-100/R,valid=R>1&&R<1.5,mode=$('option-quote').value,quote=mode==='fair'?fair:Number(mode);$('rate-value').textContent=R.toFixed(2);$('q-low').textContent=fmt(q1);$('q-high').textContent=fmt(q2);$('call-fair').textContent=fmt(fair);
 let status,explanation,trade,label='—',today=null,lo=null,hi=null;
@@ -224,7 +425,7 @@ $('market-status').textContent=status;$('market-explanation').textContent=explan
 }
 $('physical').addEventListener('input',updatePhysical);$('rate').addEventListener('input',updateMarket);$('option-quote').addEventListener('change',updateMarket);document.querySelectorAll('[data-rate]').forEach(b=>b.addEventListener('click',()=>{$('rate').value=b.dataset.rate;updateMarket();}));updatePhysical();updateMarket();
 $('font-button').addEventListener('click',()=>{document.body.classList.toggle('large-type');$('font-button').setAttribute('aria-pressed',String(document.body.classList.contains('large-type')));});let closed=[];addEventListener('beforeprint',()=>{closed=[...document.querySelectorAll('details:not([open])')];closed.forEach(d=>d.open=true);});addEventListener('afterprint',()=>closed.forEach(d=>d.open=false));$('print-button').addEventListener('click',()=>print());
-$('save-button').addEventListener('click',()=>{const copy=document.documentElement.cloneNode(true);copy.querySelectorAll('.site-nav').forEach(n=>n.replaceWith(document.createComment(' site-navigation ')));for(const id of ['physical','rate'])copy.querySelector('#'+id).setAttribute('value',$(id).value);copy.querySelectorAll('#option-quote option').forEach(o=>o.toggleAttribute('selected',o.value===$('option-quote').value));copy.querySelector('#download-status').textContent='';const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='neftci-ch02-no-arbitrage.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('download-status').textContent='已生成离线 HTML。';});
+$('save-button').addEventListener('click',()=>{const copy=document.documentElement.cloneNode(true);copy.querySelectorAll('.site-nav').forEach(n=>n.replaceWith(document.createComment(' site-navigation ')));for(const id of ['physical','rate','stock-scaled','call-scaled'])copy.querySelector('#'+id).setAttribute('value',$(id).value);copy.querySelectorAll('#option-quote option').forEach(o=>o.toggleAttribute('selected',o.value===$('option-quote').value));copy.querySelector('#download-status').textContent='';const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='neftci-ch02-no-arbitrage.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('download-status').textContent='已生成离线 HTML。';});
 const secs=[...document.querySelectorAll('main>section')],links=[...document.querySelectorAll('.toc a')];function progress(){const range=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(range>0?Math.min(100,scrollY/range*100):0)+'%';let current=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<150)current=s.id;});links.forEach(a=>a.classList.toggle('active',a.hash==='#'+current));}addEventListener('scroll',progress,{passive:true});progress();
 })();
 </script></body></html>

@@ -142,12 +142,16 @@
       "title": "方向 B：没有套利，就能构造合成概率"
     },
     {
+      "anchor": "matrix-view",
+      "title": "从支付矩阵 D 看无套利"
+    },
+    {
       "anchor": "finite-states",
       "title": "补充：更多状态时，为什么仍然成立？"
     },
     {
       "anchor": "check",
-      "title": "用六个问题检查自己是否真正读懂"
+      "title": "用八个问题检查自己是否真正读懂"
     },
     {
       "anchor": "sources",
@@ -177,7 +181,12 @@
   ],
   "proof_overview": {
     "anchor": "proof-overview",
-    "introduction": ["principle", "symbols", "proof-goal", "proof-steps"],
+    "introduction": [
+      "principle",
+      "symbols",
+      "proof-goal",
+      "proof-steps"
+    ],
     "steps": [
       {
         "step": 1,
@@ -216,5 +225,15 @@
       }
     ],
     "scope": "Full two-state derivation shown before detailed explanations; displayed by default and included in print."
+  },
+  "matrix_reference": {
+    "author": "K. C. Border",
+    "title": "Elementary Asset Pricing Theory",
+    "url": "https://healy.econ.ohio-state.edu/kcb/Notes/Arbitrage.pdf",
+    "theorems": [
+      4,
+      9
+    ],
+    "use": "Cash-flow matrix, Stiemke alternative and normalization of positive state prices. The interactive price plane and zero-cost payoff diagram use the running example."
   }
 }

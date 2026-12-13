@@ -189,6 +189,7 @@ def test_neftci_reader_login_navigation_and_offline_content(app):
     shelf = client.get('/reading/').text
     assert '无套利原理' in shelf
     assert f'href="{path}"' in shelf
+    assert f'href="{path}#matrix-view"' in shelf
     online = client.get(path)
     assert online.status_code == 200
     assert 'neftci_reader' in online.text
@@ -216,5 +217,12 @@ def test_neftci_reader_login_navigation_and_offline_content(app):
         assert '<details' not in overview
         assert '什么是无套利原理' in overview
         assert 'Synthetic Probabilities' in overview
+        assert 'Dφ = s' in overview
+        matrix = page[page.index('id="matrix-view"'):page.index('id="finite-states"')]
+        for anchor in ('matrix-rank', 'matrix-lab', 'cash-space', 'alternative'):
+            assert f'id="{anchor}"' in matrix
+        assert matrix.count('<svg ') == 2
+        assert 'rank([D | s])' in matrix
+        assert 'Stiemke' in matrix
     for anchor in ('proof-overview', 'market', 'state-prices', 'synthetic-probabilities', 'pricing-example', 'theorem', 'proof-forward', 'proof-reverse', 'no-state-prices', 'finite-states', 'check', 'sources'):
         assert f'id="{anchor}"' in offline.text

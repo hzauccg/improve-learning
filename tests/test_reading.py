@@ -203,6 +203,6 @@ def test_neftci_reader_login_navigation_and_offline_content(app):
     assert offline.headers['Content-Disposition'] == 'attachment; filename=neftci-ch02-no-arbitrage.html'
     assert 'neftci_reader' not in offline.text
     assert '课本内容 · 中文提要' in offline.text
-    assert '概念解释' in offline.text
-    for anchor in ('s1', 's2-1', 's3-7', 's4-2', 's10', 's11', 'exercise-7', 'check'):
+    assert '套利定理如何证明？' in offline.text
+    for anchor in ('background', 'theorem', 'sufficiency', 'geometry', 'separation', 'necessity', 'example', 'check', 'sources'):
         assert f'id="{anchor}"' in offline.text

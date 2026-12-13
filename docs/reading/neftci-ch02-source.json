@@ -86,6 +86,14 @@
       "title": "只保留证明必需的背景"
     },
     {
+      "anchor": "linear-algebra",
+      "title": "线性代数补课：把表格写成可计算的语言"
+    },
+    {
+      "anchor": "state-prices",
+      "title": "状态价格 ψⱼ：今天买一张“条件付款票”要多少钱？"
+    },
+    {
       "anchor": "theorem",
       "title": "把定理说准确：一个“当且仅当”"
     },
@@ -134,6 +142,7 @@
     "All included future states are possible; unrestricted real portfolios; frictionless finite-state one-period market.",
     "Arbitrage means c <= 0 and all future payments >= 0, with either c < 0 or at least one future payment > 0.",
     "Strictly positive state prices mean every component is positive. Completeness and a traded bank account are not assumed for the general proof.",
-    "The proof, illustrations, interactive rate experiment and self-checks are independent educational exposition."
+    "The proof, illustrations, interactive rate experiment and self-checks are independent educational exposition.",
+    "Added prerequisite exposition on column vectors, transpose, matrix dimensions and multiplication; conditional unit-payoff state claims, explicit replication, probability distinction, and an expanded scalar/matrix derivation of portfolio pricing."
   ]
 }

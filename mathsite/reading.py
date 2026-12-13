@@ -102,6 +102,11 @@ def wanli_1587():
     return book_guide('wanli-1587', 'reading.wanli_1587')
 
 
+@bp.get('/neftci-ch02-no-arbitrage')
+def neftci_no_arbitrage():
+    return book_guide('neftci-ch02-no-arbitrage', 'reading.neftci_no_arbitrage')
+
+
 def book_guide(slug, endpoint):
     guide = GUIDE.with_name(slug + '.html')
     if request.args.get('download') == '1':

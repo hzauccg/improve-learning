@@ -175,3 +175,34 @@ def test_investment_and_wanli_readers(app):
         assert '<script src=' not in offline.text
     assert 'updatePV' in client.get('/reading/investment-valuation').text
     assert '不是明朝灭亡的年份' in client.get('/reading/wanli-1587').text
+
+
+def test_neftci_reader_login_navigation_and_offline_content(app):
+    client = app.test_client()
+    path = '/reading/neftci-ch02-no-arbitrage'
+    for suffix in ('', '?download=1'):
+        response = client.get(path + suffix)
+        assert response.status_code == 302
+        assert response.location.endswith('/login')
+
+    register(client, 'neftci_reader')
+    shelf = client.get('/reading/').text
+    assert '无套利原理' in shelf
+    assert f'href="{path}"' in shelf
+    online = client.get(path)
+    assert online.status_code == 200
+    assert 'neftci_reader' in online.text
+    assert '读书书架' in online.text
+    assert f'href="{path}?download=1"' in online.text
+    assert '<!-- site-navigation -->' not in online.text
+
+    source = Path(__file__).resolve().parents[1] / 'docs/reading/neftci-ch02-no-arbitrage.html'
+    offline = client.get(path + '?download=1')
+    assert offline.status_code == 200
+    assert offline.data == source.read_bytes()
+    assert offline.headers['Content-Disposition'] == 'attachment; filename=neftci-ch02-no-arbitrage.html'
+    assert 'neftci_reader' not in offline.text
+    assert '课本内容 · 中文提要' in offline.text
+    assert '概念解释' in offline.text
+    for anchor in ('s1', 's2-1', 's3-7', 's4-2', 's10', 's11', 'exercise-7', 'check'):
+        assert f'id="{anchor}"' in offline.text

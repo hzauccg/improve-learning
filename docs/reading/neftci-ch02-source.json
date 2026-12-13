@@ -1,0 +1,451 @@
+{
+  "title": "An Introduction to the Mathematics of Financial Derivatives",
+  "author": "Salih N. Neftci",
+  "edition": "Second Edition",
+  "chapter": 2,
+  "chapter_title": "A Primer on the Arbitrage Theorem",
+  "source_path": "/Users/lufyc/Downloads/An Introduction to the Mathematics of Financial Derivatives (Salih N. Neftci) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+  "source_sha256": "fbc7d6f5acd21b83c6ee7480d8de274553d3a2a2a2106f23eec59d73d78d2fc8",
+  "printed_pages": [
+    13,
+    44
+  ],
+  "pdf_pages_one_based": [
+    37,
+    68
+  ],
+  "prepared_date": "2026-12-13",
+  "html": "neftci-ch02-no-arbitrage.html",
+  "scope": "Chinese textbook-content précis and independent explanation in original order; all seven exercises summarized with conceptual guidance, selected exercise 1 calculation; supplementary figures, calculators, replication proofs and self-checks clearly labeled. Not verbatim translation or a full solution manual.",
+  "source_pdf_not_reproduced": true,
+  "section_index": [
+    {
+      "number": "1",
+      "title": "引言",
+      "english": "Introduction",
+      "printed_pages": [
+        13,
+        14
+      ],
+      "pdf_pages_one_based": [
+        37,
+        38
+      ],
+      "anchor": "s1"
+    },
+    {
+      "number": "2",
+      "title": "记号",
+      "english": "Notation",
+      "printed_pages": [
+        14,
+        17
+      ],
+      "pdf_pages_one_based": [
+        38,
+        41
+      ],
+      "anchor": "s2"
+    },
+    {
+      "number": "2.1",
+      "title": "资产价格",
+      "english": "Asset Prices",
+      "printed_pages": [
+        15,
+        15
+      ],
+      "pdf_pages_one_based": [
+        39,
+        39
+      ],
+      "anchor": "s2-1"
+    },
+    {
+      "number": "2.2",
+      "title": "世界状态",
+      "english": "States of the World",
+      "printed_pages": [
+        15,
+        16
+      ],
+      "pdf_pages_one_based": [
+        39,
+        40
+      ],
+      "anchor": "s2-2"
+    },
+    {
+      "number": "2.3",
+      "title": "回报与支付",
+      "english": "Returns and Payoffs",
+      "printed_pages": [
+        16,
+        17
+      ],
+      "pdf_pages_one_based": [
+        40,
+        41
+      ],
+      "anchor": "s2-3"
+    },
+    {
+      "number": "2.4",
+      "title": "投资组合",
+      "english": "Portfolio",
+      "printed_pages": [
+        17,
+        17
+      ],
+      "pdf_pages_one_based": [
+        41,
+        41
+      ],
+      "anchor": "s2-4"
+    },
+    {
+      "number": "3",
+      "title": "资产定价的基本例子",
+      "english": "A Basic Example of Asset Pricing",
+      "printed_pages": [
+        17,
+        26
+      ],
+      "pdf_pages_one_based": [
+        41,
+        50
+      ],
+      "anchor": "s3"
+    },
+    {
+      "number": "3.1",
+      "title": "初识套利定理",
+      "english": "A First Glance at the Arbitrage Theorem",
+      "printed_pages": [
+        19,
+        20
+      ],
+      "pdf_pages_one_based": [
+        43,
+        44
+      ],
+      "anchor": "s3-1"
+    },
+    {
+      "number": "3.2",
+      "title": "套利定理为什么有用",
+      "english": "Relevance of the Arbitrage Theorem",
+      "printed_pages": [
+        20,
+        21
+      ],
+      "pdf_pages_one_based": [
+        44,
+        45
+      ],
+      "anchor": "s3-2"
+    },
+    {
+      "number": "3.3",
+      "title": "合成概率的使用",
+      "english": "The Use of Synthetic Probabilities",
+      "printed_pages": [
+        21,
+        23
+      ],
+      "pdf_pages_one_based": [
+        45,
+        47
+      ],
+      "anchor": "s3-3"
+    },
+    {
+      "number": "3.4",
+      "title": "鞅与下鞅",
+      "english": "Martingales and Submartingales",
+      "printed_pages": [
+        24,
+        24
+      ],
+      "pdf_pages_one_based": [
+        48,
+        48
+      ],
+      "anchor": "s3-4"
+    },
+    {
+      "number": "3.5",
+      "title": "归一化",
+      "english": "Normalization",
+      "printed_pages": [
+        24,
+        25
+      ],
+      "pdf_pages_one_based": [
+        48,
+        49
+      ],
+      "anchor": "s3-5"
+    },
+    {
+      "number": "3.6",
+      "title": "预期收益率的一致化",
+      "english": "Equalization of Rates of Return",
+      "printed_pages": [
+        25,
+        25
+      ],
+      "pdf_pages_one_based": [
+        49,
+        49
+      ],
+      "anchor": "s3-6"
+    },
+    {
+      "number": "3.7",
+      "title": "无套利条件",
+      "english": "The No-Arbitrage Condition",
+      "printed_pages": [
+        26,
+        26
+      ],
+      "pdf_pages_one_based": [
+        50,
+        50
+      ],
+      "anchor": "s3-7"
+    },
+    {
+      "number": "4",
+      "title": "数值例子",
+      "english": "A Numerical Example",
+      "printed_pages": [
+        27,
+        29
+      ],
+      "pdf_pages_one_based": [
+        51,
+        53
+      ],
+      "anchor": "s4"
+    },
+    {
+      "number": "4.1",
+      "title": "情形一：存在套利机会",
+      "english": "Case 1: Arbitrage Possibilities",
+      "printed_pages": [
+        27,
+        28
+      ],
+      "pdf_pages_one_based": [
+        51,
+        52
+      ],
+      "anchor": "s4-1"
+    },
+    {
+      "number": "4.2",
+      "title": "情形二：无套利价格",
+      "english": "Case 2: Arbitrage-Free Prices",
+      "printed_pages": [
+        28,
+        28
+      ],
+      "pdf_pages_one_based": [
+        52,
+        52
+      ],
+      "anchor": "s4-2"
+    },
+    {
+      "number": "4.3",
+      "title": "价格的不确定性",
+      "english": "An Indeterminacy",
+      "printed_pages": [
+        29,
+        29
+      ],
+      "pdf_pages_one_based": [
+        53,
+        53
+      ],
+      "anchor": "s4-3"
+    },
+    {
+      "number": "5",
+      "title": "应用：格点模型",
+      "english": "An Application: Lattice Models",
+      "printed_pages": [
+        29,
+        32
+      ],
+      "pdf_pages_one_based": [
+        53,
+        56
+      ],
+      "anchor": "s5"
+    },
+    {
+      "number": "6",
+      "title": "期间支付与外汇",
+      "english": "Payouts and Foreign Currencies",
+      "printed_pages": [
+        32,
+        36
+      ],
+      "pdf_pages_one_based": [
+        56,
+        60
+      ],
+      "anchor": "s6"
+    },
+    {
+      "number": "6.1",
+      "title": "有股息的情形",
+      "english": "The Case with Dividends",
+      "printed_pages": [
+        32,
+        34
+      ],
+      "pdf_pages_one_based": [
+        56,
+        58
+      ],
+      "anchor": "s6-1"
+    },
+    {
+      "number": "6.2",
+      "title": "外汇的情形",
+      "english": "The Case with Foreign Currencies",
+      "printed_pages": [
+        34,
+        36
+      ],
+      "pdf_pages_one_based": [
+        58,
+        60
+      ],
+      "anchor": "s6-2"
+    },
+    {
+      "number": "7",
+      "title": "若干推广",
+      "english": "Some Generalizations",
+      "printed_pages": [
+        36,
+        37
+      ],
+      "pdf_pages_one_based": [
+        60,
+        61
+      ],
+      "anchor": "s7"
+    },
+    {
+      "number": "7.1",
+      "title": "时间指标",
+      "english": "Time Index",
+      "printed_pages": [
+        36,
+        36
+      ],
+      "pdf_pages_one_based": [
+        60,
+        60
+      ],
+      "anchor": "s7-1"
+    },
+    {
+      "number": "7.2",
+      "title": "世界状态的推广",
+      "english": "States of the World",
+      "printed_pages": [
+        36,
+        36
+      ],
+      "pdf_pages_one_based": [
+        60,
+        60
+      ],
+      "anchor": "s7-2"
+    },
+    {
+      "number": "7.3",
+      "title": "折现",
+      "english": "Discounting",
+      "printed_pages": [
+        37,
+        37
+      ],
+      "pdf_pages_one_based": [
+        61,
+        61
+      ],
+      "anchor": "s7-3"
+    },
+    {
+      "number": "8",
+      "title": "总结：资产定价的方法",
+      "english": "Conclusions: A Methodology for Pricing Assets",
+      "printed_pages": [
+        37,
+        38
+      ],
+      "pdf_pages_one_based": [
+        61,
+        62
+      ],
+      "anchor": "s8"
+    },
+    {
+      "number": "9",
+      "title": "参考文献",
+      "english": "References",
+      "printed_pages": [
+        38,
+        38
+      ],
+      "pdf_pages_one_based": [
+        62,
+        62
+      ],
+      "anchor": "s9"
+    },
+    {
+      "number": "10",
+      "title": "附录：套利定理的推广",
+      "english": "Appendix: Generalization of the Arbitrage Theorem",
+      "printed_pages": [
+        38,
+        40
+      ],
+      "pdf_pages_one_based": [
+        62,
+        64
+      ],
+      "anchor": "s10"
+    },
+    {
+      "number": "11",
+      "title": "练习",
+      "english": "Exercises",
+      "printed_pages": [
+        40,
+        44
+      ],
+      "pdf_pages_one_based": [
+        64,
+        68
+      ],
+      "anchor": "s11"
+    }
+  ],
+  "editorial_notes": [
+    "Standard finite-state arbitrage definition includes nonnegative payoffs with at least one strictly positive possible state.",
+    "Printed p.28 equation 59 substitutes 1.5 where the preceding solution gives 0.5.",
+    "Printed p.35 prose FX multiplier is inverted relative to its displayed equation.",
+    "Printed p.40 theorem converse references equation 77 rather than 79.",
+    "Guide uses an explicitly parameterized multiplicative teaching tree, distinguishing the additive and multiplicative representations in the source."
+  ],
+  "organization": "Original textbook order: sections 1–11 and all 19 numbered subsections; each begins with a Chinese textbook-content précis followed by conceptual explanation."
+}

@@ -353,6 +353,6 @@ SQLite 版本 9 增量新增 `question_favorites`，按 `(user_id, kind, target)
 - `/reading/investment-valuation`：《投资估值》第三版（2012）的中文主题导读。9 个主题覆盖估值基础、现金流、增长、终值、模型匹配、倍数与特殊资产，提供全部 34 章 PDF 页序索引、9 幅关系图、9 组自测，以及金额/年数/折现率可调整的现值演示。教学数值不对应现实证券。
 - `/reading/wanli-1587`：《万历十五年》三联书店 1997 年版，按原书 7 章提供人物与制度导读、7 幅关系图、逐章自测、综合问题与读书工作纸。区分史实、作者解释和读者推测。
 
-- `/reading/neftci-ch02-no-arbitrage`：Neftci《金融衍生品数学导论》第二版第二章重写读本，以 Synthetic Probabilities（合成概率）为主线。根据书页 19–23，从状态价格经银行方程推导 q=Rψ 与折现合成期望；区别真实概率、合成概率与状态价格。正文用两状态边界交易和复制组合完整证明两个方向，补充一般有限状态的零成本收益空间证明。含 2 幅 SVG 图、2 个交互实验与 6 道自测，支持离线保存与打印。正文与来源索引分别为 `docs/reading/neftci-ch02-no-arbitrage.html`、`docs/reading/neftci-ch02-source.json`。
+- `/reading/neftci-ch02-no-arbitrage`：Neftci《金融衍生品数学导论》第二版第二章重写读本，以 Synthetic Probabilities（合成概率）为主线。开篇默认展开七步完整演算总览，后文按统一步骤编号详解并双向链接。根据书页 19–23，从状态价格经银行方程推导 q=Rψ 与折现合成期望；区别真实概率、合成概率与状态价格。正文用两状态边界交易和复制组合完整证明两个方向，补充一般有限状态的零成本收益空间证明。含 2 幅 SVG 图、2 个交互实验与 6 道自测，支持离线保存与打印。正文与来源索引分别为 `docs/reading/neftci-ch02-no-arbitrage.html`、`docs/reading/neftci-ch02-source.json`。
 
 三页均为独立 HTML，在线阅读和下载沿用登录保护；自测不上传或记录成绩。原书版本、SHA-256 与页序记录在各自 `docs/reading/*-source.json`；原 PDF 不进入 Git 或服务器。导读为概念梳理，不是逐页翻译；历史扫描版的目录经图像核对，正文通过系统 OCR 辅助阅读。

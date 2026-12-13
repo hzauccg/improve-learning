@@ -110,6 +110,10 @@
   ],
   "reader_sections": [
     {
+      "anchor": "proof-overview",
+      "title": "证明全景：七步把两个方向连起来"
+    },
+    {
       "anchor": "market",
       "title": "先确定市场与“无套利”的含义"
     },
@@ -168,6 +172,48 @@
     "The finite-state supplementary proof does not assume completeness or uniqueness of q.",
     "Strictly positive state-price/probability vectors must price all traded assets simultaneously.",
     "Risk premia need not be positive; the textbook risk-premium discussion is not an assumption of the theorem.",
-    "The arbitrage definition includes nonpositive initial cost and nonnegative future payoffs, with a strict improvement today or in at least one possible future state."
-  ]
+    "The arbitrage definition includes nonpositive initial cost and nonnegative future payoffs, with a strict improvement today or in at least one possible future state.",
+    "The reader now starts with the complete seven-step two-state derivation, with globally matched step numbers and bidirectional links to later explanations."
+  ],
+  "proof_overview": {
+    "anchor": "proof-overview",
+    "steps": [
+      {
+        "step": 1,
+        "overview": "overview-1",
+        "detail": "synthetic-probabilities"
+      },
+      {
+        "step": 2,
+        "overview": "overview-2",
+        "detail": "detail-2"
+      },
+      {
+        "step": 3,
+        "overview": "overview-3",
+        "detail": "detail-3"
+      },
+      {
+        "step": 4,
+        "overview": "overview-4",
+        "detail": "detail-4"
+      },
+      {
+        "step": 5,
+        "overview": "overview-5",
+        "detail": "detail-5"
+      },
+      {
+        "step": 6,
+        "overview": "overview-6",
+        "detail": "detail-6"
+      },
+      {
+        "step": 7,
+        "overview": "overview-7",
+        "detail": "detail-7"
+      }
+    ],
+    "scope": "Full two-state derivation shown before detailed explanations; displayed by default and included in print."
+  }
 }

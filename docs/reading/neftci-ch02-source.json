@@ -111,11 +111,11 @@
   "reader_sections": [
     {
       "anchor": "proof-overview",
-      "title": "证明全景：七步把两个方向连起来"
+      "title": "证明全景｜从无套利原理到七步证明"
     },
     {
       "anchor": "market",
-      "title": "先确定市场与“无套利”的含义"
+      "title": "借钱买股票，什么时候构成套利？"
     },
     {
       "anchor": "state-prices",
@@ -131,7 +131,7 @@
     },
     {
       "anchor": "theorem",
-      "title": "现在准确陈述：三个条件等价"
+      "title": "回看定理中的“同一组”和“严格正”"
     },
     {
       "anchor": "proof-forward",
@@ -173,10 +173,11 @@
     "Strictly positive state-price/probability vectors must price all traded assets simultaneously.",
     "Risk premia need not be positive; the textbook risk-premium discussion is not an assumption of the theorem.",
     "The arbitrage definition includes nonpositive initial cost and nonnegative future payoffs, with a strict improvement today or in at least one possible future state.",
-    "The reader now starts with the complete seven-step two-state derivation, with globally matched step numbers and bidirectional links to later explanations."
+    "The overview introduces the no-arbitrage principle, notation and theorem before the complete seven-step two-state derivation. Each step links to its explanation and back."
   ],
   "proof_overview": {
     "anchor": "proof-overview",
+    "introduction": ["principle", "symbols", "proof-goal", "proof-steps"],
     "steps": [
       {
         "step": 1,

@@ -205,6 +205,16 @@ def test_neftci_reader_login_navigation_and_offline_content(app):
     assert '课本内容 · 中文提要' in offline.text
     assert '合成概率与无套利定理' in offline.text
     assert 'Synthetic Probabilities' in offline.text
-    assert offline.text.index('id="proof-overview"') < offline.text.index('id="market"')
+    reading_order = [
+        'proof-overview', 'principle', 'symbols', 'proof-goal', 'proof-steps',
+        *(f'overview-{step}' for step in range(1, 8)), 'market',
+    ]
+    for page in (online.text, offline.text):
+        positions = [page.index(f'id="{anchor}"') for anchor in reading_order]
+        assert positions == sorted(positions)
+        overview = page[positions[0]:positions[-1]]
+        assert '<details' not in overview
+        assert '什么是无套利原理' in overview
+        assert 'Synthetic Probabilities' in overview
     for anchor in ('proof-overview', 'market', 'state-prices', 'synthetic-probabilities', 'pricing-example', 'theorem', 'proof-forward', 'proof-reverse', 'no-state-prices', 'finite-states', 'check', 'sources'):
         assert f'id="{anchor}"' in offline.text

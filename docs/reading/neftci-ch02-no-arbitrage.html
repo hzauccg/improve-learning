@@ -8,26 +8,112 @@
 @media print{@page{size:A4;margin:16mm}body{background:white;font-size:11pt;line-height:1.7}.toolbar,.toc,.site-nav,.presets,.lab input,.lab select,.lab label[for="option-quote"]{display:none!important}.hero{background:white;color:var(--ink)}.hero-inner{display:block;padding:0 0 20px}.hero-card,.tags{display:none}.hero .kicker{color:var(--green)}h1{font-size:34pt;margin:10px 0}.hero h1 span{color:var(--green)}.hero .intro{color:var(--muted);font-size:12pt}.layout{display:block;padding:0}.chapter{margin-bottom:30px}.section-heading{break-after:avoid;margin-bottom:18px}h2{font-size:20pt}h3{font-size:14pt;break-after:avoid}.lead{font-size:13pt}.equation{font-size:13pt;overflow:visible;break-inside:avoid;padding:12px 16px}.eq-note{font-size:9pt}.cards,.quiz-grid{grid-template-columns:1fr}.cards article,figure,.theorem,.book-note,.callout,.closing{break-inside:avoid}.cards p,.detail-body>p,.lab-result p,.lab>p{font-size:10pt}.table-scroll{overflow:visible}table{font-size:9pt;min-width:0!important}th,td{padding:8px 10px}tr{break-inside:avoid}thead{display:table-header-group}figure{padding:10px}figure svg{width:100%;max-height:230px}.theorem{background:#eef5ef;color:var(--ink);padding:20px}.theorem .kicker,.equiv-sign{color:var(--green)}.equiv-row span{color:var(--muted)}.equiv-row b{font-size:15pt}.lab{padding:17px;background:white}.metrics{grid-template-columns:repeat(3,1fr);break-inside:avoid}.metrics b{font-size:18pt}.metrics span{font-size:9pt}.lab-result{break-inside:avoid}details{padding:0 16px}summary{font-size:11pt;break-after:avoid}.detail-body .equation{font-size:12pt}.step{margin:20px 0}.caption,figcaption{font-size:9pt}.book-note,.callout,.theorem,.bar,.metrics,.closing{print-color-adjust:exact;-webkit-print-color-adjust:exact}a{color:inherit;text-decoration:none}.quiz-grid details{break-inside:avoid}}
 
 .proof-map{background:var(--mint);border:1px solid #b5d3c7;border-radius:9px;padding:20px 24px;margin:26px 0}.proof-map p{margin:10px 0}.proof-map span{color:var(--green);font-weight:700}.overview-step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:17px;padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:85px}.overview-label{font:italic 24px var(--serif);color:var(--gold);padding-top:4px}.overview-step h3{margin:0 0 12px;font-size:21px}.overview-step p{font-size:15px}.overview-step .equation{font-size:18px;margin:16px 0;padding:17px 20px}.detail-link,.back-link{font-size:13px;color:var(--green)}.back-link{margin:6px 0 20px}.overview-next{background:var(--sand);border-radius:8px;padding:22px 25px;margin-top:27px}.overview-next p{font-size:15px;margin-bottom:0}#detail-2,#detail-3,#detail-4,#detail-5,#detail-6,#detail-7{scroll-margin-top:85px}@media(max-width:800px){.overview-step{grid-template-columns:28px minmax(0,1fr);gap:10px}.overview-label{font-size:21px}.overview-step h3{font-size:19px}.overview-step .equation{font-size:16px;padding:13px}.proof-map{padding:18px}.proof-map p{font-size:15px}}@media print{.overview-step{grid-template-columns:28px minmax(0,1fr);gap:13px;padding:16px 0}.overview-step h3{font-size:13pt}.overview-step .equation{font-size:11pt;padding:12px}.overview-step p{font-size:10pt}.overview-label{font-size:17pt}.proof-map,.overview-next{break-inside:avoid}.detail-link,.back-link{display:none}.overview-step h3{break-after:avoid}.proof-map p,.overview-next p{font-size:10pt}}
+.hero-card a.route{display:block;color:white;text-decoration:none}
+.hero-card a.route:hover,.hero-card a.route:focus-visible{text-decoration:underline;text-underline-offset:5px}
+.intro-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;gap:1px;border:1px solid var(--line);background:var(--line);border-radius:9px;overflow:hidden}
+.intro-steps li{padding:16px 18px;background:white;font-size:.92em}
+.intro-steps strong{display:block;color:var(--green);margin-bottom:4px;font-size:1.08em}
+.terms{margin:18px 0 22px}
+.terms>div{display:grid;grid-template-columns:10em 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.94em}
+.terms dt{font-weight:700;color:var(--green)}
+.terms dd{margin:0}
+#symbols td span{display:block;color:var(--green);font-weight:bold}
+.reader-table table{min-width:0;font-size:.9em;font-variant-numeric:tabular-nums}
+.reader-table td,.reader-table th{text-align:center}
+.reader-table th:first-child{text-align:left}
+.reader-table tbody th{background:white}
+.reader-table tbody tr:last-child th{border-bottom:none}
+#proof-overview .proof-map{margin:16px 0}
+#proof-overview .proof-map h3{margin:0}
+@media screen and (max-width:650px){
+.intro-steps,.terms>div{grid-template-columns:1fr}
+.terms>div{gap:3px}
+.intro-steps li{padding:12px 15px}
+.intro-steps strong{margin:0}
+.reader-table th,.reader-table td{padding:9px 3px}
+.reader-table table{font-size:14px}
+}
+@media print{.intro-steps,.terms>div,.reader-table{break-inside:avoid}.intro-steps li{padding:8px}.terms>div{padding:6px 0}}
 </style></head><body>
 <!-- site-navigation -->
 <header class="toolbar"><div class="toolbar-inner"><a class="wordmark" href="#top">NEFTCI · SYNTHETIC PROBABILITIES</a><div class="tools"><button id="font-button" aria-pressed="false">大字阅读</button><button id="print-button">打印 / PDF</button><button id="save-button">保存 HTML</button></div></div><div id="progress"></div></header>
-<div class="hero" id="top"><div class="hero-inner"><div><p class="kicker">第二章重读 · State Prices → Synthetic Probabilities</p><h1>从合成概率<br><span>读懂无套利定理</span></h1><p class="intro">为什么可以用一套“不是实际发生概率”的权重，给有风险的资产定价？先通览七步完整演算，再按同样的步骤编号，理解合成概率和两个证明方向。</p><div class="tags"><span>一期 · 有限状态</span><span>先总览 · 后详解</span><span>2 个交互实验</span></div></div><div class="hero-card"><p class="kicker">本页的核心关系</p><h2>无套利 ⇔ 正状态价格<br>⇔ 相容的正合成概率</h2><div class="route"><b>①</b>表示转换：ψ ⇄ q=Rψ</div><div class="route"><b>②–③</b>有正 q，为什么不可能套利？</div><div class="route"><b>④–⑦</b>没有套利，怎样构造正 q？</div><p>先看到证明的全貌，再逐步核对每一个等号和交易。</p></div></div></div>
-<div class="layout"><aside class="toc" aria-label="阅读目录"><h2>先总览，再逐步展开</h2><a href="#proof-overview">00 · 证明全景：七步把两个方向连起来</a><a href="#market">01 · 先确定市场与“无套利”的含义</a><a href="#state-prices">02 · 状态价格：先为“条件付款”标价</a><a href="#synthetic-probabilities">03 · 关键转换：Synthetic Probabilities</a><a href="#pricing-example">04 · 把转换算一遍：股票与一份看涨期权</a><a href="#theorem">05 · 现在准确陈述：三个条件等价</a><a href="#proof-forward">06 · 方向 A：有合成概率，就没有套利</a><a href="#proof-reverse">07 · 方向 B：没有套利，就能构造合成概率</a><a href="#finite-states">08 · 补充：更多状态时，为什么仍然成立？</a><a href="#check">09 · 用六个问题检查自己是否真正读懂</a><a href="#sources">10 · 与课本逐项对照</a><p>总览中的第 1–7 步，与后文详解逐项对应；每一步都能往返跳转。</p></aside><main>
-<section id="proof-overview" class="chapter"><header class="section-heading"><span>00</span><div><p class="kicker">先看完整演算 · 后看逐步解释</p><h2>证明全景：七步把两个方向连起来</h2></div></header>
-<p class="lead">先从头到尾看一遍下面的演算，知道每一步要完成什么。暂时不熟悉的记号可以先略过，再通过各步下方的链接进入详解；后文也能返回对应的总览位置。</p>
-<p class="caption"><strong>这一页总览的范围：</strong>一期、两状态，真实概率都大于零；R&gt;0、S₀&gt;0、S₁&lt;S₂；允许无摩擦做多、卖空、同利率借贷。S₀、C₀ 是今天价格，Sⱼ、Cⱼ 是状态 j 的支付；银行今天 1、到期 R。ψⱼ 是状态价格，qⱼ= P̃ⱼ 是合成概率。组合今天成本记 V₀，未来支付记 Xⱼ。</p>
-<div class="proof-map"><p class="kicker">先记住三条路线</p><p><strong>表示转换：</strong>正状态价格 ψ <span>⇄ ①</span> 相容的正合成概率 q</p><p><strong>方向 A：</strong>正 q <span>→ ②</span> 组合定价式 <span>→ ③</span> 排除套利</p><p><strong>方向 B：</strong>无套利 <span>→ ④</span> 严格区间 <span>→ ⑤</span> 构造正 q <span>→ ⑥</span> 期权也相容 <span>→ ⑦</span> 还原 ψ</p></div>
+<div class="hero" id="top"><div class="hero-inner">
+<div><p class="kicker">Neftci · 第二章 · 一期两状态模型</p><h1>从无套利原理<br><span>到合成概率</span></h1>
+<p class="intro">两份合约在每一种情况下都付同样的钱，今天能卖出不同的价格吗？从这笔交易出发，我们要证明，市场里没有套利机会，等价于能用同一组严格为正的概率权重给所有资产定价。</p>
+<div class="tags"><span>七步证明</span><span>双向推导</span><span>2 个交互实验</span></div></div>
+<nav class="hero-card" aria-label="证明全景导读"><p class="kicker">证明全景</p><h2>先认清什么算套利，再读证明</h2>
+<a class="route" href="#proof-overview"><b>01</b>无套利原理 · 怎样判断一笔交易？</a>
+<a class="route" href="#symbols"><b>02</b>符号说明 · 怎样读懂支付表？</a>
+<a class="route" href="#proof-goal"><b>03</b>定理与路线 · 两个方向各要证明什么？</a>
+<a class="route" href="#proof-steps"><b>04</b>完整演算 · 连续读完七步证明</a></nav>
+</div></div>
+<div class="layout"><aside class="toc" aria-label="阅读目录"><h2>先总览，再逐步展开</h2><a href="#proof-overview">00 · 证明全景｜从无套利原理到七步证明</a><a href="#market">01 · 借钱买股票，什么时候构成套利？</a><a href="#state-prices">02 · 状态价格：先为“条件付款”标价</a><a href="#synthetic-probabilities">03 · 关键转换：Synthetic Probabilities</a><a href="#pricing-example">04 · 把转换算一遍：股票与一份看涨期权</a><a href="#theorem">05 · 回看定理中的“同一组”和“严格正”</a><a href="#proof-forward">06 · 方向 A：有合成概率，就没有套利</a><a href="#proof-reverse">07 · 方向 B：没有套利，就能构造合成概率</a><a href="#finite-states">08 · 补充：更多状态时，为什么仍然成立？</a><a href="#check">09 · 用六个问题检查自己是否真正读懂</a><a href="#sources">10 · 与课本逐项对照</a><p>每步演算都能跳到详解，再从详解回到原来的位置。</p></aside><main>
+<section id="proof-overview" class="chapter">
+<header class="section-heading"><span>00</span><div><p class="kicker">原理 → 符号 → 定理 → 演算</p><h2>证明全景｜从无套利原理到七步证明</h2></div></header>
+<div id="principle">
+<h3>什么是无套利原理？</h3>
+<p class="lead">如果一笔交易今天不用自己掏钱，将来无论发生什么都不会亏，而且确实有机会赚钱，这就叫<strong>套利</strong>。无套利原理要求市场报价排除所有这样的交易组合。</p>
+<ol class="intro-steps" aria-label="套利的三个必要条件，须同时成立">
+<li><strong>① 今天不用垫钱</strong>把买入、卖空和借贷合在一起算，今天净支出为零或净收到钱。</li>
+<li><strong>② 未来各状态都不亏</strong>扣除还款、交付等义务，每一种可能结果下的净收入都至少为零。</li>
+<li><strong>③ 至少一处有盈余</strong>今天就有净收入，或某个确实可能发生的未来状态有正收入。</li>
+</ol>
+<p>三条必须同时满足。第三条排除了什么都不做的情形。即使某笔交易平均能赚钱，只要有一种可能的结果会亏钱，它就不算套利。</p>
+<div class="callout"><strong>直接推论 · 同样的支付必须同价</strong>
+<p>甲、乙两份合约到期在每种情况下支付都相同。假如甲卖 98 元，乙卖 100 元，今天买入甲并卖空乙，立刻净收 2 元。卖空乙意味着今天收取乙的价款，到期承担乙的支付义务。用甲收到的钱恰好能履行这项义务。</p>
+<p>今天净收 2 元，未来净支付始终为零，三条全满足。所以无套利要求两份合约今天同价。第 6 步就会用到这条<strong>一价定律</strong>。</p></div>
+</div>
+<div id="symbols">
+<h3>符号说明 · 一张表读懂两个时点、两种状态</h3>
+<p>今天做交易，一期后结算。<strong>世界状态</strong>指到期时整个市场可能出现的一种情形。这里只设两种，必有且只有一种发生。下标 <strong>0</strong> 指今天，下标 <strong>j</strong> 取 1 或 2，指到期的两种可能情形。两列代表同一个时点。</p>
+<div class="table-scroll reader-table"><table aria-label="三项资产的价格和两种到期支付，单位为元">
+<thead><tr><th scope="col">资产</th><th scope="col">今天价格</th><th scope="col">状态 1</th><th scope="col">状态 2</th></tr></thead>
+<tbody><tr><th scope="row">银行</th><td>1</td><td>R<span>1.10</span></td><td>R<span>1.10</span></td></tr>
+<tr><th scope="row">股票</th><td>S₀<span>100</span></td><td>S₁<span>100</span></td><td>S₂<span>150</span></td></tr>
+<tr><th scope="row">看涨期权</th><td>C₀<span>待定价</span></td><td>C₁<span>0</span></td><td>C₂<span>50</span></td></tr></tbody></table></div>
+<p>横读一行，比较同一资产在两种状态下的支付。竖读一列，看同一状态下各资产一起发生了什么。例如状态 2 的股价为 150 元，执行价 100 元的看涨期权就支付 150 − 100 = 50 元。</p>
+<p class="caption">课本取一期 Δ=1。本页把 S(t)、C(t) 写作 S₀、C₀，把 Sⱼ(t+1)、Cⱼ(t+1) 写作 Sⱼ、Cⱼ。表中数字用于举例，证明保留一般符号。</p>
+<dl class="terms">
+<div><dt>r，R = 1 + r</dt><dd>r 是一期无风险利率，R 是本息倍数。利率为 10% 时，今天存 1 元，到期取 1.10 元。反过来，将到期金额除以 R 就得到它的折现值。</dd></div>
+<div><dt>θ<sub>B</sub>，θ<sub>S</sub>，θ<sub>C</sub></dt><dd>银行、股票、期权的持仓数量。正数表示持有，负数表示借款或卖空。例如 (−100, 1, 0) 表示借 100 元买一股，不持有期权。</dd></div>
+<div><dt>V₀，Xⱼ</dt><dd>V₀ 是今天的净成本，负值表示收到钱。Xⱼ 是状态 j 的到期净收入，负值表示还要付钱。今天的净收入写作 −V₀。</dd></div>
+<div><dt>Pⱼ</dt><dd>状态 j 实际发生的概率。只需知道两种状态都可能发生，即 P₁、P₂ 都大于零，无需知道各自的具体数值。</dd></div>
+<div><dt>ψⱼ · 状态价格</dt><dd>想象一张只在状态 j 发生时付 1 元、其余情况付 0 元的票。ψⱼ 是这张票今天值多少元。例如，支付为 (0, 50) 的期权相当于 50 张状态 2 的票。</dd></div>
+<div><dt>qⱼ = P̃ⱼ · 合成概率</dt><dd>课本称为 Synthetic Probabilities。我们要找一组能从到期支付算回今天报价的概率权重。用它们求的加权平均记作 Eᵠ[X] = q₁X₁ + q₂X₂。qⱼ 与真实概率 Pⱼ 可以不同。</dd></div>
+<div><dt>a，b，C*</dt><dd>第 6 步用 a 股股票和 b 单位银行账户，逐个状态复制期权的支付。C* 是复制成本，C₀ 是期权的市场报价。两者为什么必须相等，要用一价定律来说明。</dd></div>
+</dl>
+<p><strong>交易假设</strong>　银行本息倍数 R &gt; 0，股票现价 S₀ &gt; 0，且 S₁ &lt; S₂。资产可以分割和卖空，借款与存款利率相同，不计手续费和买卖价差。</p>
+<div class="equation"><b>套利的符号判据</b><br>V₀ ≤ 0，X₁ ≥ 0，X₂ ≥ 0<br>且三个不等式中至少一个严格成立。</div>
+<p>例如 V₀ = 0、X₁ = 0、X₂ = 50 就是套利。即使状态 2 极少发生，只要它有可能发生，第三条就成立。<strong>无套利</strong>意味着找不到任何满足这个判据的持仓组合。</p>
+</div>
+<div id="proof-goal">
+<h3>要证明的定理</h3>
+<p class="lead">市场无套利，当且仅当存在<strong>同一组严格为正的合成概率</strong>，使每项已交易资产的今天价格都等于其到期支付的合成期望除以 R。</p>
+<div class="equation">q₁ &gt; 0，q₂ &gt; 0，q₁ + q₂ = 1<br><b>V₀ = Eᵠ[X] / R = (q₁X₁ + q₂X₂) / R</b></div>
+<p>先把这个等式看作需要验证的条件。依次代入一单位银行账户、一股股票、一份期权的支付，如果同一组 q₁、q₂ 能还原全部三项报价，就称这组 q 与市场报价<strong>相容</strong>。第 2 步再证明，等式对任意持仓组合也成立。</p>
+<p>课本用状态价格表述同一个定理。我们还要说明，把每个状态价格乘以银行本息倍数，就能把一种表述换成另一种。</p>
+<div class="proof-map"><h3>证明路线</h3>
+<p><strong>换一种写法</strong>　① 用银行方程将状态价格 ψ 和合成概率 q 互相转换。</p>
+<p><strong>方向 A</strong>　假设有相容的正 q <span>→</span> ② 给任意组合定价 <span>→</span> ③ 排除套利。</p>
+<p><strong>方向 B</strong>　假设无套利 <span>→</span> ④ 限定股价区间 <span>→</span> ⑤ 构造正 q <span>→</span> ⑥ 验证期权报价 <span>→</span> ⑦ 还原 ψ。</p></div>
+</div>
+<h3 id="proof-steps">七步完整演算</h3>
+<p>式中 ≔ 表示“定义为”，⇒ 表示“由此推出”，⇔ 表示“两个方向都成立”。遇到不熟悉的记号可查<a href="#symbols">符号表</a>，每步末尾都有对应的详解。</p>
 <article class="overview-step" id="overview-1"><div class="overview-label">01</div><div><h3>把状态价格表示，改写成合成概率表示</h3><p>先假设 ψ₁、ψ₂ 严格为正，并满足三项资产的定价方程：</p><div class="equation">1=Rψ₁+Rψ₂，　S₀=S₁ψ₁+S₂ψ₂，　C₀=C₁ψ₁+C₂ψ₂<br>ψ₁+ψ₂=1/R<br><b>qⱼ≔Rψⱼ ⇒ qⱼ&gt;0，q₁+q₂=1</b><br><b>S₀=(q₁S₁+q₂S₂)/R，　C₀=(q₁C₁+q₂C₂)/R</b><br>反过来令 ψⱼ=qⱼ/R，恢复全部状态价格方程。</div><p>这一步只证明两种定价表示等价；还没有据此证明市场无套利。</p><a class="detail-link" href="#synthetic-probabilities">进入第 1 步详解 →</a></div></article><article class="overview-step" id="overview-2"><div class="overview-label">02</div><div><h3>方向 A 的计算：用同一组 q 给任何组合定价</h3><p>假设存在同一组严格正 q，给银行、股票和期权全部定价。θ<sub>B</sub>、θ<sub>S</sub>、θ<sub>C</sub> 表示三种资产的持仓。</p><div class="equation">Xⱼ=θ<sub>B</sub>R+θ<sub>S</sub>Sⱼ+θ<sub>C</sub>Cⱼ<br>V₀=θ<sub>B</sub>+θ<sub>S</sub>S₀+θ<sub>C</sub>C₀<br>　=θ<sub>B</sub>R(q₁+q₂)/R<br>　　+θ<sub>S</sub>(q₁S₁+q₂S₂)/R<br>　　+θ<sub>C</sub>(q₁C₁+q₂C₂)/R<br><b>　=(q₁X₁+q₂X₂)/R。</b></div><a class="detail-link" href="#detail-2">进入第 2 步详解 →</a></div></article><article class="overview-step" id="overview-3"><div class="overview-label">03</div><div><h3>方向 A 的结论：套利的两种可能都矛盾</h3><div class="equation">若 X₁,X₂≥0 且至少一项&gt;0：<br>q₁,q₂,R&gt;0 ⇒ V₀=(q₁X₁+q₂X₂)/R&gt;0，与 V₀≤0 矛盾。<br><br>若 X₁=X₂=0：V₀=0，与套利所需的 V₀&lt;0 矛盾。<br><b>所以：存在相容的正 q ⇒ 无套利。</b></div><a class="detail-link" href="#detail-3">进入第 3 步详解 →</a></div></article><article class="overview-step" id="overview-4"><div class="overview-label">04</div><div><h3>方向 B 从头出发：无套利先迫使严格区间成立</h3><p>现在重新假设市场无套利，不预先假设 q 存在。</p><div class="equation">若 RS₀≤S₁：借 S₀ 买 1 股 → 零成本支付 (S₁−RS₀, S₂−RS₀)。<br>若 RS₀≥S₂：卖空 1 股并存入 S₀ → 零成本支付 (RS₀−S₁, RS₀−S₂)。<br>两种支付都非负且非零，都是套利，故必须排除：<br><b>S₁&lt;RS₀&lt;S₂。</b></div><a class="detail-link" href="#detail-4">进入第 4 步详解 →</a></div></article><article class="overview-step" id="overview-5"><div class="overview-label">05</div><div><h3>在严格区间内，显式构造正的合成概率</h3><div class="equation"><b>q₁=(S₂−RS₀)/(S₂−S₁)<br>q₂=(RS₀−S₁)/(S₂−S₁)</b><br>S₁&lt;RS₀&lt;S₂ ⇒ q₁&gt;0，q₂&gt;0<br>q₁+q₂=(S₂−S₁)/(S₂−S₁)=1<br>q₁S₁+q₂S₂<br>　=S₁(S₂−RS₀)/(S₂−S₁)<br>　　+S₂(RS₀−S₁)/(S₂−S₁)<br>　=RS₀(S₂−S₁)/(S₂−S₁)=RS₀<br><b>所以银行与股票已由同一组正 q 定价。</b></div><a class="detail-link" href="#detail-5">进入第 5 步详解 →</a></div></article><article class="overview-step" id="overview-6"><div class="overview-label">06</div><div><h3>用复制强制期权也服从这组 q</h3><p>取 a 股股票、b 单位银行账户，复制期权在两个状态的支付：</p><div class="equation">aS₁+bR=C₁，　aS₂+bR=C₂<br><b>a=(C₂−C₁)/(S₂−S₁)，<br>b=(S₂C₁−S₁C₂)/(R(S₂−S₁))</b><br>复制成本：C*=aS₀+b</div><p>若 C₀&gt;C*，卖期权、买复制组合；若 C₀&lt;C*，反向操作。两种交易都是今天净收差价、未来支付为零。无套利因此要求 C₀=C*。</p><div class="equation">q₁C₁+q₂C₂<br>　=q₁(aS₁+bR)+q₂(aS₂+bR)<br>　=a(q₁S₁+q₂S₂)+bR(q₁+q₂)<br>　=aRS₀+bR=R(aS₀+b)=RC₀<br><b>所以 C₀=(q₁C₁+q₂C₂)/R。</b></div><a class="detail-link" href="#detail-6">进入第 6 步详解 →</a></div></article><article class="overview-step" id="overview-7"><div class="overview-label">07</div><div><h3>还原 ψ，完成等价关系与“没有正解”的结论</h3><div class="equation">ψⱼ=qⱼ/R&gt;0<br><b>无套利 ⇒ 相容的正 q 存在 ⇒ 相容的正 ψ 存在</b><br>结合第 1、2、3 步：<br><b>无套利 ⇔ 正状态价格 ψ 存在 ⇔ 相容的正合成概率 q 存在。</b></div><p>方向 B 的逆否命题也成立：<strong>不存在任何一组相容的严格正 q（或 ψ），就必有套利。</strong>不能只从方向 A 反推这句话。</p><a class="detail-link" href="#detail-7">进入第 7 步详解 →</a></div></article>
-<div class="overview-next"><strong>总览到此结束。接下来按同一条路线展开。</strong><p><a href="#market">先补齐模型与符号</a>，再看<a href="#state-prices">第 1 步的状态价格起点</a>、<a href="#synthetic-probabilities">合成概率转换</a>、<a href="#proof-forward">第 2–3 步的正向证明</a>与<a href="#proof-reverse">第 4–7 步的反向证明</a>。两状态以外的<a href="#finite-states">一般有限状态证明</a>另作补充，避免混淆适用范围。</p></div>
+<div class="overview-next"><strong>回到交易，逐步验证刚才的证明</strong>
+<p>从<a href="#market">判断一笔交易</a>开始，接着看<a href="#state-prices">状态价格</a>和<a href="#synthetic-probabilities">合成概率</a>的关系。也可以直接查阅<a href="#proof-forward">方向 A</a>、<a href="#proof-reverse">方向 B</a>或<a href="#finite-states">一般有限状态证明</a>。</p></div>
 </section>
-<section id="market" class="chapter"><header class="section-heading"><span>01</span><div><p class="kicker">起点 · 两个时点，两个可能状态</p><h2>先确定市场与“无套利”的含义</h2></div></header>
-<p class="lead">我们不预测股票明天涨不涨。我们问：银行、股票与期权的今天报价，能否彼此相容，使任何人都无法通过组合交易“无风险地白赚”？</p>
-<div class="callout"><strong>套利的定义</strong><p>一份组合今天的净成本不大于零，到期在每个可能状态的净支付都不小于零，并且今天或至少一个未来状态确实收到钱。无套利，就是不存在这样的组合。</p></div>
-<p>模型只有今天 0 和一期后 1。到期有两个互斥且穷尽的状态，记作 1、2；两个状态的真实发生概率都大于零。市场允许分割资产、做多、卖空以及按同一无风险利率借贷，没有手续费或买卖价差。</p>
-<div class="table-scroll"><table><thead><tr><th>资产</th><th>今天价格</th><th>状态 1 到期支付</th><th>状态 2 到期支付</th></tr></thead><tbody><tr><td>银行账户</td><td>1</td><td>R</td><td>R</td></tr><tr><td>股票</td><td>S₀</td><td>S₁</td><td>S₂</td></tr><tr><td>期权</td><td>C₀</td><td>C₁</td><td>C₂</td></tr></tbody></table></div>
-<p>银行账户今天归一为 1，到期变成 R=1+r，且 R&gt;0。本页的两状态显式证明假设 S₁&lt;S₂、S₀&gt;0；这让银行与股票能够复制任意两状态支付。一般有限状态市场的证明另见<a href="#finite-states">补充部分</a>。</p>
-<details><summary>符号对照：本页与课本如何对应？</summary><div class="detail-body"><div class="table-scroll"><table><thead><tr><th>本页符号</th><th>定义</th><th>课本对应</th></tr></thead><tbody><tr><td>S₀、C₀</td><td>股票、期权的今天价格</td><td>S(t)、C(t)</td></tr><tr><td>Sⱼ、Cⱼ</td><td>状态 j 的到期支付，j=1,2</td><td>Sⱼ(t+1)、Cⱼ(t+1)</td></tr><tr><td>R=1+r</td><td>一期无风险总回报倍数</td><td>1+r；课本取 Δ=1</td></tr><tr><td>ψⱼ（psi）</td><td>只在状态 j 付 1 元的今天价值</td><td>State prices</td></tr><tr><td>qⱼ</td><td>合成概率，本页用 q 简写</td><td>P̃ⱼ，即 Synthetic Probabilities</td></tr><tr><td>Pⱼ</td><td>状态 j 的真实发生概率</td><td>True probabilities</td></tr><tr><td>V₀、Xⱼ</td><td>整个组合今天的净成本、状态 j 的到期净支付</td><td>用于本页证明的组合记号</td></tr></tbody></table></div><p>下标 0 指今天；下标 1、2 在 Sⱼ、Cⱼ 中指未来状态。未来只实现其中一列，不能把两列当成同时收到的钱。负持仓的偿付义务也必须算进净支付。</p></div></details>
-</section><section id="state-prices" class="chapter"><header class="section-heading"><span>02</span><div><p class="kicker">原书 §3.1 · 书页 19–20 · 式 (10)–(11)</p><h2>状态价格：先为“条件付款”标价</h2></div></header><p class="back-link">第 1 步详解 · 先理解状态价格方程 · <a href="#overview-1">返回总览 ↑</a></p>
+<section id="market" class="chapter"><header class="section-heading"><span>01</span><div><p class="kicker">读懂套利判据 · 为第 4 步做准备</p><h2>借钱买股票，什么时候构成套利？</h2></div></header>
+<p class="lead">沿用<a href="#symbols">支付表</a>里的股票。今天借入 100 元，全部用来买一股。到期卖出股票并偿还本息。只改变借款利率，这笔交易还算套利吗？</p>
+<div class="equation">今天成本　V₀ = −100 + 100 = 0<br>状态 1　X₁ = 100 − 100R<br>状态 2　X₂ = 150 − 100R</div>
+<div class="table-scroll reader-table"><table aria-label="同一持仓在两种利率下的净现金流，单位为元"><thead><tr><th scope="col">利率</th><th scope="col">今天 −V₀</th><th scope="col">状态 1</th><th scope="col">状态 2</th></tr></thead>
+<tbody><tr><th scope="row">0%</th><td>0</td><td>0</td><td>+50</td></tr>
+<tr><th scope="row">10%</th><td>0</td><td>−10</td><td>+40</td></tr></tbody></table></div>
+<p><strong>利率为 0% 时构成套利。</strong>到期只需还 100 元。状态 1 恰好还清，状态 2 还多出 50 元。套利允许某个状态的净收入恰好为零。</p>
+<p><strong>利率为 10% 时，这笔交易有风险。</strong>到期要还 110 元，状态 1 会亏 10 元。即使两个状态各占一半，平均能赚 15 元，也无法消除这 10 元的潜在亏损。</p>
+<p>指出一笔套利交易就能证明市场有套利。要证明市场无套利，必须排除<strong>所有</strong>组合。<a href="#overview-2">第 2 步</a>用任意持仓来完成这个任务的关键计算。<a href="#overview-4">第 4 步</a>则把这里的借款买股推广到一般价格。</p>
+</section>
+<section id="state-prices" class="chapter"><header class="section-heading"><span>02</span><div><p class="kicker">原书 §3.1 · 书页 19–20 · 式 (10)–(11)</p><h2>状态价格：先为“条件付款”标价</h2></div></header><p class="back-link">第 1 步详解 · 先理解状态价格方程 · <a href="#overview-1">返回总览 ↑</a></p>
 <div class="book-note"><strong>课本内容 · 中文提要</strong><p>用同一组正数 ψ₁、ψ₂，表示银行、股票与期权的今天价格。ψⱼ 可以解释为“只在状态 j 收到 1 元”的今天价值。</p></div>
 <div class="cards two"><article><h3>状态 1 的票</h3><p>今天支付 ψ₁。未来若状态 1 发生，收到 1 元；若状态 2 发生，收到 0 元。</p><div class="ticket">未来支付 (1, 0)</div></article><article><h3>状态 2 的票</h3><p>今天支付 ψ₂。未来若状态 1 发生，收到 0 元；若状态 2 发生，收到 1 元。</p><div class="ticket">未来支付 (0, 1)</div></article></div>
 <p>股票的未来支付为 (S₁,S₂)，等同于 S₁ 张状态 1 的票加 S₂ 张状态 2 的票。若状态票可交易或复制，无套利要求相同的未来支付具有相同的今天价格。因此每项资产对应一条定价条件：</p>
@@ -48,7 +134,7 @@
 <p>q 不直接告诉我们真实上涨概率，也不是先估计 P 再随意“修正”一下。它也常称为风险中性定价概率：在 q 下，已交易资产的折现价格满足期望关系。这不要求现实投资者风险中性，也不要求真实预期收益都等于无风险收益。</p>
 <p class="small">课本书页 22–23 用风险溢价说明为什么通常不能直接将真实期望按无风险利率折现。这里不把风险溢价为正当成无套利定理的假设：风险溢价可能为正、零或负；某些情况下 q 也可以恰好等于 P。</p>
 </section><section id="pricing-example" class="chapter"><header class="section-heading"><span>04</span><div><p class="kicker">贯穿全页的数值例子 · 课本 §4 的基础数据</p><h2>把转换算一遍：股票与一份看涨期权</h2></div></header>
-<p>取 R=1.1，股票今天 S₀=100，到期 S₁=100、S₂=150。执行价为 100 的看涨期权到期支付 C₁=0、C₂=50；先把期权今天的相容价格记为 C*。</p>
+<p>回到开头的支付表。用银行和股票的报价倒推出合成概率，再算出期权的复制成本 C*。这就能检验给定的期权报价 C₀ 是否与另外两项资产相容。</p>
 <div class="table-scroll"><table><thead><tr><th>资产</th><th>今天</th><th>状态 1</th><th>状态 2</th></tr></thead><tbody><tr><td>银行</td><td>1</td><td>1.1</td><td>1.1</td></tr><tr><td>股票</td><td>100</td><td>100</td><td>150</td></tr><tr><td>看涨期权</td><td>C* 待求</td><td>0</td><td>50</td></tr></tbody></table></div>
 <h3>先用银行与股票，解出同一组 q</h3>
 <div class="equation">q₁+q₂=1<br>100 = (100q₁+150q₂)/1.1<br>110 = 100(1−q₂)+150q₂ = 100+50q₂<br><b>q₂=0.2，　q₁=0.8。</b></div>
@@ -56,10 +142,11 @@
 <div class="equation">ψ₁=0.8/1.1=8/11，　ψ₂=0.2/1.1=2/11<br><b>C* = (0.8×0+0.2×50)/1.1 = 100/11 ≈ 9.0909。</b></div>
 <p>检查银行：1.1×(8/11+2/11)=1；检查股票：(100×8+150×2)/11=100。三项资产由同一套权重解释。稍后会证明：期权若偏离 C*，就能写出套利组合。</p>
 <div class="lab" id="probability-lab"><p class="kicker">交互 1 · 预测与定价分开看</p><h3>改变真实概率，会怎样？</h3><p>固定上述市场报价与支付，只改变你对状态 2 的真实概率 P₂ 的估计。观察真实期望会变，而从这些固定报价解出的 q 不变。</p><label for="physical">假设的真实概率 P₂ <output id="physical-value" for="physical">50%</output></label><input type="range" id="physical" min="5" max="95" step="1" value="50"><div class="prob-bars"><div><span>P：真实概率</span><div class="bar"><span id="p-one" style="width:50%">P₁</span><span id="p-two" style="width:50%">P₂</span></div></div><div><span>q：合成概率</span><div class="bar"><span style="width:80%">q₁=0.8</span><span style="width:20%">q₂=0.2</span></div></div></div><div class="table-scroll"><table><thead><tr><th>计算</th><th>股票</th><th>期权</th></tr></thead><tbody><tr><td>真实期望 Eᴾ[支付]</td><td id="p-stock">125.0000</td><td id="p-call">25.0000</td></tr><tr><td>真实期望直接除以 R</td><td id="p-stock-discount">113.6364</td><td id="p-call-discount">22.7273</td></tr><tr class="emphasis"><td>合成期望除以 R：相容价格</td><td>100.0000</td><td>9.0909</td></tr></tbody></table></div><p class="caption">把 P₂ 调到 20%，两种计算会碰巧一致；这不妨碍二者概念不同。实验固定报价，未声称现实价格不会随信息改变。</p></div>
-</section><section id="theorem" class="chapter"><header class="section-heading"><span>05</span><div><p class="kicker">原书 §3.1 的定理，加上 §3.2 的概率转换</p><h2>现在准确陈述：三个条件等价</h2></div></header>
+</section><section id="theorem" class="chapter"><header class="section-heading"><span>05</span><div><p class="kicker">原书 §3.1 的定理，加上 §3.2 的概率转换</p><h2>回看定理中的“同一组”和“严格正”</h2></div></header>
 <div class="theorem"><p class="kicker">有限状态 · 含银行账户 R&gt;0</p><div class="equiv-row"><b>① 无套利</b></div><div class="equiv-sign">⇕</div><div class="equiv-row"><b>② 存在严格正的状态价格 ψ</b><span>每项资产的今天价格 = 各状态支付按 ψ 加权的和</span></div><div class="equiv-sign">⇕　q=Rψ</div><div class="equiv-row"><b>③ 存在严格正的合成概率 q</b><span>∑qⱼ=1，且每项资产的今天价格 = Eᵠ[到期支付]/R</span></div></div>
 <p>“存在”要求有<strong>同一组</strong>权重同时解释全部已交易资产；“严格正”要求每个可能状态的权重都大于零。仅仅随手选到两个正数、或只让股票那一行成立，都不够。</p>
 <div class="cards two"><article><p class="kicker">方向 A</p><h3><a href="#proof-forward">有相容的正 q ⇒ 无套利</a></h3><p>任何非负且非零的未来支付，其合成期望都严格为正，因而不能零成本取得。</p></article><article><p class="kicker">方向 B</p><h3><a href="#proof-reverse">无套利 ⇒ 能构造正 q</a></h3><p>先排除股票与银行的边界套利，再解出正 q；最后用复制组合迫使期权服从同一组 q。</p></article></div>
+<p>例如，若一份期权报价 25 元，单看这一行，用 q₂ = 25 × 1.1 / 50 = 0.55 就能解释。可股票要求 q₂ = 0.2，两项报价没有共同的解。再看借款利率为零的情形，股票要求 q₂ = 0，状态 2 的盈利被完全忽略了。<a href="#market">前面的借款买股交易</a>正好说明这个零权重会漏掉什么。</p>
 <p>ψ 与 q 的等价已经由银行方程证明。剩下真正需要证明的是无套利与 q 存在之间的两个方向。下一节的方向 A 适用于任意有限状态；方向 B 先给出课本非退化两状态模型的显式证明。</p>
 </section><section id="proof-forward" class="chapter"><header class="section-heading"><span>06</span><div><p class="kicker">详解第 2–3 步 · 正性使潜在盈利不能被忽略</p><h2>方向 A：有合成概率，就没有套利</h2></div></header>
 <h3 id="detail-2">第 2 步详解：把单项资产的定价相加</h3><p class="back-link"><a href="#overview-2">↑ 返回总览第 2 步</a></p><p>假设已有同一组 q₁、q₂&gt;0、q₁+q₂=1，使银行、股票、期权都满足折现合成期望定价。任取一份组合，持仓为 θ<sub>B</sub>、θ<sub>S</sub>、θ<sub>C</sub>：</p>

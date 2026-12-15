@@ -226,3 +226,32 @@ def test_neftci_reader_login_navigation_and_offline_content(app):
         assert 'Stiemke' in matrix
     for anchor in ('proof-overview', 'market', 'state-prices', 'synthetic-probabilities', 'pricing-example', 'theorem', 'proof-forward', 'proof-reverse', 'no-state-prices', 'finite-states', 'check', 'sources'):
         assert f'id="{anchor}"' in offline.text
+
+
+def test_rl_finance_chapter_reader_and_self_contained_download(app):
+    client = app.test_client()
+    path = '/reading/rl-finance-ch05'
+    for suffix in ('', '?download=1'):
+        response = client.get(path + suffix)
+        assert response.status_code == 302
+        assert response.location.endswith('/login')
+    register(client, 'rl_chapter_reader')
+    shelf = client.get('/reading/').text
+    assert f'href="{path}"' in shelf
+    assert f'href="{path}#banach"' in shelf
+    online = client.get(path)
+    assert online.status_code == 200
+    assert 'rl_chapter_reader' in online.text
+    assert f'href="{path}?download=1"' in online.text
+    assert '<!-- site-navigation -->' not in online.text
+    offline = client.get(path + '?download=1')
+    source = Path(__file__).resolve().parents[1] / 'docs/reading/rl-finance-ch05.html'
+    assert offline.data == source.read_bytes()
+    assert offline.headers['Content-Disposition'] == 'attachment; filename=rl-finance-ch05.html'
+    assert 'rl_chapter_reader' not in offline.text
+    assert '<script src=' not in offline.text
+    for anchor in ('banach-theorem', 'max-lemma', 'bellman-contraction-proof',
+                   'optimality-upper', 'optimality-attained', 'value-iteration-theorem',
+                   'stopping', 'iteration-lab', 'source-corrections', 'check'):
+        assert f'id="{anchor}"' in offline.text
+    assert offline.text.count('<svg ') == 7

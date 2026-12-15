@@ -107,6 +107,11 @@ def neftci_no_arbitrage():
     return book_guide('neftci-ch02-no-arbitrage', 'reading.neftci_no_arbitrage')
 
 
+@bp.get('/rl-finance-ch05')
+def rl_finance_ch05():
+    return book_guide('rl-finance-ch05', 'reading.rl_finance_ch05')
+
+
 def book_guide(slug, endpoint):
     guide = GUIDE.with_name(slug + '.html')
     if request.args.get('download') == '1':

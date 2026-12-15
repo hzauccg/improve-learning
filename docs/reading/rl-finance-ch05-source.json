@@ -1,0 +1,51 @@
+{
+  "title": "Foundations of Reinforcement Learning with Applications in Finance",
+  "authors": [
+    "Ashwin Rao",
+    "Tikhon Jelvis"
+  ],
+  "chapter": 5,
+  "chapter_title": "Dynamic Programming Algorithms",
+  "source_path": "/Users/lufyc/Downloads/RLForFinanceBook.pdf",
+  "source_sha256": "610e5f381fcded8a4b7dd2e792c7b173a68f2eccd0da6ac428fe04e5c17c23e5",
+  "source_pdf_pages": 538,
+  "printed_pages": [
+    125,
+    162
+  ],
+  "pdf_pages_one_based": [
+    125,
+    162
+  ],
+  "prepared_date": "2026-12-15",
+  "html": "rl-finance-ch05.html",
+  "source_pdf_not_reproduced": true,
+  "scope": "Independent Chinese chapter guide emphasizing full Banach proof, Bellman contraction, non-circular optimality proof, value iteration convergence, computable residual bounds, two-state interactive example and twelve self-checks.",
+  "editorial_notes": [
+    "T denotes the textbook B*, and T^pi denotes B^pi.",
+    "The textbook omits the proof of Theorem 5.3.1; this guide supplies all steps and completeness prerequisites.",
+    "The maximum inequality proof supports substochastic transition rows over nonterminal states.",
+    "Page 130: cos is not a strict global contraction on R; restrict to [-1,1] after one iteration.",
+    "Page 142: constant-shift equality requires transition row sums of one; nonterminal rows may sum to less than one. One-sided inequalities or the maximum-inequality proof repair the contraction argument.",
+    "The main theorem concerns exact synchronous backups in finite discounted MDPs.",
+    "The two-state example, residual derivations and exercises are pedagogical additions."
+  ],
+  "section_start_pages": {
+    "5.1": 125,
+    "5.2": 125,
+    "5.3": 127,
+    "5.4": 131,
+    "5.5": 134,
+    "5.6": 135,
+    "5.7": 138,
+    "5.8": 140,
+    "5.9": 143,
+    "5.10": 145,
+    "5.11": 146,
+    "5.12": 149,
+    "5.13": 151,
+    "5.14": 156,
+    "5.15": 160,
+    "5.16": 161
+  }
+}
